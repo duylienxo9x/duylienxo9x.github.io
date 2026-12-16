@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "book": "Luyện đọc lớp 2 (mẫu)",
+ "units": [
+  {
+   "id": "v1",
+   "no": 1,
+   "chap": "Luyện vần",
+   "title": "Vần ao, au, âu",
+   "vi": "Con cáo, cây cau, con trâu",
+   "color": "#ff7a59",
+   "sticker": "🦊",
+   "intro": "",
+   "words": [
+    {
+     "w": "con cáo",
+     "pic": "🦊"
+    },
+    {
+     "w": "cây cau",
+     "pic": "🌴"
+    },
+    {
+     "w": "con trâu",
+     "pic": "🐃"
+    },
+    {
+     "w": "quả táo",
+     "pic": "🍎"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con cáo",
+     "gap": "áo",
+     "opts": [
+      "áo",
+      "áu",
+      "ấu"
+     ],
+     "pic": "🦊"
+    },
+    {
+     "w": "con trâu",
+     "gap": "âu",
+     "opts": [
+      "âu",
+      "au",
+      "ao"
+     ],
+     "pic": "🐃"
+    },
+    {
+     "w": "quả táo",
+     "gap": "áo",
+     "opts": [
+      "áo",
+      "áu",
+      "éo"
+     ],
+     "pic": "🍎"
+    },
+    {
+     "w": "cây cau",
+     "gap": "au",
+     "opts": [
+      "au",
+      "ao",
+      "âu"
+     ],
+     "pic": "🌴"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Con trâu ăn cỏ ngoài đồng.",
+     "pic": "🐃"
+    },
+    {
+     "s": "Mẹ mua quả táo đỏ.",
+     "pic": "🍎"
+    }
+   ]
+  },
+  {
+   "id": "v2",
+   "no": 2,
+   "chap": "Luyện vần",
+   "title": "Vần oa, oe, uy",
+   "vi": "Bông hoa, chú khỉ xòe tay",
+   "color": "#3fb27f",
+   "sticker": "🌸",
+   "intro": "",
+   "words": [
+    {
+     "w": "bông hoa",
+     "pic": "🌸"
+    },
+    {
+     "w": "tàu thủy",
+     "pic": "🚢"
+    },
+    {
+     "w": "hoa huệ",
+     "pic": "🌼"
+    },
+    {
+     "w": "khỏe mạnh",
+     "pic": "💪"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "bông hoa",
+     "gap": "oa",
+     "opts": [
+      "oa",
+      "oe",
+      "uy"
+     ],
+     "pic": "🌸"
+    },
+    {
+     "w": "tàu thủy",
+     "gap": "ủy",
+     "opts": [
+      "ủy",
+      "ỏa",
+      "ẻo"
+     ],
+     "pic": "🚢"
+    },
+    {
+     "w": "khỏe mạnh",
+     "gap": "ỏe",
+     "opts": [
+      "ỏe",
+      "ỏa",
+      "ủy"
+     ],
+     "pic": "💪"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Vườn nhà em có nhiều bông hoa.",
+     "pic": "🌸"
+    },
+    {
+     "s": "Em ăn rau để khỏe mạnh.",
+     "pic": "🥦"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "no": 3,
+   "chap": "Luyện vần",
+   "title": "Vần ương, ươc",
+   "vi": "Con đường, thước kẻ",
+   "color": "#2d9cdb",
+   "sticker": "📏",
+   "intro": "",
+   "words": [
+    {
+     "w": "thước kẻ",
+     "pic": "📏"
+    },
+    {
+     "w": "con đường",
+     "pic": "🛣️"
+    },
+    {
+     "w": "nước biển",
+     "pic": "🌊"
+    },
+    {
+     "w": "giường ngủ",
+     "pic": "🛏️"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "thước kẻ",
+     "gap": "ước",
+     "opts": [
+      "ước",
+      "ương",
+      "ướt"
+     ],
+     "pic": "📏"
+    },
+    {
+     "w": "con đường",
+     "gap": "ường",
+     "opts": [
+      "ường",
+      "ước",
+      "ưng"
+     ],
+     "pic": "🛣️"
+    },
+    {
+     "w": "nước biển",
+     "gap": "ước",
+     "opts": [
+      "ước",
+      "ướt",
+      "ương"
+     ],
+     "pic": "🌊"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em dùng thước kẻ để kẻ vở.",
+     "pic": "📏"
+    },
+    {
+     "s": "Nước biển trong xanh.",
+     "pic": "🌊"
+    }
+   ]
+  }
+ ]
+}

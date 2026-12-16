@@ -1,4 +1,4 @@
-# Học tiếng Anh cùng Cú Bông
+# Cú Bông – Học lớp 2
 
 Web/app học tiếng Anh lớp 2 (sách Tiếng Anh 2 – Global Success), Unit 1–16.
 - `index.html`: giao diện và trò chơi

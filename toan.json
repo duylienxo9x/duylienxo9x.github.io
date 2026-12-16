@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "book": "Toán 2 – Kết nối tri thức",
+ "units": [
+  {
+   "id": "t1",
+   "no": 1,
+   "chap": "Chủ đề 1: Ôn tập và bổ sung",
+   "title": "Ôn tập các số đến 100",
+   "vi": "So sánh, số liền trước – liền sau",
+   "color": "#ff7a59",
+   "sticker": "💯",
+   "intro": "Mỗi số có hai chữ số gồm chục và đơn vị. Số 45 gồm 4 chục và 5 đơn vị. Số liền trước bé hơn 1 đơn vị, số liền sau lớn hơn 1 đơn vị. Khi so sánh, ta so sánh hàng chục trước, rồi đến hàng đơn vị.",
+   "gen": [
+    "so-sanh",
+    "lien-truoc-sau",
+    "chuc-dv"
+   ]
+  },
+  {
+   "id": "t2",
+   "no": 2,
+   "chap": "Chủ đề 1: Ôn tập và bổ sung",
+   "title": "Số hạng, tổng – Hơn kém bao nhiêu",
+   "vi": "Tên gọi thành phần phép tính",
+   "color": "#3fb27f",
+   "sticker": "🧮",
+   "intro": "Trong phép cộng, các số đem cộng gọi là số hạng, kết quả gọi là tổng. Trong phép trừ có số bị trừ, số trừ và hiệu. Muốn biết số lớn hơn số bé bao nhiêu, ta lấy số lớn trừ số bé.",
+   "gen": [
+    "thanh-phan",
+    "hon-kem"
+   ]
+  },
+  {
+   "id": "t3",
+   "no": 3,
+   "chap": "Chủ đề 1: Ôn tập và bổ sung",
+   "title": "Cộng, trừ không nhớ trong phạm vi 100",
+   "vi": "Đặt tính rồi tính",
+   "color": "#2d9cdb",
+   "sticker": "➕",
+   "intro": "Khi cộng hoặc trừ hai số, ta cộng hoặc trừ đơn vị với đơn vị, chục với chục. Ví dụ 32 cộng 15: 2 cộng 5 bằng 7, 3 cộng 1 bằng 4, vậy được 47.",
+   "gen": [
+    "cong-kn",
+    "tru-kn"
+   ]
+  },
+  {
+   "id": "t4",
+   "no": 4,
+   "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
+   "title": "Phép cộng qua 10",
+   "vi": "Cộng trong phạm vi 20",
+   "color": "#9b51e0",
+   "sticker": "🔟",
+   "intro": "Để cộng qua 10, ta tách số để làm tròn chục. Ví dụ 8 cộng 5: tách 5 thành 2 và 3, lấy 8 cộng 2 được 10, 10 cộng 3 được 13.",
+   "gen": [
+    "cong-qua10"
+   ]
+  },
+  {
+   "id": "t5",
+   "no": 5,
+   "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
+   "title": "Phép trừ qua 10",
+   "vi": "Trừ trong phạm vi 20",
+   "color": "#f2a900",
+   "sticker": "➖",
+   "intro": "Để trừ qua 10, ta trừ về 10 trước. Ví dụ 13 trừ 5: tách 5 thành 3 và 2, lấy 13 trừ 3 được 10, 10 trừ 2 được 8.",
+   "gen": [
+    "tru-qua10"
+   ]
+  },
+  {
+   "id": "t6",
+   "no": 6,
+   "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
+   "title": "Bài toán thêm, bớt",
+   "vi": "Toán có lời văn",
+   "color": "#eb5757",
+   "sticker": "🍎",
+   "intro": "Bài toán hỏi có tất cả bao nhiêu thì ta làm phép cộng. Bài toán hỏi còn lại bao nhiêu sau khi cho đi, ăn hết hoặc bớt đi thì ta làm phép trừ.",
+   "gen": [
+    "loi-van-them",
+    "loi-van-bot"
+   ]
+  },
+  {
+   "id": "t7",
+   "no": 7,
+   "chap": "Chủ đề 3: Khối lượng, dung tích",
+   "title": "Ki-lô-gam và lít",
+   "vi": "Cân nặng và dung tích",
+   "color": "#c0713b",
+   "sticker": "⚖️",
+   "intro": "Ki-lô-gam, viết tắt là kg, dùng để đo cân nặng. Lít, viết tắt là l, dùng để đo lượng nước, sữa trong can, chai. Cộng trừ số đo thì nhớ ghi đơn vị.",
+   "gen": [
+    "kg-lit"
+   ]
+  },
+  {
+   "id": "t8",
+   "no": 8,
+   "chap": "Chủ đề 4: Cộng, trừ có nhớ trong phạm vi 100",
+   "title": "Phép cộng có nhớ",
+   "vi": "Cộng có nhớ trong phạm vi 100",
+   "color": "#219653",
+   "sticker": "🧡",
+   "intro": "Khi cộng hàng đơn vị được từ 10 trở lên, ta viết chữ số đơn vị và nhớ 1 sang hàng chục. Ví dụ 38 cộng 25: 8 cộng 5 bằng 13, viết 3 nhớ 1; 3 cộng 2 bằng 5, thêm 1 bằng 6, được 63.",
+   "gen": [
+    "cong-nho"
+   ]
+  },
+  {
+   "id": "t9",
+   "no": 9,
+   "chap": "Chủ đề 4: Cộng, trừ có nhớ trong phạm vi 100",
+   "title": "Phép trừ có nhớ",
+   "vi": "Trừ có nhớ trong phạm vi 100",
+   "color": "#56ccf2",
+   "sticker": "💙",
+   "intro": "Khi hàng đơn vị của số bị trừ bé hơn số trừ, ta mượn 1 chục. Ví dụ 52 trừ 17: 2 không trừ được 7, lấy 12 trừ 7 bằng 5, viết 5 nhớ 1; 1 thêm 1 bằng 2, 5 trừ 2 bằng 3, được 35.",
+   "gen": [
+    "tru-nho"
+   ]
+  },
+  {
+   "id": "t10",
+   "no": 10,
+   "chap": "Chủ đề 4: Cộng, trừ có nhớ trong phạm vi 100",
+   "title": "Bài toán nhiều hơn, ít hơn",
+   "vi": "Toán có lời văn",
+   "color": "#bb6bd9",
+   "sticker": "⭐",
+   "intro": "Bài toán nhiều hơn thì ta làm phép cộng. Bài toán ít hơn thì ta làm phép trừ. Đọc kỹ đề, gạch chân từ nhiều hơn hoặc ít hơn nhé.",
+   "gen": [
+    "loi-van-nhieu",
+    "loi-van-it"
+   ]
+  },
+  {
+   "id": "t11",
+   "no": 11,
+   "chap": "Chủ đề 5: Hình phẳng",
+   "title": "Hình phẳng và đường gấp khúc",
+   "vi": "Đoạn thẳng, hình tứ giác",
+   "color": "#2f80ed",
+   "sticker": "🔷",
+   "intro": "Hình tứ giác có 4 cạnh. Đường gấp khúc gồm nhiều đoạn thẳng nối liền nhau. Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng.",
+   "gen": [
+    "hinh",
+    "gap-khuc"
+   ]
+  },
+  {
+   "id": "t12",
+   "no": 12,
+   "chap": "Chủ đề 6: Ngày – giờ, giờ – phút",
+   "title": "Xem đồng hồ, ngày tháng",
+   "vi": "Giờ, phút, ngày trong tuần",
+   "color": "#27ae60",
+   "sticker": "⏰",
+   "intro": "Kim ngắn chỉ giờ, kim dài chỉ phút. Kim dài chỉ số 12 là giờ đúng, chỉ số 3 là 15 phút, chỉ số 6 là 30 phút. Một ngày có 24 giờ, một giờ có 60 phút, một tuần có 7 ngày.",
+   "gen": [
+    "dong-ho",
+    "ngay-thang"
+   ]
+  }
+ ]
+}
