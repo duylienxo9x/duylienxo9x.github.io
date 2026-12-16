@@ -190,11 +190,17 @@ try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){prog={}}
 const SYNC_URL='https://script.google.com/macros/s/AKfycbz4ooAde4IFrnPX0SV0hBPVDn5mR2mhxNrFIwPWnCmkgijGqiV7mA-wv61STXjDKNlZvQ/exec';/* link /exec của Apps Script đồng bộ; để trống = tắt */
 let fam='';try{fam=localStorage.getItem('shushi_fam')||''}catch(e){}
 const bitsOf=()=>{const c={};for(const k in prog)c[k]=(prog[k]||[]).reduce((m,x,j)=>x?m|1<<j:m,0);return c};
+const histOf=()=>{try{return JSON.parse(localStorage.getItem('shushi_hist')||'[]')}catch(e){return []}};
+const nameT=()=>{try{return +(localStorage.getItem('shushi_name_t')||0)}catch(e){return 0}};
 const scoresOf=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
 function applyRemote(d){if(!d)return 0;let n=0;for(const k in d.p||{}){const a=prog[k]||[];for(let j=0;j<8;j++)if(d.p[k]>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}
- const S=scoresOf();for(const k in d.s||{})S[k]=Math.max(S[k]||0,d.s[k]);try{localStorage.setItem(KEY,JSON.stringify(prog));localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}return n}
+ const S=scoresOf();for(const k in d.s||{})S[k]=Math.max(S[k]||0,d.s[k]);
+ const H=histOf(),seen=new Set(H.map(x=>x.i+'|'+x.t));(d.h||[]).forEach(x=>{if(!seen.has(x.i+'|'+x.t)){H.push(x);seen.add(x.i+'|'+x.t)}});H.sort((a,b)=>a.t-b.t);
+ try{localStorage.setItem(KEY,JSON.stringify(prog));localStorage.setItem('shushi_scores',JSON.stringify(S));localStorage.setItem('shushi_hist',JSON.stringify(H.slice(-200)))}catch(e){}
+ if(d.n&&d.n.v&&(d.n.t||0)>nameT()){kid=d.n.v;try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(d.n.t))}catch(e){}hi()}
+ return n}
 let syncT=null;function sync(now){if(!SYNC_URL||!fam)return Promise.resolve(-1);clearTimeout(syncT);
- const go=()=>fetch(SYNC_URL,{method:'POST',body:JSON.stringify({c:fam,d:{p:bitsOf(),s:scoresOf()}})}).then(r=>r.json()).then(j=>{const n=applyRemote(j.data);if(n&&DATA.length)renderMap();return n}).catch(()=>-2);
+ const go=()=>fetch(SYNC_URL,{method:'POST',body:JSON.stringify({c:fam,d:{p:bitsOf(),s:scoresOf(),h:histOf().slice(-200),n:{v:kid,t:nameT()}}})}).then(r=>r.json()).then(j=>{const n=applyRemote(j.data);if(n&&DATA.length)renderMap();return n}).catch(()=>-2);
  if(now)return go();syncT=setTimeout(go,1500);return Promise.resolve(0)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}sync()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -442,7 +448,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
   if(EX)ten=Math.round(res.reduce((t,x)=>t+(x.ok?x.q.w:0),0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
   const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
   const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si&&x.ok).reduce((t,x)=>t+x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
-  let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
+  let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length});try{localStorage.setItem('shushi_scores',JSON.stringify(S));localStorage.setItem('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}sync();
   setProg(1,1);const wrong=res.filter(x=>!x.ok);
   $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${ten} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}</p>${tbl}
   ${wrong.length?`<div class="rs"><b>Câu cần xem lại:</b><ol>${wrong.map(x=>`<li>${EX?'Bài '+(x.q.sec+1)+x.q.lab+') ':''}${esc(x.q.q)} → <b style="color:var(--green)">${esc(x.q.ans)}</b>${x.got?' (con chọn '+esc(x.got)+')':''}</li>`).join('')}</ol></div>`:''}
@@ -493,13 +499,14 @@ function parent(){
  const mins=Math.floor((Date.now()-t0)/60000);
  modal(`<h3>Góc bố mẹ</h3><table><tr><th>Bài</th><th>Sao</th></tr>${Object.values(ALL).flat().map(u=>`<tr><td>${SUBJ[subOf(u)].ic} ${u.no}. ${esc(u.title)}</td><td>${unitStars(u)}/${nSteps(u)}</td></tr>`).join('')}</table>
  <p class="note">Hôm nay bé đã học ${mins} phút. Sau 15 phút, Cú Bông sẽ nhắc bé nghỉ. Tiến độ lưu trên trình duyệt của máy này.</p>
- ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}${SYNC_URL?`<div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Mã gia đình (đồng bộ tự động)</b><p class="note" style="margin:4px 0">Nhập cùng một mã 6 số trên mọi máy của bé. Sao và điểm tự đồng bộ khi có mạng.</p>
+ ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}${SYNC_URL?`<div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Mã gia đình (đồng bộ tự động)</b><p class="note" style="margin:4px 0">Nhập cùng một mã 6 số trên mọi máy của bé. Sao, điểm, lịch sử làm bài và tên bé tự đồng bộ khi có mạng.</p>
  <div class="row"><input id="famIn" inputmode="numeric" maxlength="6" value="${esc(fam)}" placeholder="______" style="font:800 28px monospace;letter-spacing:6px;width:180px;text-align:center;border-radius:12px;border:2px solid var(--sky);padding:6px"><button class="big" id="famUse">Dùng mã</button><button class="ghost" id="famNew">Tạo mã mới</button></div><div class="heard" id="famMsg">${fam?'Đang dùng mã '+esc(fam):'Chưa có mã: máy đầu tiên bấm Tạo mã mới, máy sau nhập mã đó.'}</div></div>`:''}
  <details><summary class="note">Cách khác: chuyển bằng mã dài</summary><div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Chuyển tiến độ sang máy khác</b><p class="note" style="margin:4px 0">Máy cũ: bấm Lấy mã, gửi mã qua Zalo/tin nhắn. Máy mới: dán mã, bấm Nhập. Sao và điểm được gộp, không mất của máy nào.</p>
  <div class="row"><button class="ghost" id="exp">📤 Lấy mã</button><button class="ghost" id="imp">📥 Nhập mã</button></div><textarea id="code" rows="3" style="width:100%;font:14px monospace;border-radius:12px;padding:8px;margin-top:8px" placeholder="Mã tiến độ"></textarea><div class="heard" id="codeMsg"></div></div></details>
+ ${(()=>{const H=histOf().slice(-10).reverse();if(!H.length)return '';const all=Object.values(ALL).flat();return '<details open><summary><b>Lịch sử làm bài (10 lần gần nhất)</b></summary><table style="width:100%;font-size:15px;text-align:left"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th></tr>'+H.map(x=>{const u=all.find(y=>y.id===x.i),dt=new Date(x.t);return '<tr><td>'+dt.getDate()+'/'+(dt.getMonth()+1)+' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0')+'</td><td>'+esc(u?u.title:x.i)+'</td><td><b>'+x.s+'</b> ('+x.c+'/'+x.q+')</td></tr>'}).join('')+'</table></details>'})()}
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17e</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17f</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
@@ -515,7 +522,7 @@ function parent(){
   for(const k in o.p){const m=o.p[k],a=prog[k]||[];for(let j=0;j<8;j++)if(m>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}save();
   const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
   if(o.n&&!kid){kid=o.n;try{localStorage.setItem('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
- $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid)}catch(e){}hi();$('#saveName').textContent='Đã lưu ✓'};
+ $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=()=>{const q=$('#rsq');if(q.dataset.y){prog={};save();closeModal();renderMap()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
 }
 function stickerSVG(u,got,cls){
