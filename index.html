@@ -139,8 +139,17 @@ main{max-width:1100px;margin:auto;padding:20px 16px 60px}
 .box h3{font-size:32px}
 .box table{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
 .box td,.box th{padding:6px;border-bottom:1px solid var(--soft)}
-.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-size:52px}
-.stk span{background:var(--soft);border-radius:20px;padding:6px}.stk .off{filter:grayscale(1);opacity:.3}
+.book{background:repeating-linear-gradient(0deg,transparent 0 27px,#38b6ff22 27px 28px),#fffdf5;border-radius:22px;padding:14px;border:3px dashed #ffc93c}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:12px}
+.stk button{background:none;padding:0;border-radius:18px;display:grid;justify-items:center;gap:2px;color:#1d2a4d;font-size:13px;font-weight:700;line-height:1.15;min-height:0}
+.stk svg{width:100%;max-width:110px;filter:drop-shadow(0 4px 3px #0003)}
+.stk .got svg{animation:float 3s ease-in-out infinite;animation-delay:var(--d)}
+.stk .off svg{filter:grayscale(1) opacity(.45)}
+@keyframes float{50%{transform:translateY(-5px) rotate(var(--r))}}
+.bigstk{width:min(70vw,240px);margin:auto;filter:drop-shadow(0 8px 6px #0004);animation:win 1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes win{0%{transform:scale(0) rotate(-200deg)}100%{transform:scale(1) rotate(0)}}
+.shine{animation:sh 2.4s linear infinite}@keyframes sh{0%{transform:translateX(-140px) rotate(25deg)}60%,100%{transform:translateX(140px) rotate(25deg)}}
+.meter{height:16px;background:var(--soft);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffc93c,#ff5c8a)}
 .confetti{font-size:70px;animation:pop .6s 2}
 </style>
 <div class="modal hide" id="modal"><div class="box" id="modalBox"></div></div>
@@ -231,7 +240,7 @@ function setProg(n,of){$('#progBar').style.width=Math.round(n/of*100)+'%'}
 function stepDone(i){
  if(cur&&i>=0){prog[cur.id]=prog[cur.id]||[];prog[cur.id][i]=true;save()}
  const all=cur&&unitStars(cur)===5;
- modal(`<div class="confetti">${all?cur.sticker:'⭐'}</div><h3>${all?'Con nhận sticker mới!':'Giỏi lắm'+(kid?', '+esc(kid):'')+'!'}</h3><p>${all?'Con đã học xong cả 5 chặng của Unit '+cur.no+'.':'Con được thêm 1 ngôi sao.'}</p><button class="big" id="mOk">Tiếp tục</button>`);
+ modal(`${all?stickerSVG(cur,true,'bigstk'):'<div class="confetti">⭐</div>'}<h3>${all?'Con nhận sticker mới!':'Giỏi lắm'+(kid?', '+esc(kid):'')+'!'}</h3><p>${all?'Con đã học xong cả 5 chặng của Unit '+cur.no+'.':'Con được thêm 1 ngôi sao.'}</p><button class="big" id="mOk">Tiếp tục</button>`);
  beep(true);speak(all?'Amazing! You finished the unit!':'Well done!');
  $('#mOk').onclick=()=>{closeModal();cur&&i>=0?openUnit(cur.id):show('home')};
 }
@@ -326,7 +335,7 @@ function parent(){
  <p class="note">Hôm nay bé đã học ${mins} phút. Sau 15 phút, Cú Bông sẽ nhắc bé nghỉ. Tiến độ lưu trên trình duyệt của máy này.</p>
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-16b</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-16c</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
@@ -336,9 +345,29 @@ function parent(){
  $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid)}catch(e){}hi();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=()=>{const q=$('#rsq');if(q.dataset.y){prog={};save();closeModal();renderMap()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
 }
+function stickerSVG(u,got,cls){
+ const n=18,pts=[];for(let k=0;k<n*2;k++){const a=Math.PI*k/n,r=k%2?52:57;pts.push((60+r*Math.cos(a)).toFixed(1)+','+(58+r*Math.sin(a)).toFixed(1))}
+ const id='g'+u.id+(cls||''),c=got?u.color:'#b8bcc8',s=unitStars(u);
+ return `<svg viewBox="0 0 120 124" class="${cls||''}" aria-label="Sticker Unit ${u.no}"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".85"/></radialGradient><clipPath id="c${id}"><polygon points="${pts.join(' ')}"/></clipPath></defs>
+ <polygon points="${pts.join(' ')}" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+ <polygon points="${pts.join(' ')}" fill="url(#${id})"/>
+ <circle cx="60" cy="56" r="36" fill="#fff" opacity=".9"/>
+ <circle cx="60" cy="56" r="36" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="4 5" opacity=".6"/>
+ <text x="60" y="${got?71:72}" font-size="${got?40:38}" text-anchor="middle" ${got?'':'fill="#9aa0ad" font-weight="800" font-family="Baloo 2,sans-serif"'}>${got?u.sticker:'?'}</text>
+ ${got?`<g clip-path="url(#c${id})"><rect class="shine" x="40" y="-20" width="16" height="170" fill="#fff" opacity=".35"/></g>`:''}
+ <path d="M14 96 L106 96 L100 108 L106 120 L14 120 L20 108Z" fill="${got?'#1d2a4d':'#8a90a0'}"/>
+ <text x="60" y="113" font-size="12" text-anchor="middle" fill="#fff" font-weight="800" font-family="Baloo 2,sans-serif">${got?'UNIT '+u.no:s+'/5 ⭐'}</text>
+ ${got?'<text x="100" y="22" font-size="16">✨</text><text x="10" y="40" font-size="11">⭐</text>':''}</svg>`;
+}
 function stickers(){
- modal(`<h3>Sticker của con</h3><div class="stk">${DATA.map(u=>`<span class="${unitStars(u)===5?'':'off'}" title="Unit ${u.no}">${u.sticker}</span>`).join('')}</div><p class="note">Học xong 5 chặng của một Unit để nhận sticker.</p><button class="big" id="mOk">Đóng</button>`);
+ const got=DATA.filter(u=>unitStars(u)===5).length;
+ modal(`<h3>Sổ sticker của con</h3><p style="margin:0">Đã sưu tầm <b>${got}/${DATA.length}</b> sticker</p><div class="meter"><i style="width:${Math.round(got/Math.max(1,DATA.length)*100)}%"></i></div>
+ <div class="book"><div class="stk">${DATA.map((u,k)=>{const g=unitStars(u)===5;return `<button class="${g?'got':'off'}" data-st="${u.id}" style="--d:${(k%5)*.4}s;--r:${k%2?3:-3}deg">${stickerSVG(u,g)}<span>${esc(u.title)}</span></button>`}).join('')}</div></div>
+ <p class="note">Học xong cả 5 chặng của một Unit để bóc sticker mới. Bấm vào sticker để xem to.</p><button class="big" id="mOk">Đóng</button>`);
  $('#mOk').onclick=closeModal;
+ $('#modalBox').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const u=DATA.find(x=>x.id===b.dataset.st),g=unitStars(u)===5;
+  modal(`${stickerSVG(u,g,'bigstk')}<h3>${g?esc(u.title):'Chưa mở khoá'}</h3><p>${g?u.words.map(w=>w.pic+' '+esc(w.en)).join(' · '):'Con cần thêm '+(5-unitStars(u))+' ngôi sao ở Unit '+u.no+' nữa nhé!'}</p><div class="row"><button class="ghost" id="mBack">← Sổ sticker</button>${g?'<button class="big" id="mSay">🔊 Nghe</button>':''}</div>`);
+  $('#mBack').onclick=stickers;if(g){$('#mSay').onclick=()=>speak(u.title+'! '+u.words.map(w=>w.en).join(', '));beep(true)}});
 }
 
 /* ---------- khởi động ---------- */
