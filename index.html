@@ -187,7 +187,16 @@ try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
 const hi=()=>{$('#hello').textContent='Chào '+(kid||'bạn nhỏ')+'!'};
 const t0=Date.now();
 try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){prog={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const SYNC_URL='';/* link /exec của Apps Script đồng bộ; để trống = tắt */
+let fam='';try{fam=localStorage.getItem('shushi_fam')||''}catch(e){}
+const bitsOf=()=>{const c={};for(const k in prog)c[k]=(prog[k]||[]).reduce((m,x,j)=>x?m|1<<j:m,0);return c};
+const scoresOf=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
+function applyRemote(d){if(!d)return 0;let n=0;for(const k in d.p||{}){const a=prog[k]||[];for(let j=0;j<8;j++)if(d.p[k]>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}
+ const S=scoresOf();for(const k in d.s||{})S[k]=Math.max(S[k]||0,d.s[k]);try{localStorage.setItem(KEY,JSON.stringify(prog));localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}return n}
+let syncT=null;function sync(now){if(!SYNC_URL||!fam)return Promise.resolve(-1);clearTimeout(syncT);
+ const go=()=>fetch(SYNC_URL,{method:'POST',body:JSON.stringify({c:fam,d:{p:bitsOf(),s:scoresOf()}})}).then(r=>r.json()).then(j=>{const n=applyRemote(j.data);if(n&&DATA.length)renderMap();return n}).catch(()=>-2);
+ if(now)return go();syncT=setTimeout(go,1500);return Promise.resolve(0)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}sync()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const unitStars=u=>(prog[u.id]||[]).filter(Boolean).length;
@@ -477,17 +486,21 @@ function parent(){
  const mins=Math.floor((Date.now()-t0)/60000);
  modal(`<h3>Góc bố mẹ</h3><table><tr><th>Bài</th><th>Sao</th></tr>${Object.values(ALL).flat().map(u=>`<tr><td>${SUBJ[subOf(u)].ic} ${u.no}. ${esc(u.title)}</td><td>${unitStars(u)}/${nSteps(u)}</td></tr>`).join('')}</table>
  <p class="note">Hôm nay bé đã học ${mins} phút. Sau 15 phút, Cú Bông sẽ nhắc bé nghỉ. Tiến độ lưu trên trình duyệt của máy này.</p>
- ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}<div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Chuyển tiến độ sang máy khác</b><p class="note" style="margin:4px 0">Máy cũ: bấm Lấy mã, gửi mã qua Zalo/tin nhắn. Máy mới: dán mã, bấm Nhập. Sao và điểm được gộp, không mất của máy nào.</p>
- <div class="row"><button class="ghost" id="exp">📤 Lấy mã</button><button class="ghost" id="imp">📥 Nhập mã</button></div><textarea id="code" rows="3" style="width:100%;font:14px monospace;border-radius:12px;padding:8px;margin-top:8px" placeholder="Mã tiến độ"></textarea><div class="heard" id="codeMsg"></div></div>
+ ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}${SYNC_URL?`<div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Mã gia đình (đồng bộ tự động)</b><p class="note" style="margin:4px 0">Nhập cùng một mã 6 số trên mọi máy của bé. Sao và điểm tự đồng bộ khi có mạng.</p>
+ <div class="row"><input id="famIn" inputmode="numeric" maxlength="6" value="${esc(fam)}" placeholder="______" style="font:800 28px monospace;letter-spacing:6px;width:180px;text-align:center;border-radius:12px;border:2px solid var(--sky);padding:6px"><button class="big" id="famUse">Dùng mã</button><button class="ghost" id="famNew">Tạo mã mới</button></div><div class="heard" id="famMsg">${fam?'Đang dùng mã '+esc(fam):'Chưa có mã: máy đầu tiên bấm Tạo mã mới, máy sau nhập mã đó.'}</div></div>`:''}
+ <details><summary class="note">Cách khác: chuyển bằng mã dài</summary><div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Chuyển tiến độ sang máy khác</b><p class="note" style="margin:4px 0">Máy cũ: bấm Lấy mã, gửi mã qua Zalo/tin nhắn. Máy mới: dán mã, bấm Nhập. Sao và điểm được gộp, không mất của máy nào.</p>
+ <div class="row"><button class="ghost" id="exp">📤 Lấy mã</button><button class="ghost" id="imp">📥 Nhập mã</button></div><textarea id="code" rows="3" style="width:100%;font:14px monospace;border-radius:12px;padding:8px;margin-top:8px" placeholder="Mã tiến độ"></textarea><div class="heard" id="codeMsg"></div></div></details>
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17c</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17d</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
   $('#tvr').textContent=!s?'Trình duyệt không hỗ trợ giọng đọc.':'Máy có '+voices.length+' giọng ('+en.length+' tiếng Anh, '+vi.length+' tiếng Việt). Đang đọc thử…';
   if(s){const u=new SpeechSynthesisUtterance('Hello! I am Bong the owl.');u.lang='en-US';u.volume=1;const v=pickVoice('en-US');if(v)u.voice=v;
    u.onstart=()=>{$('#tvr').textContent+=' ✓ Đã phát.'};u.onerror=e=>{$('#tvr').textContent+=' Lỗi: '+(e.error||'không rõ')};lastU=u;s.speak(u)}};
+ const famSet=c=>{fam=c;try{localStorage.setItem('shushi_fam',c)}catch(e){}$('#famIn').value=c;$('#famMsg').textContent='Đang đồng bộ…';sync(1).then(n=>{$('#famMsg').textContent=n<0?'Chưa kết nối được, thử lại khi có mạng nhé.':'Đã đồng bộ với mã '+c+(n>0?' (thêm '+n+' sao)':'')+'. Nhập mã này trên máy khác.'})};
+ if(SYNC_URL){$('#famUse').onclick=()=>{const c=$('#famIn').value.replace(/\D/g,'');c.length===6?famSet(c):($('#famMsg').textContent='Mã phải đủ 6 chữ số.')};$('#famNew').onclick=()=>famSet(String(Math.floor(100000+Math.random()*900000)))}
  const getS=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
  $('#exp').onclick=()=>{const c={},P=Object.keys(prog);P.forEach(k=>{const a=prog[k]||[];c[k]=a.reduce((m,x,j)=>x?m|1<<j:m,0)});const s=JSON.stringify({p:c,s:getS(),n:kid});
   const code='CB1.'+btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'');$('#code').value=code;try{navigator.clipboard.writeText(code).then(()=>{$('#codeMsg').textContent='Đã chép mã. Dán vào Zalo/tin nhắn để gửi sang máy kia.'},()=>{$('#codeMsg').textContent='Bấm giữ vào ô mã để chép.'})}catch(e){$('#codeMsg').textContent='Bấm giữ vào ô mã để chép.'}};
@@ -529,7 +542,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-sub]');if
 $('#btnReview').onclick=review;$('#btnParent').onclick=parent;$('#btnStickers').onclick=stickers;
 setInterval(()=>{const m=Math.floor((Date.now()-t0)/60000);$('#timer').textContent='⏱ '+m+' phút';
  if(m>=15&&!warned){warned=true;modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt thôi!</h3><p>Con đã học 15 phút rồi. Giỏi quá! Mình đứng dậy vươn vai nhé.</p><button class="big" id="mOk">Vâng ạ</button>`);$('#mOk').onclick=closeModal}},20000);
-Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=j.units||[]}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap()});
+sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=j.units||[]}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap()});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[];
  return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;
