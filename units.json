@@ -1,0 +1,727 @@
+{
+ "version": 2,
+ "book": "Tiếng Anh 2 – Global Success",
+ "units": [
+  {
+   "id": "u1",
+   "no": 1,
+   "title": "At my birthday party",
+   "vi": "Ở bữa tiệc sinh nhật",
+   "letter": "p",
+   "color": "#ff7a59",
+   "sticker": "🎂",
+   "words": [
+    {
+     "en": "pasta",
+     "vi": "mì Ý",
+     "pic": "🍝"
+    },
+    {
+     "en": "popcorn",
+     "vi": "bỏng ngô",
+     "pic": "🍿"
+    },
+    {
+     "en": "pizza",
+     "vi": "bánh pizza",
+     "pic": "🍕"
+    }
+   ],
+   "extra": [
+    {
+     "en": "birthday",
+     "vi": "sinh nhật",
+     "pic": "🎂"
+    },
+    {
+     "en": "party",
+     "vi": "bữa tiệc",
+     "pic": "🎉"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "I like pizza.",
+     "vi": "Tớ thích bánh pizza.",
+     "pic": "🍕"
+    },
+    {
+     "en": "The popcorn is yummy.",
+     "vi": "Bỏng ngô ngon quá.",
+     "pic": "🍿"
+    },
+    {
+     "en": "I like pasta.",
+     "vi": "Tớ thích mì Ý.",
+     "pic": "🍝"
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "no": 2,
+   "title": "In the backyard",
+   "vi": "Ở sân sau",
+   "letter": "k",
+   "color": "#3fb27f",
+   "sticker": "🪁",
+   "words": [
+    {
+     "en": "kite",
+     "vi": "con diều",
+     "pic": "🪁"
+    },
+    {
+     "en": "bike",
+     "vi": "xe đạp",
+     "pic": "🚲"
+    },
+    {
+     "en": "kitten",
+     "vi": "mèo con",
+     "pic": "🐱"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "Is she flying a kite? Yes, she is.",
+     "vi": "Bạn ấy đang thả diều phải không? Đúng vậy.",
+     "pic": "🪁"
+    },
+    {
+     "en": "He is riding a bike.",
+     "vi": "Bạn ấy đang đạp xe.",
+     "pic": "🚲"
+    },
+    {
+     "en": "Is he playing with a kitten?",
+     "vi": "Bạn ấy đang chơi với mèo con phải không?",
+     "pic": "🐱"
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "no": 3,
+   "title": "At the seaside",
+   "vi": "Ở bờ biển",
+   "letter": "s",
+   "color": "#2d9cdb",
+   "sticker": "⛵",
+   "words": [
+    {
+     "en": "sea",
+     "vi": "biển",
+     "pic": "🌊"
+    },
+    {
+     "en": "sand",
+     "vi": "cát",
+     "pic": "🏖️"
+    },
+    {
+     "en": "sail",
+     "vi": "cánh buồm",
+     "pic": "⛵"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "I can see the sea.",
+     "vi": "Tớ có thể nhìn thấy biển.",
+     "pic": "🌊"
+    },
+    {
+     "en": "Let's look at the sail!",
+     "vi": "Hãy nhìn cánh buồm kìa!",
+     "pic": "⛵"
+    },
+    {
+     "en": "Let's look at the sand!",
+     "vi": "Hãy nhìn bãi cát kìa!",
+     "pic": "🏖️"
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "no": 4,
+   "title": "In the countryside",
+   "vi": "Ở nông thôn",
+   "letter": "r",
+   "color": "#9b51e0",
+   "sticker": "🌈",
+   "words": [
+    {
+     "en": "rainbow",
+     "vi": "cầu vồng",
+     "pic": "🌈"
+    },
+    {
+     "en": "river",
+     "vi": "dòng sông",
+     "pic": "🏞️"
+    },
+    {
+     "en": "road",
+     "vi": "con đường",
+     "pic": "🛣️"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "I can see a rainbow.",
+     "vi": "Tớ nhìn thấy cầu vồng.",
+     "pic": "🌈"
+    },
+    {
+     "en": "I can see a river.",
+     "vi": "Tớ nhìn thấy dòng sông.",
+     "pic": "🏞️"
+    },
+    {
+     "en": "I can see a road.",
+     "vi": "Tớ nhìn thấy con đường.",
+     "pic": "🛣️"
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "no": 5,
+   "title": "In the classroom",
+   "vi": "Trong lớp học",
+   "letter": "q",
+   "color": "#f2a900",
+   "sticker": "📝",
+   "words": [
+    {
+     "en": "question",
+     "vi": "câu hỏi",
+     "pic": "❓"
+    },
+    {
+     "en": "quiz",
+     "vi": "câu đố",
+     "pic": "📝"
+    },
+    {
+     "en": "square",
+     "vi": "hình vuông",
+     "pic": "🟥"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "He is doing a quiz.",
+     "vi": "Bạn ấy đang làm câu đố.",
+     "pic": "📝"
+    },
+    {
+     "en": "It is a question.",
+     "vi": "Đó là một câu hỏi.",
+     "pic": "❓"
+    },
+    {
+     "en": "I can colour a square.",
+     "vi": "Tớ có thể tô màu hình vuông.",
+     "pic": "🟥"
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "no": 6,
+   "title": "On the farm",
+   "vi": "Ở trang trại",
+   "letter": "x",
+   "color": "#c0713b",
+   "sticker": "🦊",
+   "words": [
+    {
+     "en": "box",
+     "vi": "cái hộp",
+     "pic": "📦"
+    },
+    {
+     "en": "fox",
+     "vi": "con cáo",
+     "pic": "🦊"
+    },
+    {
+     "en": "ox",
+     "vi": "con bò đực",
+     "pic": "🐂"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "Is there a box? Yes, there is.",
+     "vi": "Có cái hộp không? Có.",
+     "pic": "📦"
+    },
+    {
+     "en": "Is there a fox? Yes, there is.",
+     "vi": "Có con cáo không? Có.",
+     "pic": "🦊"
+    },
+    {
+     "en": "Is there an ox? Yes, there is.",
+     "vi": "Có con bò đực không? Có.",
+     "pic": "🐂"
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "no": 7,
+   "title": "In the kitchen",
+   "vi": "Trong nhà bếp",
+   "letter": "j",
+   "color": "#eb5757",
+   "sticker": "🧃",
+   "words": [
+    {
+     "en": "juice",
+     "vi": "nước ép",
+     "pic": "🧃"
+    },
+    {
+     "en": "jelly",
+     "vi": "thạch",
+     "pic": "🍮"
+    },
+    {
+     "en": "jam",
+     "vi": "mứt",
+     "pic": "🫙"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "Pass me the jam, please.",
+     "vi": "Đưa giúp tớ lọ mứt nhé.",
+     "pic": "🫙"
+    },
+    {
+     "en": "Pass me the jelly, please.",
+     "vi": "Đưa giúp tớ thạch nhé.",
+     "pic": "🍮"
+    },
+    {
+     "en": "I like juice.",
+     "vi": "Tớ thích nước ép.",
+     "pic": "🧃"
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "no": 8,
+   "title": "In the village",
+   "vi": "Ở làng quê",
+   "letter": "v",
+   "color": "#219653",
+   "sticker": "🚐",
+   "words": [
+    {
+     "en": "village",
+     "vi": "ngôi làng",
+     "pic": "🏘️"
+    },
+    {
+     "en": "van",
+     "vi": "xe tải nhỏ",
+     "pic": "🚐"
+    },
+    {
+     "en": "volleyball",
+     "vi": "bóng chuyền",
+     "pic": "🏐"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "There is a van.",
+     "vi": "Có một chiếc xe tải nhỏ.",
+     "pic": "🚐"
+    },
+    {
+     "en": "Let's look at the village!",
+     "vi": "Hãy nhìn ngôi làng kìa!",
+     "pic": "🏘️"
+    },
+    {
+     "en": "There is a volleyball.",
+     "vi": "Có một quả bóng chuyền.",
+     "pic": "🏐"
+    }
+   ]
+  },
+  {
+   "id": "u9",
+   "no": 9,
+   "title": "In the grocery store",
+   "vi": "Ở cửa hàng tạp hóa",
+   "letter": "y",
+   "color": "#00a8a8",
+   "sticker": "🪀",
+   "words": [
+    {
+     "en": "yogurt",
+     "vi": "sữa chua",
+     "pic": "🥛"
+    },
+    {
+     "en": "yams",
+     "vi": "củ khoai",
+     "pic": "🍠"
+    },
+    {
+     "en": "yo-yos",
+     "vi": "đồ chơi yo-yo",
+     "pic": "🪀"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "What do you want?",
+     "vi": "Con muốn gì?",
+     "pic": "🛒"
+    },
+    {
+     "en": "I want some yogurt.",
+     "vi": "Tớ muốn ít sữa chua.",
+     "pic": "🥛"
+    },
+    {
+     "en": "I want some yo-yos.",
+     "vi": "Tớ muốn mấy cái yo-yo.",
+     "pic": "🪀"
+    }
+   ]
+  },
+  {
+   "id": "u10",
+   "no": 10,
+   "title": "At the zoo",
+   "vi": "Ở sở thú",
+   "letter": "z",
+   "color": "#f2994a",
+   "sticker": "🦓",
+   "words": [
+    {
+     "en": "zoo",
+     "vi": "sở thú",
+     "pic": "🦁"
+    },
+    {
+     "en": "zebra",
+     "vi": "ngựa vằn",
+     "pic": "🦓"
+    },
+    {
+     "en": "zebu",
+     "vi": "bò u",
+     "pic": "🐄"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "Do you like the zoo? Yes, I do.",
+     "vi": "Con có thích sở thú không? Có ạ.",
+     "pic": "🦁"
+    },
+    {
+     "en": "Do you like the zebra? Yes, I do.",
+     "vi": "Con có thích ngựa vằn không? Có ạ.",
+     "pic": "🦓"
+    },
+    {
+     "en": "Do you like the zebu? No, I don't.",
+     "vi": "Con có thích bò u không? Không ạ.",
+     "pic": "🐄"
+    }
+   ]
+  },
+  {
+   "id": "u11",
+   "no": 11,
+   "title": "In the playground",
+   "vi": "Ở sân chơi",
+   "letter": "i",
+   "color": "#56ccf2",
+   "sticker": "🛝",
+   "words": [
+    {
+     "en": "sliding",
+     "vi": "đang trượt cầu trượt",
+     "pic": "🛝"
+    },
+    {
+     "en": "driving",
+     "vi": "đang lái xe",
+     "pic": "🚗"
+    },
+    {
+     "en": "riding",
+     "vi": "đang đạp xe",
+     "pic": "🚲"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "They're sliding.",
+     "vi": "Các bạn ấy đang trượt cầu trượt.",
+     "pic": "🛝"
+    },
+    {
+     "en": "They're driving cars.",
+     "vi": "Các bạn ấy đang lái ô tô.",
+     "pic": "🚗"
+    },
+    {
+     "en": "They're riding bikes.",
+     "vi": "Các bạn ấy đang đạp xe.",
+     "pic": "🚲"
+    }
+   ]
+  },
+  {
+   "id": "u12",
+   "no": 12,
+   "title": "At the café",
+   "vi": "Ở quán cà phê",
+   "letter": "a",
+   "color": "#bb6bd9",
+   "sticker": "🍰",
+   "words": [
+    {
+     "en": "grapes",
+     "vi": "quả nho",
+     "pic": "🍇"
+    },
+    {
+     "en": "cake",
+     "vi": "cái bánh",
+     "pic": "🍰"
+    },
+    {
+     "en": "table",
+     "vi": "cái bàn",
+     "pic": "🍽️"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "The cake is on the table.",
+     "vi": "Cái bánh ở trên bàn.",
+     "pic": "🍰"
+    },
+    {
+     "en": "The grapes are on the table.",
+     "vi": "Chùm nho ở trên bàn.",
+     "pic": "🍇"
+    }
+   ]
+  },
+  {
+   "id": "u13",
+   "no": 13,
+   "title": "In the maths class",
+   "vi": "Trong giờ học toán",
+   "letter": "n",
+   "color": "#2f80ed",
+   "sticker": "🔢",
+   "words": [
+    {
+     "en": "eleven",
+     "vi": "số 11",
+     "pic": "11"
+    },
+    {
+     "en": "thirteen",
+     "vi": "số 13",
+     "pic": "13"
+    },
+    {
+     "en": "fifteen",
+     "vi": "số 15",
+     "pic": "15"
+    }
+   ],
+   "extra": [
+    {
+     "en": "twelve",
+     "vi": "số 12",
+     "pic": "12"
+    },
+    {
+     "en": "fourteen",
+     "vi": "số 14",
+     "pic": "14"
+    },
+    {
+     "en": "twenty",
+     "vi": "số 20",
+     "pic": "20"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "What number is it? It's eleven.",
+     "vi": "Đây là số mấy? Số 11.",
+     "pic": "11"
+    },
+    {
+     "en": "What number is it? It's twelve.",
+     "vi": "Đây là số mấy? Số 12.",
+     "pic": "12"
+    },
+    {
+     "en": "What number is it? It's fifteen.",
+     "vi": "Đây là số mấy? Số 15.",
+     "pic": "15"
+    }
+   ]
+  },
+  {
+   "id": "u14",
+   "no": 14,
+   "title": "At home",
+   "vi": "Ở nhà",
+   "letter": "er",
+   "color": "#eb5757",
+   "sticker": "🏠",
+   "words": [
+    {
+     "en": "brother",
+     "vi": "anh trai / em trai",
+     "pic": "👦"
+    },
+    {
+     "en": "sister",
+     "vi": "chị gái / em gái",
+     "pic": "👧"
+    },
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pic": "👵"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "How old is your brother? He's nineteen.",
+     "vi": "Anh/em trai con mấy tuổi? 19 tuổi.",
+     "pic": "👦"
+    },
+    {
+     "en": "How old is your sister? She's fourteen.",
+     "vi": "Chị/em gái con mấy tuổi? 14 tuổi.",
+     "pic": "👧"
+    }
+   ]
+  },
+  {
+   "id": "u15",
+   "no": 15,
+   "title": "In the clothes shop",
+   "vi": "Ở cửa hàng quần áo",
+   "letter": "sh",
+   "color": "#27ae60",
+   "sticker": "👟",
+   "words": [
+    {
+     "en": "shirts",
+     "vi": "áo sơ mi",
+     "pic": "👕"
+    },
+    {
+     "en": "shoes",
+     "vi": "đôi giày",
+     "pic": "👟"
+    },
+    {
+     "en": "shorts",
+     "vi": "quần đùi",
+     "pic": "🩳"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "Do you like the shirt? Yes, I do.",
+     "vi": "Con có thích cái áo không? Có ạ.",
+     "pic": "👕"
+    },
+    {
+     "en": "Do you like the shoes? No, I don't.",
+     "vi": "Con có thích đôi giày không? Không ạ.",
+     "pic": "👟"
+    },
+    {
+     "en": "Do you like the shorts? Yes, I do.",
+     "vi": "Con có thích quần đùi không? Có ạ.",
+     "pic": "🩳"
+    }
+   ]
+  },
+  {
+   "id": "u16",
+   "no": 16,
+   "title": "At the campsite",
+   "vi": "Ở khu cắm trại",
+   "letter": "t",
+   "color": "#f2a900",
+   "sticker": "⛺",
+   "words": [
+    {
+     "en": "tent",
+     "vi": "cái lều",
+     "pic": "⛺"
+    },
+    {
+     "en": "teapot",
+     "vi": "ấm trà",
+     "pic": "🫖"
+    },
+    {
+     "en": "blanket",
+     "vi": "cái chăn",
+     "pic": "🛏️"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "The tent is red.",
+     "vi": "Cái lều màu đỏ.",
+     "pic": "⛺"
+    },
+    {
+     "en": "The teapot is blue.",
+     "vi": "Ấm trà màu xanh dương.",
+     "pic": "🫖"
+    },
+    {
+     "en": "The blanket is green.",
+     "vi": "Cái chăn màu xanh lá.",
+     "pic": "🛏️"
+    }
+   ]
+  }
+ ]
+}
