@@ -332,7 +332,7 @@ function parent(){
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
   $('#tvr').textContent=!s?'Trình duyệt không hỗ trợ giọng đọc.':'Máy có '+voices.length+' giọng ('+en.length+' tiếng Anh, '+vi.length+' tiếng Việt). Đang đọc thử…';
   if(s){const u=new SpeechSynthesisUtterance('Hello! I am Bong the owl.');u.lang='en-US';u.volume=1;const v=pickVoice('en-US');if(v)u.voice=v;
-   u.onstart=()=>{$('#tvr').textContent+=' ✓ Đã phát.'};u.onerror=e=>{$('#tvr').textContent+=' Lỗi: '+(e.error||'không rõ')};lastU=u;try{s.cancel()}catch(e){}s.speak(u)}};
+   u.onstart=()=>{$('#tvr').textContent+=' ✓ Đã phát.'};u.onerror=e=>{$('#tvr').textContent+=' Lỗi: '+(e.error||'không rõ')};lastU=u;s.speak(u)}};
  $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid)}catch(e){}hi();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=()=>{const q=$('#rsq');if(q.dataset.y){prog={};save();closeModal();renderMap()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
 }
