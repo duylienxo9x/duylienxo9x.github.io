@@ -537,7 +537,7 @@ function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecog
   rec.onerror=()=>{};rec.start();res()}catch(e){rej(e)}})},
   stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},
   onFinal(f){fin.push(f);return()=>{fin=fin.filter(x=>x!==f)}},onPartial(f){par.push(f);return()=>{par=par.filter(x=>x!==f)}}}}
-if(!window.claude){dict=nativeDict();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(!window.claude){dict=nativeDict();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),600000)}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window._rl){window._rl=1;location.reload()}})}
 if(window.claude&&claude.use){
  claude.use('tts').then(t=>{if(t)ttsApi=t}).catch(()=>{});
  claude.use('dictation').then(d=>{if(d)dict=d}).catch(()=>{});
