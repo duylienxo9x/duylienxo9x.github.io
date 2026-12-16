@@ -408,12 +408,12 @@ const G={
 };
 function genQ(u){const q=G[pk(u.gen)]();q.say=q.say||sayM(q.q);q.lang='vi';return q}
 /* ---------- giấy nháp ---------- */
-function scratch(box,q){const m=(q.q||'').match(/^(\d+) ([+-]) (\d+) = \?$/),pre=m?{a:m[1],b:m[3],op:m[2]}:null;
+function scratch(box,q){const m=(q.q||'').match(/^(\d+) ([+-]) (\d+)/),gk=/gấp khúc/.test(q.q||''),pre=m?{a:m[1],b:m[3],op:m[2]}:gk?{op:'+'}:null;
  box.innerHTML=`<div class="scr"><div class="tabs"><button class="ghost on" data-t="c">🔢 Đặt tính</button><button class="ghost" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
  const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));t.dataset.t==='c'?colPad():drawPad()});
  box.querySelector('#scrX').onclick=()=>{box.innerHTML=''};
- function colPad(){const nums=((q.q||'').match(/\d+/g)||[]).slice(0,3),W=Math.max(...nums.map(x=>x.length)),sum=nums.reduce((s,x)=>s+ +x,0),RW=sum>=10**W?W+1:W;
+ function colPad(){const nums=pre&&pre.a?[pre.a,pre.b]:((q.q||'').match(/\d+/g)||[]).slice(0,gk?3:2),W=Math.max(...nums.map(x=>x.length)),sum=nums.reduce((s,x)=>s+ +x,0),RW=sum>=10**W?W+1:W;
   let op=pre?pre.op:'+';const res=Array(RW).fill(''),cy=Array(RW).fill('');let cc=RW-1;
   const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
   const draw=()=>{const ob=pre?`<span class="op">${op}</span>`:`<button class="opb" id="opb" aria-label="Đổi dấu">${op}</button>`;
@@ -538,7 +538,7 @@ function parent(){
  ${(()=>{const H=histOf().slice(-10).reverse();if(!H.length)return '';const all=Object.values(ALL).flat();return '<details open><summary><b>Lịch sử làm bài (10 lần gần nhất)</b></summary><table style="width:100%;font-size:15px;text-align:left"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th></tr>'+H.map(x=>{const u=all.find(y=>y.id===x.i),dt=new Date(x.t);return '<tr><td>'+dt.getDate()+'/'+(dt.getMonth()+1)+' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0')+'</td><td>'+esc(u?u.title:x.i)+'</td><td><b>'+x.s+'</b> ('+x.c+'/'+x.q+')</td></tr>'}).join('')+'</table></details>'})()}
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17h</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17i</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
