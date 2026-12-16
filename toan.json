@@ -266,25 +266,68 @@
    "no": 17,
    "chap": "Đề kiểm tra cuối học kì 1",
    "title": "Đề số 1",
-   "vi": "Cân đối các phần, mức cơ bản",
+   "vi": "Đủ 6 bài, mức cơ bản · 6 bài, 20 ý, 10 điểm",
    "color": "#ff7a59",
    "sticker": "1️⃣",
    "test": true,
-   "n": 12,
    "intro": "",
-   "gen": [
-    "so-sanh",
-    "lien-truoc-sau",
-    "cong-qua10",
-    "tru-qua10",
-    "dat-tinh-cong",
-    "dat-tinh-tru",
-    "loi-van-them",
-    "kg-lit",
-    "hinh",
-    "dong-ho",
-    "thanh-phan",
-    "loi-van-bot"
+   "exam": [
+    {
+     "title": "Chọn đáp án đúng",
+     "pts": 2,
+     "gen": [
+      "so-sanh",
+      "lien-truoc-sau",
+      "chuc-dv",
+      "thanh-phan"
+     ]
+    },
+    {
+     "title": "Tính nhẩm",
+     "pts": 1.5,
+     "gen": [
+      "cong-qua10",
+      "tru-qua10",
+      "hon-kem"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-kn",
+      "dat-tinh-cong"
+     ]
+    },
+    {
+     "title": "Đo lường và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "kg-lit",
+      "dong-ho",
+      "ngay-thang"
+     ]
+    },
+    {
+     "title": "Hình học",
+     "pts": 1.5,
+     "gen": [
+      "hinh",
+      "gap-khuc",
+      "hinh"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 1.5,
+     "gen": [
+      "loi-van-them",
+      "loi-van-bot",
+      "loi-van-nhieu"
+     ]
+    }
    ]
   },
   {
@@ -292,25 +335,68 @@
    "no": 18,
    "chap": "Đề kiểm tra cuối học kì 1",
    "title": "Đề số 2",
-   "vi": "Nhiều đặt tính có nhớ",
+   "vi": "Nặng phần đặt tính có nhớ · 6 bài, 20 ý, 10 điểm",
    "color": "#2d9cdb",
    "sticker": "2️⃣",
    "test": true,
-   "n": 12,
    "intro": "",
-   "gen": [
-    "dat-tinh-cong",
-    "dat-tinh-tru",
-    "dat-tinh-cong",
-    "dat-tinh-tru",
-    "cong-nho",
-    "tru-nho",
-    "hon-kem",
-    "loi-van-nhieu",
-    "loi-van-it",
-    "chuc-dv",
-    "gap-khuc",
-    "ngay-thang"
+   "exam": [
+    {
+     "title": "Chọn đáp án đúng",
+     "pts": 2,
+     "gen": [
+      "so-sanh",
+      "so-sanh",
+      "lien-truoc-sau",
+      "chuc-dv"
+     ]
+    },
+    {
+     "title": "Tính nhẩm",
+     "pts": 1.5,
+     "gen": [
+      "cong-qua10",
+      "tru-qua10",
+      "cong-nho"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru"
+     ]
+    },
+    {
+     "title": "Đo lường và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "dong-ho",
+      "kg-lit",
+      "ngay-thang"
+     ]
+    },
+    {
+     "title": "Hình học",
+     "pts": 1.5,
+     "gen": [
+      "gap-khuc",
+      "hinh",
+      "gap-khuc"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 1.5,
+     "gen": [
+      "loi-van-nhieu",
+      "loi-van-it",
+      "loi-van-bot"
+     ]
+    }
    ]
   },
   {
@@ -318,25 +404,68 @@
    "no": 19,
    "chap": "Đề kiểm tra cuối học kì 1",
    "title": "Đề số 3",
-   "vi": "Nhiều toán có lời văn",
+   "vi": "Nặng phần toán có lời văn · 6 bài, 20 ý, 10 điểm",
    "color": "#27ae60",
    "sticker": "3️⃣",
    "test": true,
-   "n": 12,
    "intro": "",
-   "gen": [
-    "loi-van-them",
-    "loi-van-bot",
-    "loi-van-nhieu",
-    "loi-van-it",
-    "kg-lit",
-    "loi-van-nhieu",
-    "dat-tinh-cong",
-    "dat-tinh-tru",
-    "hon-kem",
-    "so-sanh",
-    "dong-ho",
-    "gap-khuc"
+   "exam": [
+    {
+     "title": "Chọn đáp án đúng",
+     "pts": 2,
+     "gen": [
+      "thanh-phan",
+      "hon-kem",
+      "so-sanh",
+      "lien-truoc-sau"
+     ]
+    },
+    {
+     "title": "Tính nhẩm",
+     "pts": 1.5,
+     "gen": [
+      "tru-qua10",
+      "cong-qua10",
+      "tru-nho"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-kn"
+     ]
+    },
+    {
+     "title": "Đo lường và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "kg-lit",
+      "kg-lit",
+      "dong-ho"
+     ]
+    },
+    {
+     "title": "Hình học",
+     "pts": 1.5,
+     "gen": [
+      "hinh",
+      "gap-khuc",
+      "hinh"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 1.5,
+     "gen": [
+      "loi-van-them",
+      "loi-van-nhieu",
+      "loi-van-it"
+     ]
+    }
    ]
   },
   {
@@ -344,25 +473,68 @@
    "no": 20,
    "chap": "Đề kiểm tra cuối học kì 1",
    "title": "Đề số 4",
-   "vi": "Hình, đo lường, thời gian",
+   "vi": "Nặng phần hình, đo lường, thời gian · 6 bài, 20 ý, 10 điểm",
    "color": "#bb6bd9",
    "sticker": "4️⃣",
    "test": true,
-   "n": 12,
    "intro": "",
-   "gen": [
-    "hinh",
-    "gap-khuc",
-    "dong-ho",
-    "ngay-thang",
-    "kg-lit",
-    "hinh",
-    "dong-ho",
-    "gap-khuc",
-    "dat-tinh-cong",
-    "tru-qua10",
-    "so-sanh",
-    "loi-van-them"
+   "exam": [
+    {
+     "title": "Chọn đáp án đúng",
+     "pts": 2,
+     "gen": [
+      "chuc-dv",
+      "so-sanh",
+      "thanh-phan",
+      "hon-kem"
+     ]
+    },
+    {
+     "title": "Tính nhẩm",
+     "pts": 1.5,
+     "gen": [
+      "cong-qua10",
+      "tru-qua10",
+      "cong-kn"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru"
+     ]
+    },
+    {
+     "title": "Đo lường và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "dong-ho",
+      "ngay-thang",
+      "dong-ho"
+     ]
+    },
+    {
+     "title": "Hình học",
+     "pts": 1.5,
+     "gen": [
+      "hinh",
+      "gap-khuc",
+      "gap-khuc"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 1.5,
+     "gen": [
+      "loi-van-bot",
+      "loi-van-it",
+      "loi-van-nhieu"
+     ]
+    }
    ]
   },
   {
@@ -370,28 +542,68 @@
    "no": 21,
    "chap": "Đề kiểm tra cuối học kì 1",
    "title": "Đề số 5",
-   "vi": "Tổng hợp nâng cao, 15 câu",
+   "vi": "Tổng hợp, mức khá · 6 bài, 20 ý, 10 điểm",
    "color": "#f2a900",
    "sticker": "5️⃣",
    "test": true,
-   "n": 15,
    "intro": "",
-   "gen": [
-    "dat-tinh-cong",
-    "dat-tinh-tru",
-    "cong-nho",
-    "tru-nho",
-    "loi-van-nhieu",
-    "loi-van-it",
-    "kg-lit",
-    "gap-khuc",
-    "dong-ho",
-    "ngay-thang",
-    "thanh-phan",
-    "hon-kem",
-    "chuc-dv",
-    "cong-qua10",
-    "tru-qua10"
+   "exam": [
+    {
+     "title": "Chọn đáp án đúng",
+     "pts": 2,
+     "gen": [
+      "thanh-phan",
+      "hon-kem",
+      "chuc-dv",
+      "so-sanh"
+     ]
+    },
+    {
+     "title": "Tính nhẩm",
+     "pts": 1.5,
+     "gen": [
+      "cong-nho",
+      "tru-nho",
+      "tru-qua10"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru"
+     ]
+    },
+    {
+     "title": "Đo lường và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "kg-lit",
+      "dong-ho",
+      "ngay-thang"
+     ]
+    },
+    {
+     "title": "Hình học",
+     "pts": 1.5,
+     "gen": [
+      "gap-khuc",
+      "hinh",
+      "gap-khuc"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 1.5,
+     "gen": [
+      "loi-van-nhieu",
+      "loi-van-it",
+      "loi-van-them"
+     ]
+    }
    ]
   }
  ]

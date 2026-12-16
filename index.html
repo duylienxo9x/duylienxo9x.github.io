@@ -180,7 +180,7 @@ const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi 
 const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',note:'Theo sách Tiếng Anh 2 – Global Success. Mỗi đảo 5 chặng: Học từ · Nghe chọn hình · Chữ cái · Nói câu · Trò chơi.'},
  toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
  tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Luyện đọc lớp 2. Mỗi bài 3 chặng: Nghe chọn từ · Điền vần · Ghép câu.'}};
-const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
+const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
 let ALL={},sub='en';try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
 try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
@@ -425,20 +425,27 @@ function colUI(q,box,onCheck){const {a,b,op}=q.col,r=String(op==='+'?a+b:a-b),L=
   if(d==='ok'){const got=v.join('').trim(),okk=got===r;cells.forEach((c,j)=>{const want=r.padStart(L,' ')[j].trim();c.classList.toggle('good',okk);c.classList.toggle('bad',!okk&&v[j]!==want)});onCheck(okk,got);return}
   v[pos]=d;if(pos>0)pos--;paint()});
 }
-function ttest(i){const n=cur.n||10,qs=[];const pool=cur.gen.slice();for(let k=0;k<n;k++)qs.push(G[pool[k%pool.length]]());shuf(qs).forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
+function ttest(i){const EX=cur.exam;let qs=[];
+ if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
+ else{const n=cur.n||10,pool=cur.gen.slice();for(let k=0;k<n;k++)qs.push(G[pool[k%pool.length]]());qs=shuf(qs)}
+ qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
  let k=0;const res=[];
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];
-  $('#stage').innerHTML=`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button></div><div id="ansArea"></div>`;
+  const sec=EX&&EX[q.sec];if(EX&&q.lab==='a')speak(`Bài ${q.sec+1}. ${sec.title}`,'vi');
+  $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button></div><div id="ansArea"></div>`;
   $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
   const go=(ok,got)=>{res.push({q,ok,got});beep(true);k++;setTimeout(next,700)};
   if(q.col){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)});$('#ansArea').querySelector('#hint').remove()}
   else{$('#ansArea').innerHTML=`<div class="topts">${q.opts.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
    $('#ansArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];b.classList.add('ok');go(o===q.ans,o)})}};
- const result=()=>{const sc=res.filter(x=>x.ok).length,ten=Math.round(sc/qs.length*100)/10,pass=sc/qs.length>=.7;
+ const result=()=>{const sc=res.filter(x=>x.ok).length;let ten=Math.round(sc/qs.length*100)/10;
+  if(EX)ten=Math.round(res.reduce((t,x)=>t+(x.ok?x.q.w:0),0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
+  const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
+  const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si&&x.ok).reduce((t,x)=>t+x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
   let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
   setProg(1,1);const wrong=res.filter(x=>!x.ok);
-  $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${ten} điểm</div><p>Đúng ${sc}/${qs.length} câu${pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.'}</p>
-  ${wrong.length?`<div class="rs"><b>Câu cần xem lại:</b><ol>${wrong.map(x=>`<li>${esc(x.q.q)} → <b style="color:var(--green)">${esc(x.q.ans)}</b>${x.got?' (con chọn '+esc(x.got)+')':''}</li>`).join('')}</ol></div>`:''}
+  $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${ten} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}</p>${tbl}
+  ${wrong.length?`<div class="rs"><b>Câu cần xem lại:</b><ol>${wrong.map(x=>`<li>${EX?'Bài '+(x.q.sec+1)+x.q.lab+') ':''}${esc(x.q.q)} → <b style="color:var(--green)">${esc(x.q.ans)}</b>${x.got?' (con chọn '+esc(x.got)+')':''}</li>`).join('')}</ol></div>`:''}
   <div class="row"><button class="ghost" id="redo">Làm lại</button><button class="big" id="fin">${pass?'Nhận sao ⭐':'Về bài học'}</button></div>`;
   speak(`Con được ${ten} điểm.${pass?' Giỏi lắm!':' Mình làm lại nhé.'}`,'vi');
   $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
@@ -492,7 +499,7 @@ function parent(){
  <div class="row"><button class="ghost" id="exp">📤 Lấy mã</button><button class="ghost" id="imp">📥 Nhập mã</button></div><textarea id="code" rows="3" style="width:100%;font:14px monospace;border-radius:12px;padding:8px;margin-top:8px" placeholder="Mã tiến độ"></textarea><div class="heard" id="codeMsg"></div></div></details>
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17d</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17e</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
