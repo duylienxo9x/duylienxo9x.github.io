@@ -41,6 +41,7 @@
    "sticker": "➕",
    "intro": "Khi cộng hoặc trừ hai số, ta cộng hoặc trừ đơn vị với đơn vị, chục với chục. Ví dụ 32 cộng 15: 2 cộng 5 bằng 7, 3 cộng 1 bằng 4, vậy được 47.",
    "gen": [
+    "dat-tinh-kn",
     "cong-kn",
     "tru-kn"
    ]
@@ -106,8 +107,10 @@
    "vi": "Cộng có nhớ trong phạm vi 100",
    "color": "#219653",
    "sticker": "🧡",
-   "intro": "Khi cộng hàng đơn vị được từ 10 trở lên, ta viết chữ số đơn vị và nhớ 1 sang hàng chục. Ví dụ 38 cộng 25: 8 cộng 5 bằng 13, viết 3 nhớ 1; 3 cộng 2 bằng 5, thêm 1 bằng 6, được 63.",
+   "intro": "Khi cộng hàng đơn vị được từ 10 trở lên, ta viết chữ số đơn vị và nhớ 1 sang hàng chục. Ví dụ 38 cộng 25: 8 cộng 5 bằng 13, viết 3 nhớ 1; 3 cộng 2 bằng 5, thêm 1 bằng 6, được 63. Khi đặt tính, viết các chữ số thẳng cột: đơn vị thẳng đơn vị, chục thẳng chục, rồi tính từ phải sang trái.",
    "gen": [
+    "dat-tinh-cong",
+    "dat-tinh-cong",
     "cong-nho"
    ]
   },
@@ -119,8 +122,10 @@
    "vi": "Trừ có nhớ trong phạm vi 100",
    "color": "#56ccf2",
    "sticker": "💙",
-   "intro": "Khi hàng đơn vị của số bị trừ bé hơn số trừ, ta mượn 1 chục. Ví dụ 52 trừ 17: 2 không trừ được 7, lấy 12 trừ 7 bằng 5, viết 5 nhớ 1; 1 thêm 1 bằng 2, 5 trừ 2 bằng 3, được 35.",
+   "intro": "Khi hàng đơn vị của số bị trừ bé hơn số trừ, ta mượn 1 chục. Ví dụ 52 trừ 17: 2 không trừ được 7, lấy 12 trừ 7 bằng 5, viết 5 nhớ 1; 1 thêm 1 bằng 2, 5 trừ 2 bằng 3, được 35. Khi đặt tính, viết thẳng cột rồi tính từ hàng đơn vị, nhớ đừng quên số nhớ ở hàng chục nhé.",
    "gen": [
+    "dat-tinh-tru",
+    "dat-tinh-tru",
     "tru-nho"
    ]
   },
@@ -164,6 +169,96 @@
    "gen": [
     "dong-ho",
     "ngay-thang"
+   ]
+  },
+  {
+   "id": "t13",
+   "no": 13,
+   "chap": "Bài kiểm tra",
+   "title": "Kiểm tra: Chủ đề 1–2",
+   "vi": "Số đến 100, cộng trừ qua 10",
+   "color": "#ff7a59",
+   "sticker": "📝",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "so-sanh",
+    "lien-truoc-sau",
+    "thanh-phan",
+    "hon-kem",
+    "dat-tinh-kn",
+    "cong-qua10",
+    "tru-qua10",
+    "loi-van-them",
+    "loi-van-bot"
+   ]
+  },
+  {
+   "id": "t14",
+   "no": 14,
+   "chap": "Bài kiểm tra",
+   "title": "Kiểm tra: Chủ đề 3–4",
+   "vi": "Kg, lít, cộng trừ có nhớ",
+   "color": "#2d9cdb",
+   "sticker": "🧪",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "kg-lit",
+    "dat-tinh-cong",
+    "dat-tinh-tru",
+    "cong-nho",
+    "tru-nho",
+    "loi-van-nhieu",
+    "loi-van-it"
+   ]
+  },
+  {
+   "id": "t15",
+   "no": 15,
+   "chap": "Bài kiểm tra",
+   "title": "Kiểm tra: Chủ đề 5–6",
+   "vi": "Hình phẳng, đồng hồ, ngày tháng",
+   "color": "#27ae60",
+   "sticker": "🕒",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "hinh",
+    "gap-khuc",
+    "dong-ho",
+    "ngay-thang",
+    "hinh",
+    "dong-ho"
+   ]
+  },
+  {
+   "id": "t16",
+   "no": 16,
+   "chap": "Bài kiểm tra",
+   "title": "Kiểm tra cuối học kì 1",
+   "vi": "Tổng hợp cả học kì",
+   "color": "#bb6bd9",
+   "sticker": "🏆",
+   "test": true,
+   "n": 12,
+   "intro": "",
+   "gen": [
+    "so-sanh",
+    "dat-tinh-cong",
+    "dat-tinh-tru",
+    "cong-qua10",
+    "tru-qua10",
+    "loi-van-nhieu",
+    "loi-van-it",
+    "kg-lit",
+    "gap-khuc",
+    "dong-ho",
+    "ngay-thang",
+    "hon-kem"
    ]
   }
  ]

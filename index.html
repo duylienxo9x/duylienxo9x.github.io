@@ -79,6 +79,12 @@ main{max-width:1100px;margin:auto;padding:20px 16px 60px}
 .isle .st{font-size:16px;letter-spacing:1px}
 .subj{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.subj button{background:var(--card);font-weight:800;font-size:19px;box-shadow:0 4px 0 var(--soft)}.subj .on{background:var(--pink);color:#fff;box-shadow:0 4px 0 #c93b66}
 .tq{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.3}.topts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topts .opt{min-height:76px;font-size:clamp(22px,5vw,30px);font-weight:800}
+.colw{display:grid;justify-content:center;gap:10px}.col{display:grid;grid-auto-rows:auto;justify-content:center;font:800 46px/1 "Baloo 2",system-ui;color:var(--ink)}
+.crow{display:flex;gap:6px;justify-content:flex-end;align-items:center}.crow span{width:56px;height:60px;display:grid;place-items:center}.crow .op{color:var(--pink)}
+.crow.cy span{height:30px;font-size:22px;color:var(--pink)}.crow.cy button{width:56px;height:30px;min-height:0;padding:0;border:2px dashed var(--soft);background:none;color:var(--pink);font:800 20px "Baloo 2",system-ui,sans-serif;border-radius:10px}
+.cline{height:5px;background:var(--ink);border-radius:3px;margin:4px 0 6px 62px}.crow .cell{border:3px dashed var(--mute);border-radius:12px}.crow .cell.act{border:3px solid var(--sky);background:#38b6ff22}.crow .cell.bad{border-color:var(--pink);background:#ff5c8a22}.crow .cell.good{border-color:var(--green);background:#2fbf7122}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:440px;margin:auto}.keys button{font:800 26px "Baloo 2",system-ui,sans-serif;background:var(--sun);color:#1d2a4d;box-shadow:0 4px 0 #d99a00;padding:6px 0}.keys .ok{background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a52}
+.rs{text-align:left;font-size:17px}.rs li{margin:4px 0}
 .mpic svg{width:min(100%,260px);height:auto}.ansbox{font-size:32px;font-weight:800;color:var(--green);min-height:40px}
 .hk{grid-column:1/-1;font-size:24px;margin:10px 0 -4px}
 .sec{font-size:clamp(26px,4vw,34px);margin:6px 0 4px}
@@ -174,7 +180,7 @@ const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi 
 const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',note:'Theo sách Tiếng Anh 2 – Global Success. Mỗi đảo 5 chặng: Học từ · Nghe chọn hình · Chữ cái · Nói câu · Trò chơi.'},
  toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
  tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Luyện đọc lớp 2. Mỗi bài 3 chặng: Nghe chọn từ · Điền vần · Ghép câu.'}};
-const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',nSteps=u=>SUBJ[subOf(u)].steps.length,done=u=>unitStars(u)>=nSteps(u);
+const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
 let ALL={},sub='en';try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
 try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
@@ -247,7 +253,7 @@ function openUnit(id){
  cur=DATA.find(u=>u.id===id);if(!cur)return;
  $('#unitTitle').textContent=SUBJ[subOf(cur)].label+' '+cur.no+': '+cur.title;
  const p=prog[cur.id]||[];
- $('#stepList').innerHTML=SUBJ[subOf(cur)].steps.map((s,i)=>`<button class="step ${p[i]?'done':''}" data-s="${i}"><span class="ic">${s.ic}</span><strong>${i+1}. ${s.t}</strong><small>${s.d}</small><span>${p[i]?'⭐ Xong rồi':'Chưa học'}</span></button>`).join('');
+ $('#stepList').innerHTML=stepsOf(cur).map((s,i)=>`<button class="step ${p[i]?'done':''}" data-s="${i}"><span class="ic">${s.ic}</span><strong>${i+1}. ${s.t}</strong><small>${s.d}</small><span>${p[i]?'⭐ Xong rồi':'Chưa học'}</span></button>`).join('');
  show('unitView');
 }
 function setProg(n,of){$('#progBar').style.width=Math.round(n/of*100)+'%'}
@@ -263,9 +269,9 @@ function closeModal(){$('#modal').classList.add('hide')}
 
 /* ---------- 5 chặng ---------- */
 function play(i){
- const s=SUBJ[subOf(cur)].steps[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');
+ const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');
  $('#btnBack').onclick=()=>openUnit(cur.id);
- ({learn,pick,letter,say,game,tlearn,tpractice,tchallenge,vlisten,vgap,vorder})[s.k](i);
+ ({learn,pick,letter,say,game,ttest,tlearn,tpractice,tchallenge,vlisten,vgap,vorder})[s.k](i);
 }
 function learn(i){
  const list=cur.words.concat(cur.extra||[]);let n=0;
@@ -383,10 +389,56 @@ const G={
    {q:'Một tuần lễ có mấy ngày?',ans:'7 ngày',opts:opts('7 ngày',['5 ngày','10 ngày','30 ngày'])},{q:`Hôm nay là ${D[k]}. Ngày mai là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[k-1],D[k],D[(k+2)%7]])}])}
 };
 function genQ(u){const q=G[pk(u.gen)]();q.say=q.say||sayM(q.q);q.lang='vi';return q}
+function colHTML(a,b,op,show){const r=op==='+'?a+b:a-b,L=Math.max(String(a).length,String(b).length,String(r).length),pad=(x)=>String(x).padStart(L,' ').split('');
+ const row=(d,o)=>`<div class="crow"><span class="op">${o||''}</span>${d.map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
+ return `<div class="col">${row(pad(a))}${row(pad(b),op)}<div class="cline"></div>${row(show?pad(r):Array(L).fill('?'))}</div>`}
+function colHint(a,b,op){const ua=a%10,ub=b%10,ta=Math.floor(a/10),tb=Math.floor(b/10);
+ if(op==='+'){const s=ua+ub,c=s>=10?1:0;return `Hàng đơn vị: ${ua} cộng ${ub} bằng ${s}${c?', viết '+(s%10)+', nhớ 1':', viết '+s}. Hàng chục: ${ta} cộng ${tb} bằng ${ta+tb}${c?', thêm 1 bằng '+(ta+tb+1):''}, viết ${ta+tb+c}.`}
+ const c=ua<ub?1:0;return `Hàng đơn vị: ${c?ua+' không trừ được '+ub+', lấy 1'+ua+' trừ '+ub+' bằng '+(10+ua-ub)+', viết '+(10+ua-ub)+', nhớ 1':ua+' trừ '+ub+' bằng '+(ua-ub)+', viết '+(ua-ub)}. Hàng chục: ${c?tb+' thêm 1 bằng '+(tb+1)+', '+ta+' trừ '+(tb+1)+' bằng '+(ta-tb-1):ta+' trừ '+tb+' bằng '+(ta-tb)}, viết ${ta-tb-c}.`}
+function colQ(a,b,op){const r=op==='+'?a+b:a-b,s=op==='+'?' cộng ':' trừ ';return{q:`Đặt tính rồi tính: ${a} ${op} ${b}`,say:`Đặt tính rồi tính: ${a}${s}${b}`,ans:String(r),col:{a,b,op},pic:colHTML(a,b,op,false),showPic:colHTML(a,b,op,true),hint:colHint(a,b,op)}}
+G['dat-tinh-cong']=()=>{let a,b;do{a=RN(15,89);b=RN(5,99-a)}while(a%10+b%10<10||b<10&&Math.random()<.5);return colQ(a,b,'+')};
+G['dat-tinh-tru']=()=>{let a,b;do{a=RN(21,99);b=RN(5,a-10)}while(a%10>=b%10);return colQ(a,b,'-')};
+G['dat-tinh-kn']=()=>Math.random()<.5?(()=>{let a,b;do{a=RN(10,89);b=RN(10,99-a)}while(a%10+b%10>9);return colQ(a,b,'+')})():(()=>{let a,b;do{a=RN(20,99);b=RN(10,a-1)}while(a%10<b%10);return colQ(a,b,'-')})();
+/* ô đặt tính: điền từ phải sang trái bằng bàn phím số */
+function colUI(q,box,onCheck){const {a,b,op}=q.col,r=String(op==='+'?a+b:a-b),L=Math.max(String(a).length,String(b).length,r.length),pad=x=>String(x).padStart(L,' ').split('');
+ const v=Array(L).fill('');let pos=L-1;
+ const row=(d,o)=>`<div class="crow"><span class="op">${o||''}</span>${d.map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
+ box.innerHTML=`<div class="colw"><div class="col"><div class="crow cy"><span></span>${Array(L).fill(0).map((_,k)=>k<L-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${''}</button>`:'<span></span>').join('')}</div>${row(pad(a))}${row(pad(b),op)}<div class="cline"></div><div class="crow" id="ansRow"><span class="op"></span>${v.map((_,k)=>`<span class="cell" data-c="${k}"></span>`).join('')}</div></div>
+ <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="x" aria-label="Xoá">⌫</button><button data-d="ok" class="ok" aria-label="Kiểm tra">✓</button></div>
+ <div class="row"><button class="ghost" id="hint">💡 Gợi ý</button></div><div class="heard" id="hintT"></div></div>`;
+ const cells=[...box.querySelectorAll('.cell')],paint=()=>cells.forEach((c,k)=>{c.textContent=v[k];c.classList.toggle('act',k===pos)});paint();
+ cells.forEach(c=>c.onclick=()=>{pos=+c.dataset.c;paint()});
+ box.querySelectorAll('[data-cy]').forEach(c=>c.onclick=()=>{c.textContent=c.textContent?'':'1'});
+ box.querySelector('#hint').onclick=()=>{box.querySelector('#hintT').textContent=q.hint;speak(q.hint,'vi')};
+ box.querySelectorAll('[data-d]').forEach(k=>k.onclick=()=>{const d=k.dataset.d;
+  if(d==='x'){if(!v[pos]&&pos<L-1)pos++;v[pos]='';paint();return}
+  if(d==='ok'){const got=v.join('').trim(),okk=got===r;cells.forEach((c,j)=>{const want=r.padStart(L,' ')[j].trim();c.classList.toggle('good',okk);c.classList.toggle('bad',!okk&&v[j]!==want)});onCheck(okk,got);return}
+  v[pos]=d;if(pos>0)pos--;paint()});
+}
+function ttest(i){const n=cur.n||10,qs=[];const pool=cur.gen.slice();for(let k=0;k<n;k++)qs.push(G[pool[k%pool.length]]());shuf(qs).forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
+ let k=0;const res=[];
+ const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];
+  $('#stage').innerHTML=`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button></div><div id="ansArea"></div>`;
+  $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
+  const go=(ok,got)=>{res.push({q,ok,got});beep(true);k++;setTimeout(next,700)};
+  if(q.col){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)});$('#ansArea').querySelector('#hint').remove()}
+  else{$('#ansArea').innerHTML=`<div class="topts">${q.opts.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
+   $('#ansArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];b.classList.add('ok');go(o===q.ans,o)})}};
+ const result=()=>{const sc=res.filter(x=>x.ok).length,ten=Math.round(sc/qs.length*100)/10,pass=sc/qs.length>=.7;
+  let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
+  setProg(1,1);const wrong=res.filter(x=>!x.ok);
+  $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${ten} điểm</div><p>Đúng ${sc}/${qs.length} câu${pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.'}</p>
+  ${wrong.length?`<div class="rs"><b>Câu cần xem lại:</b><ol>${wrong.map(x=>`<li>${esc(x.q.q)} → <b style="color:var(--green)">${esc(x.q.ans)}</b>${x.got?' (con chọn '+esc(x.got)+')':''}</li>`).join('')}</ol></div>`:''}
+  <div class="row"><button class="ghost" id="redo">Làm lại</button><button class="big" id="fin">${pass?'Nhận sao ⭐':'Về bài học'}</button></div>`;
+  speak(`Con được ${ten} điểm.${pass?' Giỏi lắm!':' Mình làm lại nhé.'}`,'vi');
+  $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
+ next();
+}
 function tquiz(i,qs,pass){let n=0,ok=0;
  const next=()=>{if(n>=qs.length){if(pass&&ok<pass){modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu. Cần ${pass} câu để nhận sao. Thử lại nhé!</p><button class="big" id="mOk">Làm lại</button>`);$('#mOk').onclick=()=>{closeModal();tchallenge(i)};return}return stepDone(i)}
   setProg(n,qs.length);const q=qs[n];
-  $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button></div><div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="heard" id="fb"></div>`;
+  $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button></div>${q.col?'<div id="ansArea"></div>':`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
+  if(q.col){$('#stage').querySelector('.mpic')?.remove();let tr=false;colUI(q,$('#ansArea'),(okk,got)=>{if(!got)return;if(okk){beep(true);if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak('Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans,'vi');n++;setTimeout(next,1800)}else{tr=true;beep(false);$('#fb').textContent='Chưa đúng, ô đỏ cần sửa. Bấm 💡 Gợi ý nếu cần nhé!'}});$('#again').onclick=()=>speak(q.say,q.lang);return}
   $('#again').onclick=()=>speak(q.say,q.lang);let tried=false;
   $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];
    if(o===q.ans){b.classList.add('ok');beep(true);if(!tried)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.after||'Đúng rồi!','vi');n++;setTimeout(next,1300)}
@@ -398,7 +450,7 @@ function tlearn(i){let n=0;const ex=[genQ(cur),genQ(cur)];
   $('#hear').onclick=()=>speak(cur.intro||cur.title,'vi');$('#go').onclick=show1;speak(cur.intro||cur.title,'vi')};
  const show1=()=>{const q=ex[n];setProg(n+1,3);$('#stage').innerHTML=`<div class="ask">Ví dụ ${n+1}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="ansbox" id="ab"></div><div class="row"><button class="ghost" id="hear">🔊 Đọc đề</button><button class="big" id="sh">Xem đáp án</button></div>`;
   $('#hear').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
-  $('#sh').onclick=()=>{$('#ab').textContent='Đáp án: '+q.ans;speak('Đáp án là '+q.ans,'vi');$('#sh').textContent=n<1?'Ví dụ tiếp →':'Xong ✓';$('#sh').onclick=()=>{n++;n<2?show1():stepDone(i)}}};
+  $('#sh').onclick=()=>{if(q.showPic){$('#stage').querySelector('.mpic').innerHTML=q.showPic;$('#ab').textContent=q.hint;speak(q.hint,'vi')}else{$('#ab').textContent='Đáp án: '+q.ans;speak('Đáp án là '+q.ans,'vi')}$('#sh').textContent=n<1?'Ví dụ tiếp →':'Xong ✓';$('#sh').onclick=()=>{n++;n<2?show1():stepDone(i)}}};
  intro();
 }
 function tpractice(i){tquiz(i,[...Array(8)].map(()=>genQ(cur)))}
@@ -424,9 +476,9 @@ function parent(){
  const mins=Math.floor((Date.now()-t0)/60000);
  modal(`<h3>Góc bố mẹ</h3><table><tr><th>Bài</th><th>Sao</th></tr>${Object.values(ALL).flat().map(u=>`<tr><td>${SUBJ[subOf(u)].ic} ${u.no}. ${esc(u.title)}</td><td>${unitStars(u)}/${nSteps(u)}</td></tr>`).join('')}</table>
  <p class="note">Hôm nay bé đã học ${mins} phút. Sau 15 phút, Cú Bông sẽ nhắc bé nghỉ. Tiến độ lưu trên trình duyệt của máy này.</p>
- <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
+ ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}<p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17a</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17b</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
