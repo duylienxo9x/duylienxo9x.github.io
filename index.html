@@ -84,6 +84,8 @@ main{max-width:1100px;margin:auto;padding:20px 16px 60px}
 .crow.cy span{height:30px;font-size:22px;color:var(--pink)}.crow.cy button{width:56px;height:30px;min-height:0;padding:0;border:2px dashed var(--soft);background:none;color:var(--pink);font:800 20px "Baloo 2",system-ui,sans-serif;border-radius:10px}
 .cline{height:5px;background:var(--ink);border-radius:3px;margin:4px 0 6px 62px}.crow .cell{border:3px dashed var(--mute);border-radius:12px}.crow .cell.act{border:3px solid var(--sky);background:#38b6ff22}.crow .cell.bad{border-color:var(--pink);background:#ff5c8a22}.crow .cell.good{border-color:var(--green);background:#2fbf7122}
 .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:440px;margin:auto}.keys button{font:800 26px "Baloo 2",system-ui,sans-serif;background:var(--sun);color:#1d2a4d;box-shadow:0 4px 0 #d99a00;padding:6px 0}.keys .ok{background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a52}
+.scr{background:#fffdf5;border:3px dashed #ffc93c;border-radius:18px;padding:10px;display:grid;gap:8px}.scr .tabs{display:flex;gap:8px;justify-content:center}.scr .tabs button{min-height:40px;padding:4px 14px}.scr .tabs .on{background:var(--sky);color:#fff}
+.scr canvas{width:100%;height:240px;background:#fff;border-radius:12px;touch-action:none;border:2px solid var(--soft)}.scr .opb{width:56px;height:60px;min-height:0;padding:0;font:800 40px "Baloo 2",system-ui;color:var(--pink);background:none}
 .rs{text-align:left;font-size:17px}.rs li{margin:4px 0}
 .mpic svg{width:min(100%,260px);height:auto}.ansbox{font-size:32px;font-weight:800;color:var(--green);min-height:40px}
 .hk{grid-column:1/-1;font-size:24px;margin:10px 0 -4px}
@@ -405,6 +407,31 @@ const G={
    {q:'Một tuần lễ có mấy ngày?',ans:'7 ngày',opts:opts('7 ngày',['5 ngày','10 ngày','30 ngày'])},{q:`Hôm nay là ${D[k]}. Ngày mai là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[k-1],D[k],D[(k+2)%7]])}])}
 };
 function genQ(u){const q=G[pk(u.gen)]();q.say=q.say||sayM(q.q);q.lang='vi';return q}
+/* ---------- giấy nháp ---------- */
+function scratch(box,q){const m=(q.q||'').match(/^(\d+) ([+-]) (\d+) = \?$/),pre=m?{a:m[1],b:m[3],op:m[2]}:null;
+ box.innerHTML=`<div class="scr"><div class="tabs"><button class="ghost on" data-t="c">🔢 Đặt tính</button><button class="ghost" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
+ const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
+ tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));t.dataset.t==='c'?colPad():drawPad()});
+ box.querySelector('#scrX').onclick=()=>{box.innerHTML=''};
+ function colPad(){const W=3,rows=[pre?pre.a.padStart(W,' ').split(''):Array(W).fill(''),pre?pre.b.padStart(W,' ').split(''):Array(W).fill(''),Array(W).fill('')];let op=pre?pre.op:'+',cr=pre?2:0,cc=W-1;
+  const fixed=r=>pre&&r<2;
+  const draw=()=>{B.innerHTML=`<div class="colw"><div class="col">${rows.map((row,r)=>`${r===2?'<div class="cline"></div>':''}<div class="crow">${r===1?`<button class="opb" id="opb" ${pre?'disabled':''}>${op}</button>`:'<span class="op"></span>'}${row.map((d,c)=>fixed(r)?`<span>${d.trim()}</span>`:`<span class="cell ${r===cr&&c===cc?'act':''}" data-r="${r}" data-c="${c}">${d}</span>`).join('')}</div>`).join('')}</div>
+   <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div></div>`;
+   B.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{cr=+c.dataset.r;cc=+c.dataset.c;draw()});
+   const ob=B.querySelector('#opb');if(ob&&!pre)ob.onclick=()=>{op=op==='+'?'−':'+';draw()};
+   B.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const d=k.dataset.k;
+    if(d==='c'){for(let r=0;r<3;r++)if(!fixed(r))rows[r]=Array(W).fill('');cr=pre?2:0;cc=W-1;return draw()}
+    if(d==='x'){if(!rows[cr][cc]&&cc<W-1)cc++;rows[cr][cc]='';return draw()}
+    rows[cr][cc]=d;if(cc>0)cc--;else if(cr<2&&!fixed(cr+1)){cr++;cc=W-1}draw()})};
+  draw()}
+ function drawPad(){B.innerHTML='<canvas></canvas><div class="row"><button class="ghost" id="clr">🧽 Xoá bảng</button></div>';const cv=B.querySelector('canvas'),r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;
+  cv.width=r.width*dp;cv.height=r.height*dp;const g=cv.getContext('2d');g.scale(dp,dp);g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1d2a4d';let on=false;
+  const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);g.beginPath();g.moveTo(x,y)};
+  cv.onpointermove=e=>{if(!on)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke()};cv.onpointerup=cv.onpointercancel=()=>{on=false};
+  B.querySelector('#clr').onclick=()=>g.clearRect(0,0,cv.width,cv.height)}
+ colPad();
+}
 function colHTML(a,b,op,show){const r=op==='+'?a+b:a-b,L=Math.max(String(a).length,String(b).length,String(r).length),pad=(x)=>String(x).padStart(L,' ').split('');
  const row=(d,o)=>`<div class="crow"><span class="op">${o||''}</span>${d.map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
  return `<div class="col">${row(pad(a))}${row(pad(b),op)}<div class="cline"></div>${row(show?pad(r):Array(L).fill('?'))}</div>`}
@@ -438,7 +465,8 @@ function ttest(i){const EX=cur.exam;let qs=[];
  let k=0;const res=[];
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];
   const sec=EX&&EX[q.sec];if(EX&&q.lab==='a')speak(`Bài ${q.sec+1}. ${sec.title}`,'vi');
-  $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button></div><div id="ansArea"></div>`;
+  $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}</div><div id="scrBox"></div><div id="ansArea"></div>`;
+  if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);
   $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
   const go=(ok,got)=>{res.push({q,ok,got});beep(true);k++;setTimeout(next,700)};
   if(q.col){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)});$('#ansArea').querySelector('#hint').remove()}
@@ -460,9 +488,9 @@ function ttest(i){const EX=cur.exam;let qs=[];
 function tquiz(i,qs,pass){let n=0,ok=0;
  const next=()=>{if(n>=qs.length){if(pass&&ok<pass){modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu. Cần ${pass} câu để nhận sao. Thử lại nhé!</p><button class="big" id="mOk">Làm lại</button>`);$('#mOk').onclick=()=>{closeModal();tchallenge(i)};return}return stepDone(i)}
   setProg(n,qs.length);const q=qs[n];
-  $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button></div>${q.col?'<div id="ansArea"></div>':`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
+  $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button>${!q.col&&!q.show&&subOf(cur||{id:'t'})==='toan'?'<button class="ghost" id="scrBtn">✏️ Nháp</button>':''}</div><div id="scrBox"></div>${q.col?'<div id="ansArea"></div>':`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
   if(q.col){$('#stage').querySelector('.mpic')?.remove();let tr=false;colUI(q,$('#ansArea'),(okk,got)=>{if(!got)return;if(okk){beep(true);if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak('Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans,'vi');n++;setTimeout(next,1800)}else{tr=true;beep(false);$('#fb').textContent='Chưa đúng, ô đỏ cần sửa. Bấm 💡 Gợi ý nếu cần nhé!'}});$('#again').onclick=()=>speak(q.say,q.lang);return}
-  $('#again').onclick=()=>speak(q.say,q.lang);let tried=false;
+  $('#again').onclick=()=>speak(q.say,q.lang);if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);let tried=false;
   $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];
    if(o===q.ans){b.classList.add('ok');beep(true);if(!tried)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.after||'Đúng rồi!','vi');n++;setTimeout(next,1300)}
    else{tried=true;b.classList.add('no');beep(false);$('#fb').textContent='Chưa đúng, con thử lại nhé!';setTimeout(()=>b.classList.remove('no'),500)}})};
@@ -506,7 +534,7 @@ function parent(){
  ${(()=>{const H=histOf().slice(-10).reverse();if(!H.length)return '';const all=Object.values(ALL).flat();return '<details open><summary><b>Lịch sử làm bài (10 lần gần nhất)</b></summary><table style="width:100%;font-size:15px;text-align:left"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th></tr>'+H.map(x=>{const u=all.find(y=>y.id===x.i),dt=new Date(x.t);return '<tr><td>'+dt.getDate()+'/'+(dt.getMonth()+1)+' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0')+'</td><td>'+esc(u?u.title:x.i)+'</td><td><b>'+x.s+'</b> ('+x.c+'/'+x.q+')</td></tr>'}).join('')+'</table></details>'})()}
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17f</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17g</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
