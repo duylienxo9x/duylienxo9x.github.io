@@ -187,7 +187,7 @@ try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
 const hi=()=>{$('#hello').textContent='Chào '+(kid||'bạn nhỏ')+'!'};
 const t0=Date.now();
 try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){prog={}}
-const SYNC_URL='';/* link /exec của Apps Script đồng bộ; để trống = tắt */
+const SYNC_URL='https://script.google.com/macros/s/AKfycbz4ooAde4IFrnPX0SV0hBPVDn5mR2mhxNrFIwPWnCmkgijGqiV7mA-wv61STXjDKNlZvQ/exec';/* link /exec của Apps Script đồng bộ; để trống = tắt */
 let fam='';try{fam=localStorage.getItem('shushi_fam')||''}catch(e){}
 const bitsOf=()=>{const c={};for(const k in prog)c[k]=(prog[k]||[]).reduce((m,x,j)=>x?m|1<<j:m,0);return c};
 const scoresOf=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
