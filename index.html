@@ -413,16 +413,20 @@ function scratch(box,q){const m=(q.q||'').match(/^(\d+) ([+-]) (\d+) = \?$/),pre
  const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));t.dataset.t==='c'?colPad():drawPad()});
  box.querySelector('#scrX').onclick=()=>{box.innerHTML=''};
- function colPad(){const W=3,rows=[pre?pre.a.padStart(W,' ').split(''):Array(W).fill(''),pre?pre.b.padStart(W,' ').split(''):Array(W).fill(''),Array(W).fill('')];let op=pre?pre.op:'+',cr=pre?2:0,cc=W-1;
-  const fixed=r=>pre&&r<2;
-  const draw=()=>{B.innerHTML=`<div class="colw"><div class="col">${rows.map((row,r)=>`${r===2?'<div class="cline"></div>':''}<div class="crow">${r===1?`<button class="opb" id="opb" ${pre?'disabled':''}>${op}</button>`:'<span class="op"></span>'}${row.map((d,c)=>fixed(r)?`<span>${d.trim()}</span>`:`<span class="cell ${r===cr&&c===cc?'act':''}" data-r="${r}" data-c="${c}">${d}</span>`).join('')}</div>`).join('')}</div>
+ function colPad(){const nums=((q.q||'').match(/\d+/g)||[]).slice(0,3),W=Math.max(...nums.map(x=>x.length)),sum=nums.reduce((s,x)=>s+ +x,0),RW=sum>=10**W?W+1:W;
+  let op=pre?pre.op:'+';const res=Array(RW).fill(''),cy=Array(RW).fill('');let cc=RW-1;
+  const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
+  const draw=()=>{const ob=pre?`<span class="op">${op}</span>`:`<button class="opb" id="opb" aria-label="Đổi dấu">${op}</button>`;
+   B.innerHTML=`<div class="colw"><div class="col"><div class="crow cy"><span></span>${cy.map((v,k)=>k<RW-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${nums.map((n,k)=>row(n,k===nums.length-1?ob:'')).join('')}<div class="cline"></div><div class="crow"><span class="op"></span>${res.map((d,k)=>`<span class="cell ${k===cc?'act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
+   ${pre?'':'<p class="note" style="margin:0">Bấm vào dấu để đổi cộng ↔ trừ. Bấm ô nhỏ phía trên để ghi nhớ 1.</p>'}
    <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div></div>`;
-   B.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{cr=+c.dataset.r;cc=+c.dataset.c;draw()});
-   const ob=B.querySelector('#opb');if(ob&&!pre)ob.onclick=()=>{op=op==='+'?'−':'+';draw()};
+   B.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{cc=+c.dataset.c;draw()});
+   B.querySelectorAll('[data-cy]').forEach(c=>c.onclick=()=>{cy[+c.dataset.cy]=cy[+c.dataset.cy]?'':'1';draw()});
+   const o=B.querySelector('#opb');if(o)o.onclick=()=>{op=op==='+'?'−':'+';draw()};
    B.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const d=k.dataset.k;
-    if(d==='c'){for(let r=0;r<3;r++)if(!fixed(r))rows[r]=Array(W).fill('');cr=pre?2:0;cc=W-1;return draw()}
-    if(d==='x'){if(!rows[cr][cc]&&cc<W-1)cc++;rows[cr][cc]='';return draw()}
-    rows[cr][cc]=d;if(cc>0)cc--;else if(cr<2&&!fixed(cr+1)){cr++;cc=W-1}draw()})};
+    if(d==='c'){res.fill('');cy.fill('');cc=RW-1;return draw()}
+    if(d==='x'){if(!res[cc]&&cc<RW-1)cc++;res[cc]='';return draw()}
+    res[cc]=d;if(cc>0)cc--;draw()})};
   draw()}
  function drawPad(){B.innerHTML='<canvas></canvas><div class="row"><button class="ghost" id="clr">🧽 Xoá bảng</button></div>';const cv=B.querySelector('canvas'),r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;
   cv.width=r.width*dp;cv.height=r.height*dp;const g=cv.getContext('2d');g.scale(dp,dp);g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1d2a4d';let on=false;
@@ -430,7 +434,7 @@ function scratch(box,q){const m=(q.q||'').match(/^(\d+) ([+-]) (\d+) = \?$/),pre
   cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);g.beginPath();g.moveTo(x,y)};
   cv.onpointermove=e=>{if(!on)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke()};cv.onpointerup=cv.onpointercancel=()=>{on=false};
   B.querySelector('#clr').onclick=()=>g.clearRect(0,0,cv.width,cv.height)}
- colPad();
+ const nn=((q.q||'').match(/\d+/g)||[]).length;if(nn<2||/⬜|chục/.test(q.q||'')){tabs[0].remove();tabs[1].classList.add('on');drawPad()}else colPad();
 }
 function colHTML(a,b,op,show){const r=op==='+'?a+b:a-b,L=Math.max(String(a).length,String(b).length,String(r).length),pad=(x)=>String(x).padStart(L,' ').split('');
  const row=(d,o)=>`<div class="crow"><span class="op">${o||''}</span>${d.map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
@@ -534,7 +538,7 @@ function parent(){
  ${(()=>{const H=histOf().slice(-10).reverse();if(!H.length)return '';const all=Object.values(ALL).flat();return '<details open><summary><b>Lịch sử làm bài (10 lần gần nhất)</b></summary><table style="width:100%;font-size:15px;text-align:left"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th></tr>'+H.map(x=>{const u=all.find(y=>y.id===x.i),dt=new Date(x.t);return '<tr><td>'+dt.getDate()+'/'+(dt.getMonth()+1)+' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0')+'</td><td>'+esc(u?u.title:x.i)+'</td><td><b>'+x.s+'</b> ('+x.c+'/'+x.q+')</td></tr>'}).join('')+'</table></details>'})()}
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17g</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17h</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
