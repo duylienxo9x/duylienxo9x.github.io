@@ -205,6 +205,7 @@ function synth(text,lang){return new Promise(r=>{try{const s=window.speechSynthe
  const busy=s.speaking||s.pending;if(busy)s.cancel();
  const code=lang==='vi'?'vi-VN':'en-US',u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=lang==='vi'?1:.8;u.volume=1;
  if(!voices.length)loadVoices();const v=pickVoice(code);if(v)u.voice=v;
+ if(!v&&voices.length&&lang==='vi'){toast('Máy này chưa có giọng đọc tiếng Việt nên Cú Bông không đọc đề được. Máy tính: dùng trình duyệt Microsoft Edge (có sẵn giọng Việt) hoặc cài giọng tiếng Việt trong Windows. Điện thoại: tải giọng Tiếng Việt trong Dịch vụ lời nói của Google.');return r()}
  let started=false;u.onstart=()=>{started=true};u.onend=r;u.onerror=()=>r();lastU=u;
  setTimeout(()=>{try{s.resume();s.speak(u)}catch(e){r()}},busy?150:30);
  setTimeout(()=>{if(!started){toast(lang==='vi'?'Máy chưa đọc được tiếng Việt.':'Máy chưa phát được giọng đọc. Bố mẹ vào Cài đặt > Chuyển văn bản thành giọng nói, chọn "Dịch vụ lời nói của Google" và tải giọng Tiếng Anh nhé.');r()}},2500)
@@ -476,15 +477,24 @@ function parent(){
  const mins=Math.floor((Date.now()-t0)/60000);
  modal(`<h3>Góc bố mẹ</h3><table><tr><th>Bài</th><th>Sao</th></tr>${Object.values(ALL).flat().map(u=>`<tr><td>${SUBJ[subOf(u)].ic} ${u.no}. ${esc(u.title)}</td><td>${unitStars(u)}/${nSteps(u)}</td></tr>`).join('')}</table>
  <p class="note">Hôm nay bé đã học ${mins} phút. Sau 15 phút, Cú Bông sẽ nhắc bé nghỉ. Tiến độ lưu trên trình duyệt của máy này.</p>
- ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}<p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
+ ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}<div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Chuyển tiến độ sang máy khác</b><p class="note" style="margin:4px 0">Máy cũ: bấm Lấy mã, gửi mã qua Zalo/tin nhắn. Máy mới: dán mã, bấm Nhập. Sao và điểm được gộp, không mất của máy nào.</p>
+ <div class="row"><button class="ghost" id="exp">📤 Lấy mã</button><button class="ghost" id="imp">📥 Nhập mã</button></div><textarea id="code" rows="3" style="width:100%;font:14px monospace;border-radius:12px;padding:8px;margin-top:8px" placeholder="Mã tiến độ"></textarea><div class="heard" id="codeMsg"></div></div>
+ <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17b</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17c</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
   $('#tvr').textContent=!s?'Trình duyệt không hỗ trợ giọng đọc.':'Máy có '+voices.length+' giọng ('+en.length+' tiếng Anh, '+vi.length+' tiếng Việt). Đang đọc thử…';
   if(s){const u=new SpeechSynthesisUtterance('Hello! I am Bong the owl.');u.lang='en-US';u.volume=1;const v=pickVoice('en-US');if(v)u.voice=v;
    u.onstart=()=>{$('#tvr').textContent+=' ✓ Đã phát.'};u.onerror=e=>{$('#tvr').textContent+=' Lỗi: '+(e.error||'không rõ')};lastU=u;s.speak(u)}};
+ const getS=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
+ $('#exp').onclick=()=>{const c={},P=Object.keys(prog);P.forEach(k=>{const a=prog[k]||[];c[k]=a.reduce((m,x,j)=>x?m|1<<j:m,0)});const s=JSON.stringify({p:c,s:getS(),n:kid});
+  const code='CB1.'+btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'');$('#code').value=code;try{navigator.clipboard.writeText(code).then(()=>{$('#codeMsg').textContent='Đã chép mã. Dán vào Zalo/tin nhắn để gửi sang máy kia.'},()=>{$('#codeMsg').textContent='Bấm giữ vào ô mã để chép.'})}catch(e){$('#codeMsg').textContent='Bấm giữ vào ô mã để chép.'}};
+ $('#imp').onclick=()=>{try{const t=$('#code').value.trim().replace(/^CB1\./,''),o=JSON.parse(decodeURIComponent(escape(atob(t))));let n=0;
+  for(const k in o.p){const m=o.p[k],a=prog[k]||[];for(let j=0;j<8;j++)if(m>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}save();
+  const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
+  if(o.n&&!kid){kid=o.n;try{localStorage.setItem('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
  $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid)}catch(e){}hi();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=()=>{const q=$('#rsq');if(q.dataset.y){prog={};save();closeModal();renderMap()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
 }
