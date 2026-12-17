@@ -605,6 +605,228 @@
      ]
     }
    ]
+  },
+  {
+   "id": "t22",
+   "no": 22,
+   "chap": "Toán nâng cao",
+   "title": "Toán nâng cao học kì 1",
+   "vi": "Tìm số, biểu thức, toán 2 bước",
+   "color": "#eb5757",
+   "sticker": "🚀",
+   "intro": "Bài nâng cao cần đọc kỹ đề. Tìm số hạng chưa biết: lấy tổng trừ số hạng đã biết. Biểu thức có hai phép tính: tính lần lượt từ trái sang phải. Bài toán hai bước: tìm số chưa biết trước, rồi mới tính điều đề hỏi.",
+   "gen": [
+    "tim-so",
+    "bieu-thuc",
+    "so-sanh-bt",
+    "loi-van-2b",
+    "chu-so",
+    "thoi-gian"
+   ]
+  },
+  {
+   "id": "t23",
+   "no": 23,
+   "chap": "Đề kiểm tra nâng cao",
+   "title": "Đề nâng cao số 1",
+   "vi": "Tìm số, biểu thức, toán 2 bước · 6 bài, 10 điểm",
+   "color": "#9b51e0",
+   "sticker": "🥇",
+   "test": true,
+   "intro": "",
+   "exam": [
+    {
+     "title": "Tìm số thích hợp",
+     "pts": 1.5,
+     "gen": [
+      "tim-so",
+      "tim-so",
+      "tim-so"
+     ]
+    },
+    {
+     "title": "Tính giá trị biểu thức",
+     "pts": 1.5,
+     "gen": [
+      "bieu-thuc",
+      "bieu-thuc",
+      "bieu-thuc"
+     ]
+    },
+    {
+     "title": "So sánh",
+     "pts": 1.5,
+     "gen": [
+      "so-sanh-bt",
+      "so-sanh-bt",
+      "so-sanh"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru"
+     ]
+    },
+    {
+     "title": "Số và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "chu-so",
+      "thoi-gian",
+      "gap-khuc"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 2,
+     "gen": [
+      "loi-van-2b",
+      "loi-van-2b",
+      "loi-van-nhieu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "no": 24,
+   "chap": "Đề kiểm tra nâng cao",
+   "title": "Đề nâng cao số 2",
+   "vi": "Nặng toán có lời văn 2 bước · 6 bài, 10 điểm",
+   "color": "#2f80ed",
+   "sticker": "🥈",
+   "test": true,
+   "intro": "",
+   "exam": [
+    {
+     "title": "Tìm số thích hợp",
+     "pts": 1.5,
+     "gen": [
+      "tim-so",
+      "tim-so",
+      "hon-kem"
+     ]
+    },
+    {
+     "title": "Tính giá trị biểu thức",
+     "pts": 1.5,
+     "gen": [
+      "bieu-thuc",
+      "bieu-thuc",
+      "so-sanh-bt"
+     ]
+    },
+    {
+     "title": "Lập số",
+     "pts": 1.5,
+     "gen": [
+      "chu-so",
+      "chu-so",
+      "chuc-dv"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong"
+     ]
+    },
+    {
+     "title": "Đo lường và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "thoi-gian",
+      "kg-lit",
+      "dong-ho"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 2,
+     "gen": [
+      "loi-van-2b",
+      "loi-van-2b",
+      "loi-van-it"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "no": 25,
+   "chap": "Đề kiểm tra nâng cao",
+   "title": "Đề nâng cao số 3",
+   "vi": "Tổng hợp, thử thách nhất · 6 bài, 10 điểm",
+   "color": "#27ae60",
+   "sticker": "🥉",
+   "test": true,
+   "intro": "",
+   "exam": [
+    {
+     "title": "Tìm số thích hợp",
+     "pts": 1.5,
+     "gen": [
+      "tim-so",
+      "tim-so",
+      "tim-so"
+     ]
+    },
+    {
+     "title": "So sánh",
+     "pts": 1.5,
+     "gen": [
+      "so-sanh-bt",
+      "so-sanh-bt",
+      "so-sanh-bt"
+     ]
+    },
+    {
+     "title": "Tính giá trị biểu thức",
+     "pts": 1.5,
+     "gen": [
+      "bieu-thuc",
+      "bieu-thuc",
+      "bieu-thuc"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 2,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru"
+     ]
+    },
+    {
+     "title": "Hình và thời gian",
+     "pts": 1.5,
+     "gen": [
+      "gap-khuc",
+      "thoi-gian",
+      "hinh"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 2,
+     "gen": [
+      "loi-van-2b",
+      "loi-van-2b",
+      "loi-van-2b"
+     ]
+    }
+   ]
   }
  ]
 }

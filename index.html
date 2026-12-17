@@ -86,14 +86,18 @@ main{max-width:1100px;margin:auto;padding:20px 16px 60px}
 .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:440px;margin:auto}.keys button{font:800 26px "Baloo 2",system-ui,sans-serif;background:var(--sun);color:#1d2a4d;box-shadow:0 4px 0 #d99a00;padding:6px 0}.keys .ok{background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a52}
 .scr{background:#fffdf5;border:3px dashed #ffc93c;border-radius:18px;padding:10px;display:grid;gap:8px}.scr .tabs{display:flex;gap:8px;justify-content:center}.scr .tabs button{min-height:40px;padding:4px 14px}.scr .tabs .on{background:var(--sky);color:#fff}
 .scr canvas{width:100%;height:240px;background:#fff;border-radius:12px;touch-action:none;border:2px solid var(--soft)}.scr .opb{width:56px;height:60px;min-height:0;padding:0;font:800 40px "Baloo 2",system-ui;color:var(--pink);background:none}
+.hintbox{background:#fff4d6;color:#1d2a4d;border-left:6px solid var(--sun);border-radius:12px;padding:10px 12px;text-align:left;font-size:18px}.steps{text-align:left;font-size:20px;margin:0;padding-left:28px}.steps li{margin:6px 0;animation:pop .3s}
+.fix details{background:var(--soft);border-radius:14px;padding:8px 12px;margin:8px 0;text-align:left}.fix summary{font-weight:700;cursor:pointer}.fix .mpic svg{width:160px}
 .rs{text-align:left;font-size:17px}.rs li{margin:4px 0}
 .mpic svg{width:min(100%,260px);height:auto}.ansbox{font-size:32px;font-weight:800;color:var(--green);min-height:40px}
+.grp button{font-size:16px;min-height:42px;box-shadow:0 3px 0 var(--soft)}.grp .on{background:var(--sky);box-shadow:0 3px 0 #1f8fd1}
 .hk{grid-column:1/-1;font-size:24px;margin:10px 0 -4px}
 .sec{font-size:clamp(26px,4vw,34px);margin:6px 0 4px}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0}
 </style>
 <main id="home">
   <div class="subj" id="subj"></div>
+  <div class="subj grp" id="grp"></div>
   <h2 class="sec">Bản đồ học tập</h2>
   <p class="note" id="subjNote"></p>
   <div class="map" id="map"><p>Đang tải bài học…</p></div>
@@ -179,11 +183,13 @@ const STEPS_EN=[
 ];
 const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, xem ví dụ'},{k:'tpractice',ic:'✏️',t:'Luyện tập',d:'8 câu, đề được đọc to'},{k:'tchallenge',ic:'🏆',t:'Thử thách',d:'Đúng 4/6 câu để nhận sao'}];
 const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi chọn đúng từ'},{k:'vgap',ic:'🔤',t:'Điền vần',d:'Chọn vần hoặc chữ còn thiếu'},{k:'vorder',ic:'🧩',t:'Ghép câu',d:'Nghe câu rồi xếp lại cho đúng'}];
+const STEPS_ABC=[{k:'abcLearn',ic:'🔤',t:'Học chữ cái',d:'Xem chữ, nghe tên chữ và từ mẫu'},{k:'abcPick',ic:'👂',t:'Nghe chọn chữ',d:'Nghe tên chữ rồi chọn đúng'},{k:'abcWord',ic:'🖼️',t:'Chữ và hình',d:'Chọn từ bắt đầu bằng chữ cái'},{k:'abcOrder',ic:'🧩',t:'Xếp thứ tự',d:'Xếp chữ cái theo thứ tự A B C'},{k:'game',ic:'🎮',t:'Lật thẻ',d:'Tìm cặp hình và chữ'}];
+const STEPS_VOC=[{k:'learn',ic:'🃏',t:'Học từ mới',d:'Nhìn hình, nghe và nói theo'},{k:'pick',ic:'👂',t:'Nghe chọn hình',d:'Nghe từ rồi bấm đúng hình'},{k:'miss',ic:'✍️',t:'Điền chữ thiếu',d:'Nghe từ, chọn chữ cái còn thiếu'},{k:'say',ic:'🗣️',t:'Nói câu',d:'Nghe, nói theo và ghép câu'},{k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}];
 const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',note:'Theo sách Tiếng Anh 2 – Global Success. Mỗi đảo 5 chặng: Học từ · Nghe chọn hình · Chữ cái · Nói câu · Trò chơi.'},
  toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
  tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Luyện đọc lớp 2. Mỗi bài 3 chặng: Nghe chọn từ · Điền vần · Ghép câu.'}};
-const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
-let ALL={},sub='en';try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
+const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind==='abc'?STEPS_ABC:u.kind==='voc'?STEPS_VOC:u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
+let ALL={},sub='en',engrp='lop';try{engrp=localStorage.getItem('shushi_engrp')||'lop'}catch(e){}try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
 try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
 const hi=()=>{$('#hello').textContent='Chào '+(kid||'bạn nhỏ')+'!'};
@@ -216,7 +222,10 @@ function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext
 let lastU=null,voices=[];
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function pickVoice(code){const n=v=>v.lang.replace('_','-').toLowerCase();code=code.toLowerCase();return voices.find(v=>n(v)===code)||voices.find(v=>n(v).startsWith(code.slice(0,2)))}
+const VPREF={en:/natural|neural|online|google us english|google uk english|samantha|aria|jenny|ava|allison|libby|sonia|guy|daniel|karen/i,vi:/natural|online|hoaimy|namminh|google|linh/i};
+function pickVoice(code){const n=v=>v.lang.replace('_','-').toLowerCase(),c=code.toLowerCase(),k=c.slice(0,2);let sv='';try{sv=localStorage.getItem('shushi_v_'+k)||''}catch(e){}
+ const L=voices.filter(v=>n(v).startsWith(k));if(!L.length)return null;const f=L.find(v=>v.name===sv);if(f)return f;
+ const sc=v=>(VPREF[k]&&VPREF[k].test(v.name)?4:0)+(n(v)===c?2:0)+(v.localService?0:1);return L.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;background:#1d2a4d;color:#fff;padding:12px 16px;border-radius:16px;font-size:16px;z-index:20;text-align:center';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',7000)}
 function synth(text,lang){return new Promise(r=>{try{const s=window.speechSynthesis;if(!s){toast('Trình duyệt này không có giọng đọc. Bố mẹ thử mở bằng Chrome nhé.');return r()}
  const busy=s.speaking||s.pending;if(busy)s.cancel();
@@ -263,9 +272,11 @@ function show(v){['home','unitView','playView'].forEach(x=>$('#'+x).classList.to
 function renderMap(){
  $('#starTotal').textContent='⭐ '+Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
- $('#subjNote').textContent=SUBJ[sub].note;const L=SUBJ[sub].label;let g='';
- $('#map').innerHTML=DATA.length?DATA.map(u=>{const s=unitStars(u),n=nSteps(u),gr=u.chap||(sub==='en'?(u.no<=8?'Học kì 1':'Học kì 2'):''),hd=gr&&gr!==g?'<h3 class="hk">'+esc(gr)+'</h3>':'';g=gr;
-  return hd+`<button class="isle" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${L} ${u.no}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span></span></button>`}).join(''):'<p>Môn này đang được soạn bài.</p>';
+ $('#subjNote').textContent=sub==='en'&&engrp==='mr'?'Chương trình mở rộng: luyện bảng chữ cái và từ vựng theo chủ đề, ngoài sách giáo khoa.':SUBJ[sub].note;const L=SUBJ[sub].label;let g='';
+ $('#grp').innerHTML=sub==='en'?[['lop','📚 Học trên lớp'],['mr','🌟 Chương trình mở rộng']].map(([k,t])=>`<button class="${k===engrp?'on':''}" data-grp="${k}">${t}</button>`).join(''):'';
+ const V=sub==='en'?DATA.filter(u=>(u.grp||'lop')===engrp):DATA;
+ $('#map').innerHTML=V.length?V.map(u=>{const s=unitStars(u),n=nSteps(u),gr=u.chap||(sub==='en'?(u.no<=8?'📚 Trên lớp · Học kì 1':'📚 Trên lớp · Học kì 2'):''),hd=gr&&gr!==g?'<h3 class="hk">'+esc(gr)+'</h3>':'';g=gr;
+  return hd+`<button class="isle" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span></span></button>`}).join(''):'<p>Môn này đang được soạn bài.</p>';
 }
 function openUnit(id){
  cur=DATA.find(u=>u.id===id);if(!cur)return;
@@ -289,7 +300,7 @@ function closeModal(){$('#modal').classList.add('hide')}
 function play(i){
  const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');
  $('#btnBack').onclick=()=>openUnit(cur.id);
- ({learn,pick,letter,say,game,ttest,tlearn,tpractice,tchallenge,vlisten,vgap,vorder})[s.k](i);
+ ({learn,pick,letter,say,game,ttest,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder})[s.k](i);
 }
 function learn(i){
  const list=cur.words.concat(cur.extra||[]);let n=0;
@@ -315,7 +326,7 @@ function quiz(i,rounds,make){
 
 }
 function pick(i){
- const w=cur.words,rounds=shuf(w.concat(w)).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf(w)}));
+ const w=cur.words,rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2)))}));
  quiz(i,rounds);
 }
 function letter(i){
@@ -350,7 +361,7 @@ function say(i){
  draw();
 }
 function game(i){
- const w=cur.words,cards=shuf(w.map(x=>({id:x.en,face:`<span class="e">${x.pic}</span>`})).concat(w.map(x=>({id:x.en,face:esc(x.en)}))));
+ const w=cur.words.length>4?shuf(cur.words).slice(0,4):cur.words,cards=shuf(w.map(x=>({id:x.en,face:`<span class="e">${x.pic}</span>`})).concat(w.map(x=>({id:x.en,face:esc(x.en)}))));
  let open=[],got=0,lock=false;setProg(0,1);
  $('#stage').innerHTML=`<div class="ask">Lật 2 thẻ: tìm hình đi với chữ</div><div class="mem">${cards.map((c,k)=>`<button class="card" data-k="${k}">?</button>`).join('')}</div>`;
  $('#stage').querySelectorAll('.card').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.k];if(lock||b.classList.contains('open')||b.classList.contains('got'))return;
@@ -406,7 +417,7 @@ const G={
   return pk([{q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',opts:opts('24 giờ',['12 giờ','60 giờ','7 giờ'])},{q:'Một giờ có bao nhiêu phút?',ans:'60 phút',opts:opts('60 phút',['24 phút','100 phút','30 phút'])},
    {q:'Một tuần lễ có mấy ngày?',ans:'7 ngày',opts:opts('7 ngày',['5 ngày','10 ngày','30 ngày'])},{q:`Hôm nay là ${D[k]}. Ngày mai là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[k-1],D[k],D[(k+2)%7]])}])}
 };
-function genQ(u){const q=G[pk(u.gen)]();q.say=q.say||sayM(q.q);q.lang='vi';return q}
+function genQ(u){const g=pk(u.gen),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}
 /* ---------- giấy nháp ---------- */
 function scratch(box,q){const m=(q.q||'').match(/^(\d+) ([+-]) (\d+)/),gk=/gấp khúc/.test(q.q||''),pre=m?{a:m[1],b:m[3],op:m[2]}:gk?{op:'+'}:null;
  box.innerHTML=`<div class="scr"><div class="tabs"><button class="ghost on" data-t="c">🔢 Đặt tính</button><button class="ghost" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
@@ -446,6 +457,50 @@ function colQ(a,b,op){const r=op==='+'?a+b:a-b,s=op==='+'?' cộng ':' trừ ';r
 G['dat-tinh-cong']=()=>{let a,b;do{a=RN(15,89);b=RN(5,99-a)}while(a%10+b%10<10||b<10&&Math.random()<.5);return colQ(a,b,'+')};
 G['dat-tinh-tru']=()=>{let a,b;do{a=RN(21,99);b=RN(5,a-10)}while(a%10>=b%10);return colQ(a,b,'-')};
 G['dat-tinh-kn']=()=>Math.random()<.5?(()=>{let a,b;do{a=RN(10,89);b=RN(10,99-a)}while(a%10+b%10>9);return colQ(a,b,'+')})():(()=>{let a,b;do{a=RN(20,99);b=RN(10,a-1)}while(a%10<b%10);return colQ(a,b,'-')})();
+/* ---------- Toán: gợi ý phương pháp & lời giải từng bước ---------- */
+const NUMS=s=>((s||'').match(/\d+/g)||[]).map(Number);
+const colSteps=(a,b,op)=>colHint(a,b,op).split('. ').map(x=>x.replace(/\.$/,'')).filter(Boolean);
+function solve(q){const N=NUMS(q.q),a=N[0],b=N[1],c=N[2];let H='',S=[];
+ if(q.hint0)return{hint:q.hint0,sol:q.sol0||[]};
+ if(q.col){const k=q.col;H=k.op==='+'?'Đặt tính thẳng cột. Tính từ hàng đơn vị; nếu cộng được 10 trở lên thì nhớ 1 sang hàng chục.':'Đặt tính thẳng cột. Tính từ hàng đơn vị; nếu số trên bé hơn số dưới thì mượn 1 chục và nhớ 1 vào hàng chục của số trừ.';return{hint:H,sol:colSteps(k.a,k.b,k.op).concat(`Vậy ${k.a} ${k.op} ${k.b} = ${q.ans}`)}}
+ switch(q.g){
+ case 'so-sanh':{const ta=Math.floor(a/10),tb=Math.floor(b/10);H='So sánh hàng chục trước. Nếu hàng chục bằng nhau thì so sánh hàng đơn vị.';S=[`${a} có ${ta} chục, ${b} có ${tb} chục`,ta!==tb?`${ta} chục ${ta>tb?'nhiều hơn':'ít hơn'} ${tb} chục`:`Hàng chục bằng nhau, so sánh hàng đơn vị: ${a%10} và ${b%10}`,`Vậy ${a} ${q.ans} ${b}`];break}
+ case 'lien-truoc-sau':{const t=/trước/.test(q.q);H=t?'Số liền trước bé hơn số đã cho 1 đơn vị.':'Số liền sau lớn hơn số đã cho 1 đơn vị.';S=[t?`${a} - 1 = ${a-1}`:`${a} + 1 = ${a+1}`,`Đáp án: ${q.ans}`];break}
+ case 'chuc-dv':H='Số chục viết ở hàng chục (bên trái), số đơn vị viết ở hàng đơn vị (bên phải).';S=[`${a} chục → chữ số ${a} ở hàng chục`,`${b} đơn vị → chữ số ${b} ở hàng đơn vị`,`Ta được số ${q.ans}`];break;
+ case 'thanh-phan':H='Nhớ tên gọi: số hạng + số hạng = tổng; số bị trừ − số trừ = hiệu.';S=/\+/.test(q.q)?[`Trong ${a} + ${b} = ${c}: ${a} và ${b} là số hạng, ${c} là tổng`,`Đáp án: ${q.ans}`]:[`Trong ${a} - ${b} = ${c}: ${a} là số bị trừ, ${b} là số trừ, ${c} là hiệu`,`Đáp án: ${q.ans}`];break;
+ case 'hon-kem':H='Muốn biết số lớn hơn số bé bao nhiêu, ta lấy số lớn trừ số bé.';S=[`${a} - ${b} = ${a-b}`,`Vậy ${a} nhiều hơn ${b} là ${a-b}`];break;
+ case 'cong-kn':case 'cong-nho':H='Cộng hàng đơn vị trước, rồi cộng hàng chục. Đơn vị cộng được 10 trở lên thì nhớ 1 sang hàng chục.';S=colSteps(a,b,'+').concat(`Vậy ${a} + ${b} = ${q.ans}`);break;
+ case 'tru-kn':case 'tru-nho':H='Trừ hàng đơn vị trước, rồi trừ hàng chục. Đơn vị không trừ được thì mượn 1 chục.';S=colSteps(a,b,'-').concat(`Vậy ${a} - ${b} = ${q.ans}`);break;
+ case 'cong-qua10':{const t=10-a;H='Tách số thứ hai, lấy một phần cộng với số thứ nhất cho đủ 10, rồi cộng phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} + ${t} = 10`,`10 + ${b-t} = ${a+b}`];break}
+ case 'tru-qua10':{const t=a-10;H='Trừ về 10 trước, rồi trừ tiếp phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} - ${t} = 10`,`10 - ${b-t} = ${a-b}`];break}
+ case 'loi-van-them':H='Đề hỏi “có tất cả bao nhiêu” sau khi được cho thêm → làm phép cộng.';S=[`Số có lúc đầu: ${a}, được thêm: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
+ case 'loi-van-bot':H='Đề hỏi “còn lại bao nhiêu” sau khi cho đi → làm phép trừ.';S=[`Có ${a}, cho đi ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
+ case 'loi-van-nhieu':H='“Nhiều hơn” → lấy số đã biết cộng với phần nhiều hơn.';S=[`Số đã biết: ${a}, nhiều hơn: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
+ case 'loi-van-it':H='“Ít hơn” → lấy số đã biết trừ đi phần ít hơn.';S=[`Số đã biết: ${a}, ít hơn: ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
+ case 'kg-lit':{const add=/Cả hai/.test(q.q);H=add?'“Cả hai” → cộng hai số đo. Nhớ ghi đơn vị.':'“Nhiều hơn bao nhiêu” → lấy số lớn trừ số bé. Nhớ ghi đơn vị.';S=[add?`${a} + ${b} = ${a+b}`:`${a} - ${b} = ${a-b}`,`Đáp số: ${q.ans}`];break}
+ case 'hinh':H='Đếm số cạnh: 3 cạnh là tam giác, 4 cạnh là tứ giác. Đường gấp khúc gồm nhiều đoạn thẳng nối nhau, không khép kín.';S=[`Đây là ${q.ans}`];break;
+ case 'gap-khuc':H='Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng.';S=[`${a} + ${b} + ${c} = ${a+b+c} (cm)`,`Đáp số: ${q.ans}`];break;
+ case 'dong-ho':H='Kim ngắn chỉ giờ. Kim dài chỉ số 12 là giờ đúng, chỉ số 3 là 15 phút, chỉ số 6 là 30 phút.';S=['Nhìn kim ngắn để biết giờ, kim dài để biết phút',`Đồng hồ chỉ ${q.ans}`];break;
+ case 'ngay-thang':H='Nhớ: 1 ngày có 24 giờ, 1 giờ có 60 phút, 1 tuần có 7 ngày (Thứ Hai → Chủ nhật).';S=[`Đáp án: ${q.ans}`];break;
+ default:H='Đọc kỹ đề, gạch chân điều đã biết và điều cần tìm.';S=[`Đáp án: ${q.ans}`]}
+ return{hint:H,sol:S}}
+/* ---------- Toán nâng cao ---------- */
+G['tim-so']=()=>{const t=RN(0,3);let a,b,c,q,ans,H,S;
+ if(t<2){a=RN(10,60);b=RN(5,99-a);c=a+b;q=t===0?`⬜ + ${b} = ${c}`:`${a} + ⬜ = ${c}`;ans=t===0?a:b;const kn=t===0?b:a;H='Muốn tìm số hạng chưa biết, lấy tổng trừ đi số hạng đã biết.';S=[`Số cần tìm = ${c} - ${kn}`,`${c} - ${kn} = ${ans}`,`Thử lại: ${a} + ${b} = ${c} ✓`]}
+ else{a=RN(30,99);b=RN(5,a-5);c=a-b;if(t===2){q=`⬜ - ${b} = ${c}`;ans=a;H='Muốn tìm số bị trừ, lấy hiệu cộng với số trừ.';S=[`Số bị trừ = ${c} + ${b}`,`${c} + ${b} = ${a}`,`Thử lại: ${a} - ${b} = ${c} ✓`]}else{q=`${a} - ⬜ = ${c}`;ans=b;H='Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu.';S=[`Số trừ = ${a} - ${c}`,`${a} - ${c} = ${b}`,`Thử lại: ${a} - ${b} = ${c} ✓`]}}
+ return{q:q+'. Số cần điền là?',say:'Tìm số thích hợp: '+sayM(q),ans:String(ans),opts:nopt(ans,1,99,8),hint0:H,sol0:S}};
+G['bieu-thuc']=()=>{let a,b,c,q,m,ans;if(Math.random()<.5){a=RN(10,50);b=RN(5,45);c=RN(5,a+b-1);m=a+b;ans=m-c;q=`${a} + ${b} - ${c} = ?`}else{a=RN(30,90);b=RN(5,a-5);m=a-b;c=RN(5,99-m);ans=m+c;q=`${a} - ${b} + ${c} = ?`}
+ const o1=q.split(' ')[1],o2=q.split(' ')[3];return{q,ans:String(ans),opts:nopt(ans,0,100,10),hint0:'Có hai phép tính: tính lần lượt từ trái sang phải.',sol0:[`Bước 1: ${a} ${o1} ${b} = ${m}`,`Bước 2: ${m} ${o2} ${c} = ${ans}`]}};
+G['so-sanh-bt']=()=>{const a=RN(10,60),b=RN(5,39),s=a+b,n=Math.random()<.25?s:s+RN(-6,6),ans=s>n?'>':s<n?'<':'=';
+ return{q:`${a} + ${b} ⬜ ${n}`,say:`So sánh ${a} cộng ${b} với ${n}`,ans,opts:['>','<','='],hint0:'Tính kết quả phép tính trước, rồi mới so sánh hai số.',sol0:[`${a} + ${b} = ${s}`,`So sánh ${s} và ${n}: ${s} ${ans} ${n}`,`Vậy ${a} + ${b} ${ans} ${n}`]}};
+G['loi-van-2b']=()=>{const n=pk(NAMES),m=pk(NAMES.filter(x=>x!==n)),it=pk(ITEMS);
+ if(Math.random()<.5){const a=RN(10,40),b=RN(3,20),x=a+b,t=a+x;return{q:`${n} có ${a} ${it}. ${m} có nhiều hơn ${n} ${b} ${it}. Hỏi cả hai bạn có bao nhiêu ${it}?`,ans:String(t),opts:opts(t,[x,t+10,t-1]),hint0:'Bài toán 2 bước: bước 1 tìm số của '+m+' (nhiều hơn → cộng), bước 2 cộng số của cả hai bạn.',sol0:[`Số ${it} của ${m}: ${a} + ${b} = ${x}`,`Cả hai bạn: ${a} + ${x} = ${t}`,`Đáp số: ${t} ${it}`]}}
+ const a=RN(20,50),b=RN(3,a-5),x=a-b,t=a+x;return{q:`${n} có ${a} ${it}. ${m} có ít hơn ${n} ${b} ${it}. Hỏi cả hai bạn có bao nhiêu ${it}?`,ans:String(t),opts:opts(t,[x,a+b,t+1]),hint0:'Bài toán 2 bước: bước 1 tìm số của '+m+' (ít hơn → trừ), bước 2 cộng số của cả hai bạn.',sol0:[`Số ${it} của ${m}: ${a} - ${b} = ${x}`,`Cả hai bạn: ${a} + ${x} = ${t}`,`Đáp số: ${t} ${it}`]}};
+G['chu-so']=()=>{const d=shuf([1,2,3,4,5,6,7,8,9]).slice(0,3),s=d.slice().sort((x,y)=>y-x),mx=Math.random()<.5,ans=mx?s[0]*10+s[1]:s[2]*10+s[1],alt=mx?s[1]*10+s[0]:s[1]*10+s[2];
+ return{q:`Từ ba chữ số ${d.join(', ')}, số ${mx?'lớn':'bé'} nhất có hai chữ số khác nhau lập được là số nào?`,ans:String(ans),opts:opts(ans,[alt,mx?s[0]*10+s[2]:s[2]*10+s[0],mx?s[2]*10+s[1]:s[0]*10+s[1]]),
+  hint0:mx?'Số lớn nhất: đặt chữ số lớn nhất ở hàng chục, chữ số lớn thứ hai ở hàng đơn vị.':'Số bé nhất: đặt chữ số bé nhất ở hàng chục, chữ số bé thứ hai ở hàng đơn vị.',
+  sol0:mx?[`Chữ số lớn nhất là ${s[0]} → hàng chục`,`Chữ số lớn thứ hai là ${s[1]} → hàng đơn vị`,`Số cần tìm: ${ans}`]:[`Chữ số bé nhất là ${s[2]} → hàng chục`,`Chữ số bé thứ hai là ${s[1]} → hàng đơn vị`,`Số cần tìm: ${ans}`]}};
+G['thoi-gian']=()=>{const h=RN(6,10),k=RN(1,4),e=h+k,f=x=>(x>12?x-12:x)+' giờ';return{q:`Bây giờ là ${h} giờ sáng. Sau ${k} giờ nữa là mấy giờ?`,ans:f(e),opts:opts(f(e),[f(e+1),f(e-1),f(h-k>0?h-k:h+k+2)]),hint0:'Đếm thêm từng giờ trên mặt đồng hồ, bắt đầu từ giờ hiện tại.',sol0:[`Từ ${h} giờ đếm thêm ${k} giờ`,`${h} + ${k} = ${e}`,`Vậy là ${f(e)}`]}};
 /* ô đặt tính: điền từ phải sang trái bằng bàn phím số */
 function colUI(q,box,onCheck){const {a,b,op}=q.col,r=String(op==='+'?a+b:a-b),L=Math.max(String(a).length,String(b).length,r.length),pad=x=>String(x).padStart(L,' ').split('');
  const v=Array(L).fill('');let pos=L-1;
@@ -463,49 +518,58 @@ function colUI(q,box,onCheck){const {a,b,op}=q.col,r=String(op==='+'?a+b:a-b),L=
   v[pos]=d;if(pos>0)pos--;paint()});
 }
 function ttest(i){const EX=cur.exam;let qs=[];
- if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
- else{const n=cur.n||10,pool=cur.gen.slice();for(let k=0;k<n;k++)qs.push(G[pool[k%pool.length]]());qs=shuf(qs)}
+ if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.g=g;q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
+ else{const n=cur.n||10,pool=cur.gen.slice();for(let k=0;k<n;k++){const g=pool[k%pool.length],q=G[g]();q.g=g;qs.push(q)}qs=shuf(qs)}
  qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
- let k=0;const res=[];
+ let k=0,tm=null;const res=[];
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];
   const sec=EX&&EX[q.sec];if(EX&&q.lab==='a')speak(`Bài ${q.sec+1}. ${sec.title}`,'vi');
-  $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}</div><div id="scrBox"></div><div id="ansArea"></div>`;
+  $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}<button class="ghost" id="hintBtn">💡 Gợi ý${EX?' (−½ điểm ý)':' (trừ điểm)'}</button></div><div id="hintBox"></div><div id="scrBox"></div><div id="ansArea"></div>`;
+  const showHint=auto=>{if(q.hinted)return;q.hinted=true;clearTimeout(tm);const H=solve(q).hint;$('#hintBtn').remove();$('#hintBox').innerHTML=`<div class="hintbox">💡 ${auto?'Con suy nghĩ hơi lâu rồi, Cú Bông gợi ý nhé: ':''}<b>${esc(H)}</b><br><small>Ý này chỉ còn một nửa số điểm.</small></div>`;speak((auto?'Cú Bông gợi ý nhé. ':'')+H,'vi')};
+  $('#hintBtn').onclick=()=>showHint(false);tm=setTimeout(()=>showHint(true),q.col?90000:60000);
   if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);
   $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
-  const go=(ok,got)=>{res.push({q,ok,got});beep(true);k++;setTimeout(next,700)};
+  const go=(ok,got)=>{clearTimeout(tm);res.push({q,ok,got});beep(true);k++;setTimeout(next,700)};
   if(q.col){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)});$('#ansArea').querySelector('#hint').remove()}
   else{$('#ansArea').innerHTML=`<div class="topts">${q.opts.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
    $('#ansArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];b.classList.add('ok');go(o===q.ans,o)})}};
- const result=()=>{const sc=res.filter(x=>x.ok).length;let ten=Math.round(sc/qs.length*100)/10;
-  if(EX)ten=Math.round(res.reduce((t,x)=>t+(x.ok?x.q.w:0),0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
+ const result=()=>{const cr=x=>x.ok?(x.q.hinted?.5:1):0,sc=res.filter(x=>x.ok).length,nh=res.filter(x=>x.q.hinted).length;let ten=Math.round(res.reduce((t,x)=>t+cr(x),0)/qs.length*40)/4;
+  if(EX)ten=Math.round(res.reduce((t,x)=>t+cr(x)*x.q.w,0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
   const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
-  const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si&&x.ok).reduce((t,x)=>t+x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
-  let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length});try{localStorage.setItem('shushi_scores',JSON.stringify(S));localStorage.setItem('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}sync();
-  setProg(1,1);const wrong=res.filter(x=>!x.ok);
-  $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${ten} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}</p>${tbl}
-  ${wrong.length?`<div class="rs"><b>Câu cần xem lại:</b><ol>${wrong.map(x=>`<li>${EX?'Bài '+(x.q.sec+1)+x.q.lab+') ':''}${esc(x.q.q)} → <b style="color:var(--green)">${esc(x.q.ans)}</b>${x.got?' (con chọn '+esc(x.got)+')':''}</li>`).join('')}</ol></div>`:''}
+  const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si).reduce((t,x)=>t+cr(x)*x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
+  let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{localStorage.setItem('shushi_scores',JSON.stringify(S));localStorage.setItem('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}sync();
+  setProg(1,1);
+  $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${String(ten).replace('.',',')} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}${nh?' · dùng gợi ý '+nh+' lần (mỗi lần trừ nửa điểm ý đó)':''}</p>${tbl}
+  <div class="fix"><h3 style="text-align:left;margin:14px 0 4px">📝 Chữa bài</h3>${res.map((x,j)=>{const s=solve(x.q),st=x.ok?(x.q.hinted?'💡':'✅'):'❌';return `<details ${x.ok&&!x.q.hinted?'':'open'}><summary>${st} ${EX?'Bài '+(x.q.sec+1)+x.q.lab+')':'Câu '+(j+1)+'.'} ${esc(x.q.q)}</summary>${x.q.pic&&!x.q.col?'<div class="mpic">'+x.q.pic+'</div>':''}<p style="margin:6px 0">Con trả lời: <b style="color:${x.ok?'var(--green)':'var(--pink)'}">${esc(x.got||'—')}</b> · Đáp án đúng: <b style="color:var(--green)">${esc(x.q.ans)}</b></p><div class="hintbox">Cách làm: ${esc(s.hint)}</div><ol class="steps">${s.sol.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><button class="ghost" data-fx="${j}">🔊 Nghe cách làm</button></details>`}).join('')}</div>
   <div class="row"><button class="ghost" id="redo">Làm lại</button><button class="big" id="fin">${pass?'Nhận sao ⭐':'Về bài học'}</button></div>`;
-  speak(`Con được ${ten} điểm.${pass?' Giỏi lắm!':' Mình làm lại nhé.'}`,'vi');
+  speak(`Con được ${String(ten).replace('.',',')} điểm.${pass?' Giỏi lắm!':' Mình làm lại nhé.'}`,'vi');
+  $('#stage').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const s=solve(res[+b.dataset.fx].q);speak(s.hint+'. '+s.sol.join('. '),'vi')});
   $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
  next();
 }
 function tquiz(i,qs,pass){let n=0,ok=0;
  const next=()=>{if(n>=qs.length){if(pass&&ok<pass){modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu. Cần ${pass} câu để nhận sao. Thử lại nhé!</p><button class="big" id="mOk">Làm lại</button>`);$('#mOk').onclick=()=>{closeModal();tchallenge(i)};return}return stepDone(i)}
-  setProg(n,qs.length);const q=qs[n];
-  $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button>${!q.col&&!q.show&&subOf(cur||{id:'t'})==='toan'?'<button class="ghost" id="scrBtn">✏️ Nháp</button>':''}</div><div id="scrBox"></div>${q.col?'<div id="ansArea"></div>':`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
+  setProg(n,qs.length);const q=qs[n];if(n>0)setTimeout(()=>speak(q.say,q.lang),250);
+  $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button>${!q.col&&!q.show&&subOf(cur||{id:'t'})==='toan'?'<button class="ghost" id="scrBtn">✏️ Nháp</button><button class="ghost" id="hintBtn">💡 Gợi ý</button>':''}</div><div id="hintBox"></div><div id="scrBox"></div>${q.col?'<div id="ansArea"></div>':`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
   if(q.col){$('#stage').querySelector('.mpic')?.remove();let tr=false;colUI(q,$('#ansArea'),(okk,got)=>{if(!got)return;if(okk){beep(true);if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak('Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans,'vi');n++;setTimeout(next,1800)}else{tr=true;beep(false);$('#fb').textContent='Chưa đúng, ô đỏ cần sửa. Bấm 💡 Gợi ý nếu cần nhé!'}});$('#again').onclick=()=>speak(q.say,q.lang);return}
-  $('#again').onclick=()=>speak(q.say,q.lang);if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);let tried=false;
+  $('#again').onclick=()=>speak(q.say,q.lang);if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);
+  if($('#hintBtn'))$('#hintBtn').onclick=()=>{const s=solve(q);$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b></div>`;speak(s.hint,'vi')};let tried=false,wrongN=0;
   $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];
-   if(o===q.ans){b.classList.add('ok');beep(true);if(!tried)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.after||'Đúng rồi!','vi');n++;setTimeout(next,1300)}
-   else{tried=true;b.classList.add('no');beep(false);$('#fb').textContent='Chưa đúng, con thử lại nhé!';setTimeout(()=>b.classList.remove('no'),500)}})};
+   if(o===q.ans){b.classList.add('ok');beep(true);if(!tried)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.after||'Đúng rồi!',q.after?q.lang:'vi');n++;setTimeout(next,1300)}
+   else{tried=true;wrongN++;b.classList.add('no');beep(false);$('#fb').textContent='Chưa đúng, con thử lại nhé!';setTimeout(()=>b.classList.remove('no'),500);
+    if(wrongN===2&&$('#hintBtn')){const s=solve(q);$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b><ol class="steps">${s.sol.slice(0,-1).map(t=>'<li>'+esc(t)+'</li>').join('')}</ol></div>`;speak('Cú Bông chỉ cách làm nhé. '+s.hint,'vi')}}})};
  next();if(qs[0])setTimeout(()=>speak(qs[0].say,qs[0].lang),300);
 }
 function tlearn(i){let n=0;const ex=[genQ(cur),genQ(cur)];
  const intro=()=>{setProg(0,3);$('#stage').innerHTML=`<div style="font-size:70px">${cur.sticker}</div><div class="tq">${esc(cur.title)}</div><p style="font-size:20px;text-align:left">${esc(cur.intro||'')}</p><div class="row"><button class="ghost" id="hear">🔊 Nghe Cú Bông giảng</button><button class="big" id="go">Xem ví dụ →</button></div>`;
   $('#hear').onclick=()=>speak(cur.intro||cur.title,'vi');$('#go').onclick=show1;speak(cur.intro||cur.title,'vi')};
- const show1=()=>{const q=ex[n];setProg(n+1,3);$('#stage').innerHTML=`<div class="ask">Ví dụ ${n+1}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="ansbox" id="ab"></div><div class="row"><button class="ghost" id="hear">🔊 Đọc đề</button><button class="big" id="sh">Xem đáp án</button></div>`;
+ const show1=()=>{const q=ex[n],s=solve(q);let st=-1;setProg(n+1,3);
+  $('#stage').innerHTML=`<div class="ask">Bài mẫu ${n+1}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div id="hb"></div><ol class="steps" id="stp"></ol><div class="ansbox" id="ab"></div><div class="row"><button class="ghost" id="hear">🔊 Đọc đề</button><button class="big" id="sh">👣 Cách làm</button></div>`;
   $('#hear').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
-  $('#sh').onclick=()=>{if(q.showPic){$('#stage').querySelector('.mpic').innerHTML=q.showPic;$('#ab').textContent=q.hint;speak(q.hint,'vi')}else{$('#ab').textContent='Đáp án: '+q.ans;speak('Đáp án là '+q.ans,'vi')}$('#sh').textContent=n<1?'Ví dụ tiếp →':'Xong ✓';$('#sh').onclick=()=>{n++;n<2?show1():stepDone(i)}}};
+  $('#sh').onclick=()=>{st++;if(st===0){$('#hb').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b></div>`;speak(s.hint,'vi');$('#sh').textContent='Bước tiếp →';return}
+   if(st<=s.sol.length){const li=document.createElement('li');li.textContent=s.sol[st-1];$('#stp').appendChild(li);speak(s.sol[st-1],'vi');
+    if(st===s.sol.length){if(q.showPic)$('#stage').querySelector('.mpic').innerHTML=q.showPic;$('#ab').textContent='Đáp án: '+q.ans;$('#sh').textContent=n<1?'Bài mẫu tiếp →':'Xong ✓'}return}
+   n++;n<2?show1():stepDone(i)}};
  intro();
 }
 function tpractice(i){tquiz(i,[...Array(8)].map(()=>genQ(cur)))}
@@ -514,18 +578,34 @@ function treview(){const d=DATA.filter(u=>unitStars(u)>0),pool=d.length?d:DATA.s
 function vlisten(i){const W=cur.words,others=DATA.filter(u=>u.id!==cur.id).flatMap(u=>u.words);
  tquiz(i,shuf(W.concat(W)).slice(0,6).map(w=>({q:'Nghe và chọn đúng từ',say:w.w,lang:'vi',show:1,ans:w.w,after:w.w,opts:opts(w.w,shuf(W.filter(x=>x.w!==w.w).concat(shuf(others).slice(0,2))).map(x=>x.w)),pic:w.pic?'<div style="font-size:90px">'+w.pic+'</div>':''})))}
 function vgap(i){tquiz(i,cur.gaps.map(g=>({q:g.w.replace(g.gap,'__'),say:'Điền vần còn thiếu: '+g.w,lang:'vi',ans:g.gap,after:g.w,opts:shuf(g.opts.slice()),pic:g.pic?'<div style="font-size:90px">'+g.pic+'</div>':''})))}
-function vorder(i){const S=cur.sentences;let n=0;
+function vorder(i){orderGame(i,cur.sentences,'vi')}
+function orderGame(i,S,lang,title){let n=0;
  const draw=()=>{setProg(n,S.length);const s=S[n],words=s.s.split(' ');let built=[];const pool=shuf(words.map((w,k)=>({w,k})));
-  const d=()=>{$('#stage').innerHTML=`<div class="ask">Nghe rồi xếp các thẻ thành câu đúng (${n+1}/${S.length})</div><div style="font-size:80px">${s.pic||'📖'}</div><div class="tiles slot" id="slot">${built.map(b=>`<button class="tile" data-b="${b.k}">${esc(b.w)}</button>`).join('')}</div><div class="tiles" id="pool">${pool.filter(p=>!built.includes(p)).map(p=>`<button class="tile" data-p="${p.k}">${esc(p.w)}</button>`).join('')}</div><div class="row"><button class="ghost" id="hear">🔊 Nghe câu</button></div><div class="heard" id="fb"></div>`;
-   $('#hear').onclick=()=>speak(s.s,'vi');
-   $('#pool').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built.push(pool.find(p=>p.k==t.dataset.p));d();if(built.length===words.length){if(built.map(b=>b.w).join(' ')===s.s){beep(true);$('#fb').textContent='Đúng rồi! 🎉';speak(s.s,'vi');setTimeout(()=>{n++;n<S.length?draw():stepDone(i)},1800)}else{beep(false);$('#fb').textContent='Chưa đúng thứ tự, bấm thẻ ở trên để gỡ ra nhé.'}}});
+  const d=()=>{$('#stage').innerHTML=`<div class="ask">${title||'Nghe rồi xếp các thẻ thành câu đúng'} (${n+1}/${S.length})</div><div style="font-size:80px">${s.pic||'📖'}</div><div class="tiles slot" id="slot">${built.map(b=>`<button class="tile" data-b="${b.k}">${esc(b.w)}</button>`).join('')}</div><div class="tiles" id="pool">${pool.filter(p=>!built.includes(p)).map(p=>`<button class="tile" data-p="${p.k}">${esc(p.w)}</button>`).join('')}</div><div class="row"><button class="ghost" id="hear">🔊 Nghe câu</button></div><div class="heard" id="fb"></div>`;
+   $('#hear').onclick=()=>speak(s.s,lang);
+   $('#pool').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built.push(pool.find(p=>p.k==t.dataset.p));d();if(built.length===words.length){if(built.map(b=>b.w).join(' ')===s.s){beep(true);$('#fb').textContent='Đúng rồi! 🎉';speak(s.s,lang);setTimeout(()=>{n++;n<S.length?draw():stepDone(i)},1800)}else{beep(false);$('#fb').textContent='Chưa đúng thứ tự, bấm thẻ ở trên để gỡ ra nhé.'}}});
    $('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built=built.filter(b=>b.k!=t.dataset.b);d()})};
-  d();speak(s.s,'vi')};
+  d();speak(s.s,lang)};
  draw();
 }
 function vreview(){const d=DATA.filter(u=>unitStars(u)>0),W=(d.length?d:DATA.slice(0,1)).flatMap(u=>u.words);cur=null;$('#playTitle').textContent='🔁 Ôn tập Tiếng Việt';show('playView');$('#btnBack').onclick=()=>show('home');
  tquiz(-1,shuf(W).slice(0,8).map(w=>({q:'Nghe và chọn đúng từ',say:w.w,lang:'vi',show:1,ans:w.w,after:w.w,opts:opts(w.w,shuf(W.filter(x=>x.w!==w.w)).map(x=>x.w)),pic:w.pic?'<div style="font-size:90px">'+w.pic+'</div>':''})))}
 
+/* ---------- Tiếng Anh mở rộng ---------- */
+const abcSay=x=>x.w[0].toUpperCase()===x.l?`${x.l} is for ${x.w}`:`${x.l}, as in ${x.w}`;
+function abcLearn(i){const Ls=cur.letters;let n=0;
+ const draw=()=>{const x=Ls[n];setProg(n,Ls.length);$('#stage').innerHTML=`<div class="ask">Chữ ${n+1}/${Ls.length}</div><div class="letter">${x.l} ${x.l.toLowerCase()}</div><div style="font-size:90px;line-height:1.1">${x.pic}</div><div class="word" style="font-size:34px">${esc(abcSay(x))}</div><div class="vi">${esc(x.vi||'')}</div><div class="row"><button class="big" id="hear">🔊 Nghe</button><button class="ghost" id="slow">🐢 Nghe chậm</button></div><div class="row"><button class="ghost" id="prev" ${n?'':'disabled'}>← Trước</button><button class="big" id="next">${n<Ls.length-1?'Chữ tiếp →':'Xong ✓'}</button></div>`;
+  const say=()=>speak(`${x.l}. ${abcSay(x)}.`);$('#hear').onclick=say;$('#slow').onclick=()=>speak(`${x.l}... ${x.l}... ${x.w}`);
+  $('#prev').onclick=()=>{n--;draw()};$('#next').onclick=()=>{if(n<Ls.length-1){n++;draw()}else stepDone(i)};say()};
+ draw()}
+function abcPick(i){const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),f=c=>c+' '+c.toLowerCase();
+ tquiz(i,shuf(cur.letters).map(x=>({q:'Nghe và chọn đúng chữ cái',say:x.l,lang:'en',show:1,ans:f(x.l),after:x.l,opts:opts(f(x.l),shuf(AZ.filter(c=>c!==x.l)).slice(0,3).map(f))})))}
+function abcWord(i){const Ls=cur.letters.filter(x=>x.w[0].toUpperCase()===x.l),all=DATA.filter(u=>u.kind==='abc').flatMap(u=>u.letters);
+ tquiz(i,shuf(Ls).map(x=>{const a=x.pic+' '+x.w;return{q:`Từ nào bắt đầu bằng chữ ${x.l}?`,say:`Which word starts with ${x.l}?`,lang:'en',show:1,pic:`<div class="letter">${x.l} ${x.l.toLowerCase()}</div>`,ans:a,after:x.w,opts:opts(a,shuf(all.filter(y=>y.w[0].toUpperCase()!==x.l)).slice(0,2).map(y=>y.pic+' '+y.w))}}))}
+function abcOrder(i){const L=cur.letters.map(x=>x.l),S=[];for(let k=0;k+4<=L.length;k+=3)S.push(L.slice(k,k+4).join(' '));const last=L.slice(-4).join(' ');if(!S.includes(last))S.push(last);
+ orderGame(i,S.map(s=>({s,pic:'🔤'})),'en','Xếp các chữ cái theo đúng thứ tự')}
+function miss(i){const AZ='abcdefghijklmnopqrstuvwxyz'.split(''),W=shuf(cur.words.filter(w=>/^[a-z]+$/i.test(w.en))).slice(0,6);
+ tquiz(i,W.map(w=>{const k=RN(0,w.en.length-1),c=w.en[k].toLowerCase(),m=w.en.slice(0,k)+'_'+w.en.slice(k+1);return{q:m,say:w.en,lang:'en',show:1,ans:c,after:w.en,opts:opts(c,shuf(AZ.filter(x=>x!==c)).slice(0,2)),pic:`<div style="font-size:90px">${w.pic}</div>`}}))}
 /* ---------- góc bố mẹ & sticker ---------- */
 function parent(){
  const mins=Math.floor((Date.now()-t0)/60000);
@@ -536,9 +616,13 @@ function parent(){
  <details><summary class="note">Cách khác: chuyển bằng mã dài</summary><div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px"><b>Chuyển tiến độ sang máy khác</b><p class="note" style="margin:4px 0">Máy cũ: bấm Lấy mã, gửi mã qua Zalo/tin nhắn. Máy mới: dán mã, bấm Nhập. Sao và điểm được gộp, không mất của máy nào.</p>
  <div class="row"><button class="ghost" id="exp">📤 Lấy mã</button><button class="ghost" id="imp">📥 Nhập mã</button></div><textarea id="code" rows="3" style="width:100%;font:14px monospace;border-radius:12px;padding:8px;margin-top:8px" placeholder="Mã tiến độ"></textarea><div class="heard" id="codeMsg"></div></div></details>
  ${(()=>{const H=histOf().slice(-10).reverse();if(!H.length)return '';const all=Object.values(ALL).flat();return '<details open><summary><b>Lịch sử làm bài (10 lần gần nhất)</b></summary><table style="width:100%;font-size:15px;text-align:left"><tr><th>Ngày</th><th>Bài</th><th>Điểm</th></tr>'+H.map(x=>{const u=all.find(y=>y.id===x.i),dt=new Date(x.t);return '<tr><td>'+dt.getDate()+'/'+(dt.getMonth()+1)+' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0')+'</td><td>'+esc(u?u.title:x.i)+'</td><td><b>'+x.s+'</b> ('+x.c+'/'+x.q+')</td></tr>'}).join('')+'</table></details>'})()}
+ <div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px;margin:8px 0"><b>Giọng đọc</b>
+ <p style="margin:6px 0"><label>🇬🇧 Tiếng Anh <select id="vEn" style="font:inherit;max-width:100%"></select></label> <button class="ghost" id="tEn">▶ Nghe thử</button></p>
+ <p style="margin:6px 0"><label>🇻🇳 Tiếng Việt <select id="vVi" style="font:inherit;max-width:100%"></select></label> <button class="ghost" id="tVi">▶ Nghe thử</button></p>
+ <p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên chỉ lưu trên máy này.</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-17i</p>
+ <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18a</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
@@ -554,6 +638,9 @@ function parent(){
   for(const k in o.p){const m=o.p[k],a=prog[k]||[];for(let j=0;j<8;j++)if(m>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}save();
   const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
   if(o.n&&!kid){kid=o.n;try{localStorage.setItem('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
+ loadVoices();[['en','vEn','tEn','Hello! I am Bong the owl. Let us learn English together.'],['vi','vVi','tVi','Xin chào, mình là Cú Bông.']].forEach(([k,s,t,txt])=>{const L=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(k)),cv=pickVoice(k==='en'?'en-US':'vi-VN');
+  $('#'+s).innerHTML=L.length?L.map(v=>`<option ${cv&&v.name===cv.name?'selected':''}>${esc(v.name)}</option>`).join(''):'<option>Máy chưa có giọng này</option>';
+  $('#'+s).onchange=e=>{try{localStorage.setItem('shushi_v_'+k,e.target.value)}catch(x){}speak(txt,k)};$('#'+t).onclick=()=>speak(txt,k)});
  $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=()=>{const q=$('#rsq');if(q.dataset.y){prog={};save();closeModal();renderMap()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
 }
@@ -583,12 +670,12 @@ function stickers(){
 }
 
 /* ---------- khởi động ---------- */
-document.addEventListener('click',e=>{const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{localStorage.setItem('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
+document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{localStorage.setItem('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{localStorage.setItem('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
  if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
 $('#btnReview').onclick=review;$('#btnParent').onclick=parent;$('#btnStickers').onclick=stickers;
 setInterval(()=>{const m=Math.floor((Date.now()-t0)/60000);$('#timer').textContent='⏱ '+m+' phút';
  if(m>=15&&!warned){warned=true;modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt thôi!</h3><p>Con đã học 15 phút rồi. Giỏi quá! Mình đứng dậy vươn vai nhé.</p><button class="big" id="mOk">Vâng ạ</button>`);$('#mOk').onclick=closeModal}},20000);
-sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=j.units||[]}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap()});
+sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap()});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[];
  return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;

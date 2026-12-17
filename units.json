@@ -722,6 +722,744 @@
      "pic": "🛏️"
     }
    ]
+  },
+  {
+   "id": "a1",
+   "no": 1,
+   "lb": "Chữ cái",
+   "grp": "mr",
+   "kind": "abc",
+   "chap": "🌟 Mở rộng · Bảng chữ cái",
+   "title": "Alphabet A – G",
+   "vi": "Bảng chữ cái A đến G",
+   "color": "#ff7a59",
+   "sticker": "🍎",
+   "letters": [
+    {
+     "l": "A",
+     "w": "apple",
+     "pic": "🍎",
+     "vi": "quả táo"
+    },
+    {
+     "l": "B",
+     "w": "ball",
+     "pic": "⚽",
+     "vi": "quả bóng"
+    },
+    {
+     "l": "C",
+     "w": "cat",
+     "pic": "🐱",
+     "vi": "con mèo"
+    },
+    {
+     "l": "D",
+     "w": "dog",
+     "pic": "🐶",
+     "vi": "con chó"
+    },
+    {
+     "l": "E",
+     "w": "egg",
+     "pic": "🥚",
+     "vi": "quả trứng"
+    },
+    {
+     "l": "F",
+     "w": "fish",
+     "pic": "🐟",
+     "vi": "con cá"
+    },
+    {
+     "l": "G",
+     "w": "grapes",
+     "pic": "🍇",
+     "vi": "quả nho"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "no": 2,
+   "lb": "Chữ cái",
+   "grp": "mr",
+   "kind": "abc",
+   "chap": "🌟 Mở rộng · Bảng chữ cái",
+   "title": "Alphabet H – N",
+   "vi": "Bảng chữ cái H đến N",
+   "color": "#3fb27f",
+   "sticker": "🦁",
+   "letters": [
+    {
+     "l": "H",
+     "w": "hat",
+     "pic": "🎩",
+     "vi": "cái mũ"
+    },
+    {
+     "l": "I",
+     "w": "ice cream",
+     "pic": "🍦",
+     "vi": "kem"
+    },
+    {
+     "l": "J",
+     "w": "juice",
+     "pic": "🧃",
+     "vi": "nước ép"
+    },
+    {
+     "l": "K",
+     "w": "kite",
+     "pic": "🪁",
+     "vi": "con diều"
+    },
+    {
+     "l": "L",
+     "w": "lion",
+     "pic": "🦁",
+     "vi": "sư tử"
+    },
+    {
+     "l": "M",
+     "w": "moon",
+     "pic": "🌙",
+     "vi": "mặt trăng"
+    },
+    {
+     "l": "N",
+     "w": "nose",
+     "pic": "👃",
+     "vi": "cái mũi"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "no": 3,
+   "lb": "Chữ cái",
+   "grp": "mr",
+   "kind": "abc",
+   "chap": "🌟 Mở rộng · Bảng chữ cái",
+   "title": "Alphabet O – U",
+   "vi": "Bảng chữ cái O đến U",
+   "color": "#2d9cdb",
+   "sticker": "☂️",
+   "letters": [
+    {
+     "l": "O",
+     "w": "orange",
+     "pic": "🍊",
+     "vi": "quả cam"
+    },
+    {
+     "l": "P",
+     "w": "pig",
+     "pic": "🐷",
+     "vi": "con lợn"
+    },
+    {
+     "l": "Q",
+     "w": "queen",
+     "pic": "👑",
+     "vi": "nữ hoàng"
+    },
+    {
+     "l": "R",
+     "w": "rabbit",
+     "pic": "🐰",
+     "vi": "con thỏ"
+    },
+    {
+     "l": "S",
+     "w": "sun",
+     "pic": "☀️",
+     "vi": "mặt trời"
+    },
+    {
+     "l": "T",
+     "w": "tree",
+     "pic": "🌳",
+     "vi": "cái cây"
+    },
+    {
+     "l": "U",
+     "w": "umbrella",
+     "pic": "☂️",
+     "vi": "cái ô"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "no": 4,
+   "lb": "Chữ cái",
+   "grp": "mr",
+   "kind": "abc",
+   "chap": "🌟 Mở rộng · Bảng chữ cái",
+   "title": "Alphabet V – Z",
+   "vi": "Bảng chữ cái V đến Z",
+   "color": "#9b51e0",
+   "sticker": "🦓",
+   "letters": [
+    {
+     "l": "V",
+     "w": "violin",
+     "pic": "🎻",
+     "vi": "đàn vi-ô-lông"
+    },
+    {
+     "l": "W",
+     "w": "watch",
+     "pic": "⌚",
+     "vi": "đồng hồ đeo tay"
+    },
+    {
+     "l": "X",
+     "w": "box",
+     "pic": "📦",
+     "vi": "cái hộp (x ở cuối)"
+    },
+    {
+     "l": "Y",
+     "w": "yo-yo",
+     "pic": "🪀",
+     "vi": "con quay yo-yo"
+    },
+    {
+     "l": "Z",
+     "w": "zebra",
+     "pic": "🦓",
+     "vi": "ngựa vằn"
+    }
+   ]
+  },
+  {
+   "id": "w1",
+   "no": 5,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "Colours",
+   "vi": "Màu sắc",
+   "color": "#eb5757",
+   "sticker": "🎨",
+   "words": [
+    {
+     "en": "red",
+     "vi": "màu đỏ",
+     "pic": "🔴"
+    },
+    {
+     "en": "orange",
+     "vi": "màu cam",
+     "pic": "🟠"
+    },
+    {
+     "en": "yellow",
+     "vi": "màu vàng",
+     "pic": "🟡"
+    },
+    {
+     "en": "green",
+     "vi": "màu xanh lá",
+     "pic": "🟢"
+    },
+    {
+     "en": "blue",
+     "vi": "màu xanh dương",
+     "pic": "🔵"
+    },
+    {
+     "en": "purple",
+     "vi": "màu tím",
+     "pic": "🟣"
+    },
+    {
+     "en": "black",
+     "vi": "màu đen",
+     "pic": "⚫"
+    },
+    {
+     "en": "white",
+     "vi": "màu trắng",
+     "pic": "⚪"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "It is red.",
+     "vi": "Nó màu đỏ.",
+     "pic": "🔴"
+    },
+    {
+     "en": "I like blue.",
+     "vi": "Tớ thích màu xanh dương.",
+     "pic": "🔵"
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "no": 6,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "Numbers 1 – 10",
+   "vi": "Số đếm từ 1 đến 10",
+   "color": "#f2a900",
+   "sticker": "🔟",
+   "words": [
+    {
+     "en": "one",
+     "vi": "số 1",
+     "pic": "1"
+    },
+    {
+     "en": "two",
+     "vi": "số 2",
+     "pic": "2"
+    },
+    {
+     "en": "three",
+     "vi": "số 3",
+     "pic": "3"
+    },
+    {
+     "en": "four",
+     "vi": "số 4",
+     "pic": "4"
+    },
+    {
+     "en": "five",
+     "vi": "số 5",
+     "pic": "5"
+    },
+    {
+     "en": "six",
+     "vi": "số 6",
+     "pic": "6"
+    },
+    {
+     "en": "seven",
+     "vi": "số 7",
+     "pic": "7"
+    },
+    {
+     "en": "eight",
+     "vi": "số 8",
+     "pic": "8"
+    },
+    {
+     "en": "nine",
+     "vi": "số 9",
+     "pic": "9"
+    },
+    {
+     "en": "ten",
+     "vi": "số 10",
+     "pic": "10"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "I am seven.",
+     "vi": "Tớ bảy tuổi.",
+     "pic": "7"
+    },
+    {
+     "en": "I have two hands.",
+     "vi": "Tớ có hai bàn tay.",
+     "pic": "🙌"
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "no": 7,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "Animals",
+   "vi": "Con vật",
+   "color": "#219653",
+   "sticker": "🐾",
+   "words": [
+    {
+     "en": "cat",
+     "vi": "con mèo",
+     "pic": "🐱"
+    },
+    {
+     "en": "dog",
+     "vi": "con chó",
+     "pic": "🐶"
+    },
+    {
+     "en": "bird",
+     "vi": "con chim",
+     "pic": "🐦"
+    },
+    {
+     "en": "fish",
+     "vi": "con cá",
+     "pic": "🐟"
+    },
+    {
+     "en": "duck",
+     "vi": "con vịt",
+     "pic": "🦆"
+    },
+    {
+     "en": "cow",
+     "vi": "con bò",
+     "pic": "🐄"
+    },
+    {
+     "en": "pig",
+     "vi": "con lợn",
+     "pic": "🐷"
+    },
+    {
+     "en": "horse",
+     "vi": "con ngựa",
+     "pic": "🐴"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "I like cats.",
+     "vi": "Tớ thích mèo.",
+     "pic": "🐱"
+    },
+    {
+     "en": "The dog is big.",
+     "vi": "Con chó to.",
+     "pic": "🐶"
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "no": 8,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "My family",
+   "vi": "Gia đình",
+   "color": "#ff5c8a",
+   "sticker": "👨‍👩‍👧",
+   "words": [
+    {
+     "en": "father",
+     "vi": "bố",
+     "pic": "👨"
+    },
+    {
+     "en": "mother",
+     "vi": "mẹ",
+     "pic": "👩"
+    },
+    {
+     "en": "brother",
+     "vi": "anh/em trai",
+     "pic": "👦"
+    },
+    {
+     "en": "sister",
+     "vi": "chị/em gái",
+     "pic": "👧"
+    },
+    {
+     "en": "grandfather",
+     "vi": "ông",
+     "pic": "👴"
+    },
+    {
+     "en": "grandmother",
+     "vi": "bà",
+     "pic": "👵"
+    },
+    {
+     "en": "baby",
+     "vi": "em bé",
+     "pic": "👶"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "This is my mother.",
+     "vi": "Đây là mẹ tớ.",
+     "pic": "👩"
+    },
+    {
+     "en": "I love my family.",
+     "vi": "Tớ yêu gia đình tớ.",
+     "pic": "❤️"
+    }
+   ]
+  },
+  {
+   "id": "w5",
+   "no": 9,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "My body",
+   "vi": "Cơ thể",
+   "color": "#56ccf2",
+   "sticker": "🙋",
+   "words": [
+    {
+     "en": "eye",
+     "vi": "mắt",
+     "pic": "👁️"
+    },
+    {
+     "en": "ear",
+     "vi": "tai",
+     "pic": "👂"
+    },
+    {
+     "en": "nose",
+     "vi": "mũi",
+     "pic": "👃"
+    },
+    {
+     "en": "mouth",
+     "vi": "miệng",
+     "pic": "👄"
+    },
+    {
+     "en": "hand",
+     "vi": "bàn tay",
+     "pic": "✋"
+    },
+    {
+     "en": "foot",
+     "vi": "bàn chân",
+     "pic": "🦶"
+    },
+    {
+     "en": "leg",
+     "vi": "chân",
+     "pic": "🦵"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "Touch your nose.",
+     "vi": "Chạm vào mũi nào.",
+     "pic": "👃"
+    },
+    {
+     "en": "I have two eyes.",
+     "vi": "Tớ có hai mắt.",
+     "pic": "👀"
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "no": 10,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "Fruits",
+   "vi": "Hoa quả",
+   "color": "#f2994a",
+   "sticker": "🍓",
+   "words": [
+    {
+     "en": "apple",
+     "vi": "quả táo",
+     "pic": "🍎"
+    },
+    {
+     "en": "banana",
+     "vi": "quả chuối",
+     "pic": "🍌"
+    },
+    {
+     "en": "orange",
+     "vi": "quả cam",
+     "pic": "🍊"
+    },
+    {
+     "en": "mango",
+     "vi": "quả xoài",
+     "pic": "🥭"
+    },
+    {
+     "en": "grapes",
+     "vi": "quả nho",
+     "pic": "🍇"
+    },
+    {
+     "en": "watermelon",
+     "vi": "dưa hấu",
+     "pic": "🍉"
+    },
+    {
+     "en": "pineapple",
+     "vi": "quả dứa",
+     "pic": "🍍"
+    },
+    {
+     "en": "strawberry",
+     "vi": "dâu tây",
+     "pic": "🍓"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "I like bananas.",
+     "vi": "Tớ thích chuối.",
+     "pic": "🍌"
+    },
+    {
+     "en": "The apple is red.",
+     "vi": "Quả táo màu đỏ.",
+     "pic": "🍎"
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "no": 11,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "School things",
+   "vi": "Đồ dùng học tập",
+   "color": "#2f80ed",
+   "sticker": "🎒",
+   "words": [
+    {
+     "en": "pen",
+     "vi": "bút mực",
+     "pic": "🖊️"
+    },
+    {
+     "en": "pencil",
+     "vi": "bút chì",
+     "pic": "✏️"
+    },
+    {
+     "en": "book",
+     "vi": "quyển sách",
+     "pic": "📕"
+    },
+    {
+     "en": "bag",
+     "vi": "cặp sách",
+     "pic": "🎒"
+    },
+    {
+     "en": "ruler",
+     "vi": "thước kẻ",
+     "pic": "📏"
+    },
+    {
+     "en": "crayon",
+     "vi": "bút sáp màu",
+     "pic": "🖍️"
+    },
+    {
+     "en": "scissors",
+     "vi": "cái kéo",
+     "pic": "✂️"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "This is my pen.",
+     "vi": "Đây là bút của tớ.",
+     "pic": "🖊️"
+    },
+    {
+     "en": "Open your book.",
+     "vi": "Mở sách ra nào.",
+     "pic": "📖"
+    }
+   ]
+  },
+  {
+   "id": "w8",
+   "no": 12,
+   "lb": "Chủ đề",
+   "grp": "mr",
+   "kind": "voc",
+   "chap": "🌟 Mở rộng · Từ vựng theo chủ đề",
+   "title": "Toys",
+   "vi": "Đồ chơi",
+   "color": "#bb6bd9",
+   "sticker": "🧸",
+   "words": [
+    {
+     "en": "ball",
+     "vi": "quả bóng",
+     "pic": "⚽"
+    },
+    {
+     "en": "doll",
+     "vi": "búp bê",
+     "pic": "🪆"
+    },
+    {
+     "en": "teddy bear",
+     "vi": "gấu bông",
+     "pic": "🧸"
+    },
+    {
+     "en": "car",
+     "vi": "ô tô",
+     "pic": "🚗"
+    },
+    {
+     "en": "robot",
+     "vi": "người máy",
+     "pic": "🤖"
+    },
+    {
+     "en": "kite",
+     "vi": "con diều",
+     "pic": "🪁"
+    },
+    {
+     "en": "drum",
+     "vi": "cái trống",
+     "pic": "🥁"
+    }
+   ],
+   "extra": [],
+   "sentences": [
+    {
+     "en": "I have a robot.",
+     "vi": "Tớ có một người máy.",
+     "pic": "🤖"
+    },
+    {
+     "en": "Do you like dolls?",
+     "vi": "Bạn có thích búp bê không?",
+     "pic": "🪆"
+    }
+   ]
   }
  ]
 }
