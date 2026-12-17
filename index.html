@@ -185,6 +185,36 @@ details.about{margin-top:6px}details.about summary{color:var(--mute);font-size:1
 .meter{height:16px;background:var(--soft);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffc93c,#ff5c8a)}
 .confetti{font-size:70px;animation:pop .6s 2}
 </style>
+<style>
+/* Áo nổi 2.5D: chỉ bóng đổ, gradient, transform. Không thư viện, không ảnh. */
+:root{--lift:0 14px 22px rgba(29,42,77,.14);--sunD:#d99a00}
+.big{box-shadow:0 7px 0 var(--sunD),0 12px 18px rgba(0,0,0,.16);background-image:linear-gradient(#fff3,#fff0 55%);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(6px);box-shadow:0 1px 0 var(--sunD),0 3px 6px rgba(0,0,0,.18)}
+.ghost,.tools2 button,.subj button,.tile,.keys button{transition:transform .08s,box-shadow .08s}
+.tools2 button,.subj button{box-shadow:0 6px 0 var(--soft),var(--lift)}
+.subj .on{box-shadow:0 6px 0 #8f1f45,0 12px 18px rgba(143,31,69,.25)}
+.tools2 button:active,.subj button:active,.tile:active,.keys button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--soft)}
+.tile{box-shadow:0 6px 0 var(--sunD),0 10px 14px rgba(0,0,0,.14)}
+.map{perspective:900px}
+.isle{background-image:linear-gradient(160deg,#ffffff14,#0000 60%);box-shadow:0 8px 0 var(--soft),var(--lift);transition:transform .15s ease-out,box-shadow .15s;transform-style:preserve-3d;will-change:transform}
+.isle:hover{transform:translateY(-3px)}
+.isle:active{transform:translateY(5px);box-shadow:0 2px 0 var(--soft),0 4px 8px rgba(29,42,77,.12)}
+.isle.next{box-shadow:0 10px 0 #d99a00,0 18px 26px rgba(29,42,77,.22);background-image:linear-gradient(160deg,#fff 0%,#fff6dc 100%);color:#1d2a4d}
+.isle.next b,.isle.next small{color:#5b6687}
+.isle .ball{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 8px 12px rgba(255,255,255,.45),0 6px 10px rgba(0,0,0,.2)}
+.isle .go{box-shadow:0 3px 0 var(--sunD)}
+details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
+.today{box-shadow:0 8px 0 #08507f,0 16px 26px rgba(8,80,127,.3);background-image:linear-gradient(160deg,#ffffff1a,#0000 55%)}
+.step{box-shadow:0 7px 0 var(--soft),var(--lift);transition:transform .08s,box-shadow .08s}
+.step:active{transform:translateY(5px);box-shadow:0 2px 0 var(--soft)}
+.stage{box-shadow:0 8px 0 var(--soft),0 18px 30px rgba(29,42,77,.12)}
+.opt{box-shadow:0 6px 0 rgba(29,42,77,.14);transition:transform .08s,box-shadow .08s}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(29,42,77,.14)}
+.card{box-shadow:0 6px 0 #1f8fd6,0 10px 14px rgba(0,0,0,.14);background-image:linear-gradient(#fff3,#fff0 50%)}
+.card.open{box-shadow:0 6px 0 rgba(29,42,77,.14)}.card.got{box-shadow:0 6px 0 #1f9658}
+.pill{box-shadow:0 4px 0 #0000002a}
+@media (prefers-reduced-motion:reduce){.isle,.isle:hover,.isle:active{transform:none!important}}
+</style>
 <div class="modal hide" id="modal"><div class="box" id="modalBox"></div></div>
 
 <script>
@@ -789,7 +819,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18k</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18l</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
@@ -857,6 +887,12 @@ if(window.claude&&claude.use){
  claude.use('tts').then(t=>{if(t)ttsApi=t}).catch(()=>{});
  claude.use('dictation').then(d=>{if(d)dict=d}).catch(()=>{});
 }
+}
+/* Thẻ "Học tiếp" nghiêng nhẹ theo ngón tay (áo nổi 2.5D) */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const tl=e=>{const c=e.target.closest&&e.target.closest('.isle.next');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateX(${(-y*10).toFixed(1)}deg) rotateY(${(x*12).toFixed(1)}deg)`};
+ const un=e=>{const c=e.target.closest&&e.target.closest('.isle.next');if(c&&!(e.relatedTarget&&c.contains(e.relatedTarget)))c.style.transform=''};
+ document.addEventListener('pointermove',tl,{passive:true});['pointerleave','pointerout','pointerup','pointercancel'].forEach(k=>document.addEventListener(k,un,{passive:true}));
 }
 </script>
 </body>
