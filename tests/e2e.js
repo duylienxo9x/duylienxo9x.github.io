@@ -83,6 +83,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (pool.length && q.order) { const slot = $$('#slot .tile').map(t => t.textContent), need = q.order.split(' ')[slot.length];
       if (slot.join(' ') !== q.order.split(' ').slice(0, slot.length).join(' ')) { $$('#slot .tile')[slot.length - 1].click(); return 'gỡ thẻ' }
       const t = pool.find(t => t.textContent === need); if (!t) return 'BUG:thiếu thẻ "' + need + '"'; t.click(); return 'xếp ' + need }
+    const sc = $$('#stage .scard').filter(vis);
+    if (sc.length && q.story) { const n = $$('#stage .sslot.on').length, ok = Math.random() < acc, want = sc.find(b => +b.dataset.k === q.story[n]), wr = sc.filter(b => b !== want);
+      const b = ok || !wr.length ? want : wr[0]; if (!b) return 'BUG:thiếu tranh số ' + (n + 1); b.click(); return 'xếp tranh' }
     const cards = $$('#stage .card'); if (cards.length && q.cards) { const open = cards.filter(c => c.classList.contains('open'));
       if (open.length === 1) { const id = q.cards[+open[0].dataset.k], m = cards.find(c => c !== open[0] && !c.classList.contains('got') && q.cards[+c.dataset.k] === id); m.click(); return 'lật cặp' }
       const c = cards.find(c => !c.classList.contains('got') && !c.classList.contains('open')); if (c) { c.click(); return 'lật' } }
@@ -110,6 +113,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const [n, f] of [['Góc bố mẹ', '__cb.parent()'], ['Sticker', '__cb.stickers()'], ['Cài app', '__cb.doInstall()']]) {
     await pg.evaluate(f); await sleep(300); const t = await pg.evaluate(() => document.querySelector('#modalBox').innerText);
     if (!t || /undefined|NaN|\[object/.test(t)) bug(n, 'nội dung lỗi: ' + t.slice(0, 100)); flushErr(n); await pg.evaluate(() => __cb.home()) }
+  { await pg.evaluate(() => __cb.notebook()); await sleep(200); const t = await pg.evaluate(() => document.querySelector('#stage').innerText);
+    if (!/Sổ tay|từ/.test(t) || /undefined|NaN|\[object/.test(t)) bug('Sổ tay từ', 'nội dung lỗi: ' + t.slice(0, 100)); flushErr('Sổ tay từ'); await pg.evaluate(() => __cb.home()) }
   const miss = await pg.evaluate(() => [...new Set(window.__cb.miss || [])]);
   info.push('câu Tiếng Anh chưa có file ghi âm (dùng giọng máy): ' + miss.length + (miss.length ? ' (vd: ' + miss.slice(0, 5).join(' | ') + ')' : ''));
   await pg.close();

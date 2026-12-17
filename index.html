@@ -115,7 +115,7 @@ details.about{margin-top:6px}details.about summary{color:var(--mute);font-size:1
   <section class="today" id="today"></section>
   <div class="subj" id="subj"></div>
   <div class="map" id="map"><p>Đang tải bài học…</p></div>
-  <div class="tools2"><button class="ghost" id="btnReview">🔁 Ôn tập</button><button class="ghost" id="btnStickers">🏅 Sticker</button></div>
+  <div class="tools2"><button class="ghost" id="btnReview">🔁 Ôn tập</button><button class="ghost" id="btnStickers">🏅 Sticker</button><button class="ghost hide" id="btnBook">📒 Sổ tay từ</button></div>
   <details class="about"><summary>ℹ️ Về chương trình</summary><p class="note" id="subjNote"></p></details>
 </main>
 
@@ -214,6 +214,10 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 .card.open{box-shadow:0 6px 0 rgba(29,42,77,.14)}.card.got{box-shadow:0 6px 0 #1f9658}
 .pill{box-shadow:0 4px 0 #0000002a}
 @media (prefers-reduced-motion:reduce){.isle,.isle:hover,.isle:active{transform:none!important}}
+.sslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.sslot{min-height:110px;border:3px dashed var(--sky);border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card)}.sslot b{color:var(--sky)}.sslot.on{border-style:solid;border-color:var(--green)}
+.spool{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.scard,.nb{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:16px;padding:10px;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px}.scard .e,.sslot .e{font-size:44px}.scard small,.sslot small{font-size:16px;line-height:1.3}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.sfull{text-align:left;font-size:20px;line-height:1.6}.sfull .e{font-size:30px}
+.nbh{text-align:left;margin:14px 0 6px;font-size:18px}.nbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.nb{flex-direction:row;text-align:left;gap:10px}.nb .e{font-size:40px}.nb b{display:block;font-size:20px}.nb small{display:block;font-size:15px;opacity:.85}
 </style>
 <div class="modal hide" id="modal"><div class="box" id="modalBox"></div></div>
 
@@ -230,13 +234,13 @@ const STEPS_EN=[
  {k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}
 ];
 const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, xem ví dụ'},{k:'tpractice',ic:'✏️',t:'Luyện tập',d:'8 câu, đề được đọc to'},{k:'tchallenge',ic:'🏆',t:'Thử thách',d:'Đúng 4/6 câu để nhận sao'}];
-const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi chọn đúng từ'},{k:'vgap',ic:'🔤',t:'Điền vần',d:'Chọn vần hoặc chữ còn thiếu'},{k:'vorder',ic:'🧩',t:'Ghép câu',d:'Nghe câu rồi xếp lại cho đúng'}];
+const STEP_STORY={k:'vstory',ic:'🖼️',t:'Xếp tranh kể chuyện',d:'Xếp tranh đúng thứ tự rồi kể lại'};const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi chọn đúng từ'},{k:'vgap',ic:'🔤',t:'Điền vần',d:'Chọn vần hoặc chữ còn thiếu'},{k:'vorder',ic:'🧩',t:'Ghép câu',d:'Nghe câu rồi xếp lại cho đúng'}];
 const STEPS_ABC=[{k:'abcLearn',ic:'🔤',t:'Học chữ cái',d:'Xem chữ, nghe tên chữ và từ mẫu'},{k:'abcPick',ic:'👂',t:'Nghe chọn chữ',d:'Nghe tên chữ rồi chọn đúng'},{k:'abcWord',ic:'🖼️',t:'Chữ và hình',d:'Chọn từ bắt đầu bằng chữ cái'},{k:'abcOrder',ic:'🧩',t:'Xếp thứ tự',d:'Xếp chữ cái theo thứ tự A B C'},{k:'game',ic:'🎮',t:'Lật thẻ',d:'Tìm cặp hình và chữ'}];
 const STEPS_VOC=[{k:'learn',ic:'🃏',t:'Học từ mới',d:'Nhìn hình, nghe và nói theo'},{k:'pick',ic:'👂',t:'Nghe chọn hình',d:'Nghe từ rồi bấm đúng hình'},{k:'miss',ic:'✍️',t:'Điền chữ thiếu',d:'Nghe từ, chọn chữ cái còn thiếu'},{k:'say',ic:'🗣️',t:'Nói câu',d:'Nghe, nói theo và ghép câu'},{k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}];
 const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',note:'Theo sách Tiếng Anh 2 – Global Success. Mỗi đảo 5 chặng: Học từ · Nghe chọn hình · Chữ cái · Nói câu · Trò chơi.'},
  toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
- tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Theo Tiếng Việt 2 – Kết nối tri thức: mỗi tuần một bài luyện vần, chữ dễ lẫn và từ theo chủ điểm (câu luyện tự soạn, không chép sách). Mỗi bài 3 chặng: Nghe chọn từ · Điền vần · Ghép câu.'}};
-const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind==='abc'?STEPS_ABC:u.kind==='voc'?STEPS_VOC:u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
+ tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Theo Tiếng Việt 2 – Kết nối tri thức: mỗi tuần một bài luyện vần, chữ dễ lẫn và từ theo chủ điểm (câu luyện tự soạn, không chép sách). Mỗi bài: Nghe chọn từ · Điền vần · Ghép câu · Xếp tranh kể chuyện. Từ đã học vào Sổ tay từ.'}};
+const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind==='abc'?STEPS_ABC:u.kind==='voc'?STEPS_VOC:u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:u.story?STEPS_V.concat(STEP_STORY):SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
 let ALL={},sub='en',engrp='lop';try{engrp=localStorage.getItem('shushi_engrp')||'lop'}catch(e){}try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
 try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
@@ -333,7 +337,7 @@ function renderMap(){
  $('#starTotal').textContent='⭐ '+Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
  $('#subjNote').textContent=SUBJ[sub].note+(sub==='en'?' Phần "Học thêm": bảng chữ cái và từ vựng theo chủ đề, ngoài sách giáo khoa.':'')+(sub==='toan'||sub==='tv'?' Tuần học tính từ ngày khai giảng, bố mẹ chỉnh trong Góc bố mẹ.':'');
- $('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
+ $('#btnBook').classList.toggle('hide',sub!=='tv');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
@@ -376,7 +380,7 @@ function closeModal(){$('#modal').classList.add('hide');clearInterval(watchT)}
 function play(i){
  const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');
  $('#btnBack').onclick=()=>openUnit(cur.id);
- ({learn,pick,letter,say,game,ttest,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder})[s.k](i);
+ ({learn,pick,letter,say,game,ttest,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder,vstory})[s.k](i);
 }
 function learn(i){
  const list=cur.words.concat(cur.extra||[]);let n=0;
@@ -724,6 +728,27 @@ function orderGame(i,S,lang,title){let n=0;
 function vreview(){const d=DATA.filter(u=>unitStars(u)>0),W=(d.length?d:DATA.slice(0,1)).flatMap(u=>u.words);cur=null;$('#playTitle').textContent='🔁 Ôn tập Tiếng Việt';show('playView');$('#btnBack').onclick=()=>show('home');
  tquiz(-1,shuf(W).slice(0,8).map(w=>({q:mute('vi')?'Chọn từ: '+w.w:'Nghe và chọn đúng từ',say:w.w,lang:'vi',show:1,ans:w.w,after:w.w,opts:opts(w.w,shuf(W.filter(x=>x.w!==w.w)).map(x=>x.w)),pic:w.pic?'<div style="font-size:90px">'+w.pic+'</div>':''})))}
 
+/* ---------- Tiếng Việt: xếp tranh kể chuyện, sổ tay từ mới ---------- */
+function vstory(i){const S=cur.story,F=S.f,N=F.length,deck=shuf(F.map((f,k)=>k));let got=[];setProg(0,N);
+ const draw=msg=>{if(TST)__cb.q={story:F.map((f,k)=>k)};
+  $('#stage').innerHTML=`<div class="ask">Xếp tranh theo thứ tự để kể chuyện “${esc(S.t)}”</div>
+  <div class="sslots">${F.map((f,k)=>`<div class="sslot${got[k]!=null?' on':''}"><b>${k+1}</b>${got[k]!=null?`<span class="e">${F[got[k]].pic}</span><small>${esc(F[got[k]].s)}</small>`:''}</div>`).join('')}</div>
+  <div class="heard" id="fb">${msg||(got.length?'':'Tranh nào kể chuyện xảy ra đầu tiên? Bấm vào tranh để nghe rồi chọn.')}</div>
+  <div class="spool">${deck.filter(k=>!got.includes(k)).map(k=>`<button class="scard" data-k="${k}"><span class="e">${F[k].pic}</span><small>${esc(F[k].s)}</small></button>`).join('')}</div>`;
+  $('#stage').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+   if(k===got.length){got.push(k);beep(true);setProg(got.length,N);speak(F[k].s,'vi');if(got.length<N)return draw('Đúng rồi! Tiếp theo là tranh nào?');return fin()}
+   beep(false);b.classList.add('shake');speak(F[k].s,'vi');$('#fb').textContent=`Chưa đúng. Tranh số ${got.length+1} kể chuyện gì xảy ra ${got.length?'tiếp theo':'đầu tiên'}?`;setTimeout(()=>b.classList.remove('shake'),500)})};
+ const fin=()=>{if(TST)__cb.q={};$('#stage').innerHTML=`<div class="ask">🎉 Con xếp đúng rồi! Giờ con kể lại chuyện “${esc(S.t)}” nhé.</div>
+  <ol class="sfull">${F.map(f=>`<li><span class="e">${f.pic}</span> ${esc(f.s)}</li>`).join('')}</ol>
+  <p class="note">Nhìn tranh, con tự kể bằng lời của mình cho bố mẹ nghe.</p>
+  <div class="row"><button class="ghost" id="hearAll">🔊 Nghe cả chuyện</button><button class="big" id="next">Xong ▶</button></div>`;
+  $('#hearAll').onclick=()=>speak(F.map(f=>f.s).join(' '),'vi');$('#next').onclick=()=>stepDone(i);speak(F.map(f=>f.s).join(' '),'vi')};
+ draw();speak('Xếp tranh theo thứ tự để kể chuyện '+S.t,'vi')}
+function notebook(){const U=(ALL.tv||[]),L=U.filter(u=>(prog[u.id]||[]).some(Boolean)),seen={},n=U.reduce((t,u)=>t+u.words.length,0);let c=0;
+ cur=null;$('#playTitle').textContent='📒 Sổ tay từ mới';show('playView');$('#btnBack').onclick=()=>show('home');setProg(1,1);
+ const rows=L.map(u=>{const W=u.words.filter(w=>!seen[w.w]&&(seen[w.w]=1));c+=W.length;return W.length?`<h3 class="nbh">${esc((u.lb?u.lb+' '+u.no+' · ':'')+u.title.split(' · ')[0])}</h3><div class="nbg">${W.map(w=>`<button class="nb" data-w="${esc(w.w)}" data-x="${esc(w.ex||'')}"><span class="e">${w.pic||'📖'}</span><span><b>${esc(w.w)}</b>${w.ex?`<small>${esc(w.ex)}</small>`:''}</span></button>`).join('')}</div>`:''}).reverse().join('');
+ $('#stage').innerHTML=`<div class="ask">${c?`Con đã có ${c} từ trong sổ tay. Bấm vào từ để nghe.`:'Sổ tay đang trống. Con học một bài Tiếng Việt để có từ mới nhé!'}</div>${rows}<p class="note">Học thêm bài để mở thêm từ (cả sổ có khoảng ${n} từ).</p>`;
+ $('#stage').querySelectorAll('.nb').forEach(b=>b.onclick=()=>speak(b.dataset.w+'. '+b.dataset.x,'vi'))}
 /* ---------- Tiếng Anh mở rộng ---------- */
 const abcSay=x=>x.w[0].toUpperCase()===x.l?`${x.l} is for ${x.w}`:`${x.l}, as in ${x.w}`;
 function abcLearn(i){const Ls=cur.letters;let n=0;
@@ -759,7 +784,7 @@ function buildPlan(){const T=(ALL.toan||[]).filter(u=>!u.test||u.weeks),w=wkNow(
  if(tu&&firstUndone(tu)<0)tu=null;
  if(tu){const k=firstUndone(tu);it.push({s:'toan',u:tu.id,i:k,why:'🔢 Toán: '+tu.title+(as&&as.u===tu.id?' (bố mẹ giao)':'')})}
  const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);if(old.length)it.push({s:'toan',rev:1,why:'🔁 Ôn 6 câu Toán các tuần trước'});
- const V=(ALL.tv||[]).filter(u=>u.weeks),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:'📖 Tiếng Việt: '+v.title.split(' · ')[0]+' · '+STEPS_V[firstUndone(v)].t});
+ const V=(ALL.tv||[]).filter(u=>u.weeks),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:'📖 Tiếng Việt: '+v.title.split(' · ')[0]+' · '+stepsOf(v)[firstUndone(v)].t});
  const e=(ALL.en||[]).find(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:'🇬🇧 Tiếng Anh: Unit '+e.no+' · '+stepsOf(e)[firstUndone(e)].t});
  return it}
 function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&&as.d===d?as.u:'')+'|tv';let P=LS('shushi_plan',null);
@@ -909,11 +934,11 @@ function stickers(){
 /* ---------- khởi động ---------- */
 document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{localStorage.setItem('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{localStorage.setItem('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
  if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
-$('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnParent').onclick=()=>adultGate(parent);$('#btnStickers').onclick=stickers;
+$('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnParent').onclick=()=>adultGate(parent);$('#btnStickers').onclick=stickers;$('#btnBook').onclick=notebook;
 setInterval(()=>{const m=Math.floor((Date.now()-t0)/60000);$('#timer').textContent='⏱ '+m+' phút';
  if(m>=15&&!warned){warned=true;modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt thôi!</h3><p>Con đã học 15 phút rồi. Giỏi quá! Mình đứng dậy vươn vai nhé.</p><button class="big" id="mOk">Vâng ạ</button>`);$('#mOk').onclick=closeModal}},20000);
 sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap();setTimeout(askSubject,600)});
-if(TST)Object.assign(__cb,{ALL:()=>ALL,run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),parent,stickers,runPlan,doInstall,steps:u=>nSteps(u),sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
+if(TST)Object.assign(__cb,{ALL:()=>ALL,run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,doInstall,steps:u=>nSteps(u),sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[];
  return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;

@@ -14,19 +14,23 @@
    "words": [
     {
      "w": "con cáo",
-     "pic": "🦊"
+     "pic": "🦊",
+     "ex": "Con cáo có cái đuôi dài."
     },
     {
      "w": "cây cau",
-     "pic": "🌴"
+     "pic": "🌴",
+     "ex": "Cây cau cao vút trước nhà."
     },
     {
      "w": "con trâu",
-     "pic": "🐃"
+     "pic": "🐃",
+     "ex": "Con trâu kéo cày ngoài ruộng."
     },
     {
      "w": "quả táo",
-     "pic": "🍎"
+     "pic": "🍎",
+     "ex": "Quả táo đỏ rất ngọt."
     }
    ],
    "gaps": [
@@ -94,19 +98,23 @@
    "words": [
     {
      "w": "bông hoa",
-     "pic": "🌸"
+     "pic": "🌸",
+     "ex": "Bông hoa hồng nở thơm ngát."
     },
     {
      "w": "tàu thủy",
-     "pic": "🚢"
+     "pic": "🚢",
+     "ex": "Tàu thủy chạy trên biển."
     },
     {
      "w": "hoa huệ",
-     "pic": "🌼"
+     "pic": "🌼",
+     "ex": "Mẹ cắm hoa huệ trên bàn."
     },
     {
      "w": "khỏe mạnh",
-     "pic": "💪"
+     "pic": "💪",
+     "ex": "Em ăn ngủ đủ để khỏe mạnh."
     }
    ],
    "gaps": [
@@ -164,19 +172,23 @@
    "words": [
     {
      "w": "thước kẻ",
-     "pic": "📏"
+     "pic": "📏",
+     "ex": "Em dùng thước kẻ để kẻ lề."
     },
     {
      "w": "con đường",
-     "pic": "🛣️"
+     "pic": "🛣️",
+     "ex": "Con đường đến trường có hàng cây."
     },
     {
      "w": "nước biển",
-     "pic": "🌊"
+     "pic": "🌊",
+     "ex": "Nước biển mặn và xanh."
     },
     {
      "w": "giường ngủ",
-     "pic": "🛏️"
+     "pic": "🛏️",
+     "ex": "Giường ngủ của em rất gọn gàng."
     }
    ],
    "gaps": [
@@ -239,23 +251,28 @@
    "words": [
     {
      "w": "bạn bè",
-     "pic": "👫"
+     "pic": "👫",
+     "ex": "Bạn bè trong lớp luôn giúp đỡ nhau."
     },
     {
      "w": "kết bạn",
-     "pic": "🤝"
+     "pic": "🤝",
+     "ex": "Em thích kết bạn với mọi người."
     },
     {
      "w": "cái kéo",
-     "pic": "✂️"
+     "pic": "✂️",
+     "ex": "Em dùng cái kéo để cắt giấy."
     },
     {
      "w": "con hươu",
-     "pic": "🦌"
+     "pic": "🦌",
+     "ex": "Con hươu có cái cổ rất dài."
     },
     {
      "w": "cánh diều",
-     "pic": "🪁"
+     "pic": "🪁",
+     "ex": "Cánh diều bay cao trên trời."
     }
    ],
    "gaps": [
@@ -313,7 +330,28 @@
      "s": "Các bạn chơi kéo co ở sân trường.",
      "pic": "🏫"
     }
-   ]
+   ],
+   "story": {
+    "t": "Cú Bông kết bạn",
+    "f": [
+     {
+      "pic": "🦉",
+      "s": "Cú Bông đến lớp mới, chưa quen ai."
+     },
+     {
+      "pic": "🐿️",
+      "s": "Bạn Sóc mời Cú Bông ăn hạt dẻ."
+     },
+     {
+      "pic": "🪁",
+      "s": "Hai bạn cùng nhau thả diều."
+     },
+     {
+      "pic": "🤗",
+      "s": "Từ đó, Cú Bông và Sóc là bạn thân."
+     }
+    ]
+   }
   },
   {
    "id": "v11",
@@ -332,23 +370,28 @@
    "words": [
     {
      "w": "con nhím",
-     "pic": "🦔"
+     "pic": "🦔",
+     "ex": "Con nhím có bộ lông nhọn."
     },
     {
      "w": "cái ghế",
-     "pic": "🪑"
+     "pic": "🪑",
+     "ex": "Em ngồi trên cái ghế nhỏ."
     },
     {
      "w": "con gà",
-     "pic": "🐔"
+     "pic": "🐔",
+     "ex": "Con gà trống gáy ò ó o."
     },
     {
      "w": "cái rìu",
-     "pic": "🪓"
+     "pic": "🪓",
+     "ex": "Bác tiều phu cầm cái rìu vào rừng."
     },
     {
      "w": "con kiến",
-     "pic": "🐜"
+     "pic": "🐜",
+     "ex": "Con kiến tha mồi về tổ."
     }
    ],
    "gaps": [
@@ -406,7 +449,28 @@
      "s": "Các bạn vui vẻ chơi cùng nhau.",
      "pic": "😊"
     }
-   ]
+   ],
+   "story": {
+    "t": "Nhím con tìm bạn",
+    "f": [
+     {
+      "pic": "🦔",
+      "s": "Nhím con đi chơi một mình trong rừng."
+     },
+     {
+      "pic": "🌧️",
+      "s": "Trời đổ mưa to, Nhím run lên."
+     },
+     {
+      "pic": "🐰",
+      "s": "Thỏ trắng mời Nhím vào hang trú mưa."
+     },
+     {
+      "pic": "😊",
+      "s": "Mưa tạnh, hai bạn cùng chơi vui vẻ."
+     }
+    ]
+   }
   },
   {
    "id": "v12",
@@ -425,23 +489,28 @@
    "words": [
     {
      "w": "con diều",
-     "pic": "🪁"
+     "pic": "🪁",
+     "ex": "Em thả con diều ngoài đồng."
     },
     {
      "w": "quả bóng",
-     "pic": "⚽"
+     "pic": "⚽",
+     "ex": "Các bạn đá quả bóng ở sân."
     },
     {
      "w": "gấu bông",
-     "pic": "🧸"
+     "pic": "🧸",
+     "ex": "Em ôm gấu bông đi ngủ."
     },
     {
      "w": "chuông gió",
-     "pic": "🎐"
+     "pic": "🎐",
+     "ex": "Chuông gió kêu leng keng."
     },
     {
      "w": "cuộn len",
-     "pic": "🧶"
+     "pic": "🧶",
+     "ex": "Bà dùng cuộn len để đan áo."
     }
    ],
    "gaps": [
@@ -499,7 +568,28 @@
      "s": "Bé xếp lê-gô thành ngôi nhà.",
      "pic": "🏠"
     }
-   ]
+   ],
+   "story": {
+    "t": "Chiếc diều giấy",
+    "f": [
+     {
+      "pic": "✂️",
+      "s": "Bố và em làm một chiếc diều giấy."
+     },
+     {
+      "pic": "🌬️",
+      "s": "Chiều có gió, em mang diều ra đồng."
+     },
+     {
+      "pic": "🪁",
+      "s": "Chiếc diều bay cao lên trời xanh."
+     },
+     {
+      "pic": "🌇",
+      "s": "Trời tối, em cuộn dây mang diều về."
+     }
+    ]
+   }
   },
   {
    "id": "v13",
@@ -518,23 +608,28 @@
    "words": [
     {
      "w": "con rồng",
-     "pic": "🐉"
+     "pic": "🐉",
+     "ex": "Con rồng trong tranh có vảy vàng."
     },
     {
      "w": "con rắn",
-     "pic": "🐍"
+     "pic": "🐍",
+     "ex": "Con rắn bò trong bụi cỏ."
     },
     {
      "w": "quả xoài",
-     "pic": "🥭"
+     "pic": "🥭",
+     "ex": "Quả xoài chín vàng thơm phức."
     },
     {
      "w": "vườn rau",
-     "pic": "🥬"
+     "pic": "🥬",
+     "ex": "Bà trồng vườn rau xanh tốt."
     },
     {
      "w": "con dê",
-     "pic": "🐐"
+     "pic": "🐐",
+     "ex": "Con dê thích ăn lá cây."
     }
    ],
    "gaps": [
@@ -592,7 +687,28 @@
      "s": "Vườn rau nhà bà xanh mướt.",
      "pic": "🥬"
     }
-   ]
+   ],
+   "story": {
+    "t": "Bé nặn đồ chơi",
+    "f": [
+     {
+      "pic": "🎨",
+      "s": "Bé lấy đất nặn nhiều màu ra bàn."
+     },
+     {
+      "pic": "🐱",
+      "s": "Bé nặn một con mèo màu vàng."
+     },
+     {
+      "pic": "🐰",
+      "s": "Bé nặn thêm con thỏ và con gà."
+     },
+     {
+      "pic": "👏",
+      "s": "Mẹ khen bé nặn rất khéo."
+     }
+    ]
+   }
   },
   {
    "id": "v14",
@@ -611,23 +727,28 @@
    "words": [
     {
      "w": "ông bà",
-     "pic": "👴"
+     "pic": "👴",
+     "ex": "Em yêu ông bà nhiều lắm."
     },
     {
      "w": "bố mẹ",
-     "pic": "👪"
+     "pic": "👪",
+     "ex": "Bố mẹ đưa em đi chơi công viên."
     },
     {
      "w": "em bé",
-     "pic": "👶"
+     "pic": "👶",
+     "ex": "Em bé đang ngủ ngon."
     },
     {
      "w": "chị gái",
-     "pic": "👧"
+     "pic": "👧",
+     "ex": "Chị gái dạy em đọc truyện."
     },
     {
      "w": "con thuyền",
-     "pic": "⛵"
+     "pic": "⛵",
+     "ex": "Con thuyền trôi trên sông."
     }
    ],
    "gaps": [
@@ -685,7 +806,28 @@
      "s": "Em bé cười rất đáng yêu.",
      "pic": "👶"
     }
-   ]
+   ],
+   "story": {
+    "t": "Bông hoa tặng mẹ",
+    "f": [
+     {
+      "pic": "🌸",
+      "s": "Hai chị em thấy hoa nở trong vườn."
+     },
+     {
+      "pic": "✂️",
+      "s": "Chị cắt một cành hoa thật đẹp."
+     },
+     {
+      "pic": "💐",
+      "s": "Em cắm hoa vào lọ."
+     },
+     {
+      "pic": "👩",
+      "s": "Mẹ về, cười thật tươi khi thấy hoa."
+     }
+    ]
+   }
   },
   {
    "id": "v15",
@@ -704,23 +846,28 @@
    "words": [
     {
      "w": "mẹ hiền",
-     "pic": "👩"
+     "pic": "👩",
+     "ex": "Em có một người mẹ hiền."
     },
     {
      "w": "bố",
-     "pic": "👨"
+     "pic": "👨",
+     "ex": "Bố đưa em đến trường."
     },
     {
      "w": "ngôi sao",
-     "pic": "⭐"
+     "pic": "⭐",
+     "ex": "Ngôi sao lấp lánh trên trời."
     },
     {
      "w": "quả lê",
-     "pic": "🍐"
+     "pic": "🍐",
+     "ex": "Quả lê ăn giòn và mát."
     },
     {
      "w": "nồi cơm",
-     "pic": "🍚"
+     "pic": "🍚",
+     "ex": "Nồi cơm mẹ nấu thơm lừng."
     }
    ],
    "gaps": [
@@ -778,7 +925,28 @@
      "s": "Em yêu bố mẹ nhiều lắm.",
      "pic": "❤️"
     }
-   ]
+   ],
+   "story": {
+    "t": "Bố chơi cùng em",
+    "f": [
+     {
+      "pic": "🏠",
+      "s": "Chủ nhật, bố được nghỉ ở nhà."
+     },
+     {
+      "pic": "🎲",
+      "s": "Bố bày trò chơi đố vui cho em."
+     },
+     {
+      "pic": "🤔",
+      "s": "Em suy nghĩ rồi trả lời đúng."
+     },
+     {
+      "pic": "🤗",
+      "s": "Bố ôm em, khen em giỏi."
+     }
+    ]
+   }
   },
   {
    "id": "v16",
@@ -797,23 +965,28 @@
    "words": [
     {
      "w": "ông nội",
-     "pic": "👴"
+     "pic": "👴",
+     "ex": "Ông nội kể chuyện cho em nghe."
     },
     {
      "w": "bà ngoại",
-     "pic": "👵"
+     "pic": "👵",
+     "ex": "Bà ngoại may áo cho em."
     },
     {
      "w": "cánh cửa",
-     "pic": "🚪"
+     "pic": "🚪",
+     "ex": "Em mở cánh cửa đón bố về."
     },
     {
      "w": "bản nhạc",
-     "pic": "🎵"
+     "pic": "🎵",
+     "ex": "Cô giáo chơi một bản nhạc vui."
     },
     {
      "w": "quả chuối",
-     "pic": "🍌"
+     "pic": "🍌",
+     "ex": "Quả chuối chín có vỏ vàng."
     }
    ],
    "gaps": [
@@ -871,7 +1044,28 @@
      "s": "Ông dạy em tưới cây.",
      "pic": "🌱"
     }
-   ]
+   ],
+   "story": {
+    "t": "Về quê thăm ông bà",
+    "f": [
+     {
+      "pic": "🚌",
+      "s": "Cả nhà về quê thăm ông bà."
+     },
+     {
+      "pic": "👵",
+      "s": "Bà ra tận cổng đón em."
+     },
+     {
+      "pic": "🌱",
+      "s": "Em giúp ông tưới cây trong vườn."
+     },
+     {
+      "pic": "👋",
+      "s": "Chiều về, em vẫy tay chào ông bà."
+     }
+    ]
+   }
   },
   {
    "id": "v17",
@@ -890,23 +1084,28 @@
    "words": [
     {
      "w": "mặt trời",
-     "pic": "☀️"
+     "pic": "☀️",
+     "ex": "Mặt trời mọc ở đằng đông."
     },
     {
      "w": "bậc thang",
-     "pic": "🪜"
+     "pic": "🪜",
+     "ex": "Em bước từng bậc thang lên lầu."
     },
     {
      "w": "bật đèn",
-     "pic": "💡"
+     "pic": "💡",
+     "ex": "Trời tối, mẹ bật đèn lên."
     },
     {
      "w": "con cừu",
-     "pic": "🐑"
+     "pic": "🐑",
+     "ex": "Con cừu có bộ lông trắng xốp."
     },
     {
      "w": "cái đèn pin",
-     "pic": "🔦"
+     "pic": "🔦",
+     "ex": "Bố soi cái đèn pin tìm đồ."
     }
    ],
    "gaps": [
@@ -964,7 +1163,28 @@
      "s": "Ông, bà, bố, mẹ đều yêu em.",
      "pic": "❤️"
     }
-   ]
+   ],
+   "story": {
+    "t": "Chiếc chong chóng",
+    "f": [
+     {
+      "pic": "📄",
+      "s": "Anh lấy giấy màu gấp chong chóng."
+     },
+     {
+      "pic": "📌",
+      "s": "Anh gắn chong chóng vào que tre."
+     },
+     {
+      "pic": "🏃",
+      "s": "Hai anh em chạy cho chong chóng quay."
+     },
+     {
+      "pic": "😄",
+      "s": "Chong chóng quay tít, hai anh em cười vang."
+     }
+    ]
+   }
   },
   {
    "id": "v19",
@@ -983,23 +1203,28 @@
    "words": [
     {
      "w": "mùa xuân",
-     "pic": "🌸"
+     "pic": "🌸",
+     "ex": "Mùa xuân hoa nở khắp nơi."
     },
     {
      "w": "mùa hạ",
-     "pic": "☀️"
+     "pic": "☀️",
+     "ex": "Mùa hạ nắng vàng, ve kêu."
     },
     {
      "w": "mùa thu",
-     "pic": "🍂"
+     "pic": "🍂",
+     "ex": "Mùa thu lá vàng rơi."
     },
     {
      "w": "mùa đông",
-     "pic": "❄️"
+     "pic": "❄️",
+     "ex": "Mùa đông em mặc áo ấm."
     },
     {
      "w": "con cá",
-     "pic": "🐟"
+     "pic": "🐟",
+     "ex": "Con cá bơi trong bể."
     }
    ],
    "gaps": [
@@ -1057,7 +1282,28 @@
      "s": "Đêm trăng rằm sáng tỏ.",
      "pic": "🌕"
     }
-   ]
+   ],
+   "story": {
+    "t": "Bốn mùa trong năm",
+    "f": [
+     {
+      "pic": "🌸",
+      "s": "Mùa xuân, cây cối đâm chồi nảy lộc."
+     },
+     {
+      "pic": "☀️",
+      "s": "Mùa hạ, nắng vàng và ve kêu."
+     },
+     {
+      "pic": "🍂",
+      "s": "Mùa thu, lá vàng rơi, trăng sáng."
+     },
+     {
+      "pic": "❄️",
+      "s": "Mùa đông, trời lạnh, em mặc áo ấm."
+     }
+    ]
+   }
   },
   {
    "id": "v20",
@@ -1076,23 +1322,28 @@
    "words": [
     {
      "w": "lì xì",
-     "pic": "🧧"
+     "pic": "🧧",
+     "ex": "Ông bà mừng tuổi em phong bao lì xì."
     },
     {
      "w": "hoa mai",
-     "pic": "🌼"
+     "pic": "🌼",
+     "ex": "Hoa mai nở vàng ngày Tết."
     },
     {
      "w": "pháo hoa",
-     "pic": "🎆"
+     "pic": "🎆",
+     "ex": "Pháo hoa rực rỡ đêm giao thừa."
     },
     {
      "w": "chim họa mi",
-     "pic": "🐦"
+     "pic": "🐦",
+     "ex": "Chim họa mi hót rất hay."
     },
     {
      "w": "cái bút",
-     "pic": "✏️"
+     "pic": "✏️",
+     "ex": "Em viết bài bằng cái bút mới."
     }
    ],
    "gaps": [
@@ -1160,7 +1411,28 @@
      "s": "Em chúc ông bà mạnh khỏe.",
      "pic": "🧧"
     }
-   ]
+   ],
+   "story": {
+    "t": "Nhà em đón Tết",
+    "f": [
+     {
+      "pic": "🧹",
+      "s": "Cả nhà dọn dẹp nhà cửa đón Tết."
+     },
+     {
+      "pic": "🌼",
+      "s": "Bố mua một cành hoa mai vàng."
+     },
+     {
+      "pic": "🎆",
+      "s": "Đêm giao thừa, pháo hoa nở rực rỡ."
+     },
+     {
+      "pic": "🧧",
+      "s": "Sáng mùng một, em chúc Tết ông bà."
+     }
+    ]
+   }
   },
   {
    "id": "v21",
@@ -1179,23 +1451,28 @@
    "words": [
     {
      "w": "giọt nước",
-     "pic": "💧"
+     "pic": "💧",
+     "ex": "Giọt nước long lanh trên lá."
     },
     {
      "w": "biển lớn",
-     "pic": "🌊"
+     "pic": "🌊",
+     "ex": "Sông chảy ra biển lớn."
     },
     {
      "w": "cây lúa",
-     "pic": "🌾"
+     "pic": "🌾",
+     "ex": "Cây lúa trổ bông vàng óng."
     },
     {
      "w": "quả cam",
-     "pic": "🍊"
+     "pic": "🍊",
+     "ex": "Quả cam có nhiều nước."
     },
     {
      "w": "cây dừa",
-     "pic": "🌴"
+     "pic": "🌴",
+     "ex": "Cây dừa mọc ven biển."
     }
    ],
    "gaps": [
@@ -1263,7 +1540,28 @@
      "s": "Mẹ hái cam chín trong vườn.",
      "pic": "🍊"
     }
-   ]
+   ],
+   "story": {
+    "t": "Từ hạt lúa đến bát cơm",
+    "f": [
+     {
+      "pic": "🌱",
+      "s": "Bác nông dân cấy mạ trên ruộng."
+     },
+     {
+      "pic": "🌾",
+      "s": "Cây lúa lớn lên, trổ bông vàng."
+     },
+     {
+      "pic": "🧺",
+      "s": "Mọi người gặt lúa mang về nhà."
+     },
+     {
+      "pic": "🍚",
+      "s": "Hạt gạo nấu thành bát cơm thơm."
+     }
+    ]
+   }
   },
   {
    "id": "v22",
@@ -1282,23 +1580,28 @@
    "words": [
     {
      "w": "hạt thóc",
-     "pic": "🌾"
+     "pic": "🌾",
+     "ex": "Hạt thóc nảy mầm thành cây lúa."
     },
     {
      "w": "lũy tre",
-     "pic": "🎋"
+     "pic": "🎋",
+     "ex": "Lũy tre xanh bao quanh làng."
     },
     {
      "w": "dòng sông",
-     "pic": "🏞️"
+     "pic": "🏞️",
+     "ex": "Dòng sông chảy qua làng em."
     },
     {
      "w": "chiếc lá",
-     "pic": "🍃"
+     "pic": "🍃",
+     "ex": "Chiếc lá vàng rơi xuống sân."
     },
     {
      "w": "ông mặt trời",
-     "pic": "☀️"
+     "pic": "☀️",
+     "ex": "Ông mặt trời chiếu nắng ấm."
     }
    ],
    "gaps": [
@@ -1356,7 +1659,28 @@
      "s": "Dòng sông quê em trong xanh.",
      "pic": "🏞️"
     }
-   ]
+   ],
+   "story": {
+    "t": "Hạt thóc nảy mầm",
+    "f": [
+     {
+      "pic": "🟤",
+      "s": "Một hạt thóc nằm trong đất ẩm."
+     },
+     {
+      "pic": "🌧️",
+      "s": "Mưa xuống, hạt thóc uống no nước."
+     },
+     {
+      "pic": "🌱",
+      "s": "Hạt thóc nảy mầm xanh."
+     },
+     {
+      "pic": "🌾",
+      "s": "Mầm lớn lên thành cây lúa."
+     }
+    ]
+   }
   },
   {
    "id": "v23",
@@ -1375,23 +1699,28 @@
    "words": [
     {
      "w": "khủng long",
-     "pic": "🦖"
+     "pic": "🦖",
+     "ex": "Khủng long sống từ rất lâu rồi."
     },
     {
      "w": "con chim",
-     "pic": "🐦"
+     "pic": "🐦",
+     "ex": "Con chim hót trên cành cây."
     },
     {
      "w": "con chuột",
-     "pic": "🐭"
+     "pic": "🐭",
+     "ex": "Con mèo đuổi con chuột."
     },
     {
      "w": "con hươu",
-     "pic": "🦌"
+     "pic": "🦌",
+     "ex": "Con hươu có cái cổ rất dài."
     },
     {
      "w": "con voi",
-     "pic": "🐘"
+     "pic": "🐘",
+     "ex": "Con voi có cái vòi dài."
     }
    ],
    "gaps": [
@@ -1449,7 +1778,28 @@
      "s": "Con voi có cái vòi dài.",
      "pic": "🐘"
     }
-   ]
+   ],
+   "story": {
+    "t": "Chú chim non",
+    "f": [
+     {
+      "pic": "🥚",
+      "s": "Trong tổ có một quả trứng nhỏ."
+     },
+     {
+      "pic": "🐣",
+      "s": "Trứng nở ra một chú chim non."
+     },
+     {
+      "pic": "🪱",
+      "s": "Chim mẹ tha mồi về cho chim con."
+     },
+     {
+      "pic": "🐦",
+      "s": "Chim con lớn lên và bay đi."
+     }
+    ]
+   }
   },
   {
    "id": "v24",
@@ -1468,23 +1818,28 @@
    "words": [
     {
      "w": "con chó",
-     "pic": "🐶"
+     "pic": "🐶",
+     "ex": "Con chó canh nhà rất giỏi."
     },
     {
      "w": "con mèo",
-     "pic": "🐱"
+     "pic": "🐱",
+     "ex": "Con mèo nằm sưởi nắng."
     },
     {
      "w": "con gà",
-     "pic": "🐔"
+     "pic": "🐔",
+     "ex": "Con gà trống gáy ò ó o."
     },
     {
      "w": "con vịt",
-     "pic": "🦆"
+     "pic": "🦆",
+     "ex": "Con vịt bơi dưới ao."
     },
     {
      "w": "con bò",
-     "pic": "🐄"
+     "pic": "🐄",
+     "ex": "Con bò ăn cỏ trên đồi."
     }
    ],
    "gaps": [
@@ -1542,7 +1897,28 @@
      "s": "Em cho gà ăn thóc.",
      "pic": "🐔"
     }
-   ]
+   ],
+   "story": {
+    "t": "Đàn gà con",
+    "f": [
+     {
+      "pic": "🐔",
+      "s": "Gà mẹ ấp trứng trong ổ rơm."
+     },
+     {
+      "pic": "🐣",
+      "s": "Đàn gà con chui ra khỏi vỏ."
+     },
+     {
+      "pic": "🌾",
+      "s": "Gà mẹ dẫn đàn con đi kiếm ăn."
+     },
+     {
+      "pic": "🌙",
+      "s": "Tối đến, gà con rúc vào cánh mẹ."
+     }
+    ]
+   }
   },
   {
    "id": "v25",
@@ -1561,23 +1937,28 @@
    "words": [
     {
      "w": "chổi tre",
-     "pic": "🧹"
+     "pic": "🧹",
+     "ex": "Bác lao công quét sân bằng chổi tre."
     },
     {
      "w": "thùng rác",
-     "pic": "🗑️"
+     "pic": "🗑️",
+     "ex": "Em bỏ rác vào thùng rác."
     },
     {
      "w": "trồng cây",
-     "pic": "🌳"
+     "pic": "🌳",
+     "ex": "Cả lớp cùng nhau trồng cây."
     },
     {
      "w": "cỏ non",
-     "pic": "🌿"
+     "pic": "🌿",
+     "ex": "Cỏ non xanh mướt trên đồi."
     },
     {
      "w": "con ếch",
-     "pic": "🐸"
+     "pic": "🐸",
+     "ex": "Con ếch kêu ộp ộp."
     }
    ],
    "gaps": [
@@ -1635,7 +2016,28 @@
      "s": "Cô lao công quét sân sạch sẽ.",
      "pic": "🧹"
     }
-   ]
+   ],
+   "story": {
+    "t": "Em trồng cây",
+    "f": [
+     {
+      "pic": "⛏️",
+      "s": "Em đào một cái hố nhỏ."
+     },
+     {
+      "pic": "🌱",
+      "s": "Em đặt cây con xuống hố, lấp đất."
+     },
+     {
+      "pic": "🚿",
+      "s": "Ngày ngày, em tưới nước cho cây."
+     },
+     {
+      "pic": "🌳",
+      "s": "Cây lớn lên, cho bóng mát."
+     }
+    ]
+   }
   },
   {
    "id": "v26",
@@ -1654,23 +2056,28 @@
    "words": [
     {
      "w": "sao biển",
-     "pic": "⭐"
+     "pic": "⭐",
+     "ex": "Sao biển có năm cánh."
     },
     {
      "w": "cánh cam",
-     "pic": "🪲"
+     "pic": "🪲",
+     "ex": "Cánh cam có màu xanh óng ánh."
     },
     {
      "w": "con ong",
-     "pic": "🐝"
+     "pic": "🐝",
+     "ex": "Con ong chăm chỉ hút mật."
     },
     {
      "w": "con kiến",
-     "pic": "🐜"
+     "pic": "🐜",
+     "ex": "Con kiến tha mồi về tổ."
     },
     {
      "w": "con bướm",
-     "pic": "🦋"
+     "pic": "🦋",
+     "ex": "Con bướm bay quanh vườn hoa."
     }
    ],
    "gaps": [
@@ -1728,7 +2135,28 @@
      "s": "Đàn kiến tha mồi về tổ.",
      "pic": "🐜"
     }
-   ]
+   ],
+   "story": {
+    "t": "Cứu sao biển",
+    "f": [
+     {
+      "pic": "🌊",
+      "s": "Sóng đánh dạt sao biển lên bờ cát."
+     },
+     {
+      "pic": "⭐",
+      "s": "Bạn nhỏ thấy sao biển nằm phơi nắng."
+     },
+     {
+      "pic": "🤲",
+      "s": "Bạn nhẹ nhàng nhặt sao biển lên."
+     },
+     {
+      "pic": "🏝️",
+      "s": "Bạn thả sao biển trở về biển."
+     }
+    ]
+   }
   }
  ]
 }
