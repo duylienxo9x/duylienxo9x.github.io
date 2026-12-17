@@ -15,7 +15,11 @@
     "so-sanh",
     "lien-truoc-sau",
     "chuc-dv"
-   ]
+   ],
+   "weeks": [
+    1
+   ],
+   "sgk": "Bài 1–2"
   },
   {
    "id": "t2",
@@ -29,7 +33,11 @@
    "gen": [
     "thanh-phan",
     "hon-kem"
-   ]
+   ],
+   "weeks": [
+    2
+   ],
+   "sgk": "Bài 3–4"
   },
   {
    "id": "t3",
@@ -44,7 +52,11 @@
     "dat-tinh-kn",
     "cong-kn",
     "tru-kn"
-   ]
+   ],
+   "weeks": [
+    3
+   ],
+   "sgk": "Bài 5–6"
   },
   {
    "id": "t4",
@@ -57,7 +69,11 @@
    "intro": "Để cộng qua 10, ta tách số để làm tròn chục. Ví dụ 8 cộng 5: tách 5 thành 2 và 3, lấy 8 cộng 2 được 10, 10 cộng 3 được 13.",
    "gen": [
     "cong-qua10"
-   ]
+   ],
+   "weeks": [
+    4
+   ],
+   "sgk": "Bài 7–8"
   },
   {
    "id": "t5",
@@ -70,7 +86,12 @@
    "intro": "Để trừ qua 10, ta trừ về 10 trước. Ví dụ 13 trừ 5: tách 5 thành 3 và 2, lấy 13 trừ 3 được 10, 10 trừ 2 được 8.",
    "gen": [
     "tru-qua10"
-   ]
+   ],
+   "weeks": [
+    5,
+    6
+   ],
+   "sgk": "Bài 11–12"
   },
   {
    "id": "t6",
@@ -84,7 +105,11 @@
    "gen": [
     "loi-van-them",
     "loi-van-bot"
-   ]
+   ],
+   "weeks": [
+    5
+   ],
+   "sgk": "Bài 9–10"
   },
   {
    "id": "t7",
@@ -97,7 +122,12 @@
    "intro": "Ki-lô-gam, viết tắt là kg, dùng để đo cân nặng. Lít, viết tắt là l, dùng để đo lượng nước, sữa trong can, chai. Cộng trừ số đo thì nhớ ghi đơn vị.",
    "gen": [
     "kg-lit"
-   ]
+   ],
+   "weeks": [
+    8,
+    9
+   ],
+   "sgk": "Bài 15–18"
   },
   {
    "id": "t8",
@@ -112,7 +142,12 @@
     "dat-tinh-cong",
     "dat-tinh-cong",
     "cong-nho"
-   ]
+   ],
+   "weeks": [
+    10,
+    11
+   ],
+   "sgk": "Bài 19–21"
   },
   {
    "id": "t9",
@@ -127,7 +162,12 @@
     "dat-tinh-tru",
     "dat-tinh-tru",
     "tru-nho"
-   ]
+   ],
+   "weeks": [
+    12,
+    13
+   ],
+   "sgk": "Bài 22–24"
   },
   {
    "id": "t10",
@@ -141,7 +181,12 @@
    "gen": [
     "loi-van-nhieu",
     "loi-van-it"
-   ]
+   ],
+   "weeks": [
+    6,
+    7
+   ],
+   "sgk": "Bài 13–14"
   },
   {
    "id": "t11",
@@ -155,7 +200,12 @@
    "gen": [
     "hinh",
     "gap-khuc"
-   ]
+   ],
+   "weeks": [
+    14,
+    15
+   ],
+   "sgk": "Bài 25–28"
   },
   {
    "id": "t12",
@@ -169,7 +219,11 @@
    "gen": [
     "dong-ho",
     "ngay-thang"
-   ]
+   ],
+   "weeks": [
+    16
+   ],
+   "sgk": "Bài 29–32"
   },
   {
    "id": "t13",
@@ -192,6 +246,9 @@
     "tru-qua10",
     "loi-van-them",
     "loi-van-bot"
+   ],
+   "weeks": [
+    7
    ]
   },
   {
@@ -213,6 +270,9 @@
     "tru-nho",
     "loi-van-nhieu",
     "loi-van-it"
+   ],
+   "weeks": [
+    13
    ]
   },
   {
@@ -233,6 +293,9 @@
     "ngay-thang",
     "hinh",
     "dong-ho"
+   ],
+   "weeks": [
+    16
    ]
   },
   {
@@ -259,6 +322,10 @@
     "dong-ho",
     "ngay-thang",
     "hon-kem"
+   ],
+   "weeks": [
+    17,
+    18
    ]
   },
   {
@@ -328,6 +395,9 @@
       "loi-van-nhieu"
      ]
     }
+   ],
+   "weeks": [
+    18
    ]
   },
   {
@@ -397,6 +467,9 @@
       "loi-van-bot"
      ]
     }
+   ],
+   "weeks": [
+    18
    ]
   },
   {
@@ -466,6 +539,9 @@
       "loi-van-it"
      ]
     }
+   ],
+   "weeks": [
+    18
    ]
   },
   {
@@ -535,6 +611,9 @@
       "loi-van-nhieu"
      ]
     }
+   ],
+   "weeks": [
+    18
    ]
   },
   {
@@ -604,6 +683,9 @@
       "loi-van-them"
      ]
     }
+   ],
+   "weeks": [
+    18
    ]
   },
   {
@@ -622,7 +704,8 @@
     "loi-van-2b",
     "chu-so",
     "thoi-gian"
-   ]
+   ],
+   "grp": "mr"
   },
   {
    "id": "t23",
@@ -690,7 +773,8 @@
       "loi-van-nhieu"
      ]
     }
-   ]
+   ],
+   "grp": "mr"
   },
   {
    "id": "t24",
@@ -758,7 +842,8 @@
       "loi-van-it"
      ]
     }
-   ]
+   ],
+   "grp": "mr"
   },
   {
    "id": "t25",
@@ -826,7 +911,8 @@
       "loi-van-2b"
      ]
     }
-   ]
+   ],
+   "grp": "mr"
   }
  ]
 }
