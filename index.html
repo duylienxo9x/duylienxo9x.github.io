@@ -105,11 +105,13 @@ details.chap>.map{margin:8px 0 4px}
 details.about{margin-top:6px}details.about summary{color:var(--mute);font-size:15px;cursor:pointer;min-height:44px}
 @media(max-width:620px){main{padding-top:6px}.subj:not(.grp){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.subj:not(.grp) button{font-size:16px;padding:6px 4px;line-height:1.15}
  .isle{grid-template-columns:58px minmax(0,1fr);padding:12px;border-radius:22px}.isle .ball{width:58px;height:58px;font-size:30px}.map{gap:12px}}
+#inst{display:flex;gap:8px;margin:0 0 12px}#inst .big{flex:1;min-height:56px;font-size:19px;background:#fff;color:#0b6fb0;box-shadow:0 4px 0 #0b6fb055}#inst .ghost{min-width:48px;padding:0}
 .ptabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.ptabs .on{background:#0b6fb0;color:#fff}
 .pcard{text-align:left;background:var(--soft);border-radius:16px;padding:12px}.pcard h4{margin:0 0 6px;font-size:19px}
 .wrong{font-size:16px;border-bottom:1px dashed var(--mute);padding:6px 0}.wrong:last-child{border:0}
 </style>
 <main id="home">
+  <div id="inst" class="hide"></div>
   <section class="today" id="today"></section>
   <div class="subj" id="subj"></div>
   <div class="map" id="map"><p>Đang tải bài học…</p></div>
@@ -306,7 +308,7 @@ function renderMap(){
  if(tests.length)html+=`<details class="chap"><summary>📝 Kiểm tra và đề thi (${tests.length}) <small>⭐ ${sum(tests)}</small></summary><div class="map">${tests.map(u=>card(u,false)).join('')}</div></details>`;
  if(extra.length)html+=`<details class="chap"><summary>${sub==='en'?'🌟 Học thêm: bảng chữ cái, từ vựng':'🚀 Thử thách thêm'} <small>⭐ ${sum(extra)}</small></summary><div class="map">${extra.map(u=>card(u,false)).join('')}</div></details>`;
  $('#map').innerHTML=DATA.length?html:'<p>Môn này đang được soạn bài.</p>';
- renderToday();
+ renderToday();renderInstall();
 }
 function openUnit(id){
  cur=DATA.find(u=>u.id===id);if(!cur)return;
@@ -731,6 +733,24 @@ function parent(){const draw=()=>{const d=dayStr(),A=LS('shushi_alog',[]).concat
   $('#asU').onchange=e=>{setX('plan',{d,u:e.target.value});draw()};
   $('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');draw()}};
  draw();clearInterval(watchT);if(SYNC_URL&&fam){pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#wkM'))draw()});watchT=setInterval(()=>{if(document.hidden)return;pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#wkM')&&document.activeElement.tagName!=='SELECT')draw()})},20000)}}
+
+/* ---------- nút cài app lên máy ---------- */
+let instEv=null;
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const UA=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document),inApp=/Zalo|FBAN|FBAV|Instagram|Line\//i.test(UA);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInstall()});
+window.addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('Đã cài xong! Lần sau bố mẹ mở Cú Bông từ biểu tượng 🦉 trên màn hình nhé.')});
+const canInstall=()=>!isApp()&&(instEv||isIOS||inApp);
+function renderInstall(){const el=$('#inst');if(!el)return;const hid=LS('shushi_inst_x',0)>Date.now();el.classList.toggle('hide',!canInstall()||hid);
+ el.innerHTML='<button class="big" data-inst="1">📲 Cài Cú Bông lên máy (bố mẹ bấm)</button><button class="ghost" id="instX" aria-label="Ẩn nút cài app">✕</button>';
+ $('#instX').onclick=()=>{LW('shushi_inst_x',Date.now()+7*864e5);renderInstall()}}
+function doInstall(){if(isApp())return modal('<h3>Đã cài rồi 🎉</h3><p>Cú Bông đang chạy như app trên máy này.</p><button class="big" id="mOk">Đóng</button>'),$('#mOk').onclick=closeModal;
+ if(instEv){const e=instEv;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted'){instEv=null;renderInstall()}});return}
+ const step=inApp?['Bấm nút <b>⋯</b> hoặc <b>⋮</b> ở góc trên bên phải.','Chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari).','Trong trình duyệt, bấm lại nút <b>📲 Cài Cú Bông lên máy</b>.']
+  :isIOS?['Mở trang này bằng <b>Safari</b>.','Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên ⬆️) ở thanh dưới.','Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen), rồi bấm <b>Thêm</b>.']
+  :['Mở trang này bằng <b>Chrome</b> (điện thoại Android) hoặc <b>Edge / Chrome</b> (máy tính).','Bấm nút <b>⋮</b> ở góc trên bên phải.','Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.'];
+ modal(`<h3>📲 Cài Cú Bông lên máy</h3><p>${inApp?'Bố mẹ đang mở trong Zalo/Facebook nên chưa cài được. Làm 3 bước:':'Làm 3 bước:'}</p><ol style="text-align:left;font-size:18px">${step.map(s=>'<li>'+s+'</li>').join('')}</ol><p class="note">Cài xong, máy có biểu tượng 🦉 Cú Bông. Con bấm vào là học ngay, chạy được cả khi mất mạng.</p><button class="big" id="mOk">Đã hiểu</button>`);$('#mOk').onclick=closeModal}
+document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))doInstall()});
 /* ---------- góc bố mẹ & sticker ---------- */
 function parentAll(){
  const mins=Math.floor((Date.now()-t0)/60000);
@@ -747,7 +767,7 @@ function parentAll(){
  <p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18e</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18f</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
