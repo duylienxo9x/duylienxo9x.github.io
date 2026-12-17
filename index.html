@@ -235,7 +235,7 @@ const STEPS_ABC=[{k:'abcLearn',ic:'🔤',t:'Học chữ cái',d:'Xem chữ, nghe
 const STEPS_VOC=[{k:'learn',ic:'🃏',t:'Học từ mới',d:'Nhìn hình, nghe và nói theo'},{k:'pick',ic:'👂',t:'Nghe chọn hình',d:'Nghe từ rồi bấm đúng hình'},{k:'miss',ic:'✍️',t:'Điền chữ thiếu',d:'Nghe từ, chọn chữ cái còn thiếu'},{k:'say',ic:'🗣️',t:'Nói câu',d:'Nghe, nói theo và ghép câu'},{k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}];
 const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',note:'Theo sách Tiếng Anh 2 – Global Success. Mỗi đảo 5 chặng: Học từ · Nghe chọn hình · Chữ cái · Nói câu · Trò chơi.'},
  toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
- tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Luyện đọc lớp 2. Mỗi bài 3 chặng: Nghe chọn từ · Điền vần · Ghép câu.'}};
+ tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Theo Tiếng Việt 2 – Kết nối tri thức: mỗi tuần một bài luyện vần, chữ dễ lẫn và từ theo chủ điểm (câu luyện tự soạn, không chép sách). Mỗi bài 3 chặng: Nghe chọn từ · Điền vần · Ghép câu.'}};
 const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind==='abc'?STEPS_ABC:u.kind==='voc'?STEPS_VOC:u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
 let ALL={},sub='en',engrp='lop';try{engrp=localStorage.getItem('shushi_engrp')||'lop'}catch(e){}try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
@@ -332,9 +332,9 @@ function show(v){['home','unitView','playView'].forEach(x=>$('#'+x).classList.to
 function renderMap(){
  $('#starTotal').textContent='⭐ '+Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
- $('#subjNote').textContent=SUBJ[sub].note+(sub==='en'?' Phần "Học thêm": bảng chữ cái và từ vựng theo chủ đề, ngoài sách giáo khoa.':'')+(sub==='toan'?' Tuần học tính từ ngày khai giảng, bố mẹ chỉnh trong Góc bố mẹ.':'');
+ $('#subjNote').textContent=SUBJ[sub].note+(sub==='en'?' Phần "Học thêm": bảng chữ cái và từ vựng theo chủ đề, ngoài sách giáo khoa.':'')+(sub==='toan'||sub==='tv'?' Tuần học tính từ ngày khai giảng, bố mẹ chỉnh trong Góc bố mẹ.':'');
  $('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
- const L=SUBJ[sub].label,wk=sub==='toan'?wkNow():0;
+ const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
  const main=DATA.filter(u=>!u.test&&(u.grp||'lop')==='lop'),tests=DATA.filter(u=>u.test),extra=DATA.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
@@ -459,7 +459,7 @@ const RN=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[RN(0,a.length-1)];
 const NAMES=['Lan','Minh','Hoa','Nam','Mai','An','Bình','Hà'],ITEMS=['quả táo','viên bi','bông hoa','cái kẹo','quyển vở','quả cam'];
 function opts(ans,cands,fill){const s=[String(ans)];for(const c of cands||[]){const x=String(c);if(!s.includes(x)&&s.length<4)s.push(x)}let t=0;while(s.length<4&&fill&&t++<50){const x=String(fill());if(!s.includes(x))s.push(x)}return shuf(s)}
 const nopt=(a,lo,hi,sp)=>opts(a,[],()=>Math.max(lo,Math.min(hi,a+RN(-sp,sp))));
-const sayM=s=>s.replace(/⬜/g,' mấy ').replace(/\+/g,' cộng ').replace(/ - /g,' trừ ').replace(/=/g,' bằng ').replace(/\?/g,' bao nhiêu');
+const sayM=s=>s.replace(/×/g,' nhân ').replace(/ : /g,' chia ').replace(/⬜/g,' mấy ').replace(/\+/g,' cộng ').replace(/ - /g,' trừ ').replace(/=/g,' bằng ').replace(/\?/g,' bao nhiêu');
 function clockSVG(hh,mm){const ha=((hh%12)+mm/60)*30,ma=mm*6,nums=[...Array(12)].map((_,k)=>{const a=(k+1)*30*Math.PI/180;return `<text x="${100+72*Math.sin(a)}" y="${108-72*Math.cos(a)}" font-size="18" font-weight="800" text-anchor="middle" fill="#1d2a4d">${k+1}</text>`}).join('');
  return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#38b6ff" stroke-width="8"/>${nums}<line x1="100" y1="100" x2="${100+45*Math.sin(ha*Math.PI/180)}" y2="${100-45*Math.cos(ha*Math.PI/180)}" stroke="#1d2a4d" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+66*Math.sin(ma*Math.PI/180)}" y2="${100-66*Math.cos(ma*Math.PI/180)}" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#1d2a4d"/></svg>`}
 const SHAPES={'Hình tứ giác':()=>`<polygon points="${RN(20,60)},${RN(20,50)} ${RN(150,185)},${RN(15,60)} ${RN(140,185)},${RN(140,180)} ${RN(15,60)},${RN(130,180)}"`,
@@ -502,7 +502,7 @@ function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  else if(m=s.match(/^(\d+) ([+-]) ⬜ = (\d+)/))st=[{n:m[2]==='+'?[m[3],m[1]]:[m[1],m[3]],op:'-'}];
  else if(m=s.match(/^(\d+(?: [+-] \d+)+)/)){const t=m[1].split(' ');st=[];for(let k=1;k<t.length;k+=2)st.push({n:[k===1?t[0]:'',t[k+1]],op:t[k]})}
  else if(gk){const n=(s.match(/\d+/g)||[]).slice(0,3);if(n.length>1)st=[{n,op:'+'}]}
- const free=!st&&!/⬜|chục/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
+ const free=!st&&!/⬜|chục|×|\d : \d|chia|mỗi/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
  if(free)st=[{n:s.match(/\d+/g).slice(0,2),op:'?',free:true}];
  box.innerHTML=`<div class="scr"><div class="tabs">${st?'<button class="ghost on" data-t="c">🔢 Đặt tính</button>':''}<button class="ghost${st?'':' on'}" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
  const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
@@ -591,6 +591,44 @@ G['chu-so']=()=>{const d=shuf([1,2,3,4,5,6,7,8,9]).slice(0,3),s=d.slice().sort((
   hint0:mx?'Số lớn nhất: đặt chữ số lớn nhất ở hàng chục, chữ số lớn thứ hai ở hàng đơn vị.':'Số bé nhất: đặt chữ số bé nhất ở hàng chục, chữ số bé thứ hai ở hàng đơn vị.',
   sol0:mx?[`Chữ số lớn nhất là ${s[0]} → hàng chục`,`Chữ số lớn thứ hai là ${s[1]} → hàng đơn vị`,`Số cần tìm: ${ans}`]:[`Chữ số bé nhất là ${s[2]} → hàng chục`,`Chữ số bé thứ hai là ${s[1]} → hàng đơn vị`,`Số cần tìm: ${ans}`]}};
 G['thoi-gian']=()=>{const h=RN(6,10),k=RN(1,Math.min(4,12-h)),e=h+k,f=x=>(x>12?x-12:x)+' giờ';return{q:`Bây giờ là ${h} giờ sáng. Sau ${k} giờ nữa là mấy giờ?`,ans:f(e),opts:opts(f(e),[f(e+1),f(e-1),f(h-k>0?h-k:h+k+2)]),hint0:'Đếm thêm từng giờ trên mặt đồng hồ, bắt đầu từ giờ hiện tại.',sol0:[`Từ ${h} giờ đếm thêm ${k} giờ`,`${h} + ${k} = ${e}`,`Vậy là ${f(e)}`]}};
+/* ---------- Toán HK2 – Chủ đề 8: phép nhân, phép chia (Bài 37–45) ---------- */
+const OBJ=[['quả cam','🍊','đĩa'],['bông hoa','🌸','lọ'],['cái kẹo','🍬','túi'],['quả trứng','🥚','giỏ'],['con cá','🐟','bể'],['cái bánh','🍪','hộp']];
+const grpPic=(a,k,e)=>`<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:28px;line-height:1.2">${Array(k).fill(`<span style="border:3px dashed #38b6ff;border-radius:14px;padding:4px 8px">${e.repeat(a)}</span>`).join('')}</div>`;
+const posO=(ans,c)=>opts(ans,c.filter(x=>+x>0&&x!=ans),()=>Math.max(1,+ans+RN(-4,4)));
+G['nhan-y-nghia']=()=>{const a=RN(2,5),k=RN(2,5),[it,e,ct]=pk(OBJ),p=a*k,t=RN(0,2);
+ if(t===0)return{q:`Có ${k} ${ct}, mỗi ${ct} có ${a} ${it}. Phép nhân nào đúng?`,say:`Có ${k} ${ct}, mỗi ${ct} có ${a} ${it}. Chọn phép nhân đúng`,pic:grpPic(a,k,e),ans:`${a} × ${k}`,opts:opts(`${a} × ${k}`,[`${a} + ${k}`,`${a} × ${k+1}`,`${a+1} × ${k}`]),
+  hint0:`Số ${it} trong mỗi ${ct} viết trước, số ${ct} viết sau: “${a} được lấy ${k} lần”.`,sol0:[`Mỗi ${ct} có ${a} ${it} → ${a} được lấy ${k} lần`,`Ta viết ${a} × ${k} = ${p}`]};
+ if(t===1){const s=Array(k).fill(a).join(' + ');return{q:`${s} = ${p}. Viết thành phép nhân là?`,say:`${sayM(s)} bằng ${p}. Viết thành phép nhân`,ans:`${a} × ${k} = ${p}`,opts:opts(`${a} × ${k} = ${p}`,[`${a} × ${a} = ${a*a}`,`${a} + ${k} = ${a+k}`,`${k+1} × ${k} = ${(k+1)*k}`,`${a} × ${k+1} = ${a*(k+1)}`]),
+  hint0:'Đếm xem số hạng giống nhau được lấy mấy lần. Số hạng viết trước, số lần viết sau.',sol0:[`Số ${a} được lấy ${k} lần`,`Ta viết ${a} × ${k} = ${p}`]}}
+ return{q:`${a} × ${k} nghĩa là ${a} được lấy mấy lần?`,say:`${a} nhân ${k} nghĩa là ${a} được lấy mấy lần`,ans:`${k} lần`,opts:opts(`${k} lần`,[`${a} lần`,`${p} lần`,`${k+1} lần`].filter(x=>x!==`${k} lần`)),
+  hint0:'Trong phép nhân, thừa số thứ hai cho biết thừa số thứ nhất được lấy mấy lần.',sol0:[`${a} × ${k} = ${Array(k).fill(a).join(' + ')}`,`Số ${a} được lấy ${k} lần`]}};
+G['thua-so-tich']=()=>{const a=pk([2,5]),b=RN(2,10),p=a*b,t=RN(0,2);
+ if(t<2){let x=a,y=b;if(x===y)y=b===10?9:b+1;const P=x*y,r=t===0?'Tích':pk(['Thừa số thứ nhất','Thừa số thứ hai']),ans=r==='Tích'?P:r==='Thừa số thứ nhất'?x:y;
+  return{q:`${x} × ${y} = ${P}. ${r} là số nào?`,ans:String(ans),opts:shuf([x,y,P].map(String)),hint0:'Thừa số × thừa số = tích.',sol0:[`Trong ${x} × ${y} = ${P}: ${x} và ${y} là thừa số, ${P} là tích`,`${r} là ${ans}`]}}
+ return{q:`Hai thừa số là ${a} và ${b}. Tích là bao nhiêu?`,ans:String(p),opts:posO(p,[a+b,p+a,p-a]),hint0:'Tích là kết quả của phép nhân hai thừa số.',sol0:[`${a} × ${b} = ${p}`,`Tích là ${p}`]}};
+const bangNhan=a=>()=>{const b=RN(1,10),p=a*b;
+ if(Math.random()<.3)return{q:`${a} × ⬜ = ${p}`,say:`${a} nhân mấy bằng ${p}`,ans:String(b),opts:posO(b,[b+1,b-1,b+2]),hint0:`Đọc lại bảng nhân ${a}: ${a} nhân mấy thì bằng ${p}?`,sol0:[`${a} × ${b} = ${p}`,`Số cần điền là ${b}`]};
+ return{q:`${a} × ${b} = ?`,ans:String(p),opts:posO(p,[p+a,p-a,p+1]),hint0:`Đếm thêm ${a}: ${Array(Math.min(b,4)).fill(0).map((_,k)=>a*(k+1)).join(', ')}${b>4?', …':''}`,sol0:[`${a} được lấy ${b} lần`,`${a} × ${b} = ${p}`]}};
+G['bang-nhan-2']=bangNhan(2);G['bang-nhan-5']=bangNhan(5);
+G['chia-y-nghia']=()=>{const d=RN(2,5),c=RN(2,5),n=d*c,[it,e,ct]=pk(OBJ),t=RN(0,2);
+ if(t===0)return{q:`Có ${n} ${it} chia đều vào ${d} ${ct}. Mỗi ${ct} có mấy ${it}?`,pic:`<div style="font-size:28px">${e.repeat(n)}</div>`,ans:String(c),opts:posO(c,[d,n-d,c+1]),hint0:'Chia đều thành các phần bằng nhau → làm phép chia.',sol0:[`${n} : ${d} = ${c}`,`Mỗi ${ct} có ${c} ${it}`]};
+ if(t===1)return{q:`Có ${n} ${it}, xếp mỗi ${ct} ${c} ${it}. Được mấy ${ct}?`,pic:grpPic(c,d,e),ans:String(d),opts:posO(d,[c===d+1?d+2:c,n-c,d+1]),hint0:`Mỗi ${ct} ${c} ${it}: chia ${n} thành các nhóm, mỗi nhóm ${c}.`,sol0:[`${n} : ${c} = ${d}`,`Được ${d} ${ct}`]};
+ return{q:`Từ phép nhân ${c} × ${d} = ${n}, phép chia nào đúng?`,say:`Từ phép nhân ${c} nhân ${d} bằng ${n}, chọn phép chia đúng`,ans:`${n} : ${d} = ${c}`,opts:opts(`${n} : ${d} = ${c}`,[`${n} : ${d} = ${c+1}`,`${c} : ${d} = ${n}`,`${n} : ${c} = ${d+1}`]),
+  hint0:'Lấy tích chia cho một thừa số thì được thừa số kia.',sol0:[`${c} × ${d} = ${n}`,`Nên ${n} : ${d} = ${c} và ${n} : ${c} = ${d}`]}};
+G['thanh-phan-chia']=()=>{const d=pk([2,5]);let c;do c=RN(2,10);while(c===d);const n=d*c;
+ if(Math.random()<.6){const r=pk(['Số bị chia','Số chia','Thương']),ans=r==='Số bị chia'?n:r==='Số chia'?d:c;return{q:`${n} : ${d} = ${c}. ${r} là số nào?`,ans:String(ans),opts:shuf([n,d,c].map(String)),hint0:'Số bị chia : số chia = thương.',sol0:[`Trong ${n} : ${d} = ${c}: ${n} là số bị chia, ${d} là số chia, ${c} là thương`,`${r} là ${ans}`]}}
+ return{q:`Số bị chia là ${n}, số chia là ${d}. Thương là bao nhiêu?`,ans:String(c),opts:posO(c,[n-d,c+1,c-1]),hint0:'Thương là kết quả của phép chia.',sol0:[`${n} : ${d} = ${c}`,`Thương là ${c}`]}};
+const bangChia=d=>()=>{const c=RN(1,10),n=d*c;
+ return{q:`${n} : ${d} = ?`,ans:String(c),opts:posO(c,[c+1,c-1,c+2]),hint0:`Nhớ bảng nhân ${d}: ${d} nhân mấy bằng ${n}?`,sol0:[`${d} × ${c} = ${n}`,`Vậy ${n} : ${d} = ${c}`]}};
+G['bang-chia-2']=bangChia(2);G['bang-chia-5']=bangChia(5);
+G['loi-van-nhan']=()=>{const a=pk([2,5]),k=RN(2,9),[it,e,ct]=pk(OBJ),p=a*k;
+ return{q:`Mỗi ${ct} có ${a} ${it}. Hỏi ${k} ${ct} như thế có bao nhiêu ${it}?`,ans:String(p),opts:posO(p,[a+k,p+a,p-1]),hint0:`Mỗi ${ct} như nhau, có ${k} ${ct} → ${a} được lấy ${k} lần, làm phép nhân.`,sol0:[`Phép tính: ${a} × ${k} = ${p}`,`Đáp số: ${p} ${it}`]}};
+G['loi-van-chia']=()=>{const d=pk([2,5]),c=RN(2,9),n=d*c,[it,e,ct]=pk(OBJ);
+ if(Math.random()<.5)return{q:`Có ${n} ${it} chia đều vào ${d} ${ct}. Hỏi mỗi ${ct} có mấy ${it}?`,ans:String(c),opts:posO(c,[n-d,c+1,c-1]),hint0:'Chia đều → làm phép chia.',sol0:[`Phép tính: ${n} : ${d} = ${c}`,`Đáp số: ${c} ${it}`]};
+ return{q:`Có ${n} ${it}, xếp vào mỗi ${ct} ${d} ${it}. Hỏi được mấy ${ct}?`,ans:String(c),opts:posO(c,[n-d,c+1,c-1]),hint0:`Mỗi ${ct} ${d} ${it}: xem ${n} có mấy lần ${d} → làm phép chia.`,sol0:[`Phép tính: ${n} : ${d} = ${c}`,`Đáp số: ${c} ${ct}`]}};
+G['so-sanh-nhan']=()=>{const a=pk([2,5]),b=RN(1,10),x=pk([2,5]),y=RN(1,10),L=a*b,R=Math.random()<.2?L:x*y,ans=L>R?'>':L<R?'<':'=',rq=R===L&&Math.random()<.5?`${L/(L%5?2:5)} × ${L%5?2:5}`:String(R);
+ return{q:`${a} × ${b} ⬜ ${rq}`,say:`So sánh ${a} nhân ${b} với ${sayM(rq)}`,ans,opts:['>','<','='],hint0:'Tính kết quả phép nhân trước, rồi so sánh.',sol0:[`${a} × ${b} = ${L}`,`So sánh ${L} và ${R}: ${L} ${ans} ${R}`,`Vậy ${a} × ${b} ${ans} ${rq}`]}};
+['nhan-y-nghia','thua-so-tich','bang-nhan-2','bang-nhan-5','chia-y-nghia','thanh-phan-chia','bang-chia-2','bang-chia-5','loi-van-nhan','loi-van-chia','so-sanh-nhan'].forEach(k=>{const f=G[k];G[k]=()=>{const q=f();if(!q.say&&/\?$/.test(q.q)&&!/= \?$/.test(q.q))q.say=sayM(q.q.replace(/\?$/,''));return q}});
 /* ô đặt tính: điền từ phải sang trái bằng bàn phím số */
 function colUI(q,box,onCheck,exam){const {a,b,op}=q.col,r=String(op==='+'?a+b:a-b),L=Math.max(String(a).length,String(b).length,r.length),pad=x=>String(x).padStart(L,' ').split('');
  const v=Array(L).fill('');let pos=L-1;
@@ -721,9 +759,10 @@ function buildPlan(){const T=(ALL.toan||[]).filter(u=>!u.test||u.weeks),w=wkNow(
  if(tu&&firstUndone(tu)<0)tu=null;
  if(tu){const k=firstUndone(tu);it.push({s:'toan',u:tu.id,i:k,why:'🔢 Toán: '+tu.title+(as&&as.u===tu.id?' (bố mẹ giao)':'')})}
  const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);if(old.length)it.push({s:'toan',rev:1,why:'🔁 Ôn 6 câu Toán các tuần trước'});
+ const V=(ALL.tv||[]).filter(u=>u.weeks),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:'📖 Tiếng Việt: '+v.title.split(' · ')[0]+' · '+STEPS_V[firstUndone(v)].t});
  const e=(ALL.en||[]).find(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:'🇬🇧 Tiếng Anh: Unit '+e.no+' · '+stepsOf(e)[firstUndone(e)].t});
  return it}
-function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&&as.d===d?as.u:'');let P=LS('shushi_plan',null);
+function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&&as.d===d?as.u:'')+'|tv';let P=LS('shushi_plan',null);
  if(!P||P.d!==d||P.src!==src||!P.items.length){P={d,src,items:buildPlan()};LW('shushi_plan',P)}P.items.forEach(x=>{if(x.u&&(prog[x.u]||[])[x.i])x.ok=1});return P}
 function planMark(i){const P=getPlan(),t=P.items[PLAN.k];if(!t)return false;if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;LW('shushi_plan',P);return true}return false}
 function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
@@ -819,7 +858,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18l</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18m</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));

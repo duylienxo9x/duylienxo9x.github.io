@@ -913,6 +913,269 @@
     }
    ],
    "grp": "mr"
+  },
+  {
+   "id": "t26",
+   "no": 26,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Phép nhân",
+   "vi": "Lấy một số nhiều lần",
+   "color": "#38b6ff",
+   "sticker": "✖️",
+   "intro": "Khi các nhóm có số đồ vật bằng nhau, ta dùng phép nhân. Ví dụ: 3 đĩa, mỗi đĩa 2 quả cam. 2 được lấy 3 lần: 2 cộng 2 cộng 2 bằng 6, ta viết 2 nhân 3 bằng 6.",
+   "gen": [
+    "nhan-y-nghia"
+   ],
+   "weeks": [
+    19
+   ],
+   "sgk": "Bài 37"
+  },
+  {
+   "id": "t27",
+   "no": 27,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Thừa số, tích",
+   "vi": "Tên gọi trong phép nhân",
+   "color": "#9b51e0",
+   "sticker": "🏷️",
+   "intro": "Trong phép nhân 2 nhân 5 bằng 10: 2 và 5 gọi là thừa số, 10 gọi là tích. Thừa số nhân thừa số bằng tích.",
+   "gen": [
+    "thua-so-tich",
+    "nhan-y-nghia"
+   ],
+   "weeks": [
+    19,
+    20
+   ],
+   "sgk": "Bài 38"
+  },
+  {
+   "id": "t28",
+   "no": 28,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Bảng nhân 2",
+   "vi": "2 × 1 đến 2 × 10",
+   "color": "#3fb27f",
+   "sticker": "2️⃣",
+   "intro": "Bảng nhân 2: mỗi lần thêm 2. Ví dụ 2 nhân 3 bằng 6, 2 nhân 4 bằng 8, vì 6 thêm 2 là 8. Con đọc thuộc bảng nhân 2 nhé.",
+   "gen": [
+    "bang-nhan-2",
+    "bang-nhan-2",
+    "loi-van-nhan"
+   ],
+   "weeks": [
+    20
+   ],
+   "sgk": "Bài 39"
+  },
+  {
+   "id": "t29",
+   "no": 29,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Bảng nhân 5",
+   "vi": "5 × 1 đến 5 × 10",
+   "color": "#ff7a59",
+   "sticker": "🖐️",
+   "intro": "Bảng nhân 5: mỗi lần thêm 5, như đếm ngón tay của các bàn tay. Ví dụ 5 nhân 2 bằng 10, 5 nhân 3 bằng 15.",
+   "gen": [
+    "bang-nhan-5",
+    "bang-nhan-5",
+    "loi-van-nhan"
+   ],
+   "weeks": [
+    21
+   ],
+   "sgk": "Bài 40"
+  },
+  {
+   "id": "t30",
+   "no": 30,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Phép chia",
+   "vi": "Chia đều, chia theo nhóm",
+   "color": "#f2994a",
+   "sticker": "🍰",
+   "intro": "Chia đều 6 quả cam vào 2 đĩa, mỗi đĩa được 3 quả. Ta viết 6 chia 2 bằng 3. Từ phép nhân 3 nhân 2 bằng 6, ta có 6 chia 2 bằng 3 và 6 chia 3 bằng 2.",
+   "gen": [
+    "chia-y-nghia"
+   ],
+   "weeks": [
+    21,
+    22
+   ],
+   "sgk": "Bài 41"
+  },
+  {
+   "id": "t31",
+   "no": 31,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Số bị chia, số chia, thương",
+   "vi": "Tên gọi trong phép chia",
+   "color": "#56ccf2",
+   "sticker": "🏷️",
+   "intro": "Trong phép chia 10 chia 2 bằng 5: 10 là số bị chia, 2 là số chia, 5 là thương.",
+   "gen": [
+    "thanh-phan-chia",
+    "chia-y-nghia"
+   ],
+   "weeks": [
+    22
+   ],
+   "sgk": "Bài 42"
+  },
+  {
+   "id": "t32",
+   "no": 32,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Bảng chia 2",
+   "vi": "2 : 2 đến 20 : 2",
+   "color": "#27ae60",
+   "sticker": "➗",
+   "intro": "Bảng chia 2 dựa vào bảng nhân 2. Ví dụ: 2 nhân 4 bằng 8, nên 8 chia 2 bằng 4.",
+   "gen": [
+    "bang-chia-2",
+    "bang-chia-2",
+    "loi-van-chia"
+   ],
+   "weeks": [
+    22,
+    23
+   ],
+   "sgk": "Bài 43"
+  },
+  {
+   "id": "t33",
+   "no": 33,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Bảng chia 5",
+   "vi": "5 : 5 đến 50 : 5",
+   "color": "#eb5757",
+   "sticker": "🖐️",
+   "intro": "Bảng chia 5 dựa vào bảng nhân 5. Ví dụ: 5 nhân 3 bằng 15, nên 15 chia 5 bằng 3.",
+   "gen": [
+    "bang-chia-5",
+    "bang-chia-5",
+    "loi-van-chia"
+   ],
+   "weeks": [
+    23
+   ],
+   "sgk": "Bài 44"
+  },
+  {
+   "id": "t34",
+   "no": 34,
+   "chap": "Chủ đề 8: Phép nhân, phép chia",
+   "title": "Luyện tập chung: nhân, chia",
+   "vi": "Bảng nhân, chia 2 và 5, toán lời văn",
+   "color": "#2d9cdb",
+   "sticker": "🧮",
+   "intro": "Con ôn lại bảng nhân 2, 5 và bảng chia 2, 5. Đọc kĩ đề: các nhóm bằng nhau, hỏi tất cả thì làm phép nhân; chia đều thì làm phép chia.",
+   "gen": [
+    "bang-nhan-2",
+    "bang-nhan-5",
+    "bang-chia-2",
+    "bang-chia-5",
+    "loi-van-nhan",
+    "loi-van-chia",
+    "so-sanh-nhan"
+   ],
+   "weeks": [
+    23,
+    24
+   ],
+   "sgk": "Bài 45"
+  },
+  {
+   "id": "t35",
+   "no": 35,
+   "chap": "Bài kiểm tra",
+   "title": "Kiểm tra: Chủ đề 8 (nhân, chia)",
+   "vi": "10 câu, làm một lượt",
+   "color": "#ffb400",
+   "sticker": "📝",
+   "intro": "",
+   "test": true,
+   "n": 10,
+   "weeks": [
+    24
+   ],
+   "gen": [
+    "nhan-y-nghia",
+    "thua-so-tich",
+    "bang-nhan-2",
+    "bang-nhan-5",
+    "chia-y-nghia",
+    "thanh-phan-chia",
+    "bang-chia-2",
+    "bang-chia-5",
+    "loi-van-nhan",
+    "loi-van-chia"
+   ]
+  },
+  {
+   "id": "t36",
+   "no": 36,
+   "chap": "Đề kiểm tra Chủ đề 8",
+   "title": "Đề kiểm tra phép nhân, phép chia",
+   "vi": "5 bài, thang 10 điểm",
+   "color": "#ff5c8a",
+   "sticker": "🏅",
+   "intro": "",
+   "test": true,
+   "weeks": [
+    24
+   ],
+   "exam": [
+    {
+     "title": "Tính nhẩm",
+     "pts": 2,
+     "gen": [
+      "bang-nhan-2",
+      "bang-nhan-5",
+      "bang-chia-2",
+      "bang-chia-5"
+     ]
+    },
+    {
+     "title": "Phép nhân, phép chia qua hình vẽ",
+     "pts": 2,
+     "gen": [
+      "nhan-y-nghia",
+      "nhan-y-nghia",
+      "chia-y-nghia",
+      "chia-y-nghia"
+     ]
+    },
+    {
+     "title": "Tên gọi thành phần",
+     "pts": 2,
+     "gen": [
+      "thua-so-tich",
+      "thanh-phan-chia",
+      "thua-so-tich",
+      "thanh-phan-chia"
+     ]
+    },
+    {
+     "title": "Điền dấu >, <, =",
+     "pts": 1,
+     "gen": [
+      "so-sanh-nhan",
+      "so-sanh-nhan"
+     ]
+    },
+    {
+     "title": "Giải toán",
+     "pts": 3,
+     "gen": [
+      "loi-van-nhan",
+      "loi-van-chia",
+      "loi-van-chia"
+     ]
+    }
+   ]
   }
  ]
 }

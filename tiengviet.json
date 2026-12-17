@@ -1,6 +1,6 @@
 {
  "version": 1,
- "book": "Luyện đọc lớp 2 (mẫu)",
+ "book": "Tiếng Việt 2 – Kết nối tri thức (luyện tập tự soạn theo tuần)",
  "units": [
   {
    "id": "v1",
@@ -219,6 +219,1514 @@
     {
      "s": "Nước biển trong xanh.",
      "pic": "🌊"
+    }
+   ]
+  },
+  {
+   "id": "v10",
+   "no": 10,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Niềm vui tuổi thơ",
+   "title": "Gọi bạn · Tớ nhớ cậu",
+   "vi": "c/k, iêu/ươu, en/eng · từ chỉ tình cảm bạn bè",
+   "color": "#ff7a59",
+   "sticker": "👫",
+   "intro": "",
+   "weeks": [
+    10
+   ],
+   "sgk": "Bài 17–18",
+   "words": [
+    {
+     "w": "bạn bè",
+     "pic": "👫"
+    },
+    {
+     "w": "kết bạn",
+     "pic": "🤝"
+    },
+    {
+     "w": "cái kéo",
+     "pic": "✂️"
+    },
+    {
+     "w": "con hươu",
+     "pic": "🦌"
+    },
+    {
+     "w": "cánh diều",
+     "pic": "🪁"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con hươu",
+     "gap": "ươu",
+     "opts": [
+      "ươu",
+      "iêu",
+      "ưu"
+     ],
+     "pic": "🦌"
+    },
+    {
+     "w": "cánh diều",
+     "gap": "iều",
+     "opts": [
+      "iều",
+      "ườu",
+      "ều"
+     ],
+     "pic": "🪁"
+    },
+    {
+     "w": "cái kéo",
+     "gap": "k",
+     "opts": [
+      "k",
+      "c",
+      "q"
+     ],
+     "pic": "✂️"
+    },
+    {
+     "w": "cái kẻng",
+     "gap": "ẻng",
+     "opts": [
+      "ẻng",
+      "ẻn",
+      "ảng"
+     ],
+     "pic": "🔔"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Hai bạn nhỏ cùng nhau đi học.",
+     "pic": "🎒"
+    },
+    {
+     "s": "Tớ rất nhớ cậu bạn thân.",
+     "pic": "🤗"
+    },
+    {
+     "s": "Các bạn chơi kéo co ở sân trường.",
+     "pic": "🏫"
+    }
+   ]
+  },
+  {
+   "id": "v11",
+   "no": 11,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Niềm vui tuổi thơ",
+   "title": "Chữ A và những người bạn · Nhím nâu kết bạn",
+   "vi": "g/gh, iu/ưu, iên/iêng · từ chỉ đặc điểm, hoạt động",
+   "color": "#3fb27f",
+   "sticker": "🦔",
+   "intro": "",
+   "weeks": [
+    11
+   ],
+   "sgk": "Bài 19–20",
+   "words": [
+    {
+     "w": "con nhím",
+     "pic": "🦔"
+    },
+    {
+     "w": "cái ghế",
+     "pic": "🪑"
+    },
+    {
+     "w": "con gà",
+     "pic": "🐔"
+    },
+    {
+     "w": "cái rìu",
+     "pic": "🪓"
+    },
+    {
+     "w": "con kiến",
+     "pic": "🐜"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "cái ghế",
+     "gap": "gh",
+     "opts": [
+      "gh",
+      "g",
+      "ng"
+     ],
+     "pic": "🪑"
+    },
+    {
+     "w": "con gà",
+     "gap": "g",
+     "opts": [
+      "g",
+      "gh",
+      "ng"
+     ],
+     "pic": "🐔"
+    },
+    {
+     "w": "cái rìu",
+     "gap": "ìu",
+     "opts": [
+      "ìu",
+      "ừu",
+      "ìa"
+     ],
+     "pic": "🪓"
+    },
+    {
+     "w": "tiếng chim",
+     "gap": "iếng",
+     "opts": [
+      "iếng",
+      "iến",
+      "ướng"
+     ],
+     "pic": "🐦"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Nhím nâu có bộ lông nhọn.",
+     "pic": "🦔"
+    },
+    {
+     "s": "Chữ A đứng đầu bảng chữ cái.",
+     "pic": "🔤"
+    },
+    {
+     "s": "Các bạn vui vẻ chơi cùng nhau.",
+     "pic": "😊"
+    }
+   ]
+  },
+  {
+   "id": "v12",
+   "no": 12,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Niềm vui tuổi thơ",
+   "title": "Thả diều · Tớ là Lê-gô",
+   "vi": "ng/ngh, ch/tr, uôn/uông · từ chỉ đồ chơi",
+   "color": "#38b6ff",
+   "sticker": "🪁",
+   "intro": "",
+   "weeks": [
+    12
+   ],
+   "sgk": "Bài 21–22",
+   "words": [
+    {
+     "w": "con diều",
+     "pic": "🪁"
+    },
+    {
+     "w": "quả bóng",
+     "pic": "⚽"
+    },
+    {
+     "w": "gấu bông",
+     "pic": "🧸"
+    },
+    {
+     "w": "chuông gió",
+     "pic": "🎐"
+    },
+    {
+     "w": "cuộn len",
+     "pic": "🧶"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con nghé",
+     "gap": "ngh",
+     "opts": [
+      "ngh",
+      "ng",
+      "gh"
+     ],
+     "pic": "🐃"
+    },
+    {
+     "w": "chuông gió",
+     "gap": "uông",
+     "opts": [
+      "uông",
+      "uôn",
+      "ương"
+     ],
+     "pic": "🎐"
+    },
+    {
+     "w": "cái trống",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "s"
+     ],
+     "pic": "🥁"
+    },
+    {
+     "w": "cuộn len",
+     "gap": "uộn",
+     "opts": [
+      "uộn",
+      "uộng",
+      "ộn"
+     ],
+     "pic": "🧶"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Chiều nay em ra đồng thả diều.",
+     "pic": "🪁"
+    },
+    {
+     "s": "Gấu bông là đồ chơi em thích.",
+     "pic": "🧸"
+    },
+    {
+     "s": "Bé xếp lê-gô thành ngôi nhà.",
+     "pic": "🏠"
+    }
+   ]
+  },
+  {
+   "id": "v13",
+   "no": 13,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Niềm vui tuổi thơ",
+   "title": "Rồng rắn lên mây · Nặn đồ chơi",
+   "vi": "d/gi, s/x, ươn/ương · dấu phẩy",
+   "color": "#9b51e0",
+   "sticker": "🐉",
+   "intro": "",
+   "weeks": [
+    13
+   ],
+   "sgk": "Bài 23–24",
+   "words": [
+    {
+     "w": "con rồng",
+     "pic": "🐉"
+    },
+    {
+     "w": "con rắn",
+     "pic": "🐍"
+    },
+    {
+     "w": "quả xoài",
+     "pic": "🥭"
+    },
+    {
+     "w": "vườn rau",
+     "pic": "🥬"
+    },
+    {
+     "w": "con dê",
+     "pic": "🐐"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "quả xoài",
+     "gap": "x",
+     "opts": [
+      "x",
+      "s",
+      "ch"
+     ],
+     "pic": "🥭"
+    },
+    {
+     "w": "ngôi sao",
+     "gap": "s",
+     "opts": [
+      "s",
+      "x",
+      "ch"
+     ],
+     "pic": "⭐"
+    },
+    {
+     "w": "vườn rau",
+     "gap": "ườn",
+     "opts": [
+      "ườn",
+      "ường",
+      "ờn"
+     ],
+     "pic": "🥬"
+    },
+    {
+     "w": "cơn gió",
+     "gap": "gi",
+     "opts": [
+      "gi",
+      "d",
+      "r"
+     ],
+     "pic": "🌬️"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em nặn con mèo, con thỏ và con gà.",
+     "pic": "🐰"
+    },
+    {
+     "s": "Các bạn chơi rồng rắn lên mây.",
+     "pic": "🐉"
+    },
+    {
+     "s": "Vườn rau nhà bà xanh mướt.",
+     "pic": "🥬"
+    }
+   ]
+  },
+  {
+   "id": "v14",
+   "no": 14,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Mái ấm gia đình",
+   "title": "Sự tích hoa tỉ muội · Em mang về yêu thương",
+   "vi": "iên/yêu/uyên, r/d/gi, ai/ay · từ chỉ người trong gia đình",
+   "color": "#ff5c8a",
+   "sticker": "🌸",
+   "intro": "",
+   "weeks": [
+    14
+   ],
+   "sgk": "Bài 25–26",
+   "words": [
+    {
+     "w": "ông bà",
+     "pic": "👴"
+    },
+    {
+     "w": "bố mẹ",
+     "pic": "👪"
+    },
+    {
+     "w": "em bé",
+     "pic": "👶"
+    },
+    {
+     "w": "chị gái",
+     "pic": "👧"
+    },
+    {
+     "w": "con thuyền",
+     "pic": "⛵"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con thuyền",
+     "gap": "uyền",
+     "opts": [
+      "uyền",
+      "iền",
+      "ườn"
+     ],
+     "pic": "⛵"
+    },
+    {
+     "w": "yêu thương",
+     "gap": "yêu",
+     "opts": [
+      "yêu",
+      "iêu",
+      "ưu"
+     ],
+     "pic": "❤️"
+    },
+    {
+     "w": "bàn tay",
+     "gap": "ay",
+     "opts": [
+      "ay",
+      "ai",
+      "ây"
+     ],
+     "pic": "✋"
+    },
+    {
+     "w": "cá rô",
+     "gap": "r",
+     "opts": [
+      "r",
+      "d",
+      "gi"
+     ],
+     "pic": "🐟"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Hai chị em rất thương nhau.",
+     "pic": "👭"
+    },
+    {
+     "s": "Cả nhà quây quần bên mâm cơm.",
+     "pic": "🍚"
+    },
+    {
+     "s": "Em bé cười rất đáng yêu.",
+     "pic": "👶"
+    }
+   ]
+  },
+  {
+   "id": "v15",
+   "no": 15,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Mái ấm gia đình",
+   "title": "Mẹ · Trò chơi của bố",
+   "vi": "l/n, ao/au · từ chỉ tình cảm gia đình",
+   "color": "#f2994a",
+   "sticker": "👩",
+   "intro": "",
+   "weeks": [
+    15
+   ],
+   "sgk": "Bài 27–28",
+   "words": [
+    {
+     "w": "mẹ hiền",
+     "pic": "👩"
+    },
+    {
+     "w": "bố",
+     "pic": "👨"
+    },
+    {
+     "w": "ngôi sao",
+     "pic": "⭐"
+    },
+    {
+     "w": "quả lê",
+     "pic": "🍐"
+    },
+    {
+     "w": "nồi cơm",
+     "pic": "🍚"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "quả lê",
+     "gap": "l",
+     "opts": [
+      "l",
+      "n",
+      "nh"
+     ],
+     "pic": "🍐"
+    },
+    {
+     "w": "nồi cơm",
+     "gap": "n",
+     "opts": [
+      "n",
+      "l",
+      "nh"
+     ],
+     "pic": "🍚"
+    },
+    {
+     "w": "ngôi sao",
+     "gap": "ao",
+     "opts": [
+      "ao",
+      "au",
+      "âu"
+     ],
+     "pic": "⭐"
+    },
+    {
+     "w": "rau cải",
+     "gap": "au",
+     "opts": [
+      "au",
+      "ao",
+      "âu"
+     ],
+     "pic": "🥬"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Mẹ quạt cho con ngủ ngon.",
+     "pic": "🌙"
+    },
+    {
+     "s": "Bố chơi đố vui với em.",
+     "pic": "🎲"
+    },
+    {
+     "s": "Em yêu bố mẹ nhiều lắm.",
+     "pic": "❤️"
+    }
+   ]
+  },
+  {
+   "id": "v16",
+   "no": 16,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Mái ấm gia đình",
+   "title": "Cánh cửa nhớ bà · Thương ông",
+   "vi": "ch/tr, at/ac · từ chỉ sự vật, hoạt động",
+   "color": "#56ccf2",
+   "sticker": "👵",
+   "intro": "",
+   "weeks": [
+    16
+   ],
+   "sgk": "Bài 29–30",
+   "words": [
+    {
+     "w": "ông nội",
+     "pic": "👴"
+    },
+    {
+     "w": "bà ngoại",
+     "pic": "👵"
+    },
+    {
+     "w": "cánh cửa",
+     "pic": "🚪"
+    },
+    {
+     "w": "bản nhạc",
+     "pic": "🎵"
+    },
+    {
+     "w": "quả chuối",
+     "pic": "🍌"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "bản nhạc",
+     "gap": "ạc",
+     "opts": [
+      "ạc",
+      "ạt",
+      "ặc"
+     ],
+     "pic": "🎵"
+    },
+    {
+     "w": "bãi cát",
+     "gap": "át",
+     "opts": [
+      "át",
+      "ác",
+      "ất"
+     ],
+     "pic": "🏖️"
+    },
+    {
+     "w": "quả chuối",
+     "gap": "ch",
+     "opts": [
+      "ch",
+      "tr",
+      "gi"
+     ],
+     "pic": "🍌"
+    },
+    {
+     "w": "cây tre",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "s"
+     ],
+     "pic": "🎋"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em bóp vai cho bà.",
+     "pic": "👵"
+    },
+    {
+     "s": "Bà kể chuyện cổ tích cho em nghe.",
+     "pic": "📖"
+    },
+    {
+     "s": "Ông dạy em tưới cây.",
+     "pic": "🌱"
+    }
+   ]
+  },
+  {
+   "id": "v17",
+   "no": 17,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Mái ấm gia đình",
+   "title": "Ánh sáng của yêu thương · Chơi chong chóng",
+   "vi": "iu/ưu, ăt/ăc, ât/âc · dấu phẩy",
+   "color": "#27ae60",
+   "sticker": "💡",
+   "intro": "",
+   "weeks": [
+    17
+   ],
+   "sgk": "Bài 31–32",
+   "words": [
+    {
+     "w": "mặt trời",
+     "pic": "☀️"
+    },
+    {
+     "w": "bậc thang",
+     "pic": "🪜"
+    },
+    {
+     "w": "bật đèn",
+     "pic": "💡"
+    },
+    {
+     "w": "con cừu",
+     "pic": "🐑"
+    },
+    {
+     "w": "cái đèn pin",
+     "pic": "🔦"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "mặt trời",
+     "gap": "ặt",
+     "opts": [
+      "ặt",
+      "ặc",
+      "ật"
+     ],
+     "pic": "☀️"
+    },
+    {
+     "w": "bậc thang",
+     "gap": "ậc",
+     "opts": [
+      "ậc",
+      "ật",
+      "ặc"
+     ],
+     "pic": "🪜"
+    },
+    {
+     "w": "bật đèn",
+     "gap": "ật",
+     "opts": [
+      "ật",
+      "ậc",
+      "ặt"
+     ],
+     "pic": "💡"
+    },
+    {
+     "w": "con cừu",
+     "gap": "ừu",
+     "opts": [
+      "ừu",
+      "ìu",
+      "ầu"
+     ],
+     "pic": "🐑"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Mẹ bật đèn cho em học bài.",
+     "pic": "💡"
+    },
+    {
+     "s": "Hai anh em chơi chong chóng.",
+     "pic": "🌬️"
+    },
+    {
+     "s": "Ông, bà, bố, mẹ đều yêu em.",
+     "pic": "❤️"
+    }
+   ]
+  },
+  {
+   "id": "v19",
+   "no": 19,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Vẻ đẹp quanh em",
+   "title": "Chuyện bốn mùa · Mùa nước nổi",
+   "vi": "c/k, ch/tr, ac/at · từ chỉ các mùa",
+   "color": "#ffb400",
+   "sticker": "🍂",
+   "intro": "",
+   "weeks": [
+    19
+   ],
+   "sgk": "Tập 2 · Bài 1–2",
+   "words": [
+    {
+     "w": "mùa xuân",
+     "pic": "🌸"
+    },
+    {
+     "w": "mùa hạ",
+     "pic": "☀️"
+    },
+    {
+     "w": "mùa thu",
+     "pic": "🍂"
+    },
+    {
+     "w": "mùa đông",
+     "pic": "❄️"
+    },
+    {
+     "w": "con cá",
+     "pic": "🐟"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "cái kẹo",
+     "gap": "k",
+     "opts": [
+      "k",
+      "c",
+      "q"
+     ],
+     "pic": "🍬"
+    },
+    {
+     "w": "con cá",
+     "gap": "c",
+     "opts": [
+      "c",
+      "k",
+      "q"
+     ],
+     "pic": "🐟"
+    },
+    {
+     "w": "ca hát",
+     "gap": "át",
+     "opts": [
+      "át",
+      "ác",
+      "ạt"
+     ],
+     "pic": "🎤"
+    },
+    {
+     "w": "ông trăng",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "gi"
+     ],
+     "pic": "🌕"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Mùa xuân cây cối đâm chồi.",
+     "pic": "🌱"
+    },
+    {
+     "s": "Mùa đông trời lạnh và gió rét.",
+     "pic": "❄️"
+    },
+    {
+     "s": "Đêm trăng rằm sáng tỏ.",
+     "pic": "🌕"
+    }
+   ]
+  },
+  {
+   "id": "v20",
+   "no": 20,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Vẻ đẹp quanh em",
+   "title": "Họa mi hót · Tết đến rồi",
+   "vi": "g/gh, s/x, ut/uc · từ chỉ ngày Tết",
+   "color": "#eb5757",
+   "sticker": "🧧",
+   "intro": "",
+   "weeks": [
+    20
+   ],
+   "sgk": "Tập 2 · Bài 3–4",
+   "words": [
+    {
+     "w": "lì xì",
+     "pic": "🧧"
+    },
+    {
+     "w": "hoa mai",
+     "pic": "🌼"
+    },
+    {
+     "w": "pháo hoa",
+     "pic": "🎆"
+    },
+    {
+     "w": "chim họa mi",
+     "pic": "🐦"
+    },
+    {
+     "w": "cái bút",
+     "pic": "✏️"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "lì xì",
+     "gap": "x",
+     "opts": [
+      "x",
+      "s",
+      "ch"
+     ],
+     "pic": "🧧"
+    },
+    {
+     "w": "hoa sen",
+     "gap": "s",
+     "opts": [
+      "s",
+      "x",
+      "ch"
+     ],
+     "pic": "🪷"
+    },
+    {
+     "w": "cái bút",
+     "gap": "út",
+     "opts": [
+      "út",
+      "úc",
+      "ứt"
+     ],
+     "pic": "✏️"
+    },
+    {
+     "w": "chúc Tết",
+     "gap": "úc",
+     "opts": [
+      "úc",
+      "út",
+      "ức"
+     ],
+     "pic": "🎉"
+    },
+    {
+     "w": "gà con",
+     "gap": "g",
+     "opts": [
+      "g",
+      "gh",
+      "ng"
+     ],
+     "pic": "🐤"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Tết đến, em được mặc áo mới.",
+     "pic": "👕"
+    },
+    {
+     "s": "Chim họa mi hót trên cành.",
+     "pic": "🐦"
+    },
+    {
+     "s": "Em chúc ông bà mạnh khỏe.",
+     "pic": "🧧"
+    }
+   ]
+  },
+  {
+   "id": "v21",
+   "no": 21,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Vẻ đẹp quanh em",
+   "title": "Giọt nước và biển lớn · Mùa vàng",
+   "vi": "ng/ngh, r/d/gi, ưc/ưt · từ chỉ cây cối",
+   "color": "#2d9cdb",
+   "sticker": "🌾",
+   "intro": "",
+   "weeks": [
+    21
+   ],
+   "sgk": "Tập 2 · Bài 5–6",
+   "words": [
+    {
+     "w": "giọt nước",
+     "pic": "💧"
+    },
+    {
+     "w": "biển lớn",
+     "pic": "🌊"
+    },
+    {
+     "w": "cây lúa",
+     "pic": "🌾"
+    },
+    {
+     "w": "quả cam",
+     "pic": "🍊"
+    },
+    {
+     "w": "cây dừa",
+     "pic": "🌴"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "giọt nước",
+     "gap": "gi",
+     "opts": [
+      "gi",
+      "d",
+      "r"
+     ],
+     "pic": "💧"
+    },
+    {
+     "w": "cây dừa",
+     "gap": "d",
+     "opts": [
+      "d",
+      "gi",
+      "r"
+     ],
+     "pic": "🌴"
+    },
+    {
+     "w": "mứt Tết",
+     "gap": "ứt",
+     "opts": [
+      "ứt",
+      "ức",
+      "ít"
+     ],
+     "pic": "🍬"
+    },
+    {
+     "w": "thức dậy",
+     "gap": "ức",
+     "opts": [
+      "ức",
+      "ứt",
+      "ước"
+     ],
+     "pic": "⏰"
+    },
+    {
+     "w": "nghỉ ngơi",
+     "gap": "ngh",
+     "opts": [
+      "ngh",
+      "ng",
+      "gh"
+     ],
+     "pic": "😴"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Giọt nước chảy ra biển lớn.",
+     "pic": "💧"
+    },
+    {
+     "s": "Cánh đồng lúa chín vàng ươm.",
+     "pic": "🌾"
+    },
+    {
+     "s": "Mẹ hái cam chín trong vườn.",
+     "pic": "🍊"
+    }
+   ]
+  },
+  {
+   "id": "v22",
+   "no": 22,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Vẻ đẹp quanh em",
+   "title": "Hạt thóc · Lũy tre",
+   "vi": "uynh/uych, l/n, iêt/iêc · từ chỉ thiên nhiên",
+   "color": "#6fcf97",
+   "sticker": "🎋",
+   "intro": "",
+   "weeks": [
+    22
+   ],
+   "sgk": "Tập 2 · Bài 7–8",
+   "words": [
+    {
+     "w": "hạt thóc",
+     "pic": "🌾"
+    },
+    {
+     "w": "lũy tre",
+     "pic": "🎋"
+    },
+    {
+     "w": "dòng sông",
+     "pic": "🏞️"
+    },
+    {
+     "w": "chiếc lá",
+     "pic": "🍃"
+    },
+    {
+     "w": "ông mặt trời",
+     "pic": "☀️"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "chiếc lá",
+     "gap": "iếc",
+     "opts": [
+      "iếc",
+      "iết",
+      "ếch"
+     ],
+     "pic": "🍃"
+    },
+    {
+     "w": "viết bài",
+     "gap": "iết",
+     "opts": [
+      "iết",
+      "iếc",
+      "ết"
+     ],
+     "pic": "✍️"
+    },
+    {
+     "w": "phụ huynh",
+     "gap": "uynh",
+     "opts": [
+      "uynh",
+      "uych",
+      "inh"
+     ],
+     "pic": "👨‍👩‍👦"
+    },
+    {
+     "w": "nồi cơm",
+     "gap": "n",
+     "opts": [
+      "n",
+      "l",
+      "nh"
+     ],
+     "pic": "🍚"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Hàng tre đầu làng xanh mát.",
+     "pic": "🎋"
+    },
+    {
+     "s": "Hạt thóc nảy mầm thành cây lúa.",
+     "pic": "🌱"
+    },
+    {
+     "s": "Dòng sông quê em trong xanh.",
+     "pic": "🏞️"
+    }
+   ]
+  },
+  {
+   "id": "v23",
+   "no": 23,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Hành tinh xanh của em",
+   "title": "Vè chim · Khủng long",
+   "vi": "uya/uyu, iêu/ươu, uôt/uôc · từ chỉ muông thú",
+   "color": "#9b51e0",
+   "sticker": "🦖",
+   "intro": "",
+   "weeks": [
+    23
+   ],
+   "sgk": "Tập 2 · Bài 9–10",
+   "words": [
+    {
+     "w": "khủng long",
+     "pic": "🦖"
+    },
+    {
+     "w": "con chim",
+     "pic": "🐦"
+    },
+    {
+     "w": "con chuột",
+     "pic": "🐭"
+    },
+    {
+     "w": "con hươu",
+     "pic": "🦌"
+    },
+    {
+     "w": "con voi",
+     "pic": "🐘"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con chuột",
+     "gap": "uột",
+     "opts": [
+      "uột",
+      "uộc",
+      "ụt"
+     ],
+     "pic": "🐭"
+    },
+    {
+     "w": "con hươu",
+     "gap": "ươu",
+     "opts": [
+      "ươu",
+      "iêu",
+      "ưu"
+     ],
+     "pic": "🦌"
+    },
+    {
+     "w": "đêm khuya",
+     "gap": "uya",
+     "opts": [
+      "uya",
+      "uyu",
+      "ia"
+     ],
+     "pic": "🌙"
+    },
+    {
+     "w": "buộc dây",
+     "gap": "uộc",
+     "opts": [
+      "uộc",
+      "uột",
+      "ục"
+     ],
+     "pic": "🎀"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Khủng long sống từ rất lâu rồi.",
+     "pic": "🦖"
+    },
+    {
+     "s": "Chim sẻ nhảy nhót trên cành.",
+     "pic": "🐦"
+    },
+    {
+     "s": "Con voi có cái vòi dài.",
+     "pic": "🐘"
+    }
+   ]
+  },
+  {
+   "id": "v24",
+   "no": 24,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Hành tinh xanh của em",
+   "title": "Sự tích cây thì là · Bờ tre đón khách",
+   "vi": "d/gi, iu/ưu, ươc/ươt · từ chỉ vật nuôi",
+   "color": "#f2c94c",
+   "sticker": "🐶",
+   "intro": "",
+   "weeks": [
+    24
+   ],
+   "sgk": "Tập 2 · Bài 11–12",
+   "words": [
+    {
+     "w": "con chó",
+     "pic": "🐶"
+    },
+    {
+     "w": "con mèo",
+     "pic": "🐱"
+    },
+    {
+     "w": "con gà",
+     "pic": "🐔"
+    },
+    {
+     "w": "con vịt",
+     "pic": "🦆"
+    },
+    {
+     "w": "con bò",
+     "pic": "🐄"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "cái lược",
+     "gap": "ược",
+     "opts": [
+      "ược",
+      "ượt",
+      "ước"
+     ],
+     "pic": "🪮"
+    },
+    {
+     "w": "cầu trượt",
+     "gap": "ượt",
+     "opts": [
+      "ượt",
+      "ược",
+      "ứt"
+     ],
+     "pic": "🛝"
+    },
+    {
+     "w": "con dế",
+     "gap": "d",
+     "opts": [
+      "d",
+      "gi",
+      "r"
+     ],
+     "pic": "🦗"
+    },
+    {
+     "w": "bạn hữu",
+     "gap": "ữu",
+     "opts": [
+      "ữu",
+      "ĩu",
+      "ữa"
+     ],
+     "pic": "🤝"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Con mèo nằm sưởi nắng.",
+     "pic": "🐱"
+    },
+    {
+     "s": "Đàn vịt bơi trên ao.",
+     "pic": "🦆"
+    },
+    {
+     "s": "Em cho gà ăn thóc.",
+     "pic": "🐔"
+    }
+   ]
+  },
+  {
+   "id": "v25",
+   "no": 25,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Hành tinh xanh của em",
+   "title": "Tiếng chổi tre · Cỏ non cười rồi",
+   "vi": "ng/ngh, tr/ch, êt/êch · từ chỉ bảo vệ môi trường",
+   "color": "#27ae60",
+   "sticker": "🌳",
+   "intro": "",
+   "weeks": [
+    25
+   ],
+   "sgk": "Tập 2 · Bài 13–14",
+   "words": [
+    {
+     "w": "chổi tre",
+     "pic": "🧹"
+    },
+    {
+     "w": "thùng rác",
+     "pic": "🗑️"
+    },
+    {
+     "w": "trồng cây",
+     "pic": "🌳"
+    },
+    {
+     "w": "cỏ non",
+     "pic": "🌿"
+    },
+    {
+     "w": "con ếch",
+     "pic": "🐸"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con ếch",
+     "gap": "ếch",
+     "opts": [
+      "ếch",
+      "ết",
+      "ích"
+     ],
+     "pic": "🐸"
+    },
+    {
+     "w": "dệt vải",
+     "gap": "ệt",
+     "opts": [
+      "ệt",
+      "ệch",
+      "ặt"
+     ],
+     "pic": "🧵"
+    },
+    {
+     "w": "chổi tre",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "gi"
+     ],
+     "pic": "🧹"
+    },
+    {
+     "w": "nghe nhạc",
+     "gap": "ngh",
+     "opts": [
+      "ngh",
+      "ng",
+      "gh"
+     ],
+     "pic": "🎧"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em bỏ rác vào thùng rác.",
+     "pic": "🗑️"
+    },
+    {
+     "s": "Cả lớp cùng trồng cây xanh.",
+     "pic": "🌳"
+    },
+    {
+     "s": "Cô lao công quét sân sạch sẽ.",
+     "pic": "🧹"
+    }
+   ]
+  },
+  {
+   "id": "v26",
+   "no": 26,
+   "lb": "Tuần",
+   "chap": "Chủ điểm: Hành tinh xanh của em",
+   "title": "Những con sao biển · Tạm biệt cánh cam",
+   "vi": "oanh/oach, s/x, hỏi/ngã · từ chỉ loài vật nhỏ",
+   "color": "#ff7a59",
+   "sticker": "🐞",
+   "intro": "",
+   "weeks": [
+    26
+   ],
+   "sgk": "Tập 2 · Bài 15–16",
+   "words": [
+    {
+     "w": "sao biển",
+     "pic": "⭐"
+    },
+    {
+     "w": "cánh cam",
+     "pic": "🪲"
+    },
+    {
+     "w": "con ong",
+     "pic": "🐝"
+    },
+    {
+     "w": "con kiến",
+     "pic": "🐜"
+    },
+    {
+     "w": "con bướm",
+     "pic": "🦋"
+    }
+   ],
+   "gaps": [
+    {
+     "w": "khoanh tay",
+     "gap": "oanh",
+     "opts": [
+      "oanh",
+      "oach",
+      "anh"
+     ],
+     "pic": "🙇"
+    },
+    {
+     "w": "kế hoạch",
+     "gap": "oạch",
+     "opts": [
+      "oạch",
+      "oạnh",
+      "ạch"
+     ],
+     "pic": "📋"
+    },
+    {
+     "w": "sao biển",
+     "gap": "s",
+     "opts": [
+      "s",
+      "x",
+      "ch"
+     ],
+     "pic": "⭐"
+    },
+    {
+     "w": "xe đạp",
+     "gap": "x",
+     "opts": [
+      "x",
+      "s",
+      "ch"
+     ],
+     "pic": "🚲"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Bạn nhỏ thả sao biển về biển.",
+     "pic": "⭐"
+    },
+    {
+     "s": "Chú ong chăm chỉ hút mật.",
+     "pic": "🐝"
+    },
+    {
+     "s": "Đàn kiến tha mồi về tổ.",
+     "pic": "🐜"
     }
    ]
   }
