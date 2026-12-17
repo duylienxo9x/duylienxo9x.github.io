@@ -8,7 +8,7 @@ if (!pw) { console.error('Thiếu Playwright: npm i -D playwright'); process.exi
 const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=')[1];
 const QUICK = process.argv.includes('--quick'), ONLY = arg('only') ? arg('only').split(',') : null, SHOTS = arg('shots');
 const ROOT = path.resolve(__dirname, '..'), PORT = 8700 + Math.floor(Math.random() * 200);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end() } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'text/plain' }); fs.createReadStream(f).pipe(r) }).listen(PORT);
 const bugs = [], info = [], bug = (where, what) => { bugs.push({ where, what }); console.log('  ❌ ' + where + ': ' + what) };
@@ -110,7 +110,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const [n, f] of [['Góc bố mẹ', '__cb.parent()'], ['Sticker', '__cb.stickers()'], ['Cài app', '__cb.doInstall()']]) {
     await pg.evaluate(f); await sleep(300); const t = await pg.evaluate(() => document.querySelector('#modalBox').innerText);
     if (!t || /undefined|NaN|\[object/.test(t)) bug(n, 'nội dung lỗi: ' + t.slice(0, 100)); flushErr(n); await pg.evaluate(() => __cb.home()) }
-  const tabs = await pg.evaluate(() => [...document.querySelectorAll('[data-pt]')].length); void tabs;
+  const miss = await pg.evaluate(() => [...new Set(window.__cb.miss || [])]);
+  info.push('câu Tiếng Anh chưa có file ghi âm (dùng giọng máy): ' + miss.length + (miss.length ? ' (vd: ' + miss.slice(0, 5).join(' | ') + ')' : ''));
   await pg.close();
 
   // ---------- 5. Giao diện các khổ màn ----------

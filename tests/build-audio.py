@@ -1,0 +1,43 @@
+# Tạo audio/en/*.mp3 + audio/en/index.json cho app Cú Bông bằng Kokoro (af_heart)
+import json, re, os, hashlib, subprocess, sys
+SITE='/home/claude/site'; OUT=SITE+'/audio/en'; os.makedirs(OUT,exist_ok=True)
+NAME={'a':'ay','b':'bee','c':'see','d':'dee','e':'ee','f':'eff','g':'jee','h':'aitch','i':'eye','j':'jay','k':'kay','l':'el','m':'em','n':'en','o':'oh','p':'pee','q':'cue','r':'ar','s':'ess','t':'tee','u':'you','v':'vee','w':'double you','x':'ex','y':'why','z':'zee'}
+def key(t): t=t.replace('’',"'").strip(); t=re.sub(r'[.!?]+$','',t).strip(); return re.sub(r'\s+',' ',t).lower()
+def letters_to_names(t): return re.sub(r'\b([A-Za-z])\b(?!\')', lambda m: NAME[m.group(1).lower()], t)
+items={}  # key -> text to synthesize
+def add(t, abc=False):
+    if not t: return
+    k=key(t)
+    if k and k not in items: items[k]=letters_to_names(t) if abc else t
+e=json.load(open(SITE+'/units.json'))
+for u in e['units']:
+    for w in u.get('words',[])+u.get('extra',[]): add(w['en'])
+    for s in u.get('sentences',[]): add(s.get('en') or s.get('s'))
+    L=u.get('letter')
+    if L and len(L)==1: add(f'Which word starts with {L}?',1); add(f'Which word has {L}?',1)
+    for x in u.get('letters',[]):
+        add(x['w']); l=x['l']
+        add((f"{l} is for {x['w']}" if x['w'][0].upper()==l else f"{l}, as in {x['w']}"),1)
+        add(f'Which word starts with {l}?',1)
+for c in 'abcdefghijklmnopqrstuvwxyz': items[c]=NAME[c]
+for t in ['Well done!','Amazing! You finished the unit!']: add(t)
+idx={}
+old=json.load(open(OUT+'/index.json')) if os.path.exists(OUT+'/index.json') else {}
+todo=[]
+for k,t in items.items():
+    f=re.sub(r'[^a-z0-9]+','-',k).strip('-')[:40]+'-'+hashlib.md5(t.encode()).hexdigest()[:6]+'.mp3'
+    idx[k]=f
+    if not os.path.exists(OUT+'/'+f): todo.append((t,f))
+print(len(items),'clips,',len(todo),'to make')
+from kokoro_onnx import Kokoro
+import soundfile as sf
+K=Kokoro('/home/claude/tts/kokoro-v1.0.onnx','/home/claude/tts/voices-v1.0.bin')
+for n,(t,f) in enumerate(todo):
+    s,sr=K.create(t if t[-1] in '.!?' else t+'.',voice='af_heart',speed=0.9,lang='en-us')
+    sf.write('/tmp/clip.wav',s,sr)
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/clip.wav','-af','silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse','-ac','1','-ar','24000','-b:a','40k',OUT+'/'+f],check=True)
+    if n%40==0: print(n,t)
+for f in os.listdir(OUT):
+    if f.endswith('.mp3') and f not in idx.values(): os.remove(OUT+'/'+f)
+json.dump(idx,open(OUT+'/index.json','w'),ensure_ascii=False,separators=(',',':'))
+print('done', sum(os.path.getsize(OUT+'/'+f) for f in os.listdir(OUT))//1024,'KB')
