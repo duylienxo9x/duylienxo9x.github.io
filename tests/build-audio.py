@@ -15,6 +15,8 @@ for u in e['units']:
     for s in u.get('sentences',[]): add(s.get('en') or s.get('s'))
     L=u.get('letter')
     if L and len(L)==1: add(f'Which word starts with {L}?',1); add(f'Which word has {L}?',1)
+    if L and len(L)>1:
+        snd={'sh':'shh','er':'er','ch':'ch','th':'th'}.get(L,L); items[key(L)]=snd; items[key(f'Which word starts with {L}?')]=f'Which word starts with {snd}?'; items[key(f'Which word has {L}?')]=f'Which word has {snd}?'
     for x in u.get('letters',[]):
         add(x['w']); l=x['l']
         add((f"{l} is for {x['w']}" if x['w'][0].upper()==l else f"{l}, as in {x['w']}"),1)

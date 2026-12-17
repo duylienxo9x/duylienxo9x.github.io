@@ -260,7 +260,7 @@ function synth(text,lang){return new Promise(r=>{try{const s=window.speechSynthe
 let AUD=null,audEl=null;fetch('audio/en/index.json').then(r=>r.json()).then(j=>{AUD=j}).catch(()=>{});
 const akey=t=>String(t).replace(/’/g,"'").trim().replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ').toLowerCase();
 function audParts(text){if(!AUD||LS('shushi_rec',1)===0)return null;const k=akey(text);if(AUD[k])return [AUD[k]];
- let P=k.split(/\s*\.\.\.\s*|\.\s+|,\s+/).map(akey).filter(Boolean);if(P.length<2&&/^([a-z] )+[a-z]$/.test(k))P=k.split(' ');
+ let P=k.split(/\s*\.\.\.\s*|\.\s+/).map(akey).filter(Boolean).flatMap(x=>AUD[x]?[x]:x.split(/,\s+/).map(akey));if(P.length<2&&/^([a-z] )+[a-z]$/.test(k))P=k.split(' ');
  return P.length>1&&P.every(x=>AUD[x])?P.map(x=>AUD[x]):null}
 function playAud(files,rate){return new Promise(res=>{let n=0;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
  if(audEl){audEl.onended=audEl.onerror=null;audEl.pause()}const a=audEl=new Audio();const nx=()=>{if(a!==audEl)return res(true);if(n>=files.length)return res(true);a.src='audio/en/'+files[n++];a.playbackRate=rate;a.play().catch(()=>res(n>1))};
@@ -789,7 +789,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18j</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18k</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
