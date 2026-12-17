@@ -69,7 +69,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const st = $('#stage'), txt = st.innerText;
     if (/\bundefined\b|\bNaN\b|\[object /.test(txt)) return 'BUG:hiện chữ lạ trên màn: ' + txt.replace(/\s+/g, ' ').slice(0, 120);
     if (document.documentElement.scrollWidth > innerWidth + 2) return 'BUG:tràn ngang ' + document.documentElement.scrollWidth + 'px';
-    for (const id of ['#qNext', '#fxOk', '#fin', '#next', '#go', '#sh', '#skip']) { const b = $(id); if (vis(b)) { b.click(); return 'click ' + id } }
+    for (const id of ['#qNext', '#fxStep', '#fxGot', '#fxOk', '#fin', '#next', '#go', '#sh', '#skip']) { const b = $(id); if (vis(b)) { b.click(); return 'click ' + id } }
     const said = $$('#stage button.ghost').find(b => vis(b) && /Con nói rồi/.test(b.textContent)); if (said) { said.click(); return 'nói rồi' }
     const mic = $$('#stage button.mic').find(vis); if (mic && !mic.dataset.t) { mic.dataset.t = 1; mic.click(); return 'mic' }
     const q = (window.__cb || {}).q || {};

@@ -1,0 +1,36 @@
+# Nhật ký thay đổi app Cú Bông
+
+Đọc file này TRƯỚC mỗi lần sửa. Mỗi lần sửa thêm một mục ở đầu phần "Các lần sửa" (ngày, bản, đã sửa gì, quy tắc mới chốt).
+
+## Quy tắc làm việc (bố mẹ đã chốt)
+1. Hỏi bố mẹ trước khi đẩy code lên GitHub / đăng lên app.
+2. **Chỉ đẩy đúng phần vừa sửa, không ghi đè cả file.** Trước khi đăng: kéo bản mới nhất trên `main`, áp bản sửa lên trên (rebase/apply diff), kiểm tra các cải tiến của lần trước vẫn còn. Không bao giờ đẩy lại một bản cũ đã chờ lâu (bản chờ 1,2 đẩy sau sẽ xoá mất 3,4 đã đăng).
+3. Trước khi sửa: giao 1 agent rà soát (chỉ đọc) đối chiếu nhật ký này + code để không gỡ mất cải tiến đã chốt.
+4. Tiết kiệm token: chỉ đọc đúng đoạn code cần sửa (grep/sed theo dòng), không mở cả `index.html`; sửa nhỏ thì kiểm thử nhanh phần liên quan (`node tests/e2e.js --only=<id>`), chỉ chạy đủ bộ khi sửa lớn.
+5. Mỗi bản đăng: đổi nhãn "Phiên bản" trong `index.html` và `VER` trong `sw.js`.
+
+## Quy tắc sản phẩm đã chốt (không được gỡ)
+- Toán theo *Kết nối tri thức*, Tiếng Việt theo tuần SGK KNTT; Tiếng Anh *Global Success*. Không ghi tên bé trong code.
+- Luyện tập chọn tối đa 2 lần; Thử thách, Ôn tập, đề kiểm tra 1 lần (`LIM={practice:2,test:1}`). Sai thì hiện đáp án + cách làm.
+- **Gợi ý (từ 18y):** không trừ điểm, không tự hiện sau 60 giây; mỗi bài tối đa 10% số câu/phép tính, làm tròn lên (`hintMax`, ví dụ 15 ý → 2 lần, 6 câu → 1 lần). Câu có xem gợi ý vẫn ghi `h` cho mức thành thạo và Xem lại bài.
+- **Chữa bài (từ 18y):** hết bài, mỗi câu sai được chữa từng bước (`fixFlow`: chỗ sai, cách làm, từng bước, "Con hiểu rồi"); chữa xong mới hiện nút Làm lại / Nhận sao / Tiếp tục.
+- **Lời nhận xét (từ 18y):** không khen quá. Đúng hết: nhắc giữ cẩn thận; khá: chỉ số câu sai; trung bình: khích lệ; sai nhiều: nhắc nhẹ và khích lệ. Chỉ ra lỗi cụ thể (`errWhy`: quên nhớ, nhớ thừa, quên mượn, quên trả 1, nhầm cộng/trừ, nhầm nhân/cộng, tìm số làm ngược, lệch 1).
+- **Giấy nháp** (`scratch(box,q)`): đề có ⬜ vẫn có Đặt tính; đề nhiều phép tính (vd 9 + 9 + 9, gấp khúc 3 đoạn) tách Phép tính 1, Phép tính 2, kết quả phép trước tự điền vào phép sau; hàng kết quả đúng số ô; mọi phép có nút đổi cộng ↔ trừ, mặc định cộng. Nháp lưu trong nhật ký (`e.c`), nét vẽ tay chỉ lưu máy bé.
+- Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
+- Huy hiệu theo điểm thang 10 (Giỏi 7–8, Xuất sắc 9–10). Mức thành thạo: 3 đúng liền = thạo, 2 sai liền = cần hỗ trợ.
+- Góc bố mẹ có mật khẩu (lưu từng máy); Xem lại bài theo ngày; đồng bộ bằng mã gia đình 6 số.
+- Giọng: Anh ghi sẵn `audio/en`, Việt ghi sẵn `audio/vi` (lời khen, hướng dẫn trò chơi); trò chơi tự đọc đề.
+- Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
+
+## Các lần sửa
+### 2026-12-17 · bản 2026-12-18y
+- Giấy nháp: đề gấp khúc (vd 9 cm, 9 cm, 9 cm) tách thành Phép tính 1, Phép tính 2; chuỗi "Tính: a + b + c" cũng tách; lời giải gấp khúc ghi 2 phép tính.
+- Giấy nháp: nút đổi cộng ↔ trừ ở mọi phép, mặc định cộng (trước chỉ có ở đề lời văn và mặc định "?").
+- Chữa bài bắt buộc từng câu sai ở cuối bài kiểm tra / đề 10 điểm / luyện tập; nút quay lại, sang bài khác ẩn đến khi chữa xong.
+- Lời nhận xét theo mức điểm + chỉ lỗi cụ thể (quên nhớ...).
+- Gợi ý không trừ điểm, tối đa 10% (làm tròn lên); bỏ tự gợi ý sau 60 giây.
+- Màn khoá giờ học: không đọc lời chào "hôm nay con có bài..." khi đang khoá.
+
+### Trước 17/12/2026 (tóm tắt)
+- 18w: mọi trò chơi tự đọc đề, 156 câu giọng Việt ghi sẵn. 18x: Chrome trên Windows thiếu giọng Việt thì hiện nút Mở bằng Edge.
+- 18b–18v: vòng cải tiến 1–2, Toán nhân chia HK2, Tiếng Việt theo tuần, trò chơi + bản đồ đảo + Góc trò chơi, Xem lại bài, mức thành thạo, kiểm tra đầu vào, giờ học + huy hiệu, mật khẩu bố mẹ, mã số đồng bộ, giọng khen, ngón tay chỉ nút.
