@@ -15,7 +15,7 @@
 - **Gợi ý (từ 18y):** không trừ điểm, không tự hiện sau 60 giây; mỗi bài tối đa 10% số câu/phép tính, làm tròn lên (`hintMax`, ví dụ 15 ý → 2 lần, 6 câu → 1 lần). Câu có xem gợi ý vẫn ghi `h` cho mức thành thạo và Xem lại bài.
 - **Chữa bài (từ 18y):** hết bài, mỗi câu sai được chữa từng bước (`fixFlow`: chỗ sai, cách làm, từng bước, "Con hiểu rồi"); chữa xong mới hiện nút Làm lại / Nhận sao / Tiếp tục.
 - **Lời nhận xét (từ 18y):** không khen quá. Đúng hết: nhắc giữ cẩn thận; khá: chỉ số câu sai; trung bình: khích lệ; sai nhiều: nhắc nhẹ và khích lệ. Chỉ ra lỗi cụ thể (`errWhy`: quên nhớ, nhớ thừa, quên mượn, quên trả 1, nhầm cộng/trừ, nhầm nhân/cộng, tìm số làm ngược, lệch 1).
-- **Giấy nháp** (`scratch(box,q)`): đề có ⬜ vẫn có Đặt tính; đề nhiều phép tính (vd 9 + 9 + 9, gấp khúc 3 đoạn) tách Phép tính 1, Phép tính 2, kết quả phép trước tự điền vào phép sau; hàng kết quả đúng số ô; mọi phép có nút đổi cộng ↔ trừ, mặc định cộng. Nháp lưu trong nhật ký (`e.c`), nét vẽ tay chỉ lưu máy bé.
+- **Giấy nháp** (`scratch(box,q)`): đề có ⬜ vẫn có Đặt tính; đề nhiều phép tính (vd 9 + 9 + 9, gấp khúc 3 đoạn) tách Phép tính 1, Phép tính 2, kết quả phép trước tự điền vào phép sau; hàng kết quả đúng số ô; phép tính có sẵn trong đề có nút đổi cộng ↔ trừ, mặc định cộng; **bài toán có lời văn** (nhiều hơn/ít hơn...) KHÔNG điền sẵn dấu: hiện 2 số với dấu ?, bé tự chọn bằng 2 nút "＋ Cộng" / "− Trừ" rồi mới gõ được kết quả (từ 18z). Nháp lưu trong nhật ký (`e.c`), nét vẽ tay chỉ lưu máy bé.
 - Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
 - Huy hiệu theo điểm thang 10 (Giỏi 7–8, Xuất sắc 9–10). Mức thành thạo: 3 đúng liền = thạo, 2 sai liền = cần hỗ trợ.
 - Góc bố mẹ có mật khẩu (lưu từng máy); Xem lại bài theo ngày; đồng bộ bằng mã gia đình 6 số.
@@ -23,6 +23,9 @@
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+### 2026-12-17 · bản 2026-12-18z
+- Giấy nháp bài toán có lời văn: bỏ dấu + điền sẵn (lộ cách làm); bé tự chọn phép cộng hay trừ bằng 2 nút to, chưa chọn thì chưa gõ được số.
+
 ### 2026-12-17 · bản 2026-12-18y
 - Giấy nháp: đề gấp khúc (vd 9 cm, 9 cm, 9 cm) tách thành Phép tính 1, Phép tính 2; chuỗi "Tính: a + b + c" cũng tách; lời giải gấp khúc ghi 2 phép tính.
 - Giấy nháp: nút đổi cộng ↔ trừ ở mọi phép, mặc định cộng (trước chỉ có ở đề lời văn và mặc định "?").
