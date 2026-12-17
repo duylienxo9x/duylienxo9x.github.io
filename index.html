@@ -254,6 +254,28 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 .b1{background:#e8d9b5}.b2{background:#cdb7e0}.b5{background:#9fd5e6}.b10{background:#f2c38f}.b20{background:#9ec8f5}.b50{background:#f2a7bf}
 .ck svg{width:min(76vw,260px)}.ckB{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.ckB div{background:var(--soft);border-radius:18px;padding:8px 10px;display:flex;gap:8px;align-items:center}.ckB button{background:var(--sun);color:#1d2a4d;font:800 28px/1 "Baloo 2";min-width:56px;box-shadow:0 5px 0 #d99a00}
 .ckB button:active,.bn:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+.sc{position:relative;height:250px;margin:6px auto 0;width:100%;max-width:340px}.scPost{position:absolute;left:50%;top:130px;bottom:0;width:14px;margin-left:-7px;background:#8a6a3d;border-radius:6px}.scPost::after{content:"";position:absolute;left:-46px;right:-46px;bottom:0;height:16px;background:#8a6a3d;border-radius:8px}
+.scBeam{position:absolute;left:4%;right:4%;top:130px;height:10px;background:#5b4426;border-radius:6px;transition:transform .5s cubic-bezier(.3,1.5,.6,1);z-index:2}
+.scPan{position:absolute;top:10px;width:42%;min-height:80px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-end;padding:6px 4px 10px;border-bottom:8px solid #c9a46a;border-radius:0 0 60px 60px;transform:translateY(-100%)}.scPan:first-child{left:-4%}.scPan:last-child{right:-4%}
+.scPan span{font-size:54px;line-height:1;display:grid;justify-items:center}.scPan span b{font-size:18px}
+.kgw{min-height:0;width:42px;height:44px;padding:0;border-radius:8px 8px 12px 12px;background:#5b6687;color:#fff;font-weight:800;font-size:18px}.tile.kg{min-width:84px;min-height:56px;font-size:22px}
+.hn svg{width:min(100%,380px);display:block;margin:auto;background:#fff;border-radius:18px;box-shadow:0 6px 0 var(--soft)}.hs{cursor:pointer;transform-box:fill-box;transform-origin:center}.hs.got>*:last-child{stroke:#2fbf71;stroke-width:6}.hs.got{animation:pop .4s}.hs.no{animation:shake .4s}
+.fsPic{font-size:72px;line-height:1}.fs{position:relative;height:300px;border-radius:24px;overflow:hidden;background:linear-gradient(#bfe8ff 0 12%,#3aa6e8 12%,#1f6fb2);border:3px solid #1f6fb2}
+.fs button{position:absolute;left:0;min-height:0;padding:4px 8px;background:none;display:flex;align-items:center;gap:4px;animation:swim 7s ease-in-out infinite alternate;color:#fff}
+.fs button span{font-size:52px;transform:scaleX(-1)}.fs button b{font:800 30px "Baloo 2";background:#fff;color:#1d2a4d;border-radius:12px;padding:0 8px}
+.fs button.caught{animation:catch .8s forwards}.fs button.no b{background:#ffd1dc;animation:shake .4s}
+@keyframes swim{from{transform:translateX(4%)}to{transform:translateX(calc(min(86vw,820px) - 150px))}}@keyframes catch{to{transform:translateY(-260px) rotate(-30deg);opacity:0}}
+.dr{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 0 var(--soft)}
+.dr>span{position:absolute;inset:0;display:grid;place-items:center;font-size:min(42vw,170px)}
+.drG{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}.drG i{background:#8a5a2b;border:3px solid #5b3a1a;display:grid;place-items:center;color:#ffd99a;font:800 22px "Baloo 2";font-style:normal;transition:opacity .4s,transform .4s}.drG i.op{opacity:0;transform:scale(.6)}
+.islands{position:relative;display:flex;gap:4px;overflow-x:auto;padding:30px 6px 18px;margin:0 0 14px;background:linear-gradient(#7fd0ff,#3aa6e8);border-radius:26px;box-shadow:0 8px 0 #1f6fb2,var(--lift);scroll-snap-type:x proximity}
+.iland{flex:none;width:122px;min-height:0;padding:0;background:none;display:grid;justify-items:center;gap:2px;color:#fff;scroll-snap-align:center;position:relative}
+.iland .ib{width:104px;height:74px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#8ee07a 0 45%,#e9cf8f 46% 70%,#d9b56e 71%);box-shadow:0 8px 0 #1f6fb2aa,0 12px 14px #0003;display:grid;place-items:center;font-size:34px;transition:transform .15s}
+.iland.ok .ib::after{content:"🚩";position:absolute;top:-6px;right:14px;font-size:22px}
+.iland.on .ib{transform:translateY(-6px) scale(1.06);box-shadow:0 0 0 4px var(--sun),0 12px 0 #1f6fb2aa,0 16px 18px #0004}
+.iland small{font-weight:800;font-size:13px;line-height:1.15;text-align:center;text-shadow:0 1px 2px #0008;max-width:118px}
+.iland .owlm{position:absolute;top:-14px;left:6px;width:38px;animation:bob 3s ease-in-out infinite}
+.islands .sea{flex:none;align-self:center;width:18px;border-top:4px dotted #ffffffaa;margin-top:-30px}
 </style>
 <div class="modal hide" id="modal"><div class="box" id="modalBox"></div></div>
 
@@ -369,6 +391,8 @@ function micBlock(target,onDone){
 
 /* ---------- điều hướng ---------- */
 function show(v){['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){if(window._upd&&!window._rl){window._rl=1;return location.reload()}renderMap()}}
+let mapG={},ISL=[];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
 function renderMap(){
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
@@ -384,11 +408,15 @@ function renderMap(){
  const curG=nx?gOf(nx):gOf(main[main.length-1]||{});
  const groups=[];main.forEach(u=>{const g=gOf(u);let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,u:[]});G.u.push(u)});
  const sum=a=>a.reduce((t,u)=>t+Math.min(unitStars(u),nSteps(u)),0)+'/'+a.reduce((t,u)=>t+nSteps(u),0);
- groups.sort((a,b)=>(b.g===curG)-(a.g===curG));
- let html=groups.map(G=>G.g===curG?`<h3 class="hk">📍 ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
+ const pickG=mapG[sub]&&groups.some(x=>x.g===mapG[sub])?mapG[sub]:curG;
+ const isl=groups.length>1?`<div class="islands" id="islands">${groups.map((G,k)=>`${k?'<span class="sea"></span>':''}<button class="iland${G.g===pickG?' on':''}${G.u.every(done)?' ok':''}" data-isl="${k}" aria-label="${esc(G.g)}">${G.g===curG?'<span class="owlm">'+OWL+'</span>':''}<span class="ib">${G.u[0].sticker||'🏝️'}</span><small>${esc(G.g.replace(/^Chủ đề (\d+):\s*/,'$1. '))}</small><small>⭐ ${sum(G.u)}</small></button>`).join('')}</div>`:'';
+ ISL=groups.map(G=>G.g);
+ groups.sort((a,b)=>(b.g===pickG)-(a.g===pickG));
+ let html=isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
  if(tests.length)html+=`<details class="chap"><summary>📝 Kiểm tra và đề thi (${tests.length}) <small>⭐ ${sum(tests)}</small></summary><div class="map">${tests.map(u=>card(u,false)).join('')}</div></details>`;
  if(extra.length)html+=`<details class="chap"><summary>${sub==='en'?'🌟 Học thêm: bảng chữ cái, từ vựng':'🚀 Thử thách thêm'} <small>⭐ ${sum(extra)}</small></summary><div class="map">${extra.map(u=>card(u,false)).join('')}</div></details>`;
  $('#map').innerHTML=DATA.length?html:'<p>Môn này đang được soạn bài.</p>';
+ {const I=document.getElementById('islands'),o=I&&I.querySelector('.on');if(o)I.scrollLeft=o.offsetLeft-I.clientWidth/2+o.offsetWidth/2}
  renderToday();renderInstall();
 }
 function openUnit(id){
@@ -498,10 +526,10 @@ function review(){
 
 /* ---------- Trò chơi thưởng (không tính sao, không đổi tiến độ) ---------- */
 const OWL='<svg viewBox="0 0 100 110"><ellipse cx="50" cy="66" rx="36" ry="40" fill="#b9773f"/><ellipse cx="50" cy="74" rx="24" ry="28" fill="#f3d9b0"/><path d="M18 32 L28 12 L38 30Z M82 32 L72 12 L62 30Z" fill="#b9773f"/><circle cx="36" cy="44" r="15" fill="#fff"/><circle cx="64" cy="44" r="15" fill="#fff"/><circle cx="38" cy="45" r="7" fill="#1d2a4d"/><circle cx="62" cy="45" r="7" fill="#1d2a4d"/><path d="M45 56 L55 56 L50 64Z" fill="#ffc93c"/></svg>';
-const FUN={river:['🦉','Cú Bông qua suối','Tính đúng để cú nhảy qua đá về tổ'],bb:['🎈','Bắt bong bóng','Nghe từ, chạm bóng có hình đúng'],shop:['🛒','Cửa hàng Cú Bông','Tính tiền và trả đúng số tiền'],clock:['⏰','Một ngày của Cú Bông','Vặn kim đồng hồ chỉ đúng giờ']};
+const FUN={scale:['⚖️','Cân thăng bằng','Đặt quả cân cho cân thăng bằng'],hunt:['🔍','Săn hình','Tìm đúng hình tam giác, tứ giác'],fish:['🎣','Câu cá chữ cái','Nghe từ, câu con cá có chữ cái đầu'],door:['🚪','Ô cửa bí mật','Mở dần ô cửa, đoán hình là từ gì'],river:['🦉','Cú Bông qua suối','Tính đúng để cú nhảy qua đá về tổ'],bb:['🎈','Bắt bong bóng','Nghe từ, chạm bóng có hình đúng'],shop:['🛒','Cửa hàng Cú Bông','Tính tiền và trả đúng số tiền'],clock:['⏰','Một ngày của Cú Bông','Vặn kim đồng hồ chỉ đúng giờ']};
 function funList(u){if(!u)return[];const s=subOf(u),g=u.gen||[],L=[];
- if(s==='toan'&&g.length){if(g.includes('dong-ho'))L.push('clock');if(g.some(x=>/^(cong|tru|dat-tinh|loi-van)/.test(x)))L.push('shop');L.push('river')}
- if(s==='en'&&u.kind!=='abc'&&(u.words||[]).filter(w=>w.pic).length>=2)L.push('bb');return L}
+ if(s==='toan'&&g.length){if(g.includes('dong-ho'))L.push('clock');if(g.includes('kg-lit'))L.push('scale');if(g.includes('hinh'))L.push('hunt');if(g.some(x=>/^(cong|tru|dat-tinh|loi-van)/.test(x)))L.push('shop');L.push('river')}
+ if(s==='en'&&u.kind!=='abc'&&(u.words||[]).filter(w=>w.pic).length>=2)L.push('bb','door');if(s==='en'&&u.kind==='abc'&&(u.letters||[]).length>=3)L.push('fish');return L}
 function funCard(){const F=LS('shushi_fun',{});return funList(cur).map(k=>{const w=F[cur.id+':'+k]||0,f=FUN[k];
  return `<button class="step fun" data-fun="${k}"><span class="ic">${f[0]}</span><strong>Trò chơi: ${f[1]}</strong><small>${f[2]}</small><span>${w?'🏆 Đã thắng '+w+' lần':'Chơi thêm, không tính sao'}</span></button>`}).join('')}
 let funK='';
@@ -509,7 +537,7 @@ function funWin(t){const F=LS('shushi_fun',{}),id=cur.id+':'+funK;F[id]=(F[id]||
  modal(`<div class="confetti">${t[0]}</div><h3>${t[1]}</h3><p>Con đã thắng trò này ${F[id]} lần.</p><div class="row"><button class="big" id="fAg">🔁 Chơi lại</button><button class="ghost" id="fBk">Về bài học</button></div>`);
  subOf(cur)==='en'?speak('You did it!'):speak(t[1],'vi');
  $('#fAg').onclick=()=>{closeModal();playFun(funK)};$('#fBk').onclick=()=>{closeModal();openUnit(cur.id)}}
-function playFun(k){if(!funList(cur).includes(k))return;funK=k;show('playView');$('#btnBack').onclick=()=>openUnit(cur.id);({river,bb:balloons,shop,clock:clockGame})[k]()}
+function playFun(k){if(!funList(cur).includes(k))return;funK=k;show('playView');$('#btnBack').onclick=()=>openUnit(cur.id);({river,bb:balloons,shop,clock:clockGame,scale:scaleGame,hunt,fish,door})[k]()}
 function shop(){
  const N=4,small=!(cur.gen||[]).some(x=>/nho|dat-tinh|loi-van-(nhieu|it)|kn$/.test(x));
  const IT=[['🍎','quả táo'],['🧃','hộp sữa'],['✏️','bút chì'],['📒','quyển vở'],['🍌','nải chuối'],['🧸','gấu bông'],['🎈','bóng bay'],['🍪','gói bánh'],['🖍️','hộp bút màu'],['⚽','quả bóng']];
@@ -563,6 +591,71 @@ function river(){
    owl.classList.remove('hop');void owl.offsetWidth;owl.classList.add('hop');beep(true);n++;setProg(n,N);
    setTimeout(()=>{if(n>=N){owl.style.left='calc(97% - 70px)';owl.style.bottom='40%';setTimeout(()=>funWin(['🪺','Cú Bông về tổ rồi!']),600)}else{home();next()}},900)}
   else{b.disabled=true;b.classList.add('no');beep(false);let h='';try{h=solve(q).hint}catch(x){}const H=$('#rvh');H.textContent='Đá chìm rồi! '+(h||'Con đọc lại đề và thử hòn đá khác nhé.');H.classList.remove('hide')}};
+ next();
+}
+function scaleGame(){
+ const N=4,IT=[['🍍','quả dứa'],['🍉','quả dưa hấu'],['🐱','chú mèo'],['🎒','cặp sách'],['🍚','bao gạo'],['🐶','chú cún']],W=[1,2,5];let n=0,need,on=[],it;
+ $('#playTitle').textContent='⚖️ Cân thăng bằng';setProg(0,N);
+ $('#stage').innerHTML=`<div class="ask" id="scQ"></div><div class="sc"><div class="scBeam" id="scB"><div class="scPan"><span id="scL"></span></div><div class="scPan" id="scR"></div></div><div class="scPost"></div></div><div class="row" id="scW">${W.map(w=>`<button class="tile kg" data-w="${w}">${w} kg</button>`).join('')}</div><div class="hintbox hide" id="scH"></div>`;
+ const draw=()=>{const r=on.reduce((a,b)=>a+b,0),d=Math.max(-14,Math.min(14,(r-need)*2.5));$('#scB').style.transform=`rotate(${d}deg)`;
+  $('#scR').innerHTML=on.map((w,k)=>`<button class="kgw" data-k="${k}" aria-label="Bỏ quả cân ${w} kg">${w}</button>`).join('');
+  const H=$('#scH');H.className='hintbox';H.textContent=r===0?'Chạm quả cân để đặt lên đĩa bên phải. Chạm quả cân trên đĩa để lấy xuống.':r<need?`Bên phải mới có ${r} kg, nhẹ hơn. Thêm quả cân nữa.`:r>need?`Bên phải có ${r} kg, nặng quá rồi. Lấy bớt một quả cân.`:'';
+  if(r===need){n++;setProg(n,N);beep(true);H.textContent=`⚖️ Thăng bằng rồi! ${on.join(' + ')} = ${need} kg. ${it[1][0].toUpperCase()+it[1].slice(1)} nặng ${need} kg.`;speak(`Thăng bằng rồi! ${it[1]} nặng ${need} ki lô gam`,'vi');$('#scW').querySelectorAll('button').forEach(b=>b.disabled=true);
+   if(n>=N)setTimeout(()=>funWin(['⚖️','Con cân giỏi quá!']),1500);else setTimeout(next,2200)}};
+ const next=()=>{it=IT[RN(0,IT.length-1)];need=RN(3,15);on=[];if(TST)__cb.q={need};$('#scL').innerHTML=`${it[0]}<b>? kg</b>`;
+  $('#scQ').textContent=`Lượt ${n+1}/${N}: ${it[1][0].toUpperCase()+it[1].slice(1)} nặng bao nhiêu ki-lô-gam? Con đặt quả cân cho cân thăng bằng nhé.`;$('#scW').querySelectorAll('button').forEach(b=>b.disabled=false);draw()};
+ $('#scW').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;on.push(+b.dataset.w);draw()};
+ $('#scR').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||on.reduce((a,c)=>a+c,0)===need)return;on.splice(+b.dataset.k,1);draw()};
+ next();
+}
+function hunt(){
+ const N=3,COL=['#ff7a9a','#ffc93c','#7cd67c','#7ab8ff','#c99bff','#ffa86b'],NM={tri:'hình tam giác',quad:'hình tứ giác',circ:'hình tròn'};let n=0,T,left;
+ $('#playTitle').textContent='🔍 Săn hình';setProg(0,N);
+ $('#stage').innerHTML=`<div class="ask" id="hnQ"></div><div class="hn" id="hn"></div><div class="hintbox hide" id="hnH"></div>`;
+ const pt=(cx,cy,a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)].map(v=>v.toFixed(1)).join(',');
+ const shape=(k,cx,cy,c)=>{const r=RN(24,32),o=Math.random()*6.28;
+  if(k==='circ')return `<circle cx="${cx}" cy="${cy}" r="${r-2}" fill="${c}"/>`;
+  const A=k==='tri'?[0,2.1+Math.random()*.4,4.2+Math.random()*.4]:pk([[0,1.57,3.14,4.71],[.6,2.54,3.74,5.68],[0,1.3,3.3,4.9]]);
+  return `<polygon points="${A.map(a=>pt(cx,cy,a+o,r)).join(' ')}" fill="${c}"/>`};
+ const next=()=>{T=n===1?'tri':'quad';const K=[];const cnt=RN(2,4);for(let i=0;i<9;i++)K.push(i<cnt?T:pk(Object.keys(NM).filter(x=>x!==T)));const S=shuf(K);left=cnt;
+  if(TST)__cb.q={T,ks:S};
+  $('#hnQ').textContent=`Lượt ${n+1}/${N}: Con tìm và chạm vào tất cả ${NM[T]} nhé (có ${cnt} hình).`;
+  $('#hn').innerHTML=`<svg viewBox="0 0 300 300">${S.map((k,i)=>{const cx=50+(i%3)*100+RN(-10,10),cy=50+Math.floor(i/3)*100+RN(-10,10);return `<g class="hs" data-i="${i}" data-k="${k}" tabindex="0" role="button" aria-label="hình ${i+1}"><rect x="${cx-46}" y="${cy-46}" width="92" height="92" fill="transparent"/>${shape(k,cx,cy,COL[i%6])}</g>`}).join('')}</svg>`;
+  $('#hnH').classList.add('hide');speak($('#hnQ').textContent.replace(/^Lượt \d\/\d: /,''),'vi')};
+ $('#hn').onclick=e=>{const g=e.target.closest('.hs');if(!g||g.classList.contains('got'))return;const H=$('#hnH');H.className='hintbox';
+  if(g.dataset.k===T){g.classList.add('got');beep(true);left--;H.textContent=left?`Đúng rồi! Còn ${left} ${NM[T]} nữa.`:'Con tìm đủ rồi!';
+   if(!left){n++;setProg(n,N);if(n>=N)return setTimeout(()=>funWin(['🔍','Con là thám tử săn hình!']),700);setTimeout(next,1300)}}
+  else{beep(false);g.classList.remove('no');void g.getBBox();g.classList.add('no');H.textContent=`Đây là ${NM[g.dataset.k]}. `+(T==='quad'?'Hình tứ giác có 4 cạnh, 4 góc.':'Hình tam giác có 3 cạnh, 3 góc.')}};
+ next();
+}
+function fish(){
+ const L=cur.letters||[],N=Math.min(6,L.length),ord=shuf(L).slice(0,N),AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');let n=0,t;
+ $('#playTitle').textContent='🎣 Câu cá chữ cái';setProg(0,N);
+ $('#stage').innerHTML=`<div class="ask" id="fsQ"></div><div class="row"><span class="fsPic" id="fsP"></span><button class="ghost" id="fsSay">🔊 Nghe lại</button></div><div class="fs" id="fs"></div>`;
+ const next=()=>{t=ord[n];const o=shuf([t.l].concat(shuf(AZ.filter(c=>c!==t.l)).slice(0,2)));if(TST)__cb.q={opts:o,ans:t.l};
+  $('#fsQ').textContent=`Con nghe từ này. Từ bắt đầu bằng chữ cái nào? Câu con cá đó nhé.`;$('#fsP').textContent=t.pic;
+  $('#fs').innerHTML=o.map((c,k)=>`<button data-c="${c}" style="top:${18+k*27}%;animation-delay:-${k*1.7+n}s" aria-label="Cá chữ ${c}"><span>🐟</span><b>${c}${c.toLowerCase()}</b></button>`).join('');speak(t.w)};
+ $('#fsSay').onclick=()=>speak(t.w);
+ $('#fs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.c===t.l){$('#fs').querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('caught');beep(true);speak(t.l+'. '+t.w);n++;setProg(n,N);setTimeout(()=>n>=N?funWin(['🎣','Con câu được cả rổ cá!']):next(),1500)}
+  else{beep(false);b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
+ next();
+}
+function door(){
+ const N=5,mine=shuf(cur.words.concat(cur.extra||[]).filter(w=>w.pic)),all=(ALL.en||[]).flatMap(u=>(u.words||[]).concat(u.extra||[])).filter(w=>w.pic);let n=0,t,op,tm;
+ $('#playTitle').textContent='🚪 Ô cửa bí mật';setProg(0,N);
+ $('#stage').innerHTML=`<div class="ask">Ô cửa mở dần. Con đoán xem đằng sau là gì?</div><div class="dr" id="dr"><span id="drP"></span><div class="drG" id="drG"></div></div><div class="row"><button class="ghost" id="drMore">🚪 Mở thêm 1 ô</button></div><div class="topts" id="drO"></div>`;
+ const open1=()=>{const c=[...$('#drG').children].filter(x=>!x.classList.contains('op'));if(c.length)pk(c).classList.add('op');op++};
+ const next=()=>{t=mine[n%mine.length];const o=shuf([t].concat(shuf(all.filter(x=>x.pic!==t.pic&&x.en!==t.en)).filter((x,k,A)=>A.findIndex(y=>y.en===x.en)===k).slice(0,2)));op=0;
+  if(TST)__cb.q={opts:o.map(x=>x.en),ans:t.en};
+  $('#drP').textContent=t.pic;$('#drG').innerHTML=Array.from({length:9},(_,k)=>`<i>${k+1}</i>`).join('');open1();
+  $('#drO').innerHTML=o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x.en)}</button>`).join('');
+  clearInterval(tm);tm=setInterval(()=>{if(!$('#drG'))return clearInterval(tm);if(op<6)open1()},2500)};
+ $('#drMore').onclick=open1;
+ $('#drO').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const x=[...$('#drO').children].indexOf(b),w=b.textContent;
+  if(w===t.en){clearInterval(tm);$('#drG').querySelectorAll('i').forEach(i=>i.classList.add('op'));$('#drO').querySelectorAll('button').forEach(y=>y.disabled=true);b.classList.add('ok');beep(true);speak(t.en);n++;setProg(n,N);
+   setTimeout(()=>{if(n>=N){clearInterval(tm);funWin(['🚪','Con đoán giỏi quá!'])}else next()},1600)}
+  else{b.classList.add('no');b.disabled=true;beep(false);speak(w);open1()}};
  next();
 }
 function balloons(){
@@ -1097,7 +1190,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18r</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18s</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();timeOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
