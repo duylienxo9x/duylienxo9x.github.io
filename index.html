@@ -218,6 +218,35 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 .spool{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.scard,.nb{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:16px;padding:10px;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px}.scard .e,.sslot .e{font-size:44px}.scard small,.sslot small{font-size:16px;line-height:1.3}
 .shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.sfull{text-align:left;font-size:20px;line-height:1.6}.sfull .e{font-size:30px}
 .nbh{text-align:left;margin:14px 0 6px;font-size:18px}.nbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.nb{flex-direction:row;text-align:left;gap:10px}.nb .e{font-size:40px}.nb b{display:block;font-size:20px}.nb small{display:block;font-size:15px;opacity:.85}
+.fun{background:linear-gradient(150deg,#38b6ff,#1f6fb2)!important;color:#fff}.fun small{color:#e6f4ff!important}
+.rv{position:relative;overflow:hidden;border-radius:24px;min-height:440px;background:linear-gradient(#bfe8ff,#e9f8ff 52%,#7fd3a0 52%,#5cbf86);color:#1d2a4d;border:3px solid #1f6fb2;text-align:center}
+.rvq{position:relative;z-index:2;margin:12px;background:#fff;border-radius:18px;padding:8px 12px;box-shadow:0 5px 0 #c9d8ea;display:grid;gap:4px;justify-items:center}
+.rvq .tq{font-size:clamp(20px,5vw,28px)}.rvq .mpic svg{width:min(100%,170px)}.rvq button{min-height:40px;padding:2px 12px;background:#fde9b8;color:#1d2a4d}
+.rvh{margin:12px 0 0;background:#fff4d6;border-left:6px solid var(--sun);border-radius:12px;padding:6px 10px;font-size:17px;text-align:left}
+.rvw{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#3aa6e8,#2486cf)}
+.rvw::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 40px,#ffffff2e 40px 46px);animation:flow 3s linear infinite}
+@keyframes flow{to{background-position:92px 0}}
+.rvs{position:absolute;left:0;right:0;bottom:11%;display:flex;justify-content:space-around;gap:6px;padding:0 3%;z-index:2}
+.rvs button{min-width:0;flex:0 1 25%;max-width:120px;height:64px;padding:0 4px;border-radius:50%/45%;background:radial-gradient(ellipse at 40% 30%,#d5d8de,#8a8f9b 70%);box-shadow:0 9px 0 #5f6470,0 14px 12px #0004;font:800 clamp(18px,5vw,28px)/1 "Baloo 2",system-ui;color:#1d2a4d;transition:transform .3s,opacity .3s}
+.rvs button.no{animation:shake .4s;transform:translateY(12px);opacity:.5}
+.rvo{position:absolute;width:70px;left:4%;bottom:40%;z-index:3;transition:left .5s cubic-bezier(.3,1.4,.6,1),bottom .5s cubic-bezier(.3,1.4,.6,1);filter:drop-shadow(0 8px 4px #0004);pointer-events:none}
+.rvo.hop{animation:hop .5s}@keyframes hop{50%{transform:translateY(-36px) scale(1.06)}}
+.rvn{position:absolute;right:3%;bottom:40%;font-size:44px;z-index:1}
+.bb{position:relative;overflow:hidden;border-radius:24px;height:min(62vh,460px);background:linear-gradient(#8fd3ff,#e6f6ff);border:3px solid #1f6fb2}
+.bb button{position:absolute;width:clamp(84px,24vw,120px);height:auto;min-height:0;padding:0;background:none;animation:enter .9s ease-out both,sway 2.6s ease-in-out .9s infinite alternate;color:#1d2a4d}
+.bb .ball{display:grid;place-items:center;aspect-ratio:5/6;border-radius:50% 50% 48% 48%;font-size:clamp(40px,11vw,58px);box-shadow:inset -8px -10px 0 #0002,inset 8px 8px 14px #fff8}
+.bb button::after{content:"";display:block;width:2px;height:46px;margin:auto;background:#1d2a4d66}
+.bb button.pop{animation:pop2 .35s forwards}.bb button.no .ball{animation:shake .4s}
+@keyframes enter{from{transform:translateY(120%);opacity:0}}@keyframes sway{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-22px) rotate(4deg)}}
+@keyframes pop2{to{transform:scale(1.6);opacity:0}}
+
+.shop{display:grid;gap:12px}.spIt{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.spIt div{background:#fff;color:#1d2a4d;border-radius:18px;padding:8px 14px;box-shadow:0 6px 0 #f0dca6;display:grid;justify-items:center}.spIt span{font-size:54px;line-height:1.1}.spIt b{font-size:22px;background:var(--sun);border-radius:10px;padding:0 10px}.spIt i{font:800 34px "Baloo 2";font-style:normal}
+.spTray{background:var(--soft);border-radius:18px;padding:10px;font-size:20px}.spTray #spSum{font-weight:800;font-size:26px}.spPaid{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:48px;margin-top:6px}
+.spNotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bn{border-radius:10px;font-weight:800;color:#1d2a4d;border:3px dashed #ffffff99;box-shadow:0 5px 0 #0003;min-height:56px;padding:4px}.spPaid .bn{min-height:44px;min-width:52px;font-size:18px}
+.b1{background:#e8d9b5}.b2{background:#cdb7e0}.b5{background:#9fd5e6}.b10{background:#f2c38f}.b20{background:#9ec8f5}.b50{background:#f2a7bf}
+.ck svg{width:min(76vw,260px)}.ckB{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.ckB div{background:var(--soft);border-radius:18px;padding:8px 10px;display:flex;gap:8px;align-items:center}.ckB button{background:var(--sun);color:#1d2a4d;font:800 28px/1 "Baloo 2";min-width:56px;box-shadow:0 5px 0 #d99a00}
+.ckB button:active,.bn:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
 </style>
 <div class="modal hide" id="modal"><div class="box" id="modalBox"></div></div>
 
@@ -359,7 +388,7 @@ function openUnit(id){
  cur=DATA.find(u=>u.id===id);if(!cur)return;
  $('#unitTitle').textContent=SUBJ[subOf(cur)].label+' '+cur.no+': '+cur.title;
  const p=prog[cur.id]||[];
- $('#stepList').innerHTML=stepsOf(cur).map((s,i)=>`<button class="step ${p[i]?'done':''}" data-s="${i}"><span class="ic">${s.ic}</span><strong>${i+1}. ${s.t}</strong><small>${s.d}</small><span>${p[i]?'⭐ Xong rồi':'Chưa học'}</span></button>`).join('');
+ $('#stepList').innerHTML=stepsOf(cur).map((s,i)=>`<button class="step ${p[i]?'done':''}" data-s="${i}"><span class="ic">${s.ic}</span><strong>${i+1}. ${s.t}</strong><small>${s.d}</small><span>${p[i]?'⭐ Xong rồi':'Chưa học'}</span></button>`).join('')+funCard();
  show('unitView');
 }
 function setProg(n,of){$('#progBar').style.width=Math.round(n/of*100)+'%';LIVE={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),n,of};qT0=Date.now()}
@@ -457,6 +486,92 @@ function review(){
  const pickN=shuf(pool).slice(0,8);
  quiz(-1,pickN.map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(pool.filter(x=>x.en!==a.en&&x.pic!==a.pic)).filter((x,k,A)=>A.findIndex(y=>y.pic===x.pic)===k).slice(0,2)))})));
 }
+
+/* ---------- Trò chơi thưởng (không tính sao, không đổi tiến độ) ---------- */
+const OWL='<svg viewBox="0 0 100 110"><ellipse cx="50" cy="66" rx="36" ry="40" fill="#b9773f"/><ellipse cx="50" cy="74" rx="24" ry="28" fill="#f3d9b0"/><path d="M18 32 L28 12 L38 30Z M82 32 L72 12 L62 30Z" fill="#b9773f"/><circle cx="36" cy="44" r="15" fill="#fff"/><circle cx="64" cy="44" r="15" fill="#fff"/><circle cx="38" cy="45" r="7" fill="#1d2a4d"/><circle cx="62" cy="45" r="7" fill="#1d2a4d"/><path d="M45 56 L55 56 L50 64Z" fill="#ffc93c"/></svg>';
+const FUN={river:['🦉','Cú Bông qua suối','Tính đúng để cú nhảy qua đá về tổ'],bb:['🎈','Bắt bong bóng','Nghe từ, chạm bóng có hình đúng'],shop:['🛒','Cửa hàng Cú Bông','Tính tiền và trả đúng số tiền'],clock:['⏰','Một ngày của Cú Bông','Vặn kim đồng hồ chỉ đúng giờ']};
+function funList(u){if(!u)return[];const s=subOf(u),g=u.gen||[],L=[];
+ if(s==='toan'&&g.length){if(g.includes('dong-ho'))L.push('clock');if(g.some(x=>/^(cong|tru|dat-tinh|loi-van)/.test(x)))L.push('shop');L.push('river')}
+ if(s==='en'&&u.kind!=='abc'&&(u.words||[]).filter(w=>w.pic).length>=2)L.push('bb');return L}
+function funCard(){const F=LS('shushi_fun',{});return funList(cur).map(k=>{const w=F[cur.id+':'+k]||0,f=FUN[k];
+ return `<button class="step fun" data-fun="${k}"><span class="ic">${f[0]}</span><strong>Trò chơi: ${f[1]}</strong><small>${f[2]}</small><span>${w?'🏆 Đã thắng '+w+' lần':'Chơi thêm, không tính sao'}</span></button>`}).join('')}
+let funK='';
+function funWin(t){const F=LS('shushi_fun',{}),id=cur.id+':'+funK;F[id]=(F[id]||0)+1;LW('shushi_fun',F);beep(true);
+ modal(`<div class="confetti">${t[0]}</div><h3>${t[1]}</h3><p>Con đã thắng trò này ${F[id]} lần.</p><div class="row"><button class="big" id="fAg">🔁 Chơi lại</button><button class="ghost" id="fBk">Về bài học</button></div>`);
+ subOf(cur)==='en'?speak('You did it!'):speak(t[1],'vi');
+ $('#fAg').onclick=()=>{closeModal();playFun(funK)};$('#fBk').onclick=()=>{closeModal();openUnit(cur.id)}}
+function playFun(k){if(!funList(cur).includes(k))return;funK=k;show('playView');$('#btnBack').onclick=()=>openUnit(cur.id);({river,bb:balloons,shop,clock:clockGame})[k]()}
+function shop(){
+ const N=4,small=!(cur.gen||[]).some(x=>/nho|dat-tinh|loi-van-(nhieu|it)|kn$/.test(x));
+ const IT=[['🍎','quả táo'],['🧃','hộp sữa'],['✏️','bút chì'],['📒','quyển vở'],['🍌','nải chuối'],['🧸','gấu bông'],['🎈','bóng bay'],['🍪','gói bánh'],['🖍️','hộp bút màu'],['⚽','quả bóng']];
+ const NOTES=[1,2,5,10,20,50];let n=0,need=0,paid=[],it=[];
+ $('#playTitle').textContent='🛒 Cửa hàng Cú Bông';setProg(0,N);
+ $('#stage').innerHTML=`<div class="shop"><div class="ask" id="spQ"></div><div class="spIt" id="spIt"></div><div class="spTray"><b>Con trả:</b> <span id="spSum">0 nghìn</span><div class="spPaid" id="spPaid"></div></div><div class="spNotes">${NOTES.map(v=>`<button class="bn b${v}" data-n="${v}">${v} nghìn</button>`).join('')}</div><div class="row"><button class="big" id="spPay">💵 Trả tiền</button></div><div class="hintbox hide" id="spH"></div></div>`;
+ const draw=()=>{const t=paid.reduce((a,b)=>a+b,0);$('#spSum').textContent=t+' nghìn';$('#spPaid').innerHTML=paid.map((v,k)=>`<button class="bn b${v}" data-k="${k}" aria-label="Lấy lại ${v} nghìn">${v}</button>`).join('')};
+ const next=()=>{const two=n>=2,mx=small?(two?9:18):(two?45:89),pr=()=>RN(small?2:5,mx);
+  it=shuf(IT).slice(0,two?2:1).map(x=>[x[0],x[1],pr()]);need=it.reduce((a,x)=>a+x[2],0);paid=[];
+  if(TST)__cb.q={need,notes:NOTES};
+  $('#spQ').textContent=`Lượt ${n+1}/${N}: Con mua ${it.map(x=>x[1]).join(' và ')}. Con cần trả bao nhiêu tiền?`;
+  $('#spIt').innerHTML=it.map(x=>`<div><span>${x[0]}</span><b>${x[2]} nghìn</b></div>`).join(two?'<i>+</i>':'');
+  $('#spH').classList.add('hide');draw()};
+ $('#stage').querySelector('.spNotes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;paid.push(+b.dataset.n);beep(true);draw()};
+ $('#spPaid').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;paid.splice(+b.dataset.k,1);draw()};
+ $('#spPay').onclick=()=>{const t=paid.reduce((a,b)=>a+b,0),H=$('#spH');
+  if(t===need){n++;setProg(n,N);beep(true);speak('Đúng rồi! Con trả '+need+' nghìn.','vi');if(n>=N)return setTimeout(()=>funWin(['🛒','Con là người mua hàng giỏi!']),700);H.className='hintbox';H.textContent='✅ Đúng rồi! '+(it.length>1?it.map(x=>x[2]).join(' + ')+' = ':'')+need+' nghìn.';setTimeout(next,1400)}
+  else{beep(false);H.className='hintbox';H.textContent=t<need?`Con trả ${t} nghìn, còn thiếu. `+(it.length>1?`Gợi ý: tính ${it.map(x=>x[2]).join(' + ')} trước nhé.`:'Thêm tờ tiền nữa nhé.'):`Con trả ${t} nghìn, nhiều quá rồi. Chạm vào tờ tiền ở hàng "Con trả" để lấy lại.`}};
+ next();
+}
+function clockGame(){
+ const N=4,EV=[['☀️','thức dậy',[6,7]],['🥣','ăn sáng',[6,7]],['🏫','đi học',[7,7]],['🍚','ăn trưa',[11,12]],['📖','làm bài tập',[3,5]],['⚽','đi đá bóng',[4,5]],['🛁','đi tắm',[6,7]],['🌙','đi ngủ',[8,9]]];
+ let n=0,h=12,m=0,t;$('#playTitle').textContent='⏰ Một ngày của Cú Bông';setProg(0,N);
+ const ev=shuf(EV).slice(0,N).sort((a,b)=>EV.indexOf(a)-EV.indexOf(b));
+ $('#stage').innerHTML=`<div class="ask" id="ckQ"></div><div class="mpic ck" id="ckC"></div><div class="ckB"><div><b>Kim giờ</b><button data-c="h-1" aria-label="Lùi kim giờ">⟲</button><button data-c="h1" aria-label="Tiến kim giờ">⟳</button></div><div><b>Kim phút</b><button data-c="m-15" aria-label="Lùi kim phút">⟲</button><button data-c="m15" aria-label="Tiến kim phút">⟳</button></div></div><div class="row"><button class="ghost" id="ckSay">🔊 Nghe</button><button class="big" id="ckOk">✅ Xong</button></div><div class="hintbox hide" id="ckH"></div>`;
+ const draw=()=>{$('#ckC').innerHTML=clockSVG(h,m)},f=(a,b)=>b?`${a} giờ ${b} phút`:`${a} giờ`;
+ const next=()=>{const e=ev[n];t=[RN(e[2][0],e[2][1]),pk([0,15,30])];h=12;m=0;if(TST)__cb.q={h:t[0],m:t[1]};
+  $('#ckQ').textContent=`${e[0]} Cú Bông ${e[1]} lúc ${f(t[0],t[1])}. Con vặn kim cho đúng nhé.`;$('#ckH').classList.add('hide');draw();speak(`Cú Bông ${e[1]} lúc ${f(t[0],t[1])}`,'vi')};
+ $('#stage').querySelector('.ckB').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,v=+c.slice(1);
+  if(c[0]==='h')h=(h+v+11)%12+1;else{m+=v;if(m>=60){m-=60;h=h%12+1}if(m<0){m+=60;h=(h+10)%12+1}}draw()};
+ $('#ckSay').onclick=()=>speak($('#ckQ').textContent,'vi');
+ $('#ckOk').onclick=()=>{const H=$('#ckH');H.className='hintbox';
+  if(h===t[0]&&m===t[1]){n++;setProg(n,N);beep(true);H.textContent='✅ Đúng rồi! Đồng hồ chỉ '+f(h,m)+'.';if(n>=N)return setTimeout(()=>funWin(['⏰','Con xem giờ giỏi quá!']),700);setTimeout(next,1400)}
+  else{beep(false);H.textContent=`Đồng hồ đang chỉ ${f(h,m)}. `+(m!==t[1]?(t[1]===0?'Giờ đúng thì kim phút chỉ số 12.':t[1]===30?'30 phút thì kim phút chỉ số 6.':'15 phút thì kim phút chỉ số 3.'):'Kim phút đúng rồi, con xem lại kim giờ nhé.')}};
+ next();
+}
+function river(){
+ const N=5;let n=0,q;$('#playTitle').textContent='🦉 Cú Bông qua suối';setProg(0,N);
+ $('#stage').innerHTML=`<div class="rv"><div class="rvq" id="rvq"></div><div class="rvn">🪺</div><div class="rvw"></div><div class="rvs" id="rvs"></div><div class="rvo" id="rvo">${OWL}</div></div><div class="rvh hide" id="rvh"></div>`;
+ const owl=$('#rvo'),home=()=>{owl.style.left='4%';owl.style.bottom='40%'};
+ const next=()=>{let t=0;do{q=genQ(cur)}while(t++<40&&!(q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9)));
+  if(!q.opts||q.col){const a=RN(21,69),b=RN(3,9),ans=a+b;q={q:`${a} + ${b} = ?`,ans:String(ans),opts:opts(ans,[ans+10,ans-10,ans+1]),say:sayM(`${a} + ${b} = ?`)}}
+  if(TST)__cb.q={opts:q.opts.map(String),ans:String(q.ans)};
+  $('#rvq').innerHTML=`<small>Câu ${n+1}/${N}</small>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><button id="rvSay">🔊 Nghe đề</button>`;
+  $('#rvh').classList.add('hide');
+  $('#rvs').innerHTML=q.opts.map(o=>`<button data-v="${esc(String(o))}">${esc(String(o))}</button>`).join('');
+  $('#rvSay').onclick=()=>speak(q.say||sayM(q.q),'vi')};
+ $('#rvs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.v===String(q.ans)){$('#rvs').querySelectorAll('button').forEach(x=>x.disabled=true);
+   const g=$('.rv').getBoundingClientRect(),r=b.getBoundingClientRect();owl.style.left=(r.left-g.left+r.width/2-35)+'px';owl.style.bottom=(g.bottom-r.top-8)+'px';
+   owl.classList.remove('hop');void owl.offsetWidth;owl.classList.add('hop');beep(true);n++;setProg(n,N);
+   setTimeout(()=>{if(n>=N){owl.style.left='calc(97% - 70px)';owl.style.bottom='40%';setTimeout(()=>funWin(['🪺','Cú Bông về tổ rồi!']),600)}else{home();next()}},900)}
+  else{b.disabled=true;b.classList.add('no');beep(false);let h='';try{h=solve(q).hint}catch(x){}const H=$('#rvh');H.textContent='Đá chìm rồi! '+(h||'Con đọc lại đề và thử hòn đá khác nhé.');H.classList.remove('hide')}};
+ next();
+}
+function balloons(){
+ const N=5,COL=['#ff7a9a','#ffc93c','#7cd67c','#7ab8ff','#c99bff'];let n=0,t;
+ const mine=cur.words.concat(cur.extra||[]).filter(w=>w.pic),all=(ALL.en||[]).flatMap(u=>(u.words||[]).concat(u.extra||[])).filter(w=>w.pic);
+ const order=shuf(mine);$('#playTitle').textContent='🎈 Bắt bong bóng';setProg(0,N);
+ $('#stage').innerHTML=`<div class="ask">Nghe và chạm bóng có hình đúng</div><div class="row"><button class="ghost" id="bbSay">🔊 Nghe lại</button></div><div class="bb" id="bb"></div>`;
+ const next=()=>{t=order[n%order.length];
+  const o=shuf([t].concat(shuf(all.filter(x=>x.pic!==t.pic&&x.en!==t.en)).filter((x,k,A)=>A.findIndex(y=>y.pic===x.pic)===k).slice(0,2)));
+  if(TST)__cb.q={opts:o.map(x=>x.en),ans:t.en};
+  $('#bb').innerHTML=o.map((x,k)=>`<button data-k="${k}" aria-label="${esc(x.en)}" style="left:${5+k*32}%;top:${[8,30,16,38,4][(k*2+n)%5]}%;animation-delay:${k*.15}s,${.9+k*.4}s"><span class="ball" style="background:${COL[(k+n)%5]}">${x.pic}</span></button>`).join('');
+  $('#bb').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const x=o[+b.dataset.k];
+   if(x===t){$('#bb').querySelectorAll('button').forEach(y=>y.disabled=true);b.classList.add('pop');beep(true);speak(t.en);n++;setProg(n,N);setTimeout(()=>n>=N?funWin(['🎈','Giỏi quá! Con bắt hết bóng rồi!']):next(),900)}
+   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');beep(false);setTimeout(()=>speak(x.en),250)}};
+  speak(t.en)};
+ $('#bbSay').onclick=()=>speak(t.en);next();
+}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-fun]');if(f)playFun(f.dataset.fun)});
 
 /* ---------- Toán & Tiếng Việt ---------- */
 const RN=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[RN(0,a.length-1)];
@@ -883,7 +998,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18o</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18p</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
@@ -938,7 +1053,7 @@ $('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học n
 setInterval(()=>{const m=Math.floor((Date.now()-t0)/60000);$('#timer').textContent='⏱ '+m+' phút';
  if(m>=15&&!warned){warned=true;modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt thôi!</h3><p>Con đã học 15 phút rồi. Giỏi quá! Mình đứng dậy vươn vai nhé.</p><button class="big" id="mOk">Vâng ạ</button>`);$('#mOk').onclick=closeModal}},20000);
 sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap();setTimeout(askSubject,600)});
-if(TST)Object.assign(__cb,{ALL:()=>ALL,run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,doInstall,steps:u=>nSteps(u),sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
+if(TST)Object.assign(__cb,{ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,doInstall,steps:u=>nSteps(u),sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[];
  return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;
