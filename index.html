@@ -883,7 +883,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18m</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18o</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
