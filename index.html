@@ -679,9 +679,9 @@ function buildPlan(){const T=(ALL.toan||[]).filter(u=>!u.test||u.weeks),w=wkNow(
  let tu=as&&as.d===dayStr()?(ALL.toan||[]).find(u=>u.id===as.u):null;
  if(!tu){const W=T.filter(u=>(u.weeks||[]).includes(w));tu=W.find(u=>!u.test&&firstUndone(u)>=0)||W.find(u=>firstUndone(u)>=0)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&firstUndone(u)>=0)||null}
  if(tu&&firstUndone(tu)<0)tu=null;
- if(tu){const k=firstUndone(tu);it.push({u:tu.id,i:k,why:'🔢 Toán: '+tu.title+(as&&as.u===tu.id?' (bố mẹ giao)':'')})}
- const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);if(old.length)it.push({rev:1,why:'🔁 Ôn 6 câu Toán các tuần trước'});
- const e=(ALL.en||[]).find(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0);if(e)it.push({u:e.id,i:firstUndone(e),why:'🇬🇧 Tiếng Anh: Unit '+e.no+' · '+stepsOf(e)[firstUndone(e)].t});
+ if(tu){const k=firstUndone(tu);it.push({s:'toan',u:tu.id,i:k,why:'🔢 Toán: '+tu.title+(as&&as.u===tu.id?' (bố mẹ giao)':'')})}
+ const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);if(old.length)it.push({s:'toan',rev:1,why:'🔁 Ôn 6 câu Toán các tuần trước'});
+ const e=(ALL.en||[]).find(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:'🇬🇧 Tiếng Anh: Unit '+e.no+' · '+stepsOf(e)[firstUndone(e)].t});
  return it}
 function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&&as.d===d?as.u:'');let P=LS('shushi_plan',null);
  if(!P||P.d!==d||P.src!==src||!P.items.length){P={d,src,items:buildPlan()};LW('shushi_plan',P)}P.items.forEach(x=>{if(x.u&&(prog[x.u]||[])[x.i])x.ok=1});return P}
@@ -727,11 +727,13 @@ function parent(){const draw=()=>{const d=dayStr(),A=LS('shushi_alog',[]).concat
   <p style="margin:8px 0 4px"><b>Lớp đang học tuần:</b> </p><div class="row" style="justify-content:flex-start;flex-wrap:nowrap"><button class="big" id="wkM" aria-label="Lùi 1 tuần" style="min-width:56px">−</button> <b style="font-size:28px;min-width:44px;text-align:center">${w}</b> <button class="big" id="wkP" aria-label="Thêm 1 tuần" style="min-width:56px">+</button></div>
   <label><b>Hôm nay trên lớp học bài:</b><br><select id="asU" style="font:inherit;max-width:100%;margin-top:4px"><option value="">Tự chọn theo tuần</option>${T.map(u=>`<option value="${u.id}" ${as&&as.d===d&&as.u===u.id?'selected':''}>${esc((u.sgk?'SGK '+u.sgk+' · ':'')+u.title)}</option>`).join('')}</select></label>
   <p class="note" style="margin:4px 0 0">App tự giao bài về nhà theo tuần học. Chọn bài ở đây nếu hôm nay lớp học bài khác. Có mã gia đình thì máy của bé tự nhận.</p></div>
+  <div class="pcard"><h4>🦉 Biệt danh của bé</h4><p class="note" style="margin:0 0 6px">Cú Bông chào và khen con bằng tên này. Chỉ lưu trên máy và theo mã gia đình, không ghi lên trang web.</p><div class="row" style="justify-content:flex-start"><input id="nick" maxlength="20" value="${esc(kid)}" placeholder="VD: Bin, Shu Shi" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--sky);width:180px"><button class="big" id="nickOk">Lưu</button></div></div>
   <div class="pcard"><label><input type="checkbox" id="roleP" ${role()==='parent'?'checked':''} style="width:22px;height:22px"> Đây là máy của bố mẹ (chỉ xem, không tính sao cho bé)</label></div>
   <div class="row"><button class="big" id="mOk">Đóng</button></div>`);
   ptabsOn();$('#mOk').onclick=closeModal;
   $('#wkM').onclick=()=>{setX('wk',{w:Math.max(1,w-1),at:Date.now()});draw()};$('#wkP').onclick=()=>{setX('wk',{w:Math.min(35,w+1),at:Date.now()});draw()};
   $('#asU').onchange=e=>{setX('plan',{d,u:e.target.value});draw()};
+  $('#nickOk').onclick=()=>{kid=$('#nick').value.trim();try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#nickOk').textContent='Đã lưu ✓';speak('Chào '+(kid||'bạn nhỏ')+'!','vi')};
   $('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');draw()}};
  draw();clearInterval(watchT);if(SYNC_URL&&fam){pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#wkM'))draw()});watchT=setInterval(()=>{if(document.hidden)return;pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#wkM')&&document.activeElement.tagName!=='SELECT')draw()})},20000)}}
 
@@ -752,6 +754,15 @@ function doInstall(){if(isApp())return modal('<h3>Đã cài rồi 🎉</h3><p>C�
   :['Mở trang này bằng <b>Chrome</b> (điện thoại Android) hoặc <b>Edge / Chrome</b> (máy tính).','Bấm nút <b>⋮</b> ở góc trên bên phải.','Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.'];
  modal(`<h3>📲 Cài Cú Bông lên máy</h3><p>${inApp?'Bố mẹ đang mở trong Zalo/Facebook nên chưa cài được. Làm 3 bước:':'Làm 3 bước:'}</p><ol style="text-align:left;font-size:18px">${step.map(s=>'<li>'+s+'</li>').join('')}</ol><p class="note">Cài xong, máy có biểu tượng 🦉 Cú Bông. Con bấm vào là học ngay, chạy được cả khi mất mạng.</p><button class="big" id="mOk">Đã hiểu</button>`);$('#mOk').onclick=closeModal}
 document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))doInstall()});
+
+/* ---------- mở app: hỏi bé làm môn nào trước ---------- */
+let askedSubj=false;
+function askSubject(){if(askedSubj||TST||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;askedSubj=true;
+ const P=getPlan(),left=P.items.filter(x=>!x.ok),S=[...new Set(left.map(x=>x.s||subOf({id:x.u||'t'})))];if(S.length<2)return;
+ const nm=S.map(s=>SUBJ[s].name),txt=(kid?kid+' ơi, ':'Con ơi, ')+'hôm nay con có bài '+nm.join(' và ')+'. Con muốn làm môn nào trước?';
+ modal(`<div class="confetti">🦉</div><h3>${esc(kid?kid+' ơi!':'Con ơi!')}</h3><p style="font-size:20px">Hôm nay con có bài <b>${nm.map(esc).join('</b> và <b>')}</b>.<br>Con muốn làm môn nào trước?</p><div class="row">${S.map(s=>`<button class="big" data-first="${s}" style="min-height:72px;font-size:24px">${SUBJ[s].ic} ${SUBJ[s].name}</button>`).join('')}</div><div class="row"><button class="ghost" id="askHear">🔊 Nghe Cú Bông nói</button><button class="ghost" id="askLater">Để sau</button></div>`);
+ $('#askHear').onclick=()=>speak(txt,'vi');$('#askLater').onclick=closeModal;speak(txt,'vi');
+ $('#modalBox').querySelectorAll('[data-first]').forEach(b=>b.onclick=()=>{const s=b.dataset.first;P.items.sort((a,c)=>(!!a.ok-!!c.ok)||((a.s===s?0:1)-(c.s===s?0:1)));LW('shushi_plan',P);closeModal();speak(SUBJ[s].name+'. Bắt đầu nhé!','vi');runPlan()})}
 /* ---------- góc bố mẹ & sticker ---------- */
 function parentAll(){
  const mins=Math.floor((Date.now()-t0)/60000);
@@ -766,9 +777,9 @@ function parentAll(){
  <p style="margin:6px 0"><label>🇬🇧 Tiếng Anh <select id="vEn" style="font:inherit;max-width:100%"></select></label> <button class="ghost" id="tEn">▶ Nghe thử</button></p>
  <p style="margin:6px 0"><label>🇻🇳 Tiếng Việt <select id="vVi" style="font:inherit;max-width:100%"></select></label> <button class="ghost" id="tVi">▶ Nghe thử</button></p>
  <p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
- <p><label>Tên của bé: <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
+ <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18g</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18i</p>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
@@ -818,10 +829,10 @@ function stickers(){
 /* ---------- khởi động ---------- */
 document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{localStorage.setItem('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{localStorage.setItem('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
  if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
-$('#btnReview').onclick=review;$('#btnParent').onclick=()=>adultGate(parent);$('#btnStickers').onclick=stickers;
+$('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnParent').onclick=()=>adultGate(parent);$('#btnStickers').onclick=stickers;
 setInterval(()=>{const m=Math.floor((Date.now()-t0)/60000);$('#timer').textContent='⏱ '+m+' phút';
  if(m>=15&&!warned){warned=true;modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt thôi!</h3><p>Con đã học 15 phút rồi. Giỏi quá! Mình đứng dậy vươn vai nhé.</p><button class="big" id="mOk">Vâng ạ</button>`);$('#mOk').onclick=closeModal}},20000);
-sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap()});
+sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap();setTimeout(askSubject,600)});
 if(TST)Object.assign(__cb,{ALL:()=>ALL,run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),parent,stickers,runPlan,doInstall,steps:u=>nSteps(u),sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[];
