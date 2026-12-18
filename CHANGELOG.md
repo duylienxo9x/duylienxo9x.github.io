@@ -33,7 +33,7 @@
 
 ## Các lần sửa
 
-### 2026-12-18 · nhánh v2-s0 (CHƯA đăng)
+### 2026-12-18 · S0 kế hoạch V2 (đã đăng 18/12 ~22:50 giờ VN, app không đổi phiên bản)
 - S0 kế hoạch V2: thêm `tests/v2/` (bộ chạy theo nhóm `chay.js`, dữ liệu giả F0–F10 `fixtures.js`, công cụ mốc đề Toán/bộ nhớ/đồng bộ, `MOI-TRUONG.md`), trang `do-du-lieu.html` chỉ đọc (đo dung lượng từng khoá, báo khoá hỏng JSON, tải tệp sao lưu điểm không có SHA-256). Không sửa `index.html`, `sw.js`; không đổi phiên bản app.
 
 ### 2026-12-18 · bản 2026-12-19e
