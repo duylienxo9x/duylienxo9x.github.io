@@ -33,6 +33,15 @@
 
 ## Các lần sửa
 
+### 2026-12-18 · bản 2026-12-19j · Giao diện gọn cho bé (S9, bố mẹ duyệt bản thử)
+- **Dải hành trình** (`#trip`, `tripDraw(i)`) dưới tiêu đề màn làm bài: các chặng của bài + ⭐ Xong, chặng đang làm sáng vàng, chặng xong có ✓. Nằm NGOÀI `#playTitle` (playTitle được ghi vào nhật ký `LIVE`/`logAns`). `show()` xoá dải; chỉ `play()` vẽ lại. Co theo `.fit2`/`.fit3`.
+- **Học bài mới từng bước** (`tlearn` → `lsteps(u)`): đoạn `intro` dài tách thành từng câu ngắn (câu dưới 5 chữ ghép với câu trước), mỗi màn 1 câu, tự đọc, nút `#go` "Tiếp →", bước cuối "Xem ví dụ →" rồi vào bài mẫu như cũ. Bài t8 (cộng có nhớ), t9 (trừ có nhớ) có 6 bước riêng kèm hình bó que tính (`LVIS`). Nút "🔊 Nghe lại" thay "Nghe Cú Bông giảng".
+- **Khi sai:** đáp án chọn sai màu cam dịu (`.opt.no`), không còn âm báo sai (`beep(false)` im lặng); lời báo trong Luyện tập/Thử thách Toán dùng `errWhy` nếu có ("Gần được rồi! Con quên nhớ…").
+- Giữ nguyên: số lần chọn, gợi ý 10%, chữa bài, tự sang chặng, micro, vừa màn hình, id nút bot test.
+- Chưa làm (để sau): cho bé tự gõ đáp án ở Luyện tập (thuộc thử nghiệm chất lượng bài học), các màn còn lại (trang chủ, chọn bài, ôn tập).
+- Bản thử đã duyệt: https://claude.ai/artifact/QrXNRiaV2N5bMdtZBXKB4N. Kiểm thử: e2e t8, t9, t4, v10, u1 và bài thử 2 tuần không lỗi; 1440/768/390/360px không cuộn ở màn học.
+- **Quay lại bản trước:** nhánh `backup/truoc-19j`.
+
 ### 2026-12-19 · bản 2026-12-19i · Bài thử 2 tuần: Cộng có nhớ, ng/ngh, đọc hiểu
 - Toán: bài mới **🧪 Bài thử · Cộng có nhớ: 4 cấp** (`tp1`, nhóm "🧪 Bài thử 2 tuần"): Cùng học + Cấp 1 Tính (NB) · Cấp 2 Hiểu vì sao (TH: viết mấy/nhớ mấy, tìm chỗ bạn sai, vì sao viết 3 nhớ 1, phép tính nào đúng) · Cấp 3 Giải toán (VD: 4 cách hỏi "có tất cả", "cả hai ngày", "nặng/nhiều/dài hơn", "bò hai đoạn") · Cấp 4 Thử thách mới (VDM: bài 2 bước, chum nào nhiều nước nhất). 11 dạng `pc1-…pc4-…`, nguồn từng dạng ở `PILOT_SRC` (Toán 2 KNTT tập 1, Bài 19–21, tr.72–80).
 - **Câu tự gõ đáp án** (`q.num=1`): bàn phím số trên màn (`numPad`, nút ≥ 48px, gõ được bằng bàn phím máy tính). Sai lần 1: hiện lỗi cụ thể (`errWhy`, vd quên nhớ) + gợi ý cách làm, KHÔNG hiện các bước có đáp án; lần 2 sai mới hiện đáp án + cách làm (giữ `LIM.practice=2`). Câu tự gõ vẫn có `opts` để trò chơi/kiểm tra đầu vào dùng dạng chọn. `psTyped` tính `q.num` là câu tự nhập.
