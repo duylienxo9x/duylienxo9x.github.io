@@ -33,7 +33,7 @@
 
 ## Các lần sửa
 
-### 2026-12-18 · bản 2026-12-19h · S3 đồng bộ v4 (app sẵn sàng; máy chủ Google thật CHƯA đổi)
+### 2026-12-18 · bản 2026-12-19h · S3 đồng bộ v4 (ĐÃ ĐĂNG 19/12 ~00:10 giờ VN; Apps Script thật lên Phiên bản 5 = Code-v4 lúc 00:15, giữ link cũ; lùi: Triển khai → Quản lý → bút chì → chọn Phiên bản 4)
 - App gửi thêm `g` (thế hệ, máy chủ cấp, lưu `cb_g`), `m` (mức thành thạo `shushi_mst` thay đổi từ `cb_mt`, tối đa 400 mục/lần, kèm hộp b và ngày hẹn d), `ms` (mốc giờ máy chủ `cb_ms`, lùi 60 giây). `syV4()` xử lý phản hồi: máy chủ có thế hệ mới hơn → cất sao cũ vào `cb_snap`, lấy sao chung của gia đình; gộp mức thành thạo theo từng khoá (lần làm mới hơn thắng). sendBeacon không gửi `m`.
 - Nút Xoá tiến độ (`rsDo`/`syReset`) khi đã nối mã: xoá trên máy chủ bằng khoá quản trị `cb_ak` (lần xoá đầu đặt khoá; máy khác không có khoá bị từ chối, không xoá). Máy chủ cũ (v3): xoá trên máy này như trước và báo sao có thể hiện lại. Mất mạng/máy chủ bận: không xoá, báo.
 - Dùng mã gia đình khác → đặt lại `cb_g/cb_ms/cb_mt`. Khôi phục sao lưu không ghi `cb_g, cb_ms, cb_mt, cb_snap` (tệp sao lưu có chứa `cb_ak`, giữ riêng).
