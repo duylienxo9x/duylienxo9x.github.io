@@ -2157,6 +2157,517 @@
      }
     ]
    }
+  },
+  {
+   "id": "vp1",
+   "no": 1,
+   "lb": "Bài thử",
+   "chap": "🧪 Bài thử 2 tuần",
+   "title": "Phân biệt ng / ngh: 4 cấp",
+   "vi": "Chọn chữ, hiểu luật, điền câu, từ mới",
+   "color": "#00a19a",
+   "sticker": "🧪",
+   "pilot": 1,
+   "sgk": "Bài 14 (tập 1)",
+   "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60; Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+   "st": "da-doi-chieu",
+   "dc": "2026-12-19",
+   "intro": "",
+   "words": [
+    {
+     "w": "con nghé",
+     "pic": "🐃",
+     "ex": "Chú nghé theo mẹ ra đồng."
+    },
+    {
+     "w": "ngõ nhỏ",
+     "pic": "🏘️",
+     "ex": "Nhà em ở trong ngõ nhỏ."
+    },
+    {
+     "w": "củ nghệ",
+     "pic": "🫚",
+     "ex": "Củ nghệ có màu vàng."
+    },
+    {
+     "w": "con ngựa",
+     "pic": "🐎",
+     "ex": "Con ngựa chạy rất nhanh."
+    }
+   ],
+   "lvls": [
+    {
+     "t": "Cấp 1 · Chọn ng hay ngh",
+     "d": "Nhìn hình, chọn chữ đúng",
+     "ic": "1️⃣",
+     "lv": "NB",
+     "qs": [
+      {
+       "q": "con __é",
+       "a": "ngh",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "NB",
+       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau chữ cần điền là é (e) nên viết ngh: nghé.",
+       "after": "nghé",
+       "pic": "🐃",
+       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+      },
+      {
+       "q": "__õ nhỏ",
+       "a": "ng",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "NB",
+       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là õ (o) (không phải e, ê, i) nên viết ng. ngõ.",
+       "after": "ngõ",
+       "pic": "🏘️",
+       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+      },
+      {
+       "q": "củ __ệ",
+       "a": "ngh",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "NB",
+       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau chỗ trống là ệ (ê) nên viết ngh: nghệ.",
+       "after": "củ nghệ",
+       "pic": "🫚",
+       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+      },
+      {
+       "q": "con __ựa",
+       "a": "ng",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "NB",
+       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là ự (ư) (không phải e, ê, i) nên viết ng. ngựa.",
+       "after": "con ngựa",
+       "pic": "🐎",
+       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+      },
+      {
+       "q": "__ủ trưa",
+       "a": "ng",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "NB",
+       "src": "VBT Tiếng Việt 2 KNTT tập 1, Bài 14, câu 6a, tr.30 (con ngan, ngăn nắp, nghịch ngợm, ngủ trưa)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là ủ (u) (không phải e, ê, i) nên viết ng. ngủ trưa.",
+       "after": "ngủ trưa",
+       "pic": "😴",
+       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+      },
+      {
+       "q": "__ịch ngợm",
+       "a": "ngh",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "NB",
+       "src": "VBT Tiếng Việt 2 KNTT tập 1, Bài 14, câu 6a, tr.30 (con ngan, ngăn nắp, nghịch ngợm, ngủ trưa)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau chỗ trống là ị (i) nên viết ngh: nghịch ngợm.",
+       "after": "nghịch ngợm",
+       "pic": "🙃",
+       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+      }
+     ]
+    },
+    {
+     "t": "Cấp 2 · Hiểu luật",
+     "d": "Vì sao viết ngh, chỗ bạn viết sai",
+     "ic": "2️⃣",
+     "lv": "TH",
+     "qs": [
+      {
+       "q": "Chữ ngh đứng trước những chữ nào?",
+       "a": "e, ê, i",
+       "o": [
+        "e, ê, i",
+        "a, o, u",
+        "ô, ơ, ư"
+       ],
+       "lv": "TH",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Ghi nhớ: ngh đi với e, ê, i. Các chữ khác đi với ng."
+      },
+      {
+       "q": "Vì sao từ \"nghe\" viết bằng ngh?",
+       "a": "Vì sau đó là chữ e",
+       "o": [
+        "Vì sau đó là chữ e",
+        "Vì \"nghe\" là từ dài",
+        "Vì \"nghe\" đứng đầu câu"
+       ],
+       "lv": "TH",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ngh là e. Chữ e, ê, i thì viết ngh."
+      },
+      {
+       "q": "Vì sao từ \"ngõ\" viết bằng ng, không viết ngh?",
+       "a": "Vì sau đó là chữ o",
+       "o": [
+        "Vì sau đó là chữ o",
+        "Vì \"ngõ\" là từ ngắn",
+        "Vì \"ngõ\" có dấu ngã"
+       ],
+       "lv": "TH",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là o. Chỉ e, ê, i mới viết ngh."
+      },
+      {
+       "q": "Bạn Bi viết \"ngỉ hè\". Bạn Bi viết sai ở đâu?",
+       "a": "Phải viết \"nghỉ\" vì sau đó là i",
+       "o": [
+        "Phải viết \"nghỉ\" vì sau đó là i",
+        "Bạn Bi viết đúng rồi",
+        "Phải viết \"nghè\" vì có chữ h"
+       ],
+       "lv": "TH",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau chỗ đó là i nên phải viết ngh: nghỉ hè."
+      }
+     ]
+    },
+    {
+     "t": "Cấp 3 · Điền vào câu",
+     "d": "Câu tục ngữ trong sách, câu có 2 chỗ trống",
+     "ic": "3️⃣",
+     "lv": "VD",
+     "qs": [
+      {
+       "q": "Điền vào chỗ trống: \"Trăm __e không bằng một thấy.\"",
+       "a": "ngh",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "VD",
+       "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau chỗ trống là e nên viết ngh: Trăm nghe không bằng một thấy.",
+       "after": "Trăm nghe không bằng một thấy."
+      },
+      {
+       "q": "Điền vào chỗ trống: \"Có công mài sắt, có __ày nên kim.\"",
+       "a": "ng",
+       "o": [
+        "ng",
+        "ngh"
+       ],
+       "lv": "VD",
+       "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau chỗ trống là à (a) nên viết ng: có ngày nên kim.",
+       "after": "Có công mài sắt, có ngày nên kim."
+      },
+      {
+       "q": "Điền vào 2 chỗ trống: \"Chú __é __ủ dưới gốc cây.\"",
+       "a": "ngh – ng",
+       "o": [
+        "ngh – ng",
+        "ng – ngh",
+        "ngh – ngh",
+        "ng – ng"
+       ],
+       "lv": "VD",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Nghé: sau là e → ngh. Ngủ: sau là u → ng.",
+       "after": "Chú nghé ngủ dưới gốc cây.",
+       "h1": "Con xét từng chỗ trống: chữ đứng ngay sau là chữ gì?"
+      },
+      {
+       "q": "Điền vào 2 chỗ trống: \"Em __ồi __ĩ cách giải bài toán.\"",
+       "a": "ng – ngh",
+       "o": [
+        "ngh – ng",
+        "ng – ngh",
+        "ngh – ngh",
+        "ng – ng"
+       ],
+       "lv": "VD",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Ngồi: sau là ô → ng. Nghĩ: sau là i → ngh.",
+       "after": "Em ngồi nghĩ cách giải bài toán.",
+       "h1": "Con xét từng chỗ trống: chữ đứng ngay sau là chữ gì?"
+      }
+     ]
+    },
+    {
+     "t": "Cấp 4 · Từ mới",
+     "d": "Từ con chưa học, chọn cách viết đúng",
+     "ic": "4️⃣",
+     "lv": "VDM",
+     "qs": [
+      {
+       "q": "Từ nào viết đúng chính tả?",
+       "a": "nghiêng",
+       "o": [
+        "nghiêng",
+        "ngiêng"
+       ],
+       "lv": "VDM",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là iê (bắt đầu bằng i) nên viết ngh: nghiêng.",
+       "after": "nghiêng"
+      },
+      {
+       "q": "Từ nào viết đúng chính tả?",
+       "a": "ngoẹo",
+       "o": [
+        "ngoẹo",
+        "nghoẹo"
+       ],
+       "lv": "VDM",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là o nên viết ng: ngoẹo.",
+       "after": "ngoẹo"
+      },
+      {
+       "q": "Từ nào viết đúng chính tả?",
+       "a": "suy nghĩ",
+       "o": [
+        "suy nghĩ",
+        "suy ngĩ"
+       ],
+       "lv": "VDM",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Sau ng là ĩ (i) nên viết ngh: suy nghĩ.",
+       "after": "suy nghĩ"
+      },
+      {
+       "q": "Từ nào viết đúng chính tả?",
+       "a": "nghênh ngang",
+       "o": [
+        "nghênh ngang",
+        "ngênh nghang"
+       ],
+       "lv": "VDM",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Nghênh: sau là ê → ngh. Ngang: sau là a → ng.",
+       "after": "nghênh ngang"
+      },
+      {
+       "q": "Từ nào viết đúng chính tả?",
+       "a": "ngẫm nghĩ",
+       "o": [
+        "ngẫm nghĩ",
+        "nghẫm ngĩ"
+       ],
+       "lv": "VDM",
+       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Ngẫm: sau là â → ng. Nghĩ: sau là i → ngh.",
+       "after": "ngẫm nghĩ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vp2",
+   "no": 2,
+   "lb": "Bài thử",
+   "chap": "🧪 Bài thử 2 tuần",
+   "title": "Đọc hiểu: 2 bài đọc ngắn",
+   "vi": "Đọc bài rồi trả lời 4 câu hỏi",
+   "color": "#00a19a",
+   "sticker": "📖",
+   "pilot": 1,
+   "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+   "st": "da-doi-chieu",
+   "dc": "2026-12-19",
+   "intro": "",
+   "words": [],
+   "lvls": [
+    {
+     "t": "Bài đọc 1 · Chiếc khăn len",
+     "d": "Đọc rồi trả lời 4 câu hỏi",
+     "ic": "🧣",
+     "title": "Chiếc khăn len",
+     "note": "Bài đọc tự soạn cho bài thử, không lấy từ sách.",
+     "text": "Trời trở lạnh. Tối nào bà cũng ngồi bên cửa sổ đan len. Na hỏi: “Bà đan gì thế ạ?” Bà cười: “Bí mật!” Sáng chủ nhật, Na thức dậy, thấy trên gối có một chiếc khăn len màu đỏ. Na quàng khăn vào cổ, thấy ấm áp lạ thường. Na chạy đến ôm bà và nói: “Cháu cảm ơn bà. Cháu yêu bà nhiều lắm!”",
+     "qs": [
+      {
+       "q": "Tối nào bà cũng ngồi ở đâu để đan len?",
+       "a": "Bên cửa sổ",
+       "o": [
+        "Bên cửa sổ",
+        "Trên gối",
+        "Bên giường",
+        "Ngoài sân"
+       ],
+       "lv": "NB",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Bài viết: \"Tối nào bà cũng ngồi bên cửa sổ đan len.\""
+      },
+      {
+       "q": "Việc nào xảy ra TRƯỚC?",
+       "a": "Na hỏi bà đan gì",
+       "o": [
+        "Na hỏi bà đan gì",
+        "Na thấy chiếc khăn trên gối",
+        "Na ôm bà và cảm ơn"
+       ],
+       "lv": "TH",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Thứ tự: Na hỏi bà → sáng chủ nhật Na thấy khăn → Na ôm bà cảm ơn."
+      },
+      {
+       "q": "Vì sao bà trả lời \"Bí mật!\"?",
+       "a": "Vì bà muốn tặng Na món quà bất ngờ",
+       "o": [
+        "Vì bà muốn tặng Na món quà bất ngờ",
+        "Vì bà không biết đan",
+        "Vì bà quên mất",
+        "Vì trời trở lạnh"
+       ],
+       "lv": "TH",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Bà giữ bí mật để sáng chủ nhật Na bất ngờ thấy chiếc khăn bà đan tặng."
+      },
+      {
+       "q": "Tên nào khác cũng hợp với bài?",
+       "a": "Món quà của bà",
+       "o": [
+        "Món quà của bà",
+        "Ngày chủ nhật vui",
+        "Cửa sổ nhà em",
+        "Na đi học"
+       ],
+       "lv": "VD",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Cả bài kể về chiếc khăn bà đan tặng Na, nên \"Món quà của bà\" hợp nhất."
+      }
+     ]
+    },
+    {
+     "t": "Bài đọc 2 · Bố dạy em đá cầu",
+     "d": "Đọc rồi trả lời 4 câu hỏi",
+     "ic": "🏸",
+     "title": "Bố dạy em đá cầu",
+     "note": "Bài đọc tự soạn cho bài thử, không lấy từ sách.",
+     "text": "Chiều nào đi làm về, bố cũng dạy Bin đá cầu ở sân. Lúc đầu, Bin đá mãi mà quả cầu cứ rơi xuống đất. Bin buồn, muốn bỏ cuộc. Bố bảo: “Con nhìn theo quả cầu, đá nhẹ thôi.” Bin làm theo lời bố. Một hôm, Bin đá được năm quả liền. Cả nhà vỗ tay khen. Bin hiểu rằng chăm chỉ tập thì sẽ làm được.",
+     "qs": [
+      {
+       "q": "Bố dạy Bin chơi gì?",
+       "a": "Đá cầu",
+       "o": [
+        "Đá cầu",
+        "Đá bóng",
+        "Nhảy dây",
+        "Thả diều"
+       ],
+       "lv": "NB",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Bài viết: \"bố cũng dạy Bin đá cầu ở sân.\""
+      },
+      {
+       "q": "Sau khi làm theo lời bố, Bin làm được gì?",
+       "a": "Đá được năm quả liền",
+       "o": [
+        "Đá được năm quả liền",
+        "Muốn bỏ cuộc",
+        "Quả cầu cứ rơi xuống đất"
+       ],
+       "lv": "TH",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Bin làm theo lời bố, rồi một hôm đá được năm quả liền."
+      },
+      {
+       "q": "Vì sao lúc đầu Bin buồn, muốn bỏ cuộc?",
+       "a": "Vì quả cầu cứ rơi xuống đất",
+       "o": [
+        "Vì quả cầu cứ rơi xuống đất",
+        "Vì bố đi làm về muộn",
+        "Vì cả nhà vỗ tay"
+       ],
+       "lv": "TH",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Bài viết: \"Bin đá mãi mà quả cầu cứ rơi xuống đất. Bin buồn, muốn bỏ cuộc.\""
+      },
+      {
+       "q": "Câu chuyện muốn nói với em điều gì?",
+       "a": "Chăm chỉ tập thì sẽ làm được",
+       "o": [
+        "Chăm chỉ tập thì sẽ làm được",
+        "Nên chơi một mình",
+        "Không cần nghe lời bố",
+        "Đá cầu rất dễ"
+       ],
+       "lv": "VD",
+       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+       "st": "da-doi-chieu",
+       "dc": "2026-12-19",
+       "why": "Cuối bài: \"Bin hiểu rằng chăm chỉ tập thì sẽ làm được.\""
+      }
+     ]
+    }
+   ]
   }
  ]
 }

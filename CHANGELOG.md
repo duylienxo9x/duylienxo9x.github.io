@@ -33,6 +33,13 @@
 
 ## Các lần sửa
 
+### 2026-12-19 · bản 2026-12-19i · Bài thử 2 tuần: Cộng có nhớ, ng/ngh, đọc hiểu
+- Toán: bài mới **🧪 Bài thử · Cộng có nhớ: 4 cấp** (`tp1`, nhóm "🧪 Bài thử 2 tuần"): Cùng học + Cấp 1 Tính (NB) · Cấp 2 Hiểu vì sao (TH: viết mấy/nhớ mấy, tìm chỗ bạn sai, vì sao viết 3 nhớ 1, phép tính nào đúng) · Cấp 3 Giải toán (VD: 4 cách hỏi "có tất cả", "cả hai ngày", "nặng/nhiều/dài hơn", "bò hai đoạn") · Cấp 4 Thử thách mới (VDM: bài 2 bước, chum nào nhiều nước nhất). 11 dạng `pc1-…pc4-…`, nguồn từng dạng ở `PILOT_SRC` (Toán 2 KNTT tập 1, Bài 19–21, tr.72–80).
+- **Câu tự gõ đáp án** (`q.num=1`): bàn phím số trên màn (`numPad`, nút ≥ 48px, gõ được bằng bàn phím máy tính). Sai lần 1: hiện lỗi cụ thể (`errWhy`, vd quên nhớ) + gợi ý cách làm, KHÔNG hiện các bước có đáp án; lần 2 sai mới hiện đáp án + cách làm (giữ `LIM.practice=2`). Câu tự gõ vẫn có `opts` để trò chơi/kiểm tra đầu vào dùng dạng chọn. `psTyped` tính `q.num` là câu tự nhập.
+- Tiếng Việt: **🧪 Phân biệt ng / ngh: 4 cấp** (`vp1`, 19 câu cố định, mỗi câu có `lv`, `src`, `st:"da-doi-chieu"`, `why`) và **Đọc hiểu: 2 bài đọc ngắn** (`vp2`, đoạn văn TỰ SOẠN, ghi rõ trên màn; 4 câu/bài: chi tiết, trình tự, vì sao, ý chính). Chặng mới `vlv`; sai thì hiện "Vì sao" (`q.why`), chữa bài cũng hiện `why`.
+- Bài có `lvls` dùng chặng `tlv`/`vlv` (stepsOf). Không đổi khoá dữ liệu `shushi_*`; nhật ký ghi `g` = tên dạng (cấp + khuôn câu nằm trong tên dạng).
+- Quy tắc: nội dung bài thử do Claude đối chiếu SGK, ghi nguồn; bố mẹ không duyệt từng câu. Chưa bật đánh giá năng lực. Hướng dẫn quan sát 2 tuần: thư mục dự án `thu-nghiem-2-tuan/`.
+
 ### 2026-12-18 · bản 2026-12-19h · S3 đồng bộ v4 (ĐÃ ĐĂNG 19/12 ~00:10 giờ VN; Apps Script thật lên Phiên bản 5 = Code-v4 lúc 00:15, giữ link cũ; lùi: Triển khai → Quản lý → bút chì → chọn Phiên bản 4)
 - App gửi thêm `g` (thế hệ, máy chủ cấp, lưu `cb_g`), `m` (mức thành thạo `shushi_mst` thay đổi từ `cb_mt`, tối đa 400 mục/lần, kèm hộp b và ngày hẹn d), `ms` (mốc giờ máy chủ `cb_ms`, lùi 60 giây). `syV4()` xử lý phản hồi: máy chủ có thế hệ mới hơn → cất sao cũ vào `cb_snap`, lấy sao chung của gia đình; gộp mức thành thạo theo từng khoá (lần làm mới hơn thắng). sendBeacon không gửi `m`.
 - Nút Xoá tiến độ (`rsDo`/`syReset`) khi đã nối mã: xoá trên máy chủ bằng khoá quản trị `cb_ak` (lần xoá đầu đặt khoá; máy khác không có khoá bị từ chối, không xoá). Máy chủ cũ (v3): xoá trên máy này như trước và báo sao có thể hiện lại. Mất mạng/máy chủ bận: không xoá, báo.

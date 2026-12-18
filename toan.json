@@ -1494,6 +1494,91 @@
     "can-hinh",
     "dien-dau"
    ]
+  },
+  {
+   "id": "tp1",
+   "no": 1,
+   "lb": "Bài thử",
+   "chap": "🧪 Bài thử 2 tuần",
+   "title": "Cộng có nhớ: 4 cấp",
+   "vi": "Con tự gõ đáp án · tính, hiểu, giải toán, thử thách",
+   "color": "#00a19a",
+   "sticker": "🧪",
+   "pilot": 1,
+   "sgk": "Bài 19–21",
+   "src": "Toán 2 Kết nối tri thức tập 1, Chủ đề 4: Bài 19 (tr.72–75), Bài 20 (tr.76–79), Bài 21 (tr.80–81). Nguồn từng dạng ở PILOT_SRC trong index.html",
+   "st": "da-doi-chieu",
+   "dc": "2026-12-19",
+   "intro": "Khi cộng hàng đơn vị được từ 10 trở lên, ta viết chữ số đơn vị và nhớ 1 sang hàng chục. Ví dụ 38 cộng 25: 8 cộng 5 bằng 13, viết 3 nhớ 1; 3 cộng 2 bằng 5, thêm 1 bằng 6, được 63. Bài này có 4 cấp: tính, hiểu vì sao, giải toán, thử thách. Con tự gõ đáp án bằng bàn phím số nhé.",
+   "lgen": [
+    "pc1-nham"
+   ],
+   "gen": [
+    "pc1-nham",
+    "dat-tinh-cong",
+    "pc2-nho",
+    "pc2-sualoi",
+    "pc2-visao",
+    "pc2-dung",
+    "pc3-tatca",
+    "pc3-cahai",
+    "pc3-hon",
+    "pc3-cm",
+    "pc4-2buoc",
+    "pc4-lonnhat"
+   ],
+   "lvls": [
+    {
+     "t": "Cấp 1 · Tính",
+     "d": "Con tự gõ kết quả, đặt tính",
+     "ic": "1️⃣",
+     "lv": "NB",
+     "gen": [
+      "pc1-nham",
+      "pc1-nham",
+      "dat-tinh-cong"
+     ],
+     "n": 6
+    },
+    {
+     "t": "Cấp 2 · Hiểu vì sao",
+     "d": "Viết mấy, nhớ mấy, tìm chỗ bạn sai",
+     "ic": "2️⃣",
+     "lv": "TH",
+     "gen": [
+      "pc2-nho",
+      "pc2-sualoi",
+      "pc2-visao",
+      "pc2-dung"
+     ],
+     "n": 6
+    },
+    {
+     "t": "Cấp 3 · Giải toán",
+     "d": "Bài toán có lời văn, con tự gõ đáp số",
+     "ic": "3️⃣",
+     "lv": "VD",
+     "gen": [
+      "pc3-tatca",
+      "pc3-cahai",
+      "pc3-hon",
+      "pc3-cm"
+     ],
+     "n": 6
+    },
+    {
+     "t": "Cấp 4 · Thử thách mới",
+     "d": "Bài 2 bước, so sánh kết quả",
+     "ic": "4️⃣",
+     "lv": "VDM",
+     "gen": [
+      "pc4-2buoc",
+      "pc4-lonnhat",
+      "pc4-2buoc"
+     ],
+     "n": 5
+    }
+   ]
   }
  ]
 }
