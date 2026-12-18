@@ -1,5 +1,5 @@
 // Chạy offline: mạng trước, hết mạng thì dùng bản đã lưu. Đổi VER khi cập nhật.
-const VER = 'cubong-v1797680000';
+const VER = 'cubong-v1797700000';
 const FILES = ['toan.json', 'tiengviet.json', './', 'index.html', 'units.json', 'manifest.webmanifest', 'huong-dan.html', 'icon-192.png', 'icon-512.png', 'audio/en/index.json', 'audio/vi/index.json', 'audio/vi/dung-roi.mp3', 'audio/vi/dung-roi-gioi-lam.mp3', 'audio/vi/dung-roi-tuyet-voi.mp3', 'audio/vi/dung-roi-gioi-qua.mp3', 'audio/vi/doc-dung-roi.mp3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k))))); self.clients.claim(); });

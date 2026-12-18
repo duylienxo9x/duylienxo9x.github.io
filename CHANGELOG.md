@@ -33,6 +33,14 @@
 
 ## Các lần sửa
 
+### 2026-12-18 · bản 2026-12-19h · S3 đồng bộ v4 (app sẵn sàng; máy chủ Google thật CHƯA đổi)
+- App gửi thêm `g` (thế hệ, máy chủ cấp, lưu `cb_g`), `m` (mức thành thạo `shushi_mst` thay đổi từ `cb_mt`, tối đa 400 mục/lần, kèm hộp b và ngày hẹn d), `ms` (mốc giờ máy chủ `cb_ms`, lùi 60 giây). `syV4()` xử lý phản hồi: máy chủ có thế hệ mới hơn → cất sao cũ vào `cb_snap`, lấy sao chung của gia đình; gộp mức thành thạo theo từng khoá (lần làm mới hơn thắng). sendBeacon không gửi `m`.
+- Nút Xoá tiến độ (`rsDo`/`syReset`) khi đã nối mã: xoá trên máy chủ bằng khoá quản trị `cb_ak` (lần xoá đầu đặt khoá; máy khác không có khoá bị từ chối, không xoá). Máy chủ cũ (v3): xoá trên máy này như trước và báo sao có thể hiện lại. Mất mạng/máy chủ bận: không xoá, báo.
+- Dùng mã gia đình khác → đặt lại `cb_g/cb_ms/cb_mt`. Khôi phục sao lưu không ghi `cb_g, cb_ms, cb_mt, cb_snap` (tệp sao lưu có chứa `cb_ak`, giữ riêng).
+- Máy chủ Code-v4 (`tests/v2/cong-cu/gs-v4.js`): `g` + khoá quản trị (băm SHA-256, đổi khoá `op:'rotate'`), mức thành thạo chia 8 phần `m<mã>_<i>`, cài đặt chung riêng `x<mã>` (huy hiệu tới 4000 ký tự). Máy app cũ không gửi `g`: sau lần xoá đầu tiên không ghi được sao (điểm, nhật ký vẫn nhận) cho tới khi tải bản mới.
+- Kiểm thử: `node tests/v2/cong-cu/sync-v4.js .` 20/20 đạt (gồm app mới + máy chủ cũ); e2e --quick không lỗi; nhóm S1 13/13.
+- Quay lại bản trước: `git revert` commit này (nhánh mốc `backup/truoc-19h`).
+
 ### 2026-12-18 · bản 2026-12-19g · Tab 🌟 Tóm tắt trong Góc bố mẹ (Dashboard bản đầu)
 - Góc bố mẹ mở vào tab mới **🌟 Tóm tắt** (`parentSum`); 3 tab cũ giữ nguyên (`parent()` vẫn có, bot test vẫn gọi). Nút 👨‍👩‍👧 và nút "📊 Xem bài con làm" của máy bố mẹ mở tab này.
 - 6 ô trả lời nhanh: hôm nay học gì/bao lâu, đã làm tốt, cần bố mẹ giúp (+ đang tiến lên), chưa đủ dữ liệu, so với tuần trước (cần ≥ 3 câu và ≥ 2 ngày mỗi tuần), một việc bố mẹ thử (theo lỗi `errWhy` hay gặp nhất, nếu không thì theo mức). Chi tiết (con đã làm gì, "Vì sao") chỉ hiện khi bấm tên bài.
