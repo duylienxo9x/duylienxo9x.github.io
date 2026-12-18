@@ -360,7 +360,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-19j';
+const APPV='2026-12-19l';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -1109,7 +1109,7 @@ G['pc2-sualoi']=()=>{const n=pk(NAMES),t=RN(0,3);let a,b,g,ans;
 G['pc2-visao']=()=>{const[a,b]=pcAB(false),x=a%10,y=b%10,u=x+y,ta=Math.floor(a/10),tb=Math.floor(b/10),w=u>=11?u-1:u+1;
  const ans=`Vì ${x} + ${y} = ${u}, gồm 1 chục và ${u-10} đơn vị`;
  return{q:`Khi tính ${a} + ${b}, vì sao ở hàng đơn vị ta viết ${u-10} nhớ 1?`,ans,opts:shuf([ans,`Vì ${ta} + ${tb} = ${ta+tb}`,`Vì ${x} + ${y} = ${w}, gồm 1 chục và ${w-10} đơn vị`,'Vì phép cộng nào cũng phải nhớ 1']),hint0:'Con cộng hai chữ số ở hàng đơn vị trước, xem được bao nhiêu chục và bao nhiêu đơn vị.',sol0:pcSol(a,b)}};
-G['pc2-dung']=()=>{const L=[...Array(4)].map(()=>pcAB(Math.random()<.4)),k=RN(0,3),R=L.map(([a,b],j)=>{const s=a+b,f=[s-10,s+10>100?s-1:s+10,s+1][j%3];return`${a} + ${b} = ${j===k?s:f}`});
+G['pc2-dung']=()=>{let L;do L=[...Array(4)].map(()=>pcAB(Math.random()<.4));while(new Set(L.map(x=>x[0]+'+'+x[1])).size<4);const k=RN(0,3),R=L.map(([a,b],j)=>{const s=a+b,f=[s-10,s+10>100?s-1:s+10,s+1][j%3];return`${a} + ${b} = ${j===k?s:f}`});
  return{q:'Phép tính nào đúng?',lq:'Phép tính nào đúng? '+R.join('; '),ans:R[k],opts:shuf(R.slice()),hint0:'Con tính lại từng phép từ hàng đơn vị, nhớ 1 khi được 10 trở lên.',sol0:pcSol(L[k][0],L[k][1]).concat([`Phép tính đúng là ${R[k]}`])}};
 const pcLV=(q,a,b,dv,say)=>({q,num:1,ans:String(a+b),opts:opts(a+b,[a+b-10,a+b+1,a>b?a-b:b-a]),hint0:say,sol0:[`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}${dv?' '+dv:''}`],lq:q});
 G['pc3-tatca']=()=>{const[a,b]=pcAB(Math.random()<.5),[c1,c2,it]=pk([['trắng','xanh','vỏ ốc'],['đỏ','vàng','bông hoa'],['xanh','đỏ','quả bóng'],['nâu','trắng','con gà']]);return pcLV(`Trong vườn có ${a} ${it} màu ${c1} và ${b} ${it} màu ${c2}. Hỏi có tất cả bao nhiêu ${it}?`,a,b,it,'Hỏi “có tất cả” hai nhóm → làm phép cộng.')};
