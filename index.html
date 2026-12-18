@@ -342,7 +342,22 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 <script>
 {
 const $=s=>document.querySelector(s);
-const TST=/[?&]test=1/.test(location.search);if(TST)window.__cb={};/* chế độ kiểm thử tự động: ?test=1 */
+/* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
+   CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
+   CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
+const APPV='2026-12-19f';
+const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
+ const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
+ function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
+ function get(k){let v=null;try{v=L.getItem(k)}catch(e){return null}
+  if(v!=null&&v!==''&&tot[k]!==v&&laJSON(k)){try{JSON.parse(v);tot[k]=v}catch(e){giu(k,v)}}return v}
+ function set(k,v){try{L.setItem(k,v);tot[k]=undefined;return true}catch(e){st.day=1;st.loi.push({k,t:Date.now(),n:e&&e.name});if(st.loi.length>20)st.loi.shift();try{console.error('CB: không ghi được '+k+' ('+(e&&e.name)+')')}catch(x){}return false}}
+ function keys(){const K=[];try{for(let i=0;i<L.length;i++)K.push(L.key(i))}catch(e){}return K}
+ function hongCo(){return keys().filter(k=>/^cb_hong_/.test(k))}
+ function canhBao(){const H=hongCo();if(!st.day&&!H.length)return '';
+  return `<div class="pcard" style="border:2px solid #e5533d"><b>⚠️ Cần bố mẹ chú ý</b>${st.day?'<p class="note" style="margin:4px 0">Bộ nhớ trên máy này đã đầy, một số dữ liệu mới <b>chưa lưu được</b>. Bố mẹ bấm “Sao lưu” bên dưới (tab Tiến độ &amp; cài đặt) rồi báo lại để xử lý.</p>':''}${H.length?`<p class="note" style="margin:4px 0">Có ${H.length} phần dữ liệu bị hỏng. App đã <b>giữ lại bản gốc</b> để có thể cứu, không xoá. Bố mẹ bấm “Sao lưu Đầy đủ” rồi báo lại.</p>`:''}</div>`}
+ return {get,set,keys,hongCo,canhBao,st}})();
+const TST=/[?&]test=1/.test(location.search);if(TST)window.__cb={CB};/* chế độ kiểm thử tự động: ?test=1 */
 const KEY='shushi_en_v1';
 const STEPS_EN=[
  {k:'learn',ic:'🃏',t:'Học từ mới',d:'Nhìn hình, nghe và nói theo'},
@@ -359,23 +374,23 @@ const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_E
  toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
  tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Theo Tiếng Việt 2 – Kết nối tri thức: mỗi tuần một bài luyện vần, chữ dễ lẫn và từ theo chủ điểm (câu luyện tự soạn, không chép sách). Mỗi bài: Nghe chọn từ · Điền vần · Ghép câu · Xếp tranh kể chuyện. Từ đã học vào Sổ tay từ.'}};
 const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind==='abc'?STEPS_ABC:u.kind==='voc'?STEPS_VOC:u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:u.story?STEPS_V.concat(STEP_STORY):SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
-let ALL={},sub='en',engrp='lop';try{engrp=localStorage.getItem('shushi_engrp')||'lop'}catch(e){}try{sub=localStorage.getItem('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
+let ALL={},sub='en',engrp='lop';try{engrp=CB.get('shushi_engrp')||'lop'}catch(e){}try{sub=CB.get('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
-try{kid=localStorage.getItem('shushi_name')||''}catch(e){}
+try{kid=CB.get('shushi_name')||''}catch(e){}
 const hi=()=>{$('#hello').textContent='Chào '+(kid||'bạn nhỏ')+'!'};
 const t0=Date.now();
-try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){prog={}}
+try{prog=JSON.parse(CB.get(KEY)||'{}')}catch(e){prog={}}
 const SYNC_URL='https://script.google.com/macros/s/AKfycbz4ooAde4IFrnPX0SV0hBPVDn5mR2mhxNrFIwPWnCmkgijGqiV7mA-wv61STXjDKNlZvQ/exec';/* link /exec của Apps Script đồng bộ; để trống = tắt */
-let fam='';try{fam=localStorage.getItem('shushi_fam')||''}catch(e){}
+let fam='';try{fam=CB.get('shushi_fam')||''}catch(e){}
 const bitsOf=()=>{const c={};for(const k in prog)c[k]=(prog[k]||[]).reduce((m,x,j)=>x?m|1<<j:m,0);return c};
-const histOf=()=>{try{return JSON.parse(localStorage.getItem('shushi_hist')||'[]')}catch(e){return []}};
-const nameT=()=>{try{return +(localStorage.getItem('shushi_name_t')||0)}catch(e){return 0}};
-const scoresOf=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
+const histOf=()=>{try{return JSON.parse(CB.get('shushi_hist')||'[]')}catch(e){return []}};
+const nameT=()=>{try{return +(CB.get('shushi_name_t')||0)}catch(e){return 0}};
+const scoresOf=()=>{try{return JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){return {}}};
 function applyRemote(d){if(!d)return 0;let n=0;for(const k in d.p||{}){const a=prog[k]||[];for(let j=0;j<8;j++)if(d.p[k]>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}
  const S=scoresOf();for(const k in d.s||{})S[k]=Math.max(S[k]||0,+d.s[k]||0);
  const H=histOf(),seen=new Set(H.map(x=>x.i+'|'+x.t));(d.h||[]).forEach(o=>{const x={i:String(o&&o.i).slice(0,12),t:+o.t||0,s:+o.s||0,c:+o.c||0,q:+o.q||0,h:+o.h||0};if(!seen.has(x.i+'|'+x.t)){H.push(x);seen.add(x.i+'|'+x.t)}});H.sort((a,b)=>a.t-b.t);
- try{localStorage.setItem(KEY,JSON.stringify(prog));localStorage.setItem('shushi_scores',JSON.stringify(S));localStorage.setItem('shushi_hist',JSON.stringify(H.slice(-200)))}catch(e){}
- if(d.n&&d.n.v&&(d.n.t||0)>nameT()){kid=d.n.v;try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(d.n.t))}catch(e){}hi()}
+ try{CB.set(KEY,JSON.stringify(prog));CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(H.slice(-200)))}catch(e){}
+ if(d.n&&d.n.v&&(d.n.t||0)>nameT()){kid=d.n.v;try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(d.n.t))}catch(e){}hi()}
  return n}
 let syncT=null;function sync(now){if(!SYNC_URL||!fam)return Promise.resolve(-1);clearTimeout(syncT);
  const go=(k=0,acc=0)=>{lastSend=Date.now();const B=role()==='parent'?[]:LS('shushi_log',[]).slice(0,120),mt=B.reduce((m,x)=>Math.max(m,+x.t||0),0);
@@ -383,7 +398,7 @@ let syncT=null;function sync(now){if(!SYNC_URL||!fam)return Promise.resolve(-1);
    let R=null;if(mt){R=LS('shushi_log',[]).filter(x=>x.t>mt);LW('shushi_log',R)}if(j.data&&j.data.x)mergeX(j.data.x);const n=acc+(role()==='parent'?0:applyRemote(j.data));
    if(R&&R.length&&k<12)return go(k+1,n);if(n&&DATA.length)renderMap();return n}).catch(()=>-2)};
  if(now)return go();syncT=setTimeout(go,1500);return Promise.resolve(0)}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}sync()};
+const save=()=>{try{CB.set(KEY,JSON.stringify(prog))}catch(e){}sync()};
 const vn=x=>String(x).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -403,7 +418,7 @@ function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 const mute=l=>!ttsApi&&!(window.speechSynthesis&&voices.some(v=>v.lang.toLowerCase().startsWith(l)));
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 const VPREF={en:/natural|neural|online|google us english|google uk english|samantha|aria|jenny|ava|allison|libby|sonia|guy|daniel|karen/i,vi:/natural|online|hoaimy|namminh|google|linh/i};
-function pickVoice(code){const n=v=>v.lang.replace('_','-').toLowerCase(),c=code.toLowerCase(),k=c.slice(0,2);let sv='';try{sv=localStorage.getItem('shushi_v_'+k)||''}catch(e){}
+function pickVoice(code){const n=v=>v.lang.replace('_','-').toLowerCase(),c=code.toLowerCase(),k=c.slice(0,2);let sv='';try{sv=CB.get('shushi_v_'+k)||''}catch(e){}
  const L=voices.filter(v=>n(v).startsWith(k));if(!L.length)return null;const f=L.find(v=>v.name===sv);if(f)return f;
  const sc=v=>(VPREF[k]&&VPREF[k].test(v.name)?4:0)+(n(v)===c?2:0)+(v.localService?0:1);return L.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 function toast(t){toast.s=toast.s||{};if(toast.s[t])return;toast.s[t]=1;let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.onclick=()=>d.style.display='none';d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;background:#1d2a4d;color:#fff;padding:12px 16px;border-radius:16px;font-size:16px;z-index:20;text-align:center';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',5000)}
@@ -1107,7 +1122,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
   if(EX)ten=Math.round(res.reduce((t,x)=>t+cr(x)*x.q.w,0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
   const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
   const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si).reduce((t,x)=>t+cr(x)*x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
-  let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{localStorage.setItem('shushi_scores',JSON.stringify(S));localStorage.setItem('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}sync();
+  let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}sync();
   setProg(1,1);
   $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${String(ten).replace('.',',')} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}${nh?' · dùng gợi ý '+nh+' lần':''}</p><div class="hintbox" id="rmk">${esc(remark(sc,qs.length,res))}</div>${tbl}
   <div id="fixFlow"></div><div class="fix${wr.length?' hide':''}" id="fixAll"><h3 style="text-align:left;margin:14px 0 4px">📝 Cả bài</h3>${res.map((x,j)=>{const s=solve(x.q),st=x.ok?(x.q.hinted?'💡':'✅'):'❌';return `<details ${x.ok?'':'open'}><summary>${st} ${EX?'Bài '+(x.q.sec+1)+x.q.lab+')':'Câu '+(j+1)+'.'} ${esc(x.q.q)}</summary>${x.q.pic&&!x.q.col?'<div class="mpic">'+x.q.pic+'</div>':''}<p style="margin:6px 0">Con trả lời: <b style="color:${x.ok?'var(--green)':'var(--pink)'}">${esc(x.got||'—')}</b> · Đáp án đúng: <b style="color:var(--green)">${esc(x.q.ans)}</b></p><div class="hintbox">Cách làm: ${esc(s.hint)}</div><ol class="steps">${s.sol.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><button class="ghost" data-fx="${j}">🔊 Nghe cách làm</button></details>`}).join('')}</div>
@@ -1209,8 +1224,8 @@ function miss(i){const AZ='abcdefghijklmnopqrstuvwxyz'.split(''),W=shuf(cur.word
 
 /* ---------- kế hoạch hôm nay, tuần học, nhật ký cho bố mẹ ---------- */
 var LIM={practice:2,test:1},PLAN=null,LIVE=null,qT0=Date.now(),watchT=null,lastSend=0;
-function LS(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function LW(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function LS(k,d){try{const v=JSON.parse(CB.get(k));return v==null?d:v}catch(e){return d}}
+function LW(k,v){try{CB.set(k,JSON.stringify(v))}catch(e){}}
 function dayStr(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function monday(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return +d}
 const role=()=>LS('shushi_role','kid');
@@ -1268,7 +1283,7 @@ function mPick(keys,n){const M=LS('shushi_mst',{}),now=Date.now(),sc=k=>{const m
 function mSet(keys,n){const M=LS('shushi_mst',{}),K=mPick(keys,n),W=K.filter(k=>M[k]&&(mLevel(M[k])===1||mErr(M[k])>=.5)).slice(0,Math.ceil(n/4)),
   B=K.filter(k=>!W.includes(k)).slice(0,Math.max(0,n-2*W.length)),L=W.concat(W,B);let A=shuf(L);
  for(let t=0;t<30&&A.some((x,j)=>j&&x===A[j-1]);t++)A=shuf(L);return A}
-function mInit(){if(localStorage.getItem('shushi_mst'))return;const M={};LS('shushi_alog',[]).forEach(e=>{if(!e.g)return;const k='t:'+e.g,m=M[k]||(M[k]={r:'',t:0});m.r=(m.r+(e.ok?(e.h?'h':'1'):'0')).slice(-8);m.t=e.t});LW('shushi_mst',M)}
+function mInit(){if(CB.get('shushi_mst'))return;const M={};LS('shushi_alog',[]).forEach(e=>{if(!e.g)return;const k='t:'+e.g,m=M[k]||(M[k]={r:'',t:0});m.r=(m.r+(e.ok?(e.h?'h':'1'):'0')).slice(-8);m.t=e.t});LW('shushi_mst',M)}
 try{mInit()}catch(e){}
 function mName(k){const x=k.slice(2);if(k[0]==='t'){const u=(ALL.toan||[]).find(u=>!u.test&&(u.gen||[]).includes(x));let ex='';try{ex=G[x]().q}catch(e){}return (u?u.title:x)+(ex?' (vd: '+ex.slice(0,28)+')':'')}
  if(k[0]==='e'){const w=(ALL.en||[]).flatMap(u=>u.words||[]).find(w=>w.en===x);return (w&&w.pic?w.pic+' ':'')+x+(w&&w.vi?' ('+w.vi+')':'')}return x}
@@ -1382,7 +1397,7 @@ function parent(){const draw=()=>{const d=dayStr(),A=LS('shushi_alog',[]).concat
   ptabsOn();$('#mOk').onclick=closeModal;paintDraws($('#modalBox'),DR);
   $('#wkM').onclick=()=>{setX('wk',{w:Math.max(1,w-1),at:Date.now()});draw()};$('#wkP').onclick=()=>{setX('wk',{w:Math.min(35,w+1),at:Date.now()});draw()};
   $('#asU').onchange=e=>{setX('plan',{d,u:e.target.value});draw()};
-  $('#nickOk').onclick=()=>{kid=$('#nick').value.trim();try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#nickOk').textContent='Đã lưu ✓';speak('Chào '+(kid||'bạn nhỏ')+'!','vi')};
+  $('#nickOk').onclick=()=>{kid=$('#nick').value.trim();try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#nickOk').textContent='Đã lưu ✓';speak('Chào '+(kid||'bạn nhỏ')+'!','vi')};
   $('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');draw()}};
  draw();clearInterval(watchT);if(SYNC_URL&&fam){pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#wkM'))draw()});watchT=setInterval(()=>{if(document.hidden)return;pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#wkM')&&document.activeElement.tagName!=='SELECT')draw()})},20000)}}
 
@@ -1421,14 +1436,38 @@ function syncNow(pre){const m=$('#famMsg');if(m)m.textContent='Đang đồng b�
 /* mã số dài (không cần mạng): chữ → số */
 function numEnc(s){const b=new TextEncoder().encode(s);let x=0n;b.forEach(v=>{x=x*256n+BigInt(v)});return ('9'+x.toString()).replace(/(\d{5})(?=\d)/g,'$1 ')}
 function numDec(t){let x=BigInt(t.replace(/\D/g,'').slice(1)||'0');const b=[];while(x>0n){b.unshift(Number(x%256n));x/=256n}return new TextDecoder().decode(new Uint8Array(b))}
+/* ---------- S1 sao lưu / khôi phục ra tệp ----------
+   Đầy đủ: mọi khoá shushi_* và cb_*. Gọn: bỏ nét vẽ nháp shushi_scr (ghi rõ trong tệp và trên màn hình).
+   Khôi phục: kiểm loại tệp + SHA-256, xem trước, tự tải bản sao lưu hiện tại trước, không ghi đè shushi_role/shushi_pw, rồi tải lại app. */
+const SL_BO_QUA=['shushi_role','shushi_pw'];
+async function slHash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+function slTai(obj,ten){const u=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=ten;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+async function slTao(dayDu){const khoa={};CB.keys().filter(k=>/^(shushi_|cb_)/.test(k)&&(dayDu||k!=='shushi_scr')).sort().forEach(k=>{const v=CB.get(k);if(v!=null)khoa[k]=v});
+ const than=JSON.stringify(khoa);return {loai:'cu-bong-sao-luu',schema:1,phienBan:APPV,day_du:!!dayDu,boQua:dayDu?[]:['shushi_scr'],ghiChu:dayDu?'Sao lưu Đầy đủ: mọi khoá shushi_* và cb_*.':'Sao lưu Gọn: KHÔNG gồm nét vẽ nháp (shushi_scr).',taoLuc:new Date().toISOString(),soKhoa:Object.keys(khoa).length,sha256:await slHash(than),khoa}}
+async function saoLuu(dayDu){const t=await slTao(dayDu);slTai(t,'cu-bong-sao-luu-'+(dayDu?'day-du':'gon')+'-'+t.taoLuc.slice(0,10)+'.json');const m=$('#slMsg');if(m)m.textContent=`Đã tải tệp ${dayDu?'Đầy đủ':'Gọn'}: ${t.soKhoa} phần dữ liệu. Bố mẹ giữ riêng tệp này (có mã gia đình).`;return t}
+function slTom(k){const n=x=>{try{return JSON.parse(k[x]||'null')}catch(e){return null}},p=n('shushi_en_v1')||{},a=n('shushi_alog')||[];return {bai:Object.keys(p).filter(i=>(p[i]||[]).some(Boolean)).length,cau:a.length,ten:k.shushi_name||''}}
+async function khoiPhuc(file){const m=$('#slMsg');let t=null;try{t=JSON.parse(await file.text())}catch(e){}
+ if(!t||t.loai!=='cu-bong-sao-luu'||!t.khoa||typeof t.khoa!=='object'){m.textContent='Tệp không phải tệp sao lưu Cú Bông, không khôi phục.';return}
+ const h=await slHash(JSON.stringify(t.khoa));if(!t.sha256||h!==t.sha256){m.textContent='Tệp đã bị sửa hoặc bị cắt (mã kiểm tra không khớp), không khôi phục.';return}
+ const moi=slTom(t.khoa),cu={};CB.keys().forEach(k=>{cu[k]=CB.get(k)});const hien=slTom(cu);
+ m.innerHTML='';const box=document.createElement('div');box.className='pcard';
+ const p=document.createElement('p');p.className='note';p.textContent=`Tệp tạo lúc ${new Date(t.taoLuc).toLocaleString('vi-VN')} (${t.day_du?'Đầy đủ':'Gọn, không có nét vẽ nháp'}): ${moi.bai} bài đã học, ${moi.cau} câu trong nhật ký. Máy này hiện có: ${hien.bai} bài, ${hien.cau} câu. Khôi phục sẽ thay dữ liệu học trên máy này bằng dữ liệu trong tệp (giữ mật khẩu và vai trò máy). App sẽ tự tải bản sao lưu hiện tại trước.`;
+ const ok=document.createElement('button');ok.className='big';ok.textContent='Khôi phục';const huy=document.createElement('button');huy.className='ghost';huy.textContent='Huỷ';
+ huy.onclick=()=>{m.textContent=''};box.append(p,ok,huy);m.appendChild(box);
+ ok.onclick=async()=>{ok.disabled=true;await saoLuu(true);let loi=0;for(const k of Object.keys(t.khoa)){if(!/^(shushi_|cb_)/.test(k)||SL_BO_QUA.includes(k))continue;if(!CB.set(k,String(t.khoa[k])))loi++}
+  if(loi){m.textContent=`Bộ nhớ đầy, ${loi} phần chưa ghi được. Tệp sao lưu dữ liệu cũ vừa được tải về, bố mẹ giữ lại và báo để xử lý.`;return}
+  m.textContent='Đã khôi phục. App tải lại…';setTimeout(()=>location.reload(),800)}}
+function slCard(){return `<div class="pcard"><b>💾 Sao lưu dữ liệu học của con</b><p class="note" style="margin:4px 0">Tải tệp về máy để giữ. <b>Đầy đủ</b>: mọi dữ liệu, kể cả nét vẽ nháp. <b>Gọn</b>: bỏ nét vẽ nháp nên tệp nhỏ hơn. Nên sao lưu Đầy đủ mỗi tuần.</p><div class="row" style="justify-content:flex-start"><button class="ghost" id="slFull">💾 Sao lưu Đầy đủ</button><button class="ghost" id="slGon">Sao lưu Gọn</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;cursor:pointer">📂 Khôi phục từ tệp<input type="file" id="slFile" accept=".json,application/json" style="display:none"></label></div><div id="slMsg" class="note"></div></div>`}
+if(TST)Object.assign(window.__cb,{slTao,saoLuu,khoiPhuc});
+function slOn(){const f=$('#slFull'),g=$('#slGon'),i=$('#slFile');if(f)f.onclick=()=>saoLuu(true);if(g)g.onclick=()=>saoLuu(false);if(i)i.onchange=e=>{const x=e.target.files&&e.target.files[0];if(x)khoiPhuc(x);e.target.value=''}}
 function parentAll(){
  setTimeout(()=>$('#modalBox').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>role()==='parent'?toast('Máy bố mẹ chỉ để xem. Bố mẹ mở Cú Bông trên máy của con để con làm nhé.'):placeIntro(b.dataset.place)),0);
  const mins=Math.floor((Date.now()-t0)/60000);
  const PL=LS('shushi_place',{}),plS=k=>PL[k]?' (đã làm '+new Date(PL[k].t).toLocaleDateString('vi-VN')+': biết '+PL[k].known.length+' bài)':'';
- modal(`<h3>Góc bố mẹ</h3>${ptabs('all')}<div class="pcard"><h4>🧭 Kiểm tra đầu vào</h4><p class="note" style="margin:0 0 6px">Con làm 2 câu mỗi bài, từ bài đầu. Bài nào đúng cả 2 câu thì tính là con đã biết, không phải học lại. Sai 2 bài liền thì dừng. Bố mẹ đưa máy cho con làm nhé.</p><div class="row" style="justify-content:flex-start"><button class="ghost" data-place="toan">🔢 Toán${plS('toan')}</button><button class="ghost" data-place="en">🔤 Tiếng Anh${plS('en')}</button></div></div><details><summary class="note">⭐ Bảng sao từng bài</summary><table><tr><th>Bài</th><th>Sao</th></tr>${Object.values(ALL).flat().map(u=>`<tr><td>${SUBJ[subOf(u)].ic} ${u.no}. ${esc(u.title)}</td><td>${unitStars(u)}/${nSteps(u)}</td></tr>`).join('')}</table></details>
+ modal(`<h3>Góc bố mẹ</h3>${ptabs('all')}${CB.canhBao()}<div class="pcard"><h4>🧭 Kiểm tra đầu vào</h4><p class="note" style="margin:0 0 6px">Con làm 2 câu mỗi bài, từ bài đầu. Bài nào đúng cả 2 câu thì tính là con đã biết, không phải học lại. Sai 2 bài liền thì dừng. Bố mẹ đưa máy cho con làm nhé.</p><div class="row" style="justify-content:flex-start"><button class="ghost" data-place="toan">🔢 Toán${plS('toan')}</button><button class="ghost" data-place="en">🔤 Tiếng Anh${plS('en')}</button></div></div><details><summary class="note">⭐ Bảng sao từng bài</summary><table><tr><th>Bài</th><th>Sao</th></tr>${Object.values(ALL).flat().map(u=>`<tr><td>${SUBJ[subOf(u)].ic} ${u.no}. ${esc(u.title)}</td><td>${unitStars(u)}/${nSteps(u)}</td></tr>`).join('')}</table></details>
  ${timeCard()}<details><summary><b>🎖️ Huy hiệu và cấp độ của con</b></summary>${badgeCard(bLevel(),bCount(bAll()),bEarned())}</details>
  <p class="note">Tiến độ lưu trên máy này và tự đồng bộ nếu đã nhập mã gia đình.</p>
- ${(()=>{let S={};try{S=JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}${SYNC_URL?`<div class="pcard" id="syncCard" style="text-align:left"><h4>📲 Chuyển và đồng bộ sang máy khác bằng mã số</h4>${fam?`<p style="margin:4px 0">Mã số gia đình của máy này:</p><div style="font:800 36px monospace;letter-spacing:6px">${esc(famFmt(fam))}</div>
+ ${(()=>{let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}const k=Object.keys(S);return k.length?'<p><b>Điểm kiểm tra cao nhất:</b> '+k.map(x=>{const u=(ALL.toan||[]).find(y=>y.id===x);return esc(u?u.title.replace('Kiểm tra: ',''):x)+': '+S[x]}).join(' · ')+'</p>':''})()}${SYNC_URL?`<div class="pcard" id="syncCard" style="text-align:left"><h4>📲 Chuyển và đồng bộ sang máy khác bằng mã số</h4>${fam?`<p style="margin:4px 0">Mã số gia đình của máy này:</p><div style="font:800 36px monospace;letter-spacing:6px">${esc(famFmt(fam))}</div>
  <p class="note" style="margin:4px 0">Trên máy kia: mở Góc bố mẹ, gõ mã số này vào ô mã rồi bấm <b>Dùng mã</b>. Sau đó bài con làm ở máy nào cũng tự gửi sang máy kia. Muốn thấy ngay thì bấm <b>🔄 Đồng bộ ngay</b> trên cả hai máy.</p>
  <div class="row" style="justify-content:flex-start"><button class="big" id="syncNow">🔄 Đồng bộ ngay</button><button class="ghost" id="famChg">Nhập mã khác</button></div>`:`<p class="note" style="margin:4px 0">Dùng chung một mã số cho mọi máy của con. Sao, điểm, lịch sử và từng câu con làm tự chuyển qua lại khi có mạng.</p>
  <p style="margin:8px 0"><b>Bước 1.</b> Trên máy con đã làm bài (vd. máy tính) bấm <button class="big" id="famNew">Tạo mã số</button></p>
@@ -1444,30 +1483,31 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="fgOn" ${LS('shushi_fg',1)?'checked':''} style="width:22px;height:22px"> Hiện ngón tay 👆 chỉ nút con cần bấm tiếp</label></p><p style="margin:6px 0"><label><input type="checkbox" id="przOn" ${LS('shushi_prz',1)?'checked':''} style="width:22px;height:22px"> Khen “Đúng rồi!” bằng giọng nói khi con làm đúng</label></p><p style="margin:6px 0"><label><input type="checkbox" id="amicOn" ${LS('shushi_amic',1)?'checked':''} style="width:22px;height:22px"> Tự bật micro khi đến lượt con đọc (Tiếng Anh)</label></p><p style="margin:6px 0"><label><input type="checkbox" id="anxOn" ${LS('shushi_anx',1)?'checked':''} style="width:22px;height:22px"> Xong chặng tự sang chặng tiếp sau 5 giây</label></p><p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><a class="hdl" href="huong-dan.html" target="_blank" rel="noopener">📖 Hướng dẫn cho bố mẹ (gửi link cho bạn bè: duylienxo9x.github.io/huong-dan.html)</a><p class="note">Phiên bản: 2026-12-19e</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><a class="hdl" href="huong-dan.html" target="_blank" rel="noopener">📖 Hướng dẫn cho bố mẹ (gửi link cho bạn bè: duylienxo9x.github.io/huong-dan.html)</a><p class="note">Phiên bản: ${APPV}</p>
+ ${CB.canhBao()}${slCard()}
  <div class="pcard"><b>🔑 Mật khẩu Góc bố mẹ</b><p class="note" style="margin:4px 0">${pwGet()?'Đã đặt mật khẩu trên máy này.':'Máy này chưa có mật khẩu.'} Mật khẩu chỉ lưu trên từng máy.</p><button class="ghost" id="pwCh">${pwGet()?'Đổi mật khẩu':'Đặt mật khẩu'}</button></div>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
- $('#mOk').onclick=closeModal;ptabsOn();timeOn();$('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);
+ $('#mOk').onclick=closeModal;ptabsOn();timeOn();slOn();$('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
   $('#tvr').textContent=!s?'Trình duyệt không hỗ trợ giọng đọc.':'Máy có '+voices.length+' giọng ('+en.length+' tiếng Anh, '+vi.length+' tiếng Việt). Đang đọc thử…';
   if(s){const u=new SpeechSynthesisUtterance('Hello! I am Bong the owl.');u.lang='en-US';u.volume=1;const v=pickVoice('en-US');if(v)u.voice=v;
    u.onstart=()=>{$('#tvr').textContent+=' ✓ Đã phát.'};u.onerror=e=>{$('#tvr').textContent+=' Lỗi: '+(e.error||'không rõ')};lastU=u;s.speak(u)}};
- const famSet=(c,nw)=>{fam=c;try{localStorage.setItem('shushi_fam',c)}catch(e){}seedLog();syncNow(nw?'Đã tạo mã '+famFmt(c)+'. Gõ mã này trên máy kia.':'Đã nối với mã '+famFmt(c)+'.')};
+ const famSet=(c,nw)=>{fam=c;try{CB.set('shushi_fam',c)}catch(e){}seedLog();syncNow(nw?'Đã tạo mã '+famFmt(c)+'. Gõ mã này trên máy kia.':'Đã nối với mã '+famFmt(c)+'.')};
  if(SYNC_URL){$('#famUse').onclick=()=>{const c=$('#famIn').value.replace(/\D/g,'');c.length===6||c.length===10?famSet(c):($('#famMsg').textContent='Mã phải đủ 10 chữ số (mã cũ 6 số vẫn dùng được).')};if($('#famNew'))$('#famNew').onclick=()=>famNew().then(c=>famSet(c,1));
   if($('#syncNow'))$('#syncNow').onclick=()=>syncNow('');if($('#famChg'))$('#famChg').onclick=()=>{$('#famRow').style.display='';$('#famIn').focus()};
   if(fam&&!parentAll.bz){parentAll.bz=1;const h0=histOf().length;sync(1).then(()=>pull()).then(()=>{parentAll.bz=0;if(histOf().length!==h0&&!$('#modal').classList.contains('hide')&&$('#syncCard'))parentAll()})}}
- const getS=()=>{try{return JSON.parse(localStorage.getItem('shushi_scores')||'{}')}catch(e){return {}}};
+ const getS=()=>{try{return JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){return {}}};
  $('#exp').onclick=()=>{const c={},P=Object.keys(prog);P.forEach(k=>{const a=prog[k]||[];c[k]=a.reduce((m,x,j)=>x?m|1<<j:m,0)});const s=JSON.stringify({p:c,s:getS(),n:kid});
   const code=numEnc(s);$('#code').value=code;try{navigator.clipboard.writeText(code).then(()=>{$('#codeMsg').textContent='Đã chép mã. Dán vào Zalo/tin nhắn để gửi sang máy kia.'},()=>{$('#codeMsg').textContent='Bấm giữ vào ô mã để chép.'})}catch(e){$('#codeMsg').textContent='Bấm giữ vào ô mã để chép.'}};
  $('#imp').onclick=()=>{try{const v=$('#code').value.trim(),t=v.replace(/^CB1\./,''),o=JSON.parse(/^[\d\s.-]+$/.test(v)?numDec(v):decodeURIComponent(escape(atob(t))));let n=0;
   for(const k in o.p){const m=o.p[k],a=prog[k]||[];for(let j=0;j<8;j++)if(m>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}save();
-  const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{localStorage.setItem('shushi_scores',JSON.stringify(S))}catch(e){}
-  if(o.n&&!kid){kid=o.n;try{localStorage.setItem('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
+  const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{CB.set('shushi_scores',JSON.stringify(S))}catch(e){}
+  if(o.n&&!kid){kid=o.n;try{CB.set('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
  loadVoices();[['en','vEn','tEn','Hello! I am Bong the owl. Let us learn English together.'],['vi','vVi','tVi','Xin chào, mình là Cú Bông.']].forEach(([k,s,t,txt])=>{const L=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(k)),cv=pickVoice(k==='en'?'en-US':'vi-VN');
   $('#'+s).innerHTML=L.length?L.map(v=>`<option ${cv&&v.name===cv.name?'selected':''}>${esc(v.name)}</option>`).join(''):'<option>Máy chưa có giọng này</option>';
-  $('#'+s).onchange=e=>{try{localStorage.setItem('shushi_v_'+k,e.target.value)}catch(x){}speak(txt,k)};$('#'+t).onclick=()=>speak(txt,k)});
+  $('#'+s).onchange=e=>{try{CB.set('shushi_v_'+k,e.target.value)}catch(x){}speak(txt,k)};$('#'+t).onclick=()=>speak(txt,k)});
  $('#fgOn').onchange=e=>{LW('shushi_fg',e.target.checked?1:0)};$('#amicOn').onchange=e=>{LW('shushi_amic',e.target.checked?1:0)};$('#anxOn').onchange=e=>{LW('shushi_anx',e.target.checked?1:0)};$('#przOn').onchange=e=>{LW('shushi_prz',e.target.checked?1:0);if(e.target.checked)praise()};$('#recOn').onchange=e=>{LW('shushi_rec',e.target.checked?1:0);speak('Hello! I like pizza.')};
- $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{localStorage.setItem('shushi_name',kid);localStorage.setItem('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#saveName').textContent='Đã lưu ✓'};
+ $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=()=>{const q=$('#rsq');if(q.dataset.y){prog={};save();closeModal();renderMap()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
 }
 function stickerSVG(u,got,cls){
@@ -1565,7 +1605,7 @@ function badges(){const L=bLevel(),c=bCount(bAll()),E=bEarned(),t='Con đang ở
  $('#mOk').onclick=closeModal;$('#mSay').onclick=()=>speak(t,'vi')}
 
 /* ---------- khởi động ---------- */
-document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{localStorage.setItem('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{localStorage.setItem('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
+document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{CB.set('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{CB.set('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
  if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
 $('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnGames').onclick=games;$('#btnParent').onclick=()=>adultGate(parent);$('#btnStickers').onclick=stickers;$('#btnBadge').onclick=badges;$('#btnBook').onclick=notebook;
 tickTime();

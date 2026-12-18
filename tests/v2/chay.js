@@ -88,7 +88,7 @@ function nhomBL() {
   else {
     ghi('BL-E1', 'Đo hạn mức; ghi lỗi giữ giá trị cũ', E.E1.loi === 'QuotaExceededError' && E.E1.aSauLoi === 'nho' ? DAT : KHONG, E.E1);
     ghi('BL-E2', 'Đo kích thước từng khoá (số đo, không có ngưỡng)', DAT, E.E2);
-    ghi('BL-E3', 'Khoá hỏng JSON được giữ lại, không bị ghi đè', /"at":1$/.test(E.E3.shushi_x_sau || '') ? DAT : KHONG, E.E3);
+    ghi('BL-E3', 'Khoá hỏng JSON được giữ lại, không bị ghi đè', (/"at":1$/.test(E.E3.shushi_x_sau || '') || /"at":1"?}?$/.test((()=>{try{return JSON.parse(E.E3.ban_giu||'{}').v||''}catch(e){return ''}})())) ? DAT : KHONG, E.E3);
     ghi('BL-E4', 'Bộ nhớ đầy thì app báo cho người dùng', (E.E4.loiHienRa || []).length ? DAT : KHONG, E.E4);
   }
   const s = run('node', [path.join(cc, 'sync.js'), ROOT]);
@@ -97,10 +97,48 @@ function nhomBL() {
   dong.forEach(l => { const m = l.match(/^(ĐẠT|KHÔNG ĐẠT) (S\d+b?) (.*)$/); ghi('BL-' + m[2], m[3].split(' · ')[0], m[1] === 'ĐẠT' ? DAT : KHONG, m[3]); });
 }
 
+
+async function nhomS1() {
+  const b = await moTrinhDuyet();
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const i0 = html.indexOf('const CB=(()=>{'), i1 = html.indexOf('return {get,set,keys,hongCo,canhBao,st}})();');
+  const ngoai = (html.slice(0, i0) + html.slice(i1)).match(/localStorage/g) || [];
+  ghi('TC-DL-02', 'Không còn gọi localStorage trực tiếp ngoài khối CB', i0 > 0 && i1 > i0 && !ngoai.length ? DAT : KHONG, { ngoaiKhoi: ngoai.length });
+  const moApp = async (bo, them) => { const t = await trangMoi(b); await t.p.goto(URL0 + '/do-du-lieu.html'); await nap(t.p, typeof bo === 'string' ? F(bo) : bo); if (them) await t.p.evaluate(them); await t.p.goto(URL0 + '/?test=1'); await t.p.waitForFunction(() => window.__cb && __cb.ALL && Object.keys(__cb.ALL()).length === 3, null, { timeout: 30000 }); return t; };
+  // TC-DL-03: dữ liệu F1, F2 đọc đúng, không lỗi JS
+  for (const bo of ['F1', 'F2']) { const d = F(bo); const t = await moApp(bo); await t.p.waitForTimeout(1500); const sau = await chup(t.p); const giu = ['shushi_alog', 'shushi_scores', 'shushi_mst', 'shushi_hist'].every(k => sau[k] === d[k]); ghi('TC-DL-03-' + bo, 'Mở app với ' + bo + ': dữ liệu cũ còn nguyên, không lỗi JS', giu && !t.loi.length ? DAT : KHONG, { giu, loiJS: t.loi.slice(0, 3) }); await t.ctx.close(); }
+  // TC-DL-04: khoá hỏng được giữ bản gốc trước khi app ghi đè
+  { const d = F('F4'); const t = await moApp('F4'); await t.p.evaluate(() => { __cb.tl = 1; document.dispatchEvent(new Event('pointerdown')); }); await t.p.waitForTimeout(20000); const sau = await chup(t.p); let goc = null; try { goc = JSON.parse(sau.cb_hong_shushi_x || 'null'); } catch (e) { }
+    ghi('TC-DL-04', 'shushi_x hỏng: bản gốc nằm ở cb_hong_shushi_x, app vẫn chạy', goc && goc.v === d.shushi_x && !t.loi.length ? DAT : KHONG, { coBanGoc: !!goc, shushi_x_sau: (sau.shushi_x || '').slice(0, 80), loiJS: t.loi }); await t.ctx.close(); }
+  // TC-DL-05/06: bộ nhớ đầy → không ném lỗi, cờ bật, thẻ cảnh báo có nội dung, giá trị cũ còn
+  { const t = await moApp('F2b'); const r = await t.p.evaluate(() => { const L = window.localStorage; let n = 0; try { for (; ; n++) L.setItem('zz_them_' + n, 'x'.repeat(4096)); } catch (e) { } try { for (let j = 0; ; j++) L.setItem('zz_le_' + j, 'x'); } catch (e) { } const cu = L.getItem('shushi_alog'); let nem = false; try { __cb.CB.set('shushi_alog', cu + 'x'.repeat(5000)); } catch (e) { nem = true; } return { nem, day: __cb.CB.st.day, the: __cb.CB.canhBao().length > 0, giuCu: L.getItem('shushi_alog') === cu }; });
+    ghi('TC-DL-05', 'Bộ nhớ đầy: app không lỗi, bật cờ, Góc bố mẹ có thẻ cảnh báo', !r.nem && r.day === 1 && r.the ? DAT : KHONG, r);
+    ghi('TC-DL-06', 'Bộ nhớ đầy: giá trị cũ của khoá còn nguyên', r.giuCu ? DAT : KHONG, r); await t.ctx.close(); }
+  // TC-SL: sao lưu / khôi phục
+  const t = await moApp('F2'); const d2 = F('F2');
+  const sl = await t.p.evaluate(async () => { const a = await __cb.slTao(true), g = await __cb.slTao(false); return { a, g: { day_du: g.day_du, boQua: g.boQua, coScr: 'shushi_scr' in g.khoa, soKhoa: g.soKhoa } }; });
+  const crypto = require('crypto'); const shaOk = crypto.createHash('sha256').update(JSON.stringify(sl.a.khoa)).digest('hex') === sl.a.sha256;
+  const duKhoa = Object.keys(d2).every(k => sl.a.khoa[k] === d2[k]);
+  ghi('TC-SL-01..04', 'Sao lưu Đầy đủ: đủ mọi khoá, SHA-256 đúng, có phiên bản và ngày', shaOk && duKhoa && sl.a.day_du === true && !!sl.a.phienBan ? DAT : KHONG, { shaOk, duKhoa, soKhoa: sl.a.soKhoa, phienBan: sl.a.phienBan });
+  ghi('TC-SL-13', 'Sao lưu Gọn ghi rõ là Gọn, bỏ shushi_scr', sl.g.day_du === false && !sl.g.coScr && sl.g.boQua.includes('shushi_scr') ? DAT : KHONG, sl.g);
+  await t.ctx.close();
+  const thuKhoiPhuc = async (bo, tep, bam) => { const t = await moApp(bo); const r = await t.p.evaluate(async ([tep, bam]) => { const m = document.createElement('div'); m.id = 'slMsg'; document.body.appendChild(m); await __cb.khoiPhuc(new File([tep], 'x.json')); const nut = [...m.querySelectorAll('button')].find(x => x.textContent === 'Khôi phục'); if (nut && bam) nut.click(); return { msg: m.textContent.slice(0, 200), coNut: !!nut }; }, [tep, bam]);
+    if (bam && r.coNut) { await t.p.waitForEvent('load', { timeout: 15000 }).catch(() => { }); await t.p.waitForTimeout(1500); } const sau = await chup(t.p); await t.ctx.close(); return { r, sau, loi: t.loi }; };
+  { const x = await thuKhoiPhuc('F0', JSON.stringify(sl.a), true); const khop = Object.keys(d2).filter(k => !['shushi_role', 'shushi_pw'].includes(k)).every(k => x.sau[k] === d2[k]);
+    ghi('TC-SL-05', 'Khôi phục vào máy trống: khớp 100% khoá (trừ vai trò, mật khẩu)', khop ? DAT : KHONG, { msg: x.r.msg, loi: x.loi.slice(0, 3) }); }
+  { const f8 = F('F8'); const x = await thuKhoiPhuc(f8, JSON.stringify(sl.a), true); ghi('TC-SL-07', 'Khôi phục không ghi đè vai trò máy và mật khẩu', x.sau.shushi_role === f8.shushi_role && x.sau.shushi_pw === f8.shushi_pw ? DAT : KHONG, { role: x.sau.shushi_role }); }
+  { const f1 = F('F1'); const x = await thuKhoiPhuc('F1', JSON.stringify(sl.a).slice(0, 50000), true); ghi('TC-SL-08', 'Tệp bị cắt cụt: từ chối, không đổi gì', !x.r.coNut && x.sau.shushi_alog === f1.shushi_alog ? DAT : KHONG, x.r); }
+  { const f1 = F('F1'); const sua = JSON.parse(JSON.stringify(sl.a)); sua.khoa.shushi_scores = '{"t1":10}'; const x = await thuKhoiPhuc('F1', JSON.stringify(sua), true); ghi('TC-SL-09', 'Tệp bị sửa tay (mã kiểm tra sai): từ chối, không đổi gì', !x.r.coNut && x.sau.shushi_scores === f1.shushi_scores ? DAT : KHONG, x.r); }
+  { const khoa = {}; Object.keys(d2).forEach(k => khoa[k] = d2[k]); const tep0 = { loai: 'cu-bong-sao-luu', schema: 0, day_du: true, taoLuc: new Date().toISOString(), sha256: crypto.createHash('sha256').update(JSON.stringify(khoa)).digest('hex'), khoa };
+    const x = await thuKhoiPhuc('F0', JSON.stringify(tep0), true); ghi('TC-SL-10', 'Nhận tệp sao lưu điểm không (trang đo, schema 0)', x.sau.shushi_alog === d2.shushi_alog ? DAT : KHONG, x.r); }
+  await b.close();
+}
+
 (async () => {
   try {
     if (NHOM.includes('TB')) await nhomTB();
     if (NHOM.includes('DL')) await nhomDL();
+    if (NHOM.includes('S1')) await nhomS1();
     if (NHOM.includes('BL')) nhomBL();
   } catch (e) { ghi('LOI', 'Bộ chạy gặp lỗi', KHONG, String(e.stack || e)); }
   fs.writeFileSync(path.join(OUT, NHOM.join('-') + '.json'), JSON.stringify({ commit, luc: new Date().toISOString(), ketQua: KQ }, null, 1));

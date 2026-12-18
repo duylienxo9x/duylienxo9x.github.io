@@ -33,6 +33,14 @@
 
 ## Các lần sửa
 
+### 2026-12-18 · bản 2026-12-19f · S1 lưu trữ an toàn
+- Mọi đọc/ghi bộ nhớ máy đi qua lớp `CB` (`CB.get`/`CB.set`, không gọi thẳng `localStorage` ngoài khối này). Khoá `shushi_*` dạng JSON mà hỏng thì giữ nguyên bản gốc ở `cb_hong_<khoá>` (chỉ ghi lần đầu) trước khi app ghi đè; ghi lỗi (đầy bộ nhớ) thì `console.error` + thẻ cảnh báo `CB.canhBao()` trong Góc bố mẹ. Không đổi cấu trúc khoá `shushi_*` cũ.
+- Góc bố mẹ → Tiến độ & cài đặt: thẻ 💾 Sao lưu (`slCard`): Sao lưu đầy đủ / gọn (bỏ `shushi_scr`), tệp `{loai:'cu-bong-sao-luu',schema:1,sha256,khoa}`; Khôi phục kiểm loại + SHA-256, xem trước số bài/câu, tự tải bản sao lưu hiện tại trước, không thay `shushi_role`, `shushi_pw`; nhận cả tệp của `do-du-lieu.html`.
+- Nhãn phiên bản lấy từ `APPV`. huong-dan.html thêm mục Sao lưu.
+- Kiểm thử: `node tests/v2/chay.js --nhom=S1` 13/13 đạt; nhóm BL: E3, E4 nay đạt; `tests/e2e.js --quick` không lỗi.
+- **Quy tắc mới (18/12, bố mẹ đồng ý):** Tiếng Anh nghe rồi chọn không bắt bé gõ chữ. Mức "Thành thạo" riêng: chọn đúng ngay lần đầu, ở nhiều từ khác nhau, trong ít nhất 2 ngày khác nhau (có thể thêm dạng kéo tranh/chữ cái). Áp dụng khi làm phần đánh giá năng lực (chưa bật trên app).
+- **Quay lại bản trước:** nhánh `backup/truoc-19f` giữ đúng bản 19e trước khi đăng.
+
 ### 2026-12-18 · S0 kế hoạch V2 (đã đăng 18/12 ~22:50 giờ VN, app không đổi phiên bản)
 - S0 kế hoạch V2: thêm `tests/v2/` (bộ chạy theo nhóm `chay.js`, dữ liệu giả F0–F10 `fixtures.js`, công cụ mốc đề Toán/bộ nhớ/đồng bộ, `MOI-TRUONG.md`), trang `do-du-lieu.html` chỉ đọc (đo dung lượng từng khoá, báo khoá hỏng JSON, tải tệp sao lưu điểm không có SHA-256). Không sửa `index.html`, `sw.js`; không đổi phiên bản app.
 

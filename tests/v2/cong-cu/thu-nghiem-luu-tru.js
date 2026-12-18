@@ -30,7 +30,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const out={};
  await p.evaluate(()=>{localStorage.clear();localStorage.setItem('shushi_x','{"wk":{"v":{"w":17,"at":1');});
  await p.reload();await p.waitForFunction(()=>window.__cb&&__cb.ALL&&Object.keys(__cb.ALL()).length===3);
  await p.evaluate(()=>{__cb.tl=1;document.dispatchEvent(new Event('pointerdown'))});await sleep(20000);
- out.E3={shushi_x_sau:await p.evaluate(()=>localStorage.getItem('shushi_x'))};
+ out.E3={shushi_x_sau:await p.evaluate(()=>localStorage.getItem('shushi_x')),ban_giu:await p.evaluate(()=>localStorage.getItem('cb_hong_shushi_x'))};
  // E4 bản 19e: bộ nhớ đầy → ghi có bị nuốt im lặng không
  await p.evaluate(()=>{localStorage.removeItem('shushi_x');const c='x'.repeat(65536);let n=0;try{for(;;){localStorage.setItem('fill'+n,c);n++}}catch(e){}try{for(let t=0;;t++)localStorage.setItem('t'+t,'x'.repeat(64))}catch(e){}});
  const e0=errs.length;await p.evaluate(()=>{__cb.tl=1;document.dispatchEvent(new Event('pointerdown'))});await sleep(20000);
