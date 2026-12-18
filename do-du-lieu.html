@@ -14,15 +14,18 @@ table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}th,td{p
 <div id="tong"></div><div class="bar" id="bar"><i></i></div>
 <button id="tai">⬇️ Tải tệp sao lưu “điểm không”</button>
 <p id="kq"></p>
+<p class="note">⚠️ Tệp sao lưu có mã gia đình và mật khẩu Góc bố mẹ (đã mã hoá). Bố mẹ giữ riêng, không gửi cho người khác.</p>
 <table><thead><tr><th>Khoá</th><th>Ký tự</th><th>%</th><th>Tình trạng</th></tr></thead><tbody id="ds"></tbody></table>
 <script>
 'use strict';
 /* Hạn mức đo ở thí nghiệm E1 (Chromium, 12/2026). Trình duyệt khác có thể khác. */
 const HAN_MUC=5242499;
+/* Khoá lưu chuỗi thường (không phải JSON) ở bản 19e */
+const CHUOI=/^shushi_(fam|name|sub|engrp|v_.*)$/;
 function docHet(){ // CHỈ dùng getItem/key/length — không gọi setItem/removeItem/clear
   const L=[];let tong=0;
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k)||'';
-    let tt='';if(/^(shushi_|cb_)/.test(k)&&/^[\[{"]/.test(v)){try{JSON.parse(v)}catch(e){tt='Hỏng JSON'}}
+    let tt='';if(/^(shushi_|cb_)/.test(k)&&!CHUOI.test(k)&&v!==''){try{JSON.parse(v)}catch(e){tt='Hỏng JSON'}}
     L.push({k,v,n:k.length+v.length,tt});tong+=k.length+v.length}
   L.sort((a,b)=>b.n-a.n);return {L,tong};
 }

@@ -35,6 +35,7 @@
 
 ### 2026-12-18 · nhánh v2-s0 (CHƯA đăng)
 - S0 kế hoạch V2: thêm `tests/v2/` (bộ chạy theo nhóm `chay.js`, dữ liệu giả F0–F10 `fixtures.js`, công cụ mốc đề Toán/bộ nhớ/đồng bộ, `MOI-TRUONG.md`), trang `do-du-lieu.html` chỉ đọc (đo dung lượng từng khoá, báo khoá hỏng JSON, tải tệp sao lưu điểm không có SHA-256). Không sửa `index.html`, `sw.js`; không đổi phiên bản app.
+
 ### 2026-12-18 · bản 2026-12-19e
 - Trang hướng dẫn cho bố mẹ: file riêng `huong-dan.html` (link gửi bạn bè: duylienxo9x.github.io/huong-dan.html), 8 mục: cài app, các môn và Bài hôm nay, làm bài/gợi ý/chữa bài/phần thưởng, Góc trò chơi, Góc bố mẹ + mật khẩu, đồng bộ mã số, giờ học, lỗi âm thanh/micro.
 - Link "📖 Hướng dẫn cho bố mẹ" ở cuối trang chủ (dưới "Về chương trình", ngoài `#today` để máy bố mẹ vẫn thấy) và trong Góc bố mẹ > Tiến độ & cài đặt (trên dòng Phiên bản). Là thẻ `<a class="hdl">`, không phải nút, không trùng id bot test.
