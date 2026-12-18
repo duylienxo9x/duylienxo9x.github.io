@@ -33,6 +33,16 @@
 
 ## Các lần sửa
 
+### 2026-12-18 · bản 2026-12-19g · Tab 🌟 Tóm tắt trong Góc bố mẹ (Dashboard bản đầu)
+- Góc bố mẹ mở vào tab mới **🌟 Tóm tắt** (`parentSum`); 3 tab cũ giữ nguyên (`parent()` vẫn có, bot test vẫn gọi). Nút 👨‍👩‍👧 và nút "📊 Xem bài con làm" của máy bố mẹ mở tab này.
+- 6 ô trả lời nhanh: hôm nay học gì/bao lâu, đã làm tốt, cần bố mẹ giúp (+ đang tiến lên), chưa đủ dữ liệu, so với tuần trước (cần ≥ 3 câu và ≥ 2 ngày mỗi tuần), một việc bố mẹ thử (theo lỗi `errWhy` hay gặp nhất, nếu không thì theo mức). Chi tiết (con đã làm gì, "Vì sao") chỉ hiện khi bấm tên bài.
+- **Chỉ đọc** `shushi_alog` (+ `remLog` qua `allLog()`), không ghi khoá nào. Không dùng `shushi_mst` (thẻ "Mức thành thạo" cũ vẫn ở tab Hôm nay).
+- Mức mỗi bài (nhận định của máy, quy tắc đề xuất V2 mục 5.1): Chưa đủ dữ liệu khi điểm tin cậy < 6 hoặc chỉ 1 ngày (tự gõ/đặt tính = 1, chọn đáp án = 1 − 1/số phương án, Anh/Việt coi 3 phương án, có gợi ý tính nửa); Cần ôn lại khi đã thành thạo, nghỉ ≥ 7 ngày rồi sai ≥ 2/3 câu làm lại; Chưa nắm vững khi đúng < 50% hoặc một lỗi lặp ≥ 3 lần trong 10 câu gần nhất; Thành thạo (Toán có dạng tự gõ) cần ≥ 85%, ≥ 2 câu tự gõ đúng không gợi ý, ≥ 1 câu lời văn nếu bài có, ≥ 2 dạng nếu bài có; Thành thạo (Anh, Việt, bài Toán chỉ chọn đáp án) cần ≥ 85%, ≥ 4 từ/câu khác nhau, ≥ 2 ngày. Dưới 14 ngày dữ liệu hiện nhắc "nhận định chưa đáng tin".
+- Câu được gán về bài học (không phải bài kiểm tra) qua dạng đề `g` (so khớp 14 ký tự đầu vì `logAns` cắt `g`).
+- huong-dan.html: bảng tab Góc bố mẹ thêm 🌟 Tóm tắt. tests/e2e.js: kiểm thêm `__cb.parentSum()`.
+- **Quy tắc mới:** bố mẹ duyệt đưa Dashboard vào app 18/12 (dùng dữ liệu thật, chỗ thiếu bằng chứng ghi "Chưa đủ dữ liệu"). Tiếng Việt dùng chung quy tắc chọn đáp án như Tiếng Anh (chưa có dạng tự gõ).
+- **Quay lại bản trước:** nhánh `backup/truoc-19g` giữ đúng bản 19f.
+
 ### 2026-12-18 · bản 2026-12-19f · S1 lưu trữ an toàn
 - Mọi đọc/ghi bộ nhớ máy đi qua lớp `CB` (`CB.get`/`CB.set`, không gọi thẳng `localStorage` ngoài khối này). Khoá `shushi_*` dạng JSON mà hỏng thì giữ nguyên bản gốc ở `cb_hong_<khoá>` (chỉ ghi lần đầu) trước khi app ghi đè; ghi lỗi (đầy bộ nhớ) thì `console.error` + thẻ cảnh báo `CB.canhBao()` trong Góc bố mẹ. Không đổi cấu trúc khoá `shushi_*` cũ.
 - Góc bố mẹ → Tiến độ & cài đặt: thẻ 💾 Sao lưu (`slCard`): Sao lưu đầy đủ / gọn (bỏ `shushi_scr`), tệp `{loai:'cu-bong-sao-luu',schema:1,sha256,khoa}`; Khôi phục kiểm loại + SHA-256, xem trước số bài/câu, tự tải bản sao lưu hiện tại trước, không thay `shushi_role`, `shushi_pw`; nhận cả tệp của `do-du-lieu.html`.

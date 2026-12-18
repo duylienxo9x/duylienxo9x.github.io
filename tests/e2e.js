@@ -110,7 +110,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const s of ['en', 'toan', 'tv']) { await pg.evaluate(s => __cb.sub(s), s); await playStep('Ôn tập ' + s, '__cb.review()'); await pg.evaluate(() => __cb.home()) }
   for (let k = 0; k < 3; k++) { const r = await playStep('Bài hôm nay việc ' + (k + 1), `document.querySelector('#tdGo') ? document.querySelector('#tdGo').click() : __cb.runPlan()`, 1); if (/Xong bài hôm nay/.test(r)) break; await pg.evaluate(() => { const b = document.querySelector('#mOk'); b && b.click() }) }
   await pg.evaluate(() => __cb.home());
-  for (const [n, f] of [['Góc bố mẹ', '__cb.parent()'], ['Xem lại bài', "__cb.parent();document.querySelector('[data-pt=rev]').click();document.querySelector('[data-rf=\"1\"]').click()"], ['Sticker', '__cb.stickers()'], ['Cài app', '__cb.doInstall()']]) {
+  for (const [n, f] of [['Tóm tắt bố mẹ', '__cb.parentSum()'], ['Góc bố mẹ', '__cb.parent()'], ['Xem lại bài', "__cb.parent();document.querySelector('[data-pt=rev]').click();document.querySelector('[data-rf=\"1\"]').click()"], ['Sticker', '__cb.stickers()'], ['Cài app', '__cb.doInstall()']]) {
     await pg.evaluate(f); await sleep(300); const t = await pg.evaluate(() => document.querySelector('#modalBox').innerText);
     if (!t || /undefined|NaN|\[object/.test(t)) bug(n, 'nội dung lỗi: ' + t.slice(0, 100)); flushErr(n); await pg.evaluate(() => __cb.home()) }
   { await pg.evaluate(() => __cb.notebook()); await sleep(200); const t = await pg.evaluate(() => document.querySelector('#stage').innerText);

@@ -106,7 +106,7 @@ details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48
 @media(max-width:620px){main{padding-top:6px}.subj:not(.grp){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.subj:not(.grp) button{font-size:16px;padding:6px 4px;line-height:1.15}
  .isle{grid-template-columns:58px minmax(0,1fr);padding:12px;border-radius:22px}.isle .ball{width:58px;height:58px;font-size:30px}.map{gap:12px}}
 #inst{display:flex;gap:8px;margin:0 0 12px}#inst .big{flex:1;min-height:56px;font-size:19px;background:#fff;color:#0b6fb0;box-shadow:0 4px 0 #0b6fb055}#inst .ghost{min-width:48px;padding:0}
-.ptabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ptabs button{padding:6px 10px;font-size:16px;min-height:48px}.rvf .row button{padding:6px 12px;font-size:16px;min-height:48px}.ptabs .on{background:#0b6fb0;color:#fff}
+.ptabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ptabs button{padding:6px 10px;font-size:16px;min-height:48px}.rvf .row button{padding:6px 12px;font-size:16px;min-height:48px}.ptabs .on{background:#0b6fb0;color:#fff}.psI summary{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer;font-size:17px}.psI summary::-webkit-details-marker{display:none}.psI summary::marker{content:''}
 .pcard{text-align:left;background:var(--soft);border-radius:16px;padding:12px}.pcard h4{margin:0 0 6px;font-size:19px}
 .rvs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:6px;background:#fffdf5;border:2px dashed #ffc93c;border-radius:12px;padding:6px 8px;color:#1d2a4d}.rvs small{width:100%;color:#5b6687}.rvs .cline{background:#1d2a4d}.rvd{background:#fff;border-radius:8px;border:1px solid #d5dbea}
 .col.mini{font-size:22px;color:#1d2a4d;justify-content:start}.col.mini .crow{gap:2px}.col.mini .crow span{width:22px;height:26px}.col.mini .crow.cy span{height:14px;font-size:12px}.col.mini .cline{height:3px;margin:2px 0 3px 24px}.rvf .on{background:#0b6fb0;color:#fff}
@@ -345,7 +345,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-19f';
+const APPV='2026-12-19g';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -1248,7 +1248,7 @@ function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&
  if(!P||P.d!==d||P.src!==src||!P.items.length){P={d,src,items:buildPlan()};LW('shushi_plan',P)}P.items.forEach(x=>{if(x.u&&(prog[x.u]||[])[x.i])x.ok=1});return P}
 function planMark(i){const P=getPlan(),t=P.items[PLAN.k];if(!t)return false;if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;LW('shushi_plan',P);return true}return false}
 function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
- if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button>';$('#tdWatch').onclick=()=>parent();return}
+ if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button>';$('#tdWatch').onclick=()=>parentSum();return}
  const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N;
  el.innerHTML=`<h2>${all?'🎉 Con xong bài hôm nay rồi!':'📅 Bài hôm nay'}</h2><small>Tuần học ${wkNow()} · ${n}/${N} việc</small><div class="meter"><i style="width:${N?Math.round(n/N*100):0}%"></i></div><ol>${P.items.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✅':'⬜'} <span>${esc(x.why)}</span></li>`).join('')}</ol>${N?`<button class="big" id="tdGo">${all?'🔁 Học thêm: ôn lại':n?'▶ Học tiếp':'▶ Bắt đầu học'}</button>`:'<small>Chưa có bài cho tuần này. Con chọn bài ở dưới nhé.</small>'}`;
  if($('#tdGo'))$('#tdGo').onclick=()=>all?review():runPlan()}
@@ -1345,8 +1345,8 @@ function adultGate(cb){if(role()==='parent')return cb();
  const ok=()=>{const w=Math.ceil((pwWait-Date.now())/1e3);if(w>0)return $('#agM').textContent='Sai nhiều lần. Chờ '+w+' giây rồi thử lại.';
   if(pwOk($('#agIn').value)){pwBad=0;return cb()}$('#agIn').value='';pwBad++;if(pwBad>=5){pwBad=0;pwWait=Date.now()+30e3;$('#agM').textContent='Sai 5 lần. Chờ 30 giây rồi thử lại.'}else $('#agM').textContent='Chưa đúng mật khẩu.'};
  $('#agOk').onclick=ok;$('#agIn').onkeydown=e=>{if(e.key==='Enter')ok()};setTimeout(()=>{const e=$('#agIn');e&&e.focus()},50)}
-const ptabs=t=>`<div class="ptabs"><button class="ghost ${t==='day'?'on':''}" data-pt="day">📊 Hôm nay</button><button class="ghost ${t==='rev'?'on':''}" data-pt="rev">📝 Xem lại bài</button><button class="ghost ${t==='all'?'on':''}" data-pt="all">⚙️ Tiến độ & cài đặt</button></div>`;
-function ptabsOn(){$('#modalBox').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{clearInterval(watchT);b.dataset.pt==='day'?parent():b.dataset.pt==='rev'?parentRev():parentAll()})}
+const ptabs=t=>`<div class="ptabs"><button class="ghost ${t==='sum'?'on':''}" data-pt="sum">🌟 Tóm tắt</button><button class="ghost ${t==='day'?'on':''}" data-pt="day">📊 Hôm nay</button><button class="ghost ${t==='rev'?'on':''}" data-pt="rev">📝 Xem lại bài</button><button class="ghost ${t==='all'?'on':''}" data-pt="all">⚙️ Tiến độ & cài đặt</button></div>`;
+function ptabsOn(){$('#modalBox').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{clearInterval(watchT);b.dataset.pt==='sum'?parentSum():b.dataset.pt==='day'?parent():b.dataset.pt==='rev'?parentRev():parentAll()})}
 const allLog=()=>{const seen=new Set();return LS('shushi_alog',[]).concat(remLog).filter(e=>{const k=e.t+e.u;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.t-b.t)};
 const secs=ms=>ms<6e4?Math.max(1,Math.round(ms/1e3))+' giây':Math.round(ms/6e4)+' phút';
 function revItem(e,D){const dr=D[e.t+e.u],ok2=e.a2!=null;
@@ -1378,6 +1378,58 @@ function famNew(){const c=famRnd(10);return fetch(SYNC_URL+'?c='+c).then(r=>r.js
 function pull(){if(!SYNC_URL||!fam)return Promise.resolve();return fetch(SYNC_URL+'?c='+fam+'&since='+remT).then(r=>r.json()).then(j=>{if(j.data){if(j.data.x)mergeX(j.data.x);if(role()!=='parent')applyRemote(j.data);else{const H=histOf(),s=new Set(H.map(x=>x.i+'|'+x.t));(j.data.h||[]).forEach(x=>{if(!s.has(x.i+'|'+x.t))H.push(x)});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200))}}
  if(Array.isArray(j.log)){const s=new Set(remLog.map(e=>e.t+e.u));j.log.forEach(e=>{if(!s.has(e.t+e.u))remLog.push(e)});remLog=remLog.slice(-400);if(remLog.length)remT=Math.max(remT,remLog[remLog.length-1].t)}
  if('live' in j)remLive=j.live;pull.v2='log' in j}).catch(()=>{})}
+/* ---------- 🌟 Tóm tắt cho bố mẹ (từ 2026-12-19g): CHỈ ĐỌC nhật ký shushi_alog, không ghi khoá nào.
+   Mức của từng bài là NHẬN ĐỊNH của máy theo quy tắc đề xuất V2 (TIEU-CHI-NGHIEM-THU 5.1); thiếu bằng chứng thì "Chưa đủ dữ liệu".
+   Toán: cần ≥ 2 câu tự nhập/đặt tính đúng không gợi ý + 1 câu lời văn/vận dụng. Tiếng Anh, Tiếng Việt (chọn đáp án, không bắt gõ): đúng ≥ 85%, ≥ 4 từ/câu khác nhau, ≥ 2 ngày. ---------- */
+const PS_ST={tt:['✓','Thành thạo','#16a34a'],ht:['◐','Đang hình thành','#c98a00'],ol:['↻','Cần ôn lại','#d9652e'],cn:['!','Chưa nắm vững','#dc3c3d'],cd:['?','Chưa đủ dữ liệu','#7b8189']};
+const PS_ERR={nho:['Quên nhớ 1 khi cộng','Cho con dùng que tính: đủ 10 que lẻ thì bó thành 1 chục, đem sang hàng chục.'],nhothua:['Nhớ thừa khi chưa đủ 10','Hỏi con: "Hàng đơn vị cộng ra bao nhiêu, đã đủ 10 chưa?" trước khi nhớ.'],dau:['Nhầm phép cộng với phép trừ','Đọc đề cùng con, hỏi "thêm vào hay bớt đi?" rồi mới chọn phép tính.'],muon:['Quên mượn khi trừ (lấy số lớn trừ số bé)','Dùng que tính: số trên không đủ để bớt thì tháo 1 bó chục ra.'],tra:['Mượn rồi nhưng quên trả 1 ở hàng chục','Nhắc con: đã mượn 1 chục thì hàng chục phải trừ thêm 1.'],nhancong:['Nhầm nhân thành cộng','Cho con xếp 3 nhóm, mỗi nhóm 2 đồ vật, đếm để thấy 2 × 3 = 2 + 2 + 2.'],bang:['Nhớ nhầm bảng nhân','Đọc to bảng nhân cùng con 5 phút mỗi ngày.'],nguoc:['Tìm số nhưng làm ngược phép tính','Vẽ sơ đồ "phần và tổng" cùng con trước khi tính.'],lech:['Tính lệch 1','Nhắc con tính xong thì thử lại bằng phép tính ngược.']};
+const PS_TIP={cn:'Ngồi cùng con làm lại 3–4 câu của bài này, hỏi "Con làm thế nào?". Chỉ hỏi, không nhắc.',ol:'Cho con làm bài Ôn tập 5 phút để nhớ lại.',ht:'Hỏi con giải thích cách làm 1 câu của bài này bằng lời của con.',cd:'Cho con làm thêm bài này vào một ngày khác để có đủ bằng chứng.',tt:'Thỉnh thoảng hỏi con giải thích lại cách làm.'};
+let psTyp={};
+function psTyped(g){if(psTyp[g]==null){let t=null;try{const q=G[g]();t={typ:!!(q.col||!q.opts),k:(q.opts||[]).length||4}}catch(e){t={typ:false,k:4}}psTyp[g]=t}return psTyp[g]}
+function psUnitOf(e){if(e.g){const u=(ALL.toan||[]).find(u=>!u.test&&(u.gen||[]).some(x=>x.slice(0,14)===e.g));if(u)return u}return Object.values(ALL).flat().find(x=>x.id===e.u&&!x.test)||null}
+function psEval(ev,u){const DAY=864e5,s=subOf(u),gFull=g=>(u.gen||[]).find(x=>x.slice(0,14)===g)||g,
+  typ=e=>s==='toan'&&e.g&&psTyped(gFull(e.g)).typ,w=e=>{let x=typ(e)?1:(s==='toan'&&e.g?1-1/psTyped(gFull(e.g)).k:2/3);return e.h?x/2:x},
+  choice=s!=='toan'||!(u.gen||[]).some(g=>psTyped(g).typ),VDR=/loi-van|hon-kem|tim-so|bieu-thuc|so-sanh-b|chu-so/,needVD=(u.gen||[]).some(g=>VDR.test(g))?1:0,needK=Math.min(2,new Set(u.gen||[]).size),core=E=>{
+  const T=E.reduce((a,e)=>a+w(e),0),days=new Set(E.map(e=>dayStr(e.t))).size,L=E.slice(-10),W=L.reduce((a,e)=>a+w(e),0),P=W?L.reduce((a,e)=>a+(e.ok?w(e):0),0)/W:0,er={};
+  L.forEach(e=>{if(e.ok)return;let x=null;try{x=errWhy({q:e.q,ans:e.r},e.a)}catch(z){}if(x)er[x.k]=(er[x.k]||0)+1});
+  const top=Object.entries(er).sort((a,b)=>b[1]-a[1])[0],tn=E.filter(e=>typ(e)&&e.ok&&!e.h).length,vd=E.filter(e=>e.ok&&VDR.test(e.g||'')).length,
+  khac=new Set(E.filter(e=>e.ok&&!e.h).map(e=>s==='toan'?e.g:e.r)).size,d={T,days,P,top,tn,vd,khac,choice,needVD,needK,n:E.length,ok:E.filter(e=>e.ok).length};
+  if(T<6||days<2)d.st='cd';else if(P<.5||(top&&top[1]>=3))d.st='cn';
+  else if(choice?(P>=.85&&khac>=4):(P>=.85&&tn>=2&&vd>=needVD&&khac>=needK))d.st='tt';else d.st='ht';return d};
+ let d=core(ev);
+ for(let i=ev.length-1;i>=1;i--)if(ev[i].t-ev[i-1].t>=7*DAY){if(core(ev.slice(0,i)).st==='tt'){const k=ev.slice(i,i+3),sai=k.filter(e=>!e.ok).length;d.ol={nghi:Math.round((ev[i].t-ev[i-1].t)/DAY),k:k.length,sai};if(sai>=2)d.st='ol'}break}
+ d.last=ev.length?ev[ev.length-1].t:0;return d}
+function psWhy(d){const L=(ok,t)=>`<li>${ok?'✅':'⬜'} ${t}</li>`,p=Math.round(d.P*100);let h=`<ul style="margin:4px 0;padding-left:4px;list-style:none">`+L(d.T>=6,`Đủ số câu (điểm tin cậy ${d.T.toFixed(1)}/6; câu chọn đáp án tính ít hơn câu tự gõ)`)+L(d.days>=2,`Làm ở ${d.days} ngày (cần ≥ 2)`);
+ if(d.st==='cd')return h+'</ul><small>Chưa đủ hai điều trên nên máy chưa nói con giỏi hay yếu.</small>';
+ if(d.ol)h+=L(d.ol.sai<2,`Làm lại sau ${d.ol.nghi} ngày nghỉ: sai ${d.ol.sai}/${d.ol.k} câu`);
+ h+=L(d.P>=.5,`Đúng ngay lần đầu ${p}% ở 10 câu gần nhất`)+(d.top?L(d.top[1]<3,`Lỗi lặp nhiều nhất: ${esc((PS_ERR[d.top[0]]||[d.top[0]])[0])} (${d.top[1]} lần)`):'');
+ if(d.st==='cn'||d.st==='ol')return h+'</ul>';
+ h+=L(d.P>=.85,'Đúng từ 85% trở lên');h+=d.choice?L(d.khac>=4,`Đúng ở ≥ 4 từ/câu khác nhau (có ${d.khac})`):L(d.tn>=2,`≥ 2 câu tự gõ/đặt tính đúng không gợi ý (có ${d.tn})`)+(d.needVD?L(d.vd>=1,`≥ 1 câu lời văn/vận dụng đúng (có ${d.vd})`):'')+(d.needK>1?L(d.khac>=2,`≥ 2 dạng câu khác nhau (có ${d.khac})`):'');return h+'</ul>'}
+function parentSum(again){clearInterval(watchT);const DAY=864e5,now=Date.now(),A=allLog().filter(e=>e.u!=='on'||e.g),by={};
+ A.forEach(e=>{const u=psUnitOf(e);if(!u)return;(by[u.id]=by[u.id]||{u,ev:[]}).ev.push(e)});
+ const S=Object.values(by).map(x=>Object.assign(x,{d:psEval(x.ev,x.u)})),nd=new Set(A.map(e=>dayStr(e.t))).size,
+  dot=st=>`<b style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:${PS_ST[st][2]};color:#fff;font-size:12px;flex:none">${PS_ST[st][0]}</b>`,
+  item=x=>`<details class="psI"><summary>${dot(x.d.st)} ${esc(uName(x.u.id))}</summary><div class="note" style="margin:4px 0 6px 28px"><b>👁 Con đã làm:</b> ${x.d.n} câu, đúng ngay ${x.d.ok}, trong ${x.d.days} ngày, lần cuối ${new Date(x.d.last).toLocaleDateString('vi-VN')}.<br><b>🤖 Vì sao máy nói "${PS_ST[x.d.st][1]}":</b>${psWhy(x.d)}</div></details>`,
+  grp=st=>S.filter(x=>x.d.st===st).sort((a,b)=>b.d.last-a.d.last),
+  tot=grp('tt'),giup=grp('cn').concat(grp('ol')),ht=grp('ht'),cd=grp('cd');
+ const wk=a=>A.filter(e=>e.t>now-a*DAY&&e.t<=now-(a-7)*DAY),T7=wk(7),mins=Math.round(T7.reduce((a,e)=>a+Math.min(e.ms||0,18e4),0)/6e4),
+  hn=[...new Set(A.filter(e=>dayStr(e.t)===dayStr()).map(e=>{const u=psUnitOf(e);return u?uName(u.id):null}).filter(Boolean))];
+ const tb=S.map(x=>{const f=(a,b)=>x.ev.filter(e=>e.t>now-a*DAY&&e.t<=now-b*DAY),p=f(14,7),c=f(7,0),ok=L=>L.length>=3&&new Set(L.map(e=>dayStr(e.t))).size>=2;
+  return ok(p)&&ok(c)?[x,p.filter(e=>e.ok).length/p.length,c.filter(e=>e.ok).length/c.length]:null}).filter(Boolean);
+ const g=giup[0]||ht[0];let tip='';if(g){let k=null;g.ev.slice(-10).forEach(e=>{if(!e.ok&&!k){try{const x=errWhy({q:e.q,ans:e.r},e.a);if(x&&PS_ERR[x.k])k=x.k}catch(z){}}});tip=k?PS_ERR[k][1]:PS_TIP[g.d.st]}
+ const lst=a=>a.length?a.map(item).join(''):'<p class="note" style="margin:0">Không có.</p>';
+ modal(`<h3>Góc bố mẹ</h3>${ptabs('sum')}
+ ${nd<14?`<p class="note" style="margin:6px 0;background:#fff7e0;border-radius:10px;padding:6px 10px">App mới ghi được <b>${nd}</b> ngày học. Cần khoảng 14 ngày thì nhận định mới đáng tin; trước đó nhiều bài sẽ là "Chưa đủ dữ liệu".</p>`:''}
+ <div class="pcard" id="psSum"><h4>⏱ Hôm nay con học gì, bao lâu?</h4><p style="margin:0;font-size:20px"><b>${minsShown()} phút</b>${hn.length?' · '+hn.map(esc).join(', '):' · chưa học'}</p><p class="note" style="margin:2px 0 0">7 ngày qua: ${T7.length} câu, khoảng ${mins} phút làm bài.</p></div>
+ <div class="pcard"><h4>⭐ Con đã làm tốt</h4>${lst(tot)}</div>
+ <div class="pcard"><h4>🤝 Con cần bố mẹ giúp</h4>${lst(giup)}${ht.length?`<p class="note" style="margin:6px 0 2px">Đang tiến lên:</p>${lst(ht)}`:''}</div>
+ <div class="pcard"><h4>❔ Chưa đủ dữ liệu để nói</h4>${cd.length?`<details><summary class="note">${cd.length} bài (bấm để xem)</summary>${lst(cd)}</details>`:'<p class="note" style="margin:0">Không có.</p>'}</div>
+ <div class="pcard"><h4>📈 So với tuần trước</h4>${tb.length?tb.map(([x,a,b])=>`<p style="margin:2px 0">${b>a+.1?'↗':b<a-.1?'↘':'→'} ${esc(uName(x.u.id))}: ${Math.round(a*100)}% → <b>${Math.round(b*100)}%</b> đúng ngay</p>`).join(''):'<p class="note" style="margin:0">Chưa có bài nào con làm đủ ở cả 2 tuần để so.</p>'}</div>
+ ${g?`<div class="pcard" style="background:#fffaf0"><h4>💡 Tuần này bố mẹ thử</h4><p style="margin:0"><b>${esc(tip)}</b></p><p class="note" style="margin:2px 0 0">Cho bài: ${esc(uName(g.u.id))}</p></div>`:''}
+ <p class="note">Chấm màu là <b>nhận định của máy</b>, không phải điểm, có thể sai. Bấm tên bài để xem "Vì sao". ${dot('tt')} thành thạo ${dot('ht')} đang hình thành ${dot('ol')} cần ôn lại ${dot('cn')} chưa nắm vững ${dot('cd')} chưa đủ dữ liệu</p>
+ <div class="row"><button class="big" id="mOk">Đóng</button></div>`);
+ ptabsOn();$('#mOk').onclick=closeModal;
+ if(!again&&typeof SYNC_URL!=='undefined'&&SYNC_URL&&fam)pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#psSum'))parentSum(1)}).catch(()=>{})}
 function parent(){const draw=()=>{const d=dayStr(),A=LS('shushi_alog',[]).concat(remLog),seen=new Set(),L=A.filter(e=>{const k=e.t+e.u;if(seen.has(k))return false;seen.add(k);return dayStr(e.t)===d}).sort((a,b)=>a.t-b.t);
   const DR=LS('shushi_scr',{}),W=L.filter(e=>!e.ok),mins=L.length?Math.round((L[L.length-1].t-L[0].t)/6e4):0,byG={};LS('shushi_alog',[]).concat(remLog).filter(e=>!e.ok&&e.g&&Date.now()-e.t<7*864e5).forEach(e=>{byG[e.g]=(byG[e.g]||0)+1});
   const lv=remLive&&Date.now()-remLive.t<18e4?remLive:null,w=wkNow(),T=(ALL.toan||[]).filter(u=>(u.weeks||[]).some(x=>x>=w-1&&x<=w+1)),as=X().plan&&X().plan.v,P=getPlan();
@@ -1607,7 +1659,7 @@ function badges(){const L=bLevel(),c=bCount(bAll()),E=bEarned(),t='Con đang ở
 /* ---------- khởi động ---------- */
 document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{CB.set('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{CB.set('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
  if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
-$('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnGames').onclick=games;$('#btnParent').onclick=()=>adultGate(parent);$('#btnStickers').onclick=stickers;$('#btnBadge').onclick=badges;$('#btnBook').onclick=notebook;
+$('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnGames').onclick=games;$('#btnParent').onclick=()=>adultGate(parentSum);$('#btnStickers').onclick=stickers;$('#btnBadge').onclick=badges;$('#btnBook').onclick=notebook;
 tickTime();
 /* ---------- ngón tay chỉ nút cần bấm tiếp ---------- */
 const FG=document.createElement('div');FG.id='finger';FG.setAttribute('aria-hidden','true');FG.innerHTML='<b></b><i>👆</i>';document.body.appendChild(FG);
@@ -1632,7 +1684,7 @@ document.addEventListener('pointerdown',()=>{fgHide();fgPlan(5000)},true);
 if(TST)Object.assign(__cb,{sayM,fg:()=>fgEl,fam:()=>fam,remLog:()=>remLog,histOf,LS});
 new MutationObserver(R=>{if(R.every(m=>FG.contains(m.target)))return;if(!fgEl||!fgVis(fgEl)||fgTarget()!==fgEl){fgHide();fgPlan()}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{DATA=ALL[sub]||[];renderMap();setTimeout(askSubject,600)});
-if(TST)Object.assign(__cb,{ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
+if(TST)Object.assign(__cb,{parentSum,ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[],end=[];
  return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;
