@@ -27,9 +27,14 @@
 - **Mã gia đình (từ 19b):** mã mới 10 chữ số ngẫu nhiên (crypto), mã 6 số cũ vẫn dùng; Apps Script cần bản v3 (nhận 10 số), app tự lùi về mã 6 số nếu máy chủ chưa nhận.
 - Góc bố mẹ có mật khẩu (lưu từng máy); Xem lại bài theo ngày; đồng bộ bằng mã gia đình 6 số.
 - Giọng: Anh ghi sẵn `audio/en`, Việt ghi sẵn `audio/vi` (lời khen, hướng dẫn trò chơi); trò chơi tự đọc đề.
+- **Nội dung (18/12/2026):** bố mẹ không duyệt từng câu. Claude đối chiếu SGK Kết nối tri thức + sách nâng cao, mỗi nội dung có nguồn (sách, bài, trang hoặc link), không suy luận; chưa có nguồn thì không cho bé thấy. Kế hoạch V2 và đối chiếu SGK ở thư mục dự án `ke-hoach-v2/`.
+- **Dữ liệu (V2):** không đổi cấu trúc khoá `shushi_*`; không có bản beta trên máy bé (cùng origin = chung bộ nhớ); kiểm thử chỉ trên `localhost` với dữ liệu giả `tests/v2/fixtures.js`.
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+
+### 2026-12-18 · nhánh v2-s0 (CHƯA đăng)
+- S0 kế hoạch V2: thêm `tests/v2/` (bộ chạy theo nhóm `chay.js`, dữ liệu giả F0–F10 `fixtures.js`, công cụ mốc đề Toán/bộ nhớ/đồng bộ, `MOI-TRUONG.md`), trang `do-du-lieu.html` chỉ đọc (đo dung lượng từng khoá, báo khoá hỏng JSON, tải tệp sao lưu điểm không có SHA-256). Không sửa `index.html`, `sw.js`; không đổi phiên bản app.
 ### 2026-12-18 · bản 2026-12-19e
 - Trang hướng dẫn cho bố mẹ: file riêng `huong-dan.html` (link gửi bạn bè: duylienxo9x.github.io/huong-dan.html), 8 mục: cài app, các môn và Bài hôm nay, làm bài/gợi ý/chữa bài/phần thưởng, Góc trò chơi, Góc bố mẹ + mật khẩu, đồng bộ mã số, giờ học, lỗi âm thanh/micro.
 - Link "📖 Hướng dẫn cho bố mẹ" ở cuối trang chủ (dưới "Về chương trình", ngoài `#today` để máy bố mẹ vẫn thấy) và trong Góc bố mẹ > Tiến độ & cài đặt (trên dòng Phiên bản). Là thẻ `<a class="hdl">`, không phải nút, không trùng id bot test.
