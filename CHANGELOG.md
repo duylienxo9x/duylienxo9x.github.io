@@ -30,6 +30,12 @@
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+### 2026-12-18 · bản 2026-12-19e
+- Trang hướng dẫn cho bố mẹ: file riêng `huong-dan.html` (link gửi bạn bè: duylienxo9x.github.io/huong-dan.html), 8 mục: cài app, các môn và Bài hôm nay, làm bài/gợi ý/chữa bài/phần thưởng, Góc trò chơi, Góc bố mẹ + mật khẩu, đồng bộ mã số, giờ học, lỗi âm thanh/micro.
+- Link "📖 Hướng dẫn cho bố mẹ" ở cuối trang chủ (dưới "Về chương trình", ngoài `#today` để máy bố mẹ vẫn thấy) và trong Góc bố mẹ > Tiến độ & cài đặt (trên dòng Phiên bản). Là thẻ `<a class="hdl">`, không phải nút, không trùng id bot test.
+- `sw.js`: thêm `huong-dan.html` vào FILES (xem được khi mất mạng).
+- Quy tắc: sửa chữ/tên nút trong app thì sửa luôn `huong-dan.html` cho khớp. Không ghi tên bé trong hướng dẫn.
+
 ### 2026-12-18 · bản 2026-12-19d
 - Màn làm bài Toán trên điện thoại tự co theo chiều cao màn hình: chữ đề, ô đặt tính, bàn phím số, đáp án, khoảng trống nhỏ lại theo 3 mức; 3 nút Đọc đề/Nháp/Gợi ý một hàng. Đo trên 390×664 và 360×600: câu chọn đáp án, lời văn, đặt tính đều vừa một màn không cần vuốt.
 - Mở Nháp trên điện thoại: tab nháp một dòng, ghi chú ẩn, đáp án xếp 4 ô một hàng, tự cuộn để thấy cả giấy nháp và đáp án.
