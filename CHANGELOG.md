@@ -19,6 +19,8 @@
 - Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
 - Huy hiệu theo điểm thang 10 (Giỏi 7–8, Xuất sắc 9–10). Mức thành thạo: 3 đúng liền = thạo, 2 sai liền = cần hỗ trợ.
 - **Ôn tập cách quãng (từ 19b):** mỗi dạng/từ có hộp `b` + ngày hẹn `d` trong `shushi_mst`; đúng ngay lên 1 hộp, có gợi ý giữ hộp, sai về hộp 0; hẹn ôn 0/1/2/4/7/14/30 ngày (`M_IV`). Bài Ôn tập (Toán, Anh, Việt) chọn qua `mSet`: dạng hay sai hỏi 2 lần (tối đa 1/4 bài, không liền nhau), dạng đã thạo chưa đến hẹn không hiện.
+- **Micro tự bật (từ 19c):** phần đọc to Tiếng Anh (học từ, âm chữ cái, nói theo câu), Cú Bông đọc mẫu xong tự bật micro (`autoMic`); im lặng/chưa đúng thì nhắc bằng giọng Việt ghi sẵn, đọc mẫu, nghe lại 1 lần; vẫn chưa được mới hiện "Con nói rồi". Đọc đúng hoặc bấm "Con nói rồi" thì tự sang từ/phần tiếp. Rời màn thì `micStop()`. Bố mẹ tắt được (`shushi_amic`). Bot test không tự bật (chỉ khi `__cb.amic=1`).
+- **Tự sang chặng (từ 19c):** màn "Giỏi lắm" của `stepDone` đếm ngược 5 giây rồi bấm `#mOk` (chỉ khi còn chặng tiếp / việc tiếp trong Bài hôm nay); bấm dòng đếm ngược để dừng; dừng khi khoá giờ học, đóng modal, đổi màn. Không tự bấm các modal khác (Gần được rồi, askLeave, chữa bài). Bố mẹ tắt được (`shushi_anx`).
 - **Quay lại giữa bài (từ 19b):** đã trả lời ít nhất 1 câu mà chưa nhận sao thì hỏi "Con dừng bài đang làm?" (`askLeave`, cờ `QZ`).
 - **Nút bấm ≥ 48px** (từ 19b); ô nhớ và quả cân giữ kích thước nhìn, nới vùng chạm bằng `::after`.
 - **Mã gia đình (từ 19b):** mã mới 10 chữ số ngẫu nhiên (crypto), mã 6 số cũ vẫn dùng; Apps Script cần bản v3 (nhận 10 số), app tự lùi về mã 6 số nếu máy chủ chưa nhận.
@@ -27,6 +29,14 @@
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+### 2026-12-18 · bản 2026-12-19c
+- Bớt bấm: micro tự bật sau khi Cú Bông đọc mẫu (học từ, âm chữ cái, nói theo câu Tiếng Anh), im lặng thì nhắc "Cú Bông chưa nghe thấy. Con đọc to lên nhé!" và nghe lại; đọc đúng tự sang từ tiếp. 4 câu nhắc giọng Việt mới trong `audio/vi`.
+- Bớt bấm: xong chặng tự sang chặng tiếp sau 5 giây (có số đếm, bấm để dừng); xong Bài hôm nay có nút "🎮 Chơi 1 trò thưởng" vào thẳng Góc trò chơi.
+- Góc bố mẹ > Tiến độ & cài đặt: 2 công tắc mới (tự bật micro, tự sang chặng).
+- 3D nhẹ bằng CSS: bản đồ đảo nghiêng, đảo nổi bồng bềnh, hình trên đảo đứng lên, cú nhảy; ngôi sao thưởng lật như đồng xu có quầng sáng; sticker bay ra xoay 3D. Tắt hết khi máy bật giảm chuyển động.
+- nativeDict: báo khi micro dừng (`onEnd`) và khi bị chặn quyền (`micErr`, không tự bật nữa).
+- Giữ nguyên: tự sang câu khi đúng (đã có), sai/chữa bài/đề kiểm tra vẫn để bé tự bấm.
+
 ### 2026-12-18 · bản 2026-12-19b
 - Ôn tập thông minh: lịch ôn cách quãng theo hộp (dạng hay sai hiện lại nhiều hơn, dạng đã nhớ thưa dần 1→30 ngày); Góc bố mẹ hiện số phần "Đến hẹn ôn hôm nay".
 - Bấm "← Quay lại" giữa bài luyện/thử thách/ôn tập/bài Anh–Việt hỏi trước khi dừng; đề kiểm tra hỏi cả ở màn kết quả chưa nhận sao.
