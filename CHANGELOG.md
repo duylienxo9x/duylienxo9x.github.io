@@ -18,11 +18,22 @@
 - **Giấy nháp** (`scratch(box,q)`): đề có ⬜ vẫn có Đặt tính; đề nhiều phép tính (vd 9 + 9 + 9, gấp khúc 3 đoạn) tách Phép tính 1, Phép tính 2, kết quả phép trước tự điền vào phép sau; hàng kết quả đúng số ô; phép tính có sẵn trong đề có nút đổi cộng ↔ trừ, mặc định cộng; **bài toán có lời văn** (nhiều hơn/ít hơn...) KHÔNG điền sẵn dấu: hiện 2 số với dấu ?, bé tự chọn bằng 2 nút "＋ Cộng" / "− Trừ" rồi mới gõ được kết quả (từ 18z). Nháp lưu trong nhật ký (`e.c`), nét vẽ tay chỉ lưu máy bé.
 - Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
 - Huy hiệu theo điểm thang 10 (Giỏi 7–8, Xuất sắc 9–10). Mức thành thạo: 3 đúng liền = thạo, 2 sai liền = cần hỗ trợ.
+- **Ôn tập cách quãng (từ 19b):** mỗi dạng/từ có hộp `b` + ngày hẹn `d` trong `shushi_mst`; đúng ngay lên 1 hộp, có gợi ý giữ hộp, sai về hộp 0; hẹn ôn 0/1/2/4/7/14/30 ngày (`M_IV`). Bài Ôn tập (Toán, Anh, Việt) chọn qua `mSet`: dạng hay sai hỏi 2 lần (tối đa 1/4 bài, không liền nhau), dạng đã thạo chưa đến hẹn không hiện.
+- **Quay lại giữa bài (từ 19b):** đã trả lời ít nhất 1 câu mà chưa nhận sao thì hỏi "Con dừng bài đang làm?" (`askLeave`, cờ `QZ`).
+- **Nút bấm ≥ 48px** (từ 19b); ô nhớ và quả cân giữ kích thước nhìn, nới vùng chạm bằng `::after`.
+- **Mã gia đình (từ 19b):** mã mới 10 chữ số ngẫu nhiên (crypto), mã 6 số cũ vẫn dùng; Apps Script cần bản v3 (nhận 10 số), app tự lùi về mã 6 số nếu máy chủ chưa nhận.
 - Góc bố mẹ có mật khẩu (lưu từng máy); Xem lại bài theo ngày; đồng bộ bằng mã gia đình 6 số.
 - Giọng: Anh ghi sẵn `audio/en`, Việt ghi sẵn `audio/vi` (lời khen, hướng dẫn trò chơi); trò chơi tự đọc đề.
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+### 2026-12-18 · bản 2026-12-19b
+- Ôn tập thông minh: lịch ôn cách quãng theo hộp (dạng hay sai hiện lại nhiều hơn, dạng đã nhớ thưa dần 1→30 ngày); Góc bố mẹ hiện số phần "Đến hẹn ôn hôm nay".
+- Bấm "← Quay lại" giữa bài luyện/thử thách/ôn tập/bài Anh–Việt hỏi trước khi dừng; đề kiểm tra hỏi cả ở màn kết quả chưa nhận sao.
+- Nút nhóm, tab nháp, nút bước, nút xem lại bài, tờ tiền, tiêu đề chủ đề lên 48px; ô nhớ và quả cân nới vùng chạm.
+- Mã đồng bộ mới 10 chữ số, khó dò hơn; kèm Code-v3.gs (Apps Script).
+- Lời khen sau chặng Toán/Tiếng Việt: kiểm lại, đã là tiếng Việt từ trước (không sửa).
+
 ### 2026-12-18 · bản 2026-12-19a
 - Đề Toán gom theo cấp (trường `lv` trong toan.json): mục "📝 Kiểm tra và đề thi" chia 8 cấp (số đến 100 · qua 10 · có nhớ phạm vi 100 · đo lường/hình/thời gian · ôn cuối HK1 · nâng cao · nhân chia · toán tư duy). Bài không có `lv` vẫn hiện như cũ.
 - Thêm 12 đề mới t37–t48 (đề 10 điểm t43 cộng trừ có nhớ) và bài học "Toán tư duy" t49 (Thử thách thêm).
