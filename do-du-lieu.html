@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cú Bông – Đo dữ liệu (chỉ đọc)</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;padding:16px;background:#fffaf2;color:#2b2b2b;font-size:17px}
+h1{font-size:22px;margin:0 0 6px}p{margin:6px 0}.note{background:#eef7ff;border-radius:10px;padding:10px 12px}
+.bar{height:22px;background:#eee;border-radius:11px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#3fb27f}
+.bar.warn i{background:#f0a830}.bar.bad i{background:#e5533d}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}th,td{padding:6px 8px;border-bottom:1px solid #eadfcf;text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.loi{color:#b3261e;font-weight:600}button{font-size:17px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:#ff7a59;color:#fff;font-weight:600;cursor:pointer;margin:10px 0}
+</style></head><body>
+<h1>📏 Đo dữ liệu Cú Bông trên máy này</h1>
+<p class="note">Trang này <b>chỉ đọc</b>: không ghi, không xoá, không gửi dữ liệu đi đâu. Nút dưới cùng chỉ tải một tệp về máy để bố mẹ giữ.</p>
+<div id="tong"></div><div class="bar" id="bar"><i></i></div>
+<button id="tai">⬇️ Tải tệp sao lưu “điểm không”</button>
+<p id="kq"></p>
+<table><thead><tr><th>Khoá</th><th>Ký tự</th><th>%</th><th>Tình trạng</th></tr></thead><tbody id="ds"></tbody></table>
+<script>
+'use strict';
+/* Hạn mức đo ở thí nghiệm E1 (Chromium, 12/2026). Trình duyệt khác có thể khác. */
+const HAN_MUC=5242499;
+function docHet(){ // CHỈ dùng getItem/key/length — không gọi setItem/removeItem/clear
+  const L=[];let tong=0;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k)||'';
+    let tt='';if(/^(shushi_|cb_)/.test(k)&&/^[\[{"]/.test(v)){try{JSON.parse(v)}catch(e){tt='Hỏng JSON'}}
+    L.push({k,v,n:k.length+v.length,tt});tong+=k.length+v.length}
+  L.sort((a,b)=>b.n-a.n);return {L,tong};
+}
+const so=n=>n.toLocaleString('vi-VN');
+function ve(){const {L,tong}=docHet(),pt=100*tong/HAN_MUC;
+  document.getElementById('tong').innerHTML=`<p>Đang dùng <b>${so(tong)}</b> ký tự, khoảng <b>${pt.toFixed(1)}%</b> hạn mức (${so(HAN_MUC)}). ${pt>=80?'<span class="loi">Gần đầy, cần xem lại.</span>':'Còn nhiều chỗ.'}</p>`;
+  const b=document.getElementById('bar');b.className='bar'+(pt>=80?' bad':pt>=50?' warn':'');b.firstElementChild.style.width=Math.min(100,pt)+'%';
+  const tb=document.getElementById('ds');tb.textContent='';
+  for(const x of L){const tr=document.createElement('tr');[x.k,so(x.n),(100*x.n/HAN_MUC).toFixed(2),x.tt||'Đọc được'].forEach((t,j)=>{const td=document.createElement('td');td.textContent=t;if(j===1||j===2)td.className='n';if(j===3&&x.tt)td.className='loi';tr.appendChild(td)});tb.appendChild(tr)}
+  return {L,tong};
+}
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('tai').addEventListener('click',async()=>{
+  const {L,tong}=docHet(),khoa={};L.filter(x=>/^(shushi_|cb_)/.test(x.k)).forEach(x=>khoa[x.k]=x.v);
+  const than=JSON.stringify(khoa);
+  const tep={loai:'cu-bong-sao-luu',schema:0,ghiChu:'Sao lưu điểm không, tạo bằng trang đo chỉ đọc. Đầy đủ: gồm mọi khoá shushi_* và cb_*, kể cả nét vẽ nháp (shushi_scr).',day_du:true,taoLuc:new Date().toISOString(),trinhDuyet:navigator.userAgent,soKhoa:Object.keys(khoa).length,tongKyTu:tong,sha256:await sha256(than),khoa};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(tep)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='cu-bong-sao-luu-diem-khong-'+tep.taoLuc.slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  document.getElementById('kq').textContent=`Đã tạo tệp: ${tep.soKhoa} khoá, mã kiểm tra ${tep.sha256.slice(0,12)}…`;
+});
+ve();
+</script></body></html>

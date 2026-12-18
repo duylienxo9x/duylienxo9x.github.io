@@ -1,0 +1,10 @@
+const http=require('http'),fs=require('fs'),path=require('path');const pw=require(require('fs').existsSync('/opt/node-tools/node_modules/playwright')?'/opt/node-tools/node_modules/playwright':'playwright');
+const ROOT=process.argv[2],PORT=8955;
+const T={'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.png':'image/png','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'};
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(ROOT,p);if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'text/plain'});fs.createReadStream(f).pipe(r)}).listen(PORT);
+(async()=>{const exe=['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(fs.existsSync);
+const b=await pw.chromium.launch(exe?{executablePath:exe}:{});const pg=await b.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route(/fonts\.(googleapis|gstatic)|script\.google/,r=>r.abort());
+await pg.goto(`http://localhost:${PORT}/?test=1`);await pg.waitForFunction(()=>window.__cb&&__cb.ALL&&Object.keys(__cb.ALL()).length===3);
+const out=await pg.evaluate(()=>{const o={},G=__cb.G;for(const g in G){o[g]=[];for(let i=0;i<60;i++){try{const q=G[g]();const c={};for(const k in q){const v=q[k];if(typeof v!=='function'&&!(typeof v==='string'&&v.length>400))c[k]=v}o[g].push(c)}catch(e){o[g].push({err:String(e)})}}}return o});
+fs.writeFileSync(process.argv[3]||'gens.json',JSON.stringify(out));console.log(Object.keys(out).length,'gens; errs',errs);await b.close();srv.close()})();
