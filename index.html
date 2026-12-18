@@ -451,7 +451,10 @@ function renderMap(){
  ISL=groups.map(G=>G.g);
  groups.sort((a,b)=>(b.g===pickG)-(a.g===pickG));
  let html=isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
- if(tests.length)html+=`<details class="chap"><summary>📝 Kiểm tra và đề thi (${tests.length}) <small>⭐ ${sum(tests)}</small></summary><div class="map">${tests.map(u=>card(u,false)).join('')}</div></details>`;
+ if(tests.length){/* đề Toán gom theo cấp (trường lv trong toan.json), cấp xếp theo số */
+  const LV=[];tests.forEach(u=>{const g=u.lv||'';let G=LV.find(x=>x.g===g);if(!G)LV.push(G={g,u:[]});G.u.push(u)});LV.sort((a,b)=>(parseInt(a.g.replace(/\D+/,''))||99)-(parseInt(b.g.replace(/\D+/,''))||99));
+  const inner=LV.length>1||LV[0].g?LV.map(G=>`<details class="chap"><summary>${G.u.every(done)?'✅':'📂'} ${esc(G.g||'Đề khác')} <small>(${G.u.length} đề) ⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join(''):tests.map(u=>card(u,false)).join('');
+  html+=`<details class="chap"><summary>📝 Kiểm tra và đề thi (${tests.length})${LV.length>1?' · '+LV.length+' cấp':''} <small>⭐ ${sum(tests)}</small></summary><div class="map">${inner}</div></details>`}
  if(extra.length)html+=`<details class="chap"><summary>${sub==='en'?'🌟 Học thêm: bảng chữ cái, từ vựng':'🚀 Thử thách thêm'} <small>⭐ ${sum(extra)}</small></summary><div class="map">${extra.map(u=>card(u,false)).join('')}</div></details>`;
  $('#map').innerHTML=DATA.length?html:'<p>Môn này đang được soạn bài.</p>';
  {const I=document.getElementById('islands'),o=I&&I.querySelector('.on');if(o)I.scrollLeft=o.offsetLeft-I.clientWidth/2+o.offsetWidth/2}
@@ -925,6 +928,62 @@ G['loi-van-chia']=()=>{const d=pk([2,5]),c=RN(2,9),n=d*c,[it,e,ct]=pk(OBJ);
 G['so-sanh-nhan']=()=>{const a=pk([2,5]),b=RN(1,10),x=pk([2,5]),y=RN(1,10),L=a*b,R=Math.random()<.2?L:x*y,ans=L>R?'>':L<R?'<':'=',rq=R===L&&Math.random()<.5?`${L/(L%5?2:5)} × ${L%5?2:5}`:String(R);
  return{q:`${a} × ${b} ⬜ ${rq}`,say:`So sánh ${a} nhân ${b} với ${sayM(rq)}`,ans,opts:['>','<','='],hint0:'Tính kết quả phép nhân trước, rồi so sánh.',sol0:[`${a} × ${b} = ${L}`,`So sánh ${L} và ${R}: ${L} ${ans} ${R}`,`Vậy ${a} × ${b} ${ans} ${rq}`]}};
 ['nhan-y-nghia','thua-so-tich','bang-nhan-2','bang-nhan-5','chia-y-nghia','thanh-phan-chia','bang-chia-2','bang-chia-5','loi-van-nhan','loi-van-chia','so-sanh-nhan'].forEach(k=>{const f=G[k];G[k]=()=>{const q=f();if(!q.say&&/\?$/.test(q.q)&&!/= \?$/.test(q.q))q.say=sayM(q.q.replace(/\?$/,''));return q}});
+/* ---------- Toán tư duy: quy luật hình, dãy số, hình thay số, điền dấu ---------- */
+const qlhSVG=(F,sq)=>{const P=sq?[[30,30],[160,30],[160,160],[30,160]]:[[95,22],[22,165],[168,165]],C=sq?[95,95]:[95,112];
+ const g=(f,k)=>{const x=k*200,pts=P.map(p=>(p[0]+x)+','+p[1]).join(' '),cl=v=>v==='?'?'#e5484d':'#1d2a4d';
+  return `<polygon points="${pts}" fill="${['#fff3c4','#dff3ff','#ffe3ec'][k]}" stroke="#1d2a4d" stroke-width="4" stroke-linejoin="round"/>`+
+  P.map((p,i)=>`<circle cx="${p[0]+x}" cy="${p[1]}" r="25" fill="#fff" stroke="#1d2a4d" stroke-width="3"/><text x="${p[0]+x}" y="${p[1]+10}" text-anchor="middle" font-size="29" font-weight="800" fill="${cl(f.v[i])}">${f.v[i]}</text>`).join('')+
+  `<rect x="${C[0]+x-24}" y="${C[1]-21}" width="48" height="40" rx="10" fill="#fff" stroke="#38b6ff" stroke-width="3"/><text x="${C[0]+x}" y="${C[1]+10}" text-anchor="middle" font-size="29" font-weight="800" fill="${cl(f.c)}">${f.c}</text>`+
+  `<text x="${x+95}" y="${sq?205:208}" text-anchor="middle" font-size="18" fill="#555">Hình ${k+1}</text>`};
+ return `<svg viewBox="-8 -6 606 220" style="width:min(100%,560px)">${F.map(g).join('')}</svg>`};
+G['quy-luat-hinh']=()=>{const sq=Math.random()<.3;
+ /* các quy luật: f = hàm tính số ở giữa, w = cách đọc, s = phép tính của hình */
+ const R=sq?[{f:v=>v[0]+v[1]+v[2]+v[3],w:'số ở giữa bằng tổng bốn số ở bốn đỉnh',s:v=>v.join(' + ')},
+   {f:v=>v[0]+v[1]-v[2]-v[3],w:'số ở giữa bằng tổng hai số hàng trên trừ đi tổng hai số hàng dưới',s:v=>`${v[0]} + ${v[1]} - ${v[2]} - ${v[3]}`}]
+  :[{f:v=>v[0]+v[1]+v[2],w:'số ở giữa bằng tổng ba số ở ba đỉnh',s:v=>v.join(' + ')},
+   {f:v=>v[1]+v[2]-v[0],w:'số ở giữa bằng tổng hai số ở dưới trừ đi số ở đỉnh trên',s:v=>`${v[1]} + ${v[2]} - ${v[0]}`},
+   {f:v=>v[0]+v[1]-v[2],w:'số ở giữa bằng số ở đỉnh trên cộng số bên trái, trừ đi số bên phải',s:v=>`${v[0]} + ${v[1]} - ${v[2]}`}];
+ /* các quy luật khác dùng để kiểm: hai hình mẫu chỉ được khớp đúng MỘT quy luật */
+ const X=sq?[...R,{f:v=>v[0]+v[2]-v[1]-v[3]},{f:v=>v[0]+v[3]-v[1]-v[2]},{f:v=>v[0]+v[2]},{f:v=>v[1]+v[3]}]
+  :[...R,{f:v=>v[0]+v[2]-v[1]},{f:v=>v[0]+v[1]},{f:v=>v[1]+v[2]},{f:v=>v[0]+v[2]}];
+ const r=pk(R),n=sq?4:3;let F,t=0;
+ do{F=[0,1,2].map(()=>{let v,c;do{v=Array(n).fill(0).map(()=>RN(1,sq?12:15));c=r.f(v)}while(c<1||c>60);return{v,c}});t++}
+ while(t<200&&(X.filter(z=>F.every(f=>z.f(f.v)===f.c)).length!==1||F[0].v.join()===F[1].v.join()));
+ const L=F[2],vx=Math.random()<.3?RN(0,n-1):-1,ans=vx<0?L.c:L.v[vx];
+ const shown=F.map((f,k)=>k<2?f:{v:f.v.map((x,i)=>i===vx?'?':x),c:vx<0?'?':f.c});
+ const txt=f=>`${f.v.join(',')}→${f.c}`.replace(/\?/g,'⬜');
+ const dec=vx<0?[...X.map(z=>z.f(L.v)),ans+1,ans-1,ans+2]:[L.c,ans+1,ans-1,ans+2,ans+3];
+ const sol=[`Hình 1: ${r.s(F[0].v)} = ${F[0].c} ✓`,`Hình 2: ${r.s(F[1].v)} = ${F[1].c} ✓`,`Quy luật: ${r.w}.`,
+  vx<0?`Hình 3: ${r.s(L.v)} = ${ans}`:`Hình 3: thử từng số sao cho ${r.s(L.v.map((x,i)=>i===vx?'⬜':x))} = ${L.c}, được ⬜ = ${ans}`];
+ return{q:'Xem hình 1 và hình 2 để tìm quy luật. Số nào thay cho dấu ? ở hình 3?',lq:`Quy luật hình. H1 ${txt(shown[0])}; H2 ${txt(shown[1])}; H3 ${txt(shown[2])}`,
+  say:'Quan sát hai hình đầu, tìm xem số ở giữa được tính từ các số ở đỉnh như thế nào. Rồi tìm số còn thiếu ở hình thứ ba.',
+  pic:qlhSVG(shown,sq),ans:String(ans),opts:opts(ans,dec.filter(x=>x>=0&&x!==ans),()=>Math.max(0,ans+RN(-5,5))),
+  hint0:'Thử cộng các số ở đỉnh của hình 1 rồi so với số ở giữa. Nếu chưa đúng, thử cộng hai số rồi trừ số còn lại. Quy luật phải đúng với cả hình 2.',sol0:sol}};
+G['day-so']=()=>{const t=RN(0,4);let s,w;
+ if(t===0){const k=RN(2,10),a=RN(1,30);s=[0,1,2,3,4].map(i=>a+i*k);w=`Mỗi số sau hơn số trước ${k} đơn vị (cộng thêm ${k}).`}
+ else if(t===1){const k=RN(2,10),a=RN(4*k+1,99);s=[0,1,2,3,4].map(i=>a-i*k);w=`Mỗi số sau kém số trước ${k} đơn vị (trừ đi ${k}).`}
+ else if(t===2){const a=RN(1,3);s=[0,1,2,3,4].map(i=>a*2**i);w='Mỗi số sau gấp đôi số trước (số trước cộng với chính nó).'}
+ else if(t===3){const a=RN(1,20);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+i);w='Khoảng cách tăng dần: cộng 1, cộng 2, cộng 3, cộng 4, cộng 5.'}
+ else{const p=RN(2,5),m=RN(1,p-1),a=RN(1,20);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?p:-m));w=`Xen kẽ: cộng ${p} rồi trừ ${m}, cứ lặp lại như thế.`}
+ const i=RN(2,s.length-1),ans=s[i],v=s.map((x,j)=>j===i?'⬜':x);
+ return{q:`Tìm số còn thiếu trong dãy: ${v.join(', ')}`,say:'Tìm số còn thiếu trong dãy số: '+v.map(x=>x==='⬜'?'mấy':x).join(', '),ans:String(ans),
+  opts:opts(ans,[ans+1,ans-1,s[i-1],ans+2].filter(x=>x>=0&&x!==ans),()=>Math.max(0,ans+RN(-6,6))),
+  hint0:'Xem các số cạnh nhau: số sau hơn hay kém số trước bao nhiêu? Tìm cách thay đổi lặp lại.',
+  sol0:[`Dãy: ${s.map((x,j)=>j===i?'⬜':x).join(', ')}`,w,`Số còn thiếu là ${ans}`]}};
+G['can-hinh']=()=>{const E=shuf(['🍎','🍌','🍇','🍓','🍊','🍐']),lv=RN(0,2);let L,ans,S,ask;
+ if(lv===0){const x=RN(2,15),y=RN(2,20);L=[`${E[0]} + ${E[0]} = ${2*x}`,`${E[0]} + ${E[1]} = ${x+y}`];ans=y;ask=E[1];S=[`${E[0]} + ${E[0]} = ${2*x} nên ${E[0]} = ${x} (vì ${x} + ${x} = ${2*x})`,`${E[0]} + ${E[1]} = ${x+y} nên ${E[1]} = ${x+y} - ${x} = ${y}`]}
+ else if(lv===1){const x=RN(2,9),y=RN(2,15),z=RN(2,15);L=[`${E[0]} + ${E[0]} + ${E[0]} = ${3*x}`,`${E[0]} + ${E[1]} = ${x+y}`,`${E[1]} + ${E[2]} = ${y+z}`];ans=z;ask=E[2];S=[`${E[0]} + ${E[0]} + ${E[0]} = ${3*x} nên ${E[0]} = ${x}`,`${E[1]} = ${x+y} - ${x} = ${y}`,`${E[2]} = ${y+z} - ${y} = ${z}`]}
+ else{const x=RN(2,12),y=RN(1,x-1);L=[`${E[0]} + ${E[0]} = ${2*x}`,`${E[0]} - ${E[1]} = ${x-y}`];ans=y+x;ask=`${E[1]} + ${E[0]}`;S=[`${E[0]} + ${E[0]} = ${2*x} nên ${E[0]} = ${x}`,`${E[0]} - ${E[1]} = ${x-y} nên ${E[1]} = ${x} - ${x-y} = ${y}`,`${E[1]} + ${E[0]} = ${y} + ${x} = ${ans}`]}
+ L.push(`${ask} = ⬜`);
+ return{q:'Mỗi hình quả là một số. Số nào thay cho ô trống?',lq:L.join('; '),say:'Mỗi hình quả là một số. Con tìm số của từng quả, rồi tìm số thay cho ô trống.',
+  pic:`<div style="font-size:30px;line-height:1.6;font-weight:800;text-align:center">${L.map(x=>`<div>${x}</div>`).join('')}</div>`,
+  ans:String(ans),opts:opts(ans,[ans+1,ans-1,ans+2,ans+10].filter(x=>x>=0&&x!==ans)),
+  hint0:'Bắt đầu từ dòng chỉ có MỘT loại quả: tìm số của quả đó trước, rồi dùng nó ở dòng sau.',sol0:[...S,`Vậy ⬜ = ${ans}`]}};
+G['dien-dau']=()=>{let a,b,c,R;do{a=RN(20,70);b=RN(3,30);c=RN(3,30);R={'+, +':a+b+c,'+, -':a+b-c,'-, +':a-b+c,'-, -':a-b-c}}
+ while(new Set(Object.values(R)).size<4||a-b-c<0||a+b+c>100);
+ const ans=pk(Object.keys(R)),r=R[ans],[o1,o2]=ans.split(', '),m=o1==='+'?a+b:a-b;
+ return{q:`Điền dấu + hoặc - vào ô trống: ${a} ⬜ ${b} ⬜ ${c} = ${r}`,say:`Điền dấu cộng hoặc trừ: ${a} ô trống ${b} ô trống ${c} bằng ${r}`,ans,opts:shuf(Object.keys(R)),
+  hint0:'Thử từng cách: tính lần lượt từ trái sang phải, cách nào ra đúng kết quả thì chọn.',sol0:[`Thử dấu ${o1} rồi ${o2}:`,`${a} ${o1} ${b} = ${m}`,`${m} ${o2} ${c} = ${r} ✓`,`Vậy điền: ${ans}`]}};
 /* ô đặt tính: điền từ phải sang trái bằng bàn phím số */
 function colUI(q,box,onCheck,exam){const {a,b,op}=q.col,r=String(op==='+'?a+b:a-b),L=Math.max(String(a).length,String(b).length,r.length),pad=x=>String(x).padStart(L,' ').split('');
  const v=Array(L).fill('');let pos=L-1;
@@ -1125,7 +1184,7 @@ function runPlan(){const P=getPlan(),k=P.items.findIndex(x=>!x.ok);if(k<0){PLAN=
   return tquiz(-1,g.map(x=>{const q=G[x]();q.g=x;q.say=q.say||sayM(q.q);q.lang='vi';return q}))}
  const u=Object.values(ALL).flat().find(x=>x.id===t.u);if(!u){t.ok=1;LW('shushi_plan',P);return runPlan()}
  sub=subOf(u);DATA=ALL[sub];cur=u;play(Math.min(t.i,nSteps(u)-1));const bb=$('#btnBack').onclick;$('#btnBack').onclick=e=>{PLAN=null;bb&&bb(e)}}
-function logAns(q,got,ok,hn){if(role()==='parent')return;if(ACC&&cur&&ACC.u===cur.id&&ACC.ten==null){ACC.n++;if(ok)ACC.ok++}const e={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),g:String(q.g||'').slice(0,14),q:String(q.q||'').slice(0,70),a:String(got==null?'':got).slice(0,16),r:String(q.ans==null?'':q.ans).slice(0,16),ok:ok?1:0,h:hn?1:0,ms:Math.min(6e5,Date.now()-qT0)};
+function logAns(q,got,ok,hn){if(role()==='parent')return;if(ACC&&cur&&ACC.u===cur.id&&ACC.ten==null){ACC.n++;if(ok)ACC.ok++}const e={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),g:String(q.g||'').slice(0,14),q:String(q.lq||q.q||'').slice(0,70),a:String(got==null?'':got).slice(0,16),r:String(q.ans==null?'':q.ans).slice(0,16),ok:ok?1:0,h:hn?1:0,ms:Math.min(6e5,Date.now()-qT0)};
  const P=scrPack(q);if(P&&P.c)e.c=P.c;if(P&&P.d)saveDraw(e.t+e.u,P.d);mAdd(mKey(q),ok,hn);
  const Q=LS('shushi_log',[]);Q.push(e);LW('shushi_log',Q.slice(-1500));const A=LS('shushi_alog',[]);A.push(e);LW('shushi_alog',A.slice(-1500));
  if(!ok&&q.g){const E=LS('shushi_err',{});E[q.g]=(E[q.g]||0)+1;LW('shushi_err',E)}
@@ -1311,7 +1370,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="fgOn" ${LS('shushi_fg',1)?'checked':''} style="width:22px;height:22px"> Hiện ngón tay 👆 chỉ nút con cần bấm tiếp</label></p><p style="margin:6px 0"><label><input type="checkbox" id="przOn" ${LS('shushi_prz',1)?'checked':''} style="width:22px;height:22px"> Khen “Đúng rồi!” bằng giọng nói khi con làm đúng</label></p><p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-18z</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-19a</p>
  <div class="pcard"><b>🔑 Mật khẩu Góc bố mẹ</b><p class="note" style="margin:4px 0">${pwGet()?'Đã đặt mật khẩu trên máy này.':'Máy này chưa có mật khẩu.'} Mật khẩu chỉ lưu trên từng máy.</p><button class="ghost" id="pwCh">${pwGet()?'Đổi mật khẩu':'Đặt mật khẩu'}</button></div>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();timeOn();$('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);

@@ -249,7 +249,8 @@
    ],
    "weeks": [
     7
-   ]
+   ],
+   "lv": "Cấp 2 · Cộng, trừ qua 10 (phạm vi 20)"
   },
   {
    "id": "t14",
@@ -273,7 +274,8 @@
    ],
    "weeks": [
     13
-   ]
+   ],
+   "lv": "Cấp 3 · Cộng, trừ có nhớ phạm vi 100"
   },
   {
    "id": "t15",
@@ -296,7 +298,8 @@
    ],
    "weeks": [
     16
-   ]
+   ],
+   "lv": "Cấp 4 · Đo lường, hình học, thời gian"
   },
   {
    "id": "t16",
@@ -326,7 +329,8 @@
    "weeks": [
     17,
     18
-   ]
+   ],
+   "lv": "Cấp 5 · Ôn tập cuối học kì 1"
   },
   {
    "id": "t17",
@@ -398,7 +402,8 @@
    ],
    "weeks": [
     18
-   ]
+   ],
+   "lv": "Cấp 5 · Ôn tập cuối học kì 1"
   },
   {
    "id": "t18",
@@ -470,7 +475,8 @@
    ],
    "weeks": [
     18
-   ]
+   ],
+   "lv": "Cấp 5 · Ôn tập cuối học kì 1"
   },
   {
    "id": "t19",
@@ -542,7 +548,8 @@
    ],
    "weeks": [
     18
-   ]
+   ],
+   "lv": "Cấp 5 · Ôn tập cuối học kì 1"
   },
   {
    "id": "t20",
@@ -614,7 +621,8 @@
    ],
    "weeks": [
     18
-   ]
+   ],
+   "lv": "Cấp 5 · Ôn tập cuối học kì 1"
   },
   {
    "id": "t21",
@@ -686,7 +694,8 @@
    ],
    "weeks": [
     18
-   ]
+   ],
+   "lv": "Cấp 5 · Ôn tập cuối học kì 1"
   },
   {
    "id": "t22",
@@ -774,7 +783,8 @@
      ]
     }
    ],
-   "grp": "mr"
+   "grp": "mr",
+   "lv": "Cấp 6 · Toán nâng cao"
   },
   {
    "id": "t24",
@@ -843,7 +853,8 @@
      ]
     }
    ],
-   "grp": "mr"
+   "grp": "mr",
+   "lv": "Cấp 6 · Toán nâng cao"
   },
   {
    "id": "t25",
@@ -912,7 +923,8 @@
      ]
     }
    ],
-   "grp": "mr"
+   "grp": "mr",
+   "lv": "Cấp 6 · Toán nâng cao"
   },
   {
    "id": "t26",
@@ -1112,7 +1124,8 @@
     "bang-chia-5",
     "loi-van-nhan",
     "loi-van-chia"
-   ]
+   ],
+   "lv": "Cấp 7 · Phép nhân, phép chia"
   },
   {
    "id": "t36",
@@ -1175,6 +1188,311 @@
       "loi-van-chia"
      ]
     }
+   ],
+   "lv": "Cấp 7 · Phép nhân, phép chia"
+  },
+  {
+   "id": "t37",
+   "no": 37,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 1 · Số đến 100, cộng trừ không nhớ",
+   "title": "Kiểm tra: Số đến 100",
+   "vi": "So sánh, liền trước sau, chục và đơn vị",
+   "color": "#27ae60",
+   "sticker": "🔢",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "so-sanh",
+    "lien-truoc-sau",
+    "chuc-dv",
+    "so-sanh",
+    "lien-truoc-sau",
+    "chuc-dv",
+    "thanh-phan",
+    "hon-kem"
+   ]
+  },
+  {
+   "id": "t38",
+   "no": 38,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 1 · Số đến 100, cộng trừ không nhớ",
+   "title": "Kiểm tra: Cộng, trừ không nhớ",
+   "vi": "Tính nhẩm và đặt tính không nhớ",
+   "color": "#27ae60",
+   "sticker": "➕",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "cong-kn",
+    "tru-kn",
+    "dat-tinh-kn",
+    "cong-kn",
+    "tru-kn",
+    "dat-tinh-kn",
+    "thanh-phan"
+   ]
+  },
+  {
+   "id": "t39",
+   "no": 39,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 2 · Cộng, trừ qua 10 (phạm vi 20)",
+   "title": "Kiểm tra: Cộng, trừ qua 10",
+   "vi": "Tính nhẩm phạm vi 20",
+   "color": "#f2994a",
+   "sticker": "🔟",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "cong-qua10",
+    "tru-qua10",
+    "cong-qua10",
+    "tru-qua10",
+    "hon-kem"
+   ]
+  },
+  {
+   "id": "t40",
+   "no": 40,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 2 · Cộng, trừ qua 10 (phạm vi 20)",
+   "title": "Kiểm tra: Bài toán thêm, bớt",
+   "vi": "Toán lời văn phạm vi 20",
+   "color": "#f2994a",
+   "sticker": "🧺",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "loi-van-them",
+    "loi-van-bot",
+    "cong-qua10",
+    "tru-qua10"
+   ]
+  },
+  {
+   "id": "t41",
+   "no": 41,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 3 · Cộng, trừ có nhớ phạm vi 100",
+   "title": "Kiểm tra: Cộng có nhớ phạm vi 100",
+   "vi": "Đặt tính và tính nhẩm cộng có nhớ",
+   "color": "#2d9cdb",
+   "sticker": "➕",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "dat-tinh-cong",
+    "cong-nho",
+    "dat-tinh-cong",
+    "cong-nho",
+    "tim-so"
+   ]
+  },
+  {
+   "id": "t42",
+   "no": 42,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 3 · Cộng, trừ có nhớ phạm vi 100",
+   "title": "Kiểm tra: Trừ có nhớ phạm vi 100",
+   "vi": "Đặt tính và tính nhẩm trừ có nhớ",
+   "color": "#2d9cdb",
+   "sticker": "➖",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "dat-tinh-tru",
+    "tru-nho",
+    "dat-tinh-tru",
+    "tru-nho",
+    "tim-so"
+   ]
+  },
+  {
+   "id": "t43",
+   "no": 43,
+   "chap": "Đề kiểm tra",
+   "lv": "Cấp 3 · Cộng, trừ có nhớ phạm vi 100",
+   "title": "Đề 10 điểm: Cộng, trừ có nhớ",
+   "vi": "5 bài, 10 điểm",
+   "color": "#2d9cdb",
+   "sticker": "🎯",
+   "test": true,
+   "intro": "",
+   "exam": [
+    {
+     "title": "Tính nhẩm",
+     "pts": 2,
+     "gen": [
+      "cong-nho",
+      "tru-nho",
+      "cong-nho",
+      "tru-nho"
+     ]
+    },
+    {
+     "title": "Đặt tính rồi tính",
+     "pts": 3,
+     "gen": [
+      "dat-tinh-cong",
+      "dat-tinh-tru",
+      "dat-tinh-cong",
+      "dat-tinh-tru"
+     ]
+    },
+    {
+     "title": "Tìm số thích hợp",
+     "pts": 1.5,
+     "gen": [
+      "tim-so",
+      "tim-so",
+      "dien-dau"
+     ]
+    },
+    {
+     "title": "So sánh",
+     "pts": 1,
+     "gen": [
+      "so-sanh-bt",
+      "so-sanh-bt"
+     ]
+    },
+    {
+     "title": "Giải bài toán",
+     "pts": 2.5,
+     "gen": [
+      "loi-van-nhieu",
+      "loi-van-it",
+      "loi-van-2b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t44",
+   "no": 44,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 4 · Đo lường, hình học, thời gian",
+   "title": "Kiểm tra: Đo lường và thời gian",
+   "vi": "Kg, lít, đồng hồ, ngày tháng, hình",
+   "color": "#9b51e0",
+   "sticker": "⏰",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "kg-lit",
+    "dong-ho",
+    "ngay-thang",
+    "gap-khuc",
+    "hinh",
+    "thoi-gian"
+   ]
+  },
+  {
+   "id": "t45",
+   "no": 45,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 6 · Toán nâng cao",
+   "title": "Kiểm tra nâng cao: Tìm số, biểu thức",
+   "vi": "Tìm số, biểu thức, điền dấu",
+   "color": "#eb5757",
+   "sticker": "🚀",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "tim-so",
+    "bieu-thuc",
+    "dien-dau",
+    "so-sanh-bt",
+    "loi-van-2b"
+   ],
+   "grp": "mr"
+  },
+  {
+   "id": "t46",
+   "no": 46,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 7 · Phép nhân, phép chia",
+   "title": "Kiểm tra: Bảng nhân, bảng chia 2 và 5",
+   "vi": "Tính nhẩm và toán lời văn",
+   "color": "#ff5c8a",
+   "sticker": "✖️",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "bang-nhan-2",
+    "bang-nhan-5",
+    "bang-chia-2",
+    "bang-chia-5",
+    "so-sanh-nhan",
+    "loi-van-nhan",
+    "loi-van-chia"
+   ]
+  },
+  {
+   "id": "t47",
+   "no": 47,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 8 · Toán tư duy",
+   "title": "Tư duy: Quy luật hình",
+   "vi": "Tìm số còn thiếu ở hình thứ ba",
+   "color": "#00a19a",
+   "sticker": "🔺",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "quy-luat-hinh",
+    "quy-luat-hinh",
+    "day-so"
+   ],
+   "grp": "mr"
+  },
+  {
+   "id": "t48",
+   "no": 48,
+   "chap": "Bài kiểm tra",
+   "lv": "Cấp 8 · Toán tư duy",
+   "title": "Tư duy: Tổng hợp",
+   "vi": "Quy luật hình, dãy số, hình thay số, điền dấu",
+   "color": "#00a19a",
+   "sticker": "🧠",
+   "test": true,
+   "n": 10,
+   "intro": "",
+   "gen": [
+    "quy-luat-hinh",
+    "day-so",
+    "can-hinh",
+    "dien-dau"
+   ],
+   "grp": "mr"
+  },
+  {
+   "id": "t49",
+   "no": 49,
+   "chap": "Toán tư duy",
+   "title": "Toán tư duy: tìm quy luật",
+   "vi": "Quy luật hình, dãy số, hình thay số, điền dấu",
+   "color": "#00a19a",
+   "sticker": "🧠",
+   "grp": "mr",
+   "intro": "Toán tư duy là đi tìm quy luật. Ví dụ: hình 1 có ba số 3, 5, 4 ở ba đỉnh và số 12 ở giữa. Con thử: 3 cộng 5 cộng 4 bằng 12. Hình 2 cũng đúng như vậy thì đó là quy luật. Con dùng quy luật ấy để tìm số còn thiếu ở hình 3.",
+   "gen": [
+    "quy-luat-hinh",
+    "day-so",
+    "can-hinh",
+    "dien-dau"
    ]
   }
  ]

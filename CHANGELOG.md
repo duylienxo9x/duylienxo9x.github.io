@@ -23,6 +23,13 @@
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+### 2026-12-18 · bản 2026-12-19a
+- Đề Toán gom theo cấp (trường `lv` trong toan.json): mục "📝 Kiểm tra và đề thi" chia 8 cấp (số đến 100 · qua 10 · có nhớ phạm vi 100 · đo lường/hình/thời gian · ôn cuối HK1 · nâng cao · nhân chia · toán tư duy). Bài không có `lv` vẫn hiện như cũ.
+- Thêm 12 đề mới t37–t48 (đề 10 điểm t43 cộng trừ có nhớ) và bài học "Toán tư duy" t49 (Thử thách thêm).
+- 4 dạng Toán mới: `quy-luat-hinh` (3 hình tam giác/vuông, số ở đỉnh và ở giữa, 2 hình mẫu chỉ khớp đúng một quy luật, tìm số ở hình 3), `day-so`, `can-hinh` (hình quả thay số), `dien-dau` (điền + / -).
+- Nhật ký câu trả lời dùng `q.lq` nếu có (đề có hình lưu lại số liệu để Xem lại bài đọc được).
+- Quy tắc: đề tư duy không có Đặt tính (chỉ Vẽ tay); đề mới thêm `lv` để vào đúng cấp.
+
 ### 2026-12-17 · bản 2026-12-18z
 - Giấy nháp bài toán có lời văn: bỏ dấu + điền sẵn (lộ cách làm); bé tự chọn phép cộng hay trừ bằng 2 nút to, chưa chọn thì chưa gõ được số.
 
