@@ -33,7 +33,7 @@
 
 ## Các lần sửa
 
-### 2026-12-18 · bản 2026-12-19j · Giao diện gọn cho bé (S9, bố mẹ duyệt bản thử)
+### 2026-12-18 · bản 2026-12-19j · Giao diện gọn cho bé (S9, bố mẹ duyệt bản thử; ĐÃ ĐĂNG 19/12 ~00:35 giờ VN, commit 5a9e952, Pages success)
 - **Dải hành trình** (`#trip`, `tripDraw(i)`) dưới tiêu đề màn làm bài: các chặng của bài + ⭐ Xong, chặng đang làm sáng vàng, chặng xong có ✓. Nằm NGOÀI `#playTitle` (playTitle được ghi vào nhật ký `LIVE`/`logAns`). `show()` xoá dải; chỉ `play()` vẽ lại. Co theo `.fit2`/`.fit3`.
 - **Học bài mới từng bước** (`tlearn` → `lsteps(u)`): đoạn `intro` dài tách thành từng câu ngắn (câu dưới 5 chữ ghép với câu trước), mỗi màn 1 câu, tự đọc, nút `#go` "Tiếp →", bước cuối "Xem ví dụ →" rồi vào bài mẫu như cũ. Bài t8 (cộng có nhớ), t9 (trừ có nhớ) có 6 bước riêng kèm hình bó que tính (`LVIS`). Nút "🔊 Nghe lại" thay "Nghe Cú Bông giảng".
 - **Khi sai:** đáp án chọn sai màu cam dịu (`.opt.no`), không còn âm báo sai (`beep(false)` im lặng); lời báo trong Luyện tập/Thử thách Toán dùng `errWhy` nếu có ("Gần được rồi! Con quên nhớ…").
