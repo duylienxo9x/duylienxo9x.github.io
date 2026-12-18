@@ -19,6 +19,7 @@
 - Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
 - Huy hiệu theo điểm thang 10 (Giỏi 7–8, Xuất sắc 9–10). Mức thành thạo: 3 đúng liền = thạo, 2 sai liền = cần hỗ trợ.
 - **Ôn tập cách quãng (từ 19b):** mỗi dạng/từ có hộp `b` + ngày hẹn `d` trong `shushi_mst`; đúng ngay lên 1 hộp, có gợi ý giữ hộp, sai về hộp 0; hẹn ôn 0/1/2/4/7/14/30 ngày (`M_IV`). Bài Ôn tập (Toán, Anh, Việt) chọn qua `mSet`: dạng hay sai hỏi 2 lần (tối đa 1/4 bài, không liền nhau), dạng đã thạo chưa đến hẹn không hiện.
+- **Vừa màn hình (từ 19d):** màn làm bài (`#playView`) dài hơn màn hình thì `fitPlay()` (ResizeObserver trên `#stage`) thêm lần lượt `.fit1`→`.fit3` để co chữ, ô đặt tính, khoảng trống; nút vẫn ≥ 48px. Mở giấy nháp mà còn dài thì `fitScr()` cuộn cho giấy nháp + đáp án (4 ô một hàng) nằm gọn. Không có ở màn đủ chỗ (máy tính, máy tính bảng).
 - **Micro tự bật (từ 19c):** phần đọc to Tiếng Anh (học từ, âm chữ cái, nói theo câu), Cú Bông đọc mẫu xong tự bật micro (`autoMic`); im lặng/chưa đúng thì nhắc bằng giọng Việt ghi sẵn, đọc mẫu, nghe lại 1 lần; vẫn chưa được mới hiện "Con nói rồi". Đọc đúng hoặc bấm "Con nói rồi" thì tự sang từ/phần tiếp. Rời màn thì `micStop()`. Bố mẹ tắt được (`shushi_amic`). Bot test không tự bật (chỉ khi `__cb.amic=1`).
 - **Tự sang chặng (từ 19c):** màn "Giỏi lắm" của `stepDone` đếm ngược 5 giây rồi bấm `#mOk` (chỉ khi còn chặng tiếp / việc tiếp trong Bài hôm nay); bấm dòng đếm ngược để dừng; dừng khi khoá giờ học, đóng modal, đổi màn. Không tự bấm các modal khác (Gần được rồi, askLeave, chữa bài). Bố mẹ tắt được (`shushi_anx`).
 - **Quay lại giữa bài (từ 19b):** đã trả lời ít nhất 1 câu mà chưa nhận sao thì hỏi "Con dừng bài đang làm?" (`askLeave`, cờ `QZ`).
@@ -29,6 +30,10 @@
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 ## Các lần sửa
+### 2026-12-18 · bản 2026-12-19d
+- Màn làm bài Toán trên điện thoại tự co theo chiều cao màn hình: chữ đề, ô đặt tính, bàn phím số, đáp án, khoảng trống nhỏ lại theo 3 mức; 3 nút Đọc đề/Nháp/Gợi ý một hàng. Đo trên 390×664 và 360×600: câu chọn đáp án, lời văn, đặt tính đều vừa một màn không cần vuốt.
+- Mở Nháp trên điện thoại: tab nháp một dòng, ghi chú ẩn, đáp án xếp 4 ô một hàng, tự cuộn để thấy cả giấy nháp và đáp án.
+
 ### 2026-12-18 · bản 2026-12-19c
 - Bớt bấm: micro tự bật sau khi Cú Bông đọc mẫu (học từ, âm chữ cái, nói theo câu Tiếng Anh), im lặng thì nhắc "Cú Bông chưa nghe thấy. Con đọc to lên nhé!" và nghe lại; đọc đúng tự sang từ tiếp. 4 câu nhắc giọng Việt mới trong `audio/vi`.
 - Bớt bấm: xong chặng tự sang chặng tiếp sau 5 giây (có số đếm, bấm để dừng); xong Bài hôm nay có nút "🎮 Chơi 1 trò thưởng" vào thẳng Góc trò chơi.

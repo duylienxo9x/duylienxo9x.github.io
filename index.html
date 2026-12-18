@@ -279,6 +279,21 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 .iland small{font-weight:800;font-size:13px;line-height:1.15;text-align:center;text-shadow:0 1px 2px #0008;max-width:118px}
 .iland .owlm{position:absolute;top:-14px;left:6px;width:38px;animation:bob 3s ease-in-out infinite}
 .islands .sea{flex:none;align-self:center;width:18px;border-top:4px dotted #ffffffaa;margin-top:-30px}
+/* Vừa màn hình (19d): màn làm bài dài hơn màn hình thì fitPlay() thêm .fit1→.fit3 để co chữ, ô, khoảng trống. Nút vẫn ≥48px. */
+#playView.fit1{padding-top:8px;padding-bottom:12px}#playView.fit1 .bar{margin-bottom:8px}#playView.fit1 .bar h2{font-size:22px}
+.fit1 .stage{min-height:0;gap:10px;padding:12px;border-radius:24px}.fit1 .stage .ask{font-size:18px}
+.fit1 .stage .tq{font-size:clamp(19px,4.6vw,24px);line-height:1.25}
+.fit1 .stage>.row{flex-wrap:nowrap;gap:8px}.fit1 .stage>.row .ghost{min-height:48px;padding:4px 10px;font-size:16px;white-space:nowrap}
+.fit1 .topts{gap:8px}.fit1 .topts .opt{min-height:56px;font-size:24px}
+.fit1 .heard:empty{display:none}
+.fit2 .col{font-size:36px}.fit2 .crow span,.fit2 .scr .opb{width:46px;height:48px}.fit2 .crow.cy span,.fit2 .crow.cy button{height:24px;width:46px}
+.fit2 .scr .opb{font-size:32px}.fit2 .cline{margin:3px 0 4px 52px;height:4px}
+.fit2 .keys{gap:6px}.fit2 .keys button{font-size:22px;padding:2px 0;min-height:48px}
+.fit2 .scr{padding:8px;gap:6px}.fit2 .scr .tabs button{padding:2px 10px;font-size:15px;white-space:nowrap}.fit2 .opPick .row button{min-height:48px;padding:2px 14px;font-size:20px!important}.fit2 .scr .note{display:none}
+.fit2 .opPick p{font-size:16px;margin:0}.fit2 .colw{gap:6px}.fit2 .mpic{max-height:22vh;overflow:hidden}.fit2 .mpic svg{max-height:22vh}
+.fit2 #scrBox:not(:empty)~.topts,.fit2 #scrBox:not(:empty)~#ansArea .topts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fit3 .col{font-size:30px}.fit3 .crow span,.fit3 .scr .opb{width:40px;height:44px}.fit3 .crow.cy span,.fit3 .crow.cy button{width:40px;height:20px;font-size:16px}.fit3 .cline{margin-left:46px}
+.fit3 .stage .tq{font-size:18px}.fit3 .stage .ask{font-size:16px}#playView.fit3 .bar h2{font-size:18px}.fit3 .scr canvas{height:180px}
 /* 3D nhẹ (19c): đảo nghiêng như nhìn từ trên cao, nổi bồng bềnh; sao thưởng lật như đồng xu; sticker bay ra. Chỉ CSS. */
 .islands{perspective:520px;perspective-origin:50% 0}
 .iland .ib{transform-style:preserve-3d;transform:rotateX(34deg);animation:isf 4s ease-in-out infinite}
@@ -1082,7 +1097,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
   /* gợi ý: không trừ điểm, tối đa 10% số câu/ý (làm tròn lên), không tự hiện */
   const showHint=()=>{if(q.hinted||hU>=HL||!hb.isConnected)return;q.hinted=true;hU++;const H=solve(q).hint;hb.remove();$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(H)}</b><br><small>Bài này con còn ${HL-hU} lần gợi ý.</small></div>`;speak(H,'vi')};
   const hb=$('#hintBtn');hb.onclick=showHint;
-  if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);
+  if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q);fitScr()};
   $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
   const go=(ok,got)=>{clearInterval(tm);res.push({q,ok,got});logAns(q,got,ok,q.hinted?1:0);k++;setTimeout(next,700)};
   if(q.col){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)},1);$('#ansArea').querySelector('#hint').remove()}
@@ -1115,7 +1130,7 @@ function tquiz(i,qs,pass){let n=0,ok=0,fixed=0,hU=0;const HL=hintMax(qs.length);
   setProg(n,qs.length);const q=qs[n];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col};if(n>0)setTimeout(()=>speak(q.say,q.lang),250);
   $('#stage').innerHTML=`<div class="ask">Câu ${n+1}/${qs.length}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button>${!q.col&&!q.show&&subOf(cur||{id:'t'})==='toan'?'<button class="ghost" id="scrBtn">✏️ Nháp</button><button class="ghost" id="hintBtn">💡 Gợi ý (còn '+Math.max(0,HL-hU)+')</button>':''}</div><div id="hintBox"></div><div id="scrBox"></div>${q.col?'<div id="ansArea"></div>':`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
   if(q.col){$('#stage').querySelector('.mpic')?.remove();let tr=false,cw=0;$('#ansArea').hintGate=()=>useHint();colUI(q,$('#ansArea'),(okk,got)=>{if(!got||q._done)return;if(!tr&&!q._lg){q._lg=1;logAns(q,got,okk,0)}else if(q._lg===1){q._lg=2;logAgain(q,got,okk)}if(okk){if(tquiz.lk===q)return;tquiz.lk=q;yes();if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak('Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans,'vi');n++;setTimeout(next,1800)}else{tr=true;beep(false);if(++cw>=mt){q._done=1;reveal(q,got)}else $('#fb').textContent='Chưa đúng, ô đỏ cần sửa'+(mt-cw===1?' (còn 1 lần)':'')+'. Bấm 💡 Gợi ý nếu cần nhé!'}});$('#again').onclick=()=>speak(q.say,q.lang);return}
-  $('#again').onclick=()=>speak(q.say,q.lang);if($('#scrBtn'))$('#scrBtn').onclick=()=>scratch($('#scrBox'),q);
+  $('#again').onclick=()=>speak(q.say,q.lang);if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q);fitScr()};
   if($('#hintBtn'))$('#hintBtn').onclick=()=>{if(!q._h&&!useHint())return;const s=solve(q);$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b></div>`;speak(s.hint,'vi')};let tried=false,wrongN=0,lk=false;
   $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];
    if(lk)return;if(!tried)logAns(q,o,o===q.ans,0);else logAgain(q,o,o===q.ans);if(o===q.ans){lk=true;b.classList.add('ok');yes();if(!tried)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.after||'Đúng rồi!',q.after?q.lang:'vi');n++;setTimeout(next,1300)}
@@ -1429,7 +1444,7 @@ function parentAll(){
  <p style="margin:6px 0"><label><input type="checkbox" id="fgOn" ${LS('shushi_fg',1)?'checked':''} style="width:22px;height:22px"> Hiện ngón tay 👆 chỉ nút con cần bấm tiếp</label></p><p style="margin:6px 0"><label><input type="checkbox" id="przOn" ${LS('shushi_prz',1)?'checked':''} style="width:22px;height:22px"> Khen “Đúng rồi!” bằng giọng nói khi con làm đúng</label></p><p style="margin:6px 0"><label><input type="checkbox" id="amicOn" ${LS('shushi_amic',1)?'checked':''} style="width:22px;height:22px"> Tự bật micro khi đến lượt con đọc (Tiếng Anh)</label></p><p style="margin:6px 0"><label><input type="checkbox" id="anxOn" ${LS('shushi_anx',1)?'checked':''} style="width:22px;height:22px"> Xong chặng tự sang chặng tiếp sau 5 giây</label></p><p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p><label>Biệt danh của bé (Cú Bông dùng để chào): <input id="kidName" maxlength="20" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--soft)"></label> <button class="ghost" id="saveName">Lưu tên</button></p><p class="note">Tên lưu trên máy này và đồng bộ theo mã gia đình (không ghi trong mã nguồn trang).</p>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
- <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-19c</p>
+ <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div><p class="note">Phiên bản: 2026-12-19d</p>
  <div class="pcard"><b>🔑 Mật khẩu Góc bố mẹ</b><p class="note" style="margin:4px 0">${pwGet()?'Đã đặt mật khẩu trên máy này.':'Máy này chưa có mật khẩu.'} Mật khẩu chỉ lưu trên từng máy.</p><button class="ghost" id="pwCh">${pwGet()?'Đổi mật khẩu':'Đặt mật khẩu'}</button></div>
  <div class="row"><button class="ghost" id="rs">Xoá tiến độ</button><button class="big" id="mOk">Đóng</button></div><div class="heard" id="rsq"></div>`);
  $('#mOk').onclick=closeModal;ptabsOn();timeOn();$('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);
@@ -1591,6 +1606,16 @@ if(window.claude&&claude.use){
  claude.use('dictation').then(d=>{if(d)dict=d}).catch(()=>{});
 }
 }
+/* mở giấy nháp mà màn vẫn dài: cuộn để giấy nháp + đáp án nằm gọn trong màn */
+function fitScr(){setTimeout(()=>{fitPlay();const b=document.getElementById('scrBox');if(b&&b.firstChild&&document.documentElement.scrollHeight>(window.visualViewport?visualViewport.height:innerHeight)+2)b.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+/* Vừa màn hình (19d): chọn mức co nhỏ nhất để màn làm bài không phải vuốt; vẫn dài thì giữ mức 3. */
+let fitB=0;
+function fitPlay(){const V=document.getElementById('playView');if(!V||fitB)return;fitB=1;const H=(window.visualViewport?visualViewport.height:innerHeight)+2;
+ const C=['fit1','fit2','fit3'];C.forEach(c=>V.classList.remove(c));
+ if(!V.classList.contains('hide'))for(let k=0;k<C.length&&document.documentElement.scrollHeight>H;k++)V.classList.add(C[k]);
+ requestAnimationFrame(()=>{fitB=0})}
+if(window.ResizeObserver)new ResizeObserver(()=>fitPlay()).observe(document.getElementById('stage'));
+addEventListener('resize',()=>fitPlay());
 /* Thẻ "Học tiếp" nghiêng nhẹ theo ngón tay (áo nổi 2.5D) */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const tl=e=>{const c=e.target.closest&&e.target.closest('.isle.next');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateX(${(-y*10).toFixed(1)}deg) rotateY(${(x*12).toFixed(1)}deg)`};
