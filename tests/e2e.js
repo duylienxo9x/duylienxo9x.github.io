@@ -33,11 +33,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   let pg = await newPage({ width: 390, height: 844 });
   const gen = await pg.evaluate(N => { const out = [], G = __cb.G;
     for (const g in G) { const seen = {}; for (let k = 0; k < N; k++) { let q; try { q = G[g](); q.g = g } catch (e) { out.push([g, 'sinh đề lỗi: ' + e.message]); break }
-      const t = JSON.stringify(q.col ? [q.q, q.ans] : [q.q, q.ans, q.opts]);
+      const t = JSON.stringify(q.col || q.typ ? [q.q, q.ans] : [q.q, q.ans, q.opts]);
       const err = !q.q ? 'thiếu đề' : q.ans == null ? 'thiếu đáp án' : /undefined|NaN|null|\[object/.test(t) ? 'có chữ undefined/NaN: ' + t
-        : !q.col && (!Array.isArray(q.opts) || !q.opts.includes(q.ans)) ? 'đáp án không nằm trong lựa chọn: ' + t
-        : !q.col && new Set(q.opts).size !== q.opts.length ? 'lựa chọn bị trùng: ' + t
-        : !q.col && q.opts.length < 3 ? 'ít hơn 3 lựa chọn: ' + t : '';
+        : q.typ && !/^\d+$/.test(q.ans) ? 'câu tự gõ đáp án không phải số: ' + t
+        : !q.col && !q.typ && (!Array.isArray(q.opts) || !q.opts.includes(q.ans)) ? 'đáp án không nằm trong lựa chọn: ' + t
+        : !q.col && !q.typ && new Set(q.opts).size !== q.opts.length ? 'lựa chọn bị trùng: ' + t
+        : !q.col && !q.typ && q.opts.length < 3 ? 'ít hơn 3 lựa chọn: ' + t : '';
       if (err && !seen[err.slice(0, 30)]) { seen[err.slice(0, 30)] = 1; out.push([g, err]) }
       try { const s = __cb.solve(q); if (!s || !s.hint || !Array.isArray(s.sol) || !s.sol.length) out.push([g, 'lời giải trống: ' + q.q]);
         else if (/undefined|NaN/.test(s.hint + s.sol.join())) out.push([g, 'lời giải có undefined/NaN: ' + q.q + ' → ' + s.sol.join(' | ')]) } catch (e) { out.push([g, 'solve lỗi: ' + e.message + ' · ' + q.q]) }
@@ -77,8 +78,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (opts.length && q.opts) { const ok = Math.random() < acc; const want = opts.find(b => q.opts[+b.dataset.k] === q.ans), wrong = opts.filter(b => b !== want);
       const b = ok || !wrong.length ? want : wrong[Math.floor(Math.random() * wrong.length)]; if (!b) return 'BUG:không có nút đáp án đúng (' + q.ans + ')'; b.click(); return ok ? 'đúng' : 'sai' }
     const keys = $$('#stage [data-d]').filter(vis);
-    if (keys.length && q.col) { const ok = Math.random() < acc, a = ok ? String(q.ans) : String(+q.ans + 1);
-      a.split('').reverse().forEach(d => keys.find(k => k.dataset.d === d).click()); keys.find(k => k.dataset.d === 'ok').click(); return 'đặt tính ' + (ok ? 'đúng' : 'sai') }
+    if (keys.length && (q.col || q.typ)) { const ok = Math.random() < acc, a = ok ? String(q.ans) : String(+q.ans + 1);
+      (q.typ ? a.split('') : a.split('').reverse()).forEach(d => keys.find(k => k.dataset.d === d).click()); keys.find(k => k.dataset.d === 'ok').click(); return (q.typ ? 'tự gõ ' : 'đặt tính ') + (ok ? 'đúng' : 'sai') }
     const nk = $$('#stage [data-nk]').filter(vis);
     if (nk.length && q.num) { const ok = Math.random() < acc, a = ok ? String(q.ans) : String(+q.ans + 1);
       a.split('').forEach(d => nk.find(k => k.dataset.nk === d).click()); nk.find(k => k.dataset.nk === '✓').click(); return 'tự gõ ' + (ok ? 'đúng' : 'sai') }

@@ -33,6 +33,16 @@
 
 ## Các lần sửa
 
+### 2026-12-18 · bản 2026-12-19p · Toán học kỳ 2 còn thiếu (Bài 46–75) và ôn tập HK1 (Bài 33–36)
+- Thêm 26 bài học t50–t75 theo SGK Toán 2 KNTT: Chủ đề 7 (Bài 33–36, chèn trước Chủ đề 8), Chủ đề 9–14 (Bài 46–75, chèn trước t37). Mỗi bài có `sgk`, `weeks` (theo kế hoạch dạy học tham khảo trong `ke-hoach-v2/s4a`) và trường mới `nguon` (sách, bài, trang; đối chiếu lời giải vietjack.com/toan-2-ket-noi; Chương trình GDPT 2018 môn Toán lớp 2).
+- Thêm 4 bài kiểm tra t76–t79 (`lv` Cấp 9–12) và Đề kiểm tra cuối năm t80 (6 bài, 10 điểm, `lv` Cấp 13).
+- 18 dạng Toán mới: `khoi-tru-cau`, `tram-chuc-ng`, `so-tron-tram`, `ss-tron-tram`, `so-3-chu-so`, `tong-tram-chuc`, `ss-3-chu-so`, `do-dai`, `tien-vn` (tờ 100/200/500/1000 đồng), `dt-cong-kn3`, `dt-cong-nho3`, `dt-tru-kn3`, `dt-tru-nho3` (đặt tính 3 chữ số, có nhớ đúng 1 lượt theo chương trình), `nham-tron-tram`, `loi-van-cong3`, `loi-van-tru3`, `kiem-dem`, `bieu-do-tranh`, `kha-nang`; và bản tự gõ của dạng cũ `gap-khuc-go`, `kg-lit-go`, `hon-kem-go`, `bang-nhan-2-go`, `bang-nhan-5-go`, `loi-van-nhan-go`, `loi-van-chia-go`.
+- Câu tự gõ đáp án `q.typ` (+ `q.unit` hiện đơn vị cạnh ô): `typUI` dùng chung bàn phím `[data-d]` của đặt tính, gõ từ trái sang phải, có trong Luyện tập, Thử thách, bài kiểm tra và đề thi. Tồn tại song song với `q.num`/`numPad` của Bài thử 2 tuần (19i); sau này nên gộp làm một.
+- `colHint3`: gợi ý đặt tính 3 chữ số theo hàng đơn vị, chục, trăm (số 2 chữ số vẫn dùng `colHint` cũ). `q.nocol`: câu đếm/đổi đơn vị không hiện tab Đặt tính ở giấy nháp.
+- Bot test (`tests/e2e.js`) hiểu câu `typ`. Đã chạy: 89 dạng Toán × 300 đề không lỗi; bot làm xong mọi chặng của t50–t80 và các bài cũ t3, t8, t9, t17, t26, t34, t36, t43, t49, tp1.
+- Quy tắc giữ nguyên: gợi ý không trừ điểm (hintMax), chữa bài fixFlow, LIM, nháp đặt tính & p.free bài lời văn, không bật đánh giá năng lực.
+- Ghép trên 19o (b38d6b9): giữ giao diện gọn 19j, sửa bài thử 19l, bản đồ đảo 19m, ô Về chương trình 19o. Nhãn 19p (sau 19o) thay cho 19n dự kiến.
+
 ### 2026-12-19 · bản 2026-12-19o · Ô "Về chương trình" đúng app, kiểu nổi 2.5D nhẹ (bố mẹ duyệt đăng 19/12 ~11:08 giờ VN; nhãn 19n để cho bản Toán HK2)
 - Lời cũ của Tiếng Anh ghi sai "Mỗi đảo 5 chặng": thật ra mỗi **đảo** là một học kì (Học kì 1 Unit 1–8, Học kì 2 Unit 9–16), mỗi **Unit** có 5 chặng.
 - `#subjNote` đổi từ đoạn chữ xám (`<p class="note">`) thành thẻ `.abt` dựng bằng `aboutDraw()` trong `renderMap()` từ dữ liệu thật: tên sách (`SUBJ[..].book`), số bài/đề, các đảo, các chặng lấy thẳng từ `STEPS_EN/STEPS_T/STEPS_V` (đổi chặng thì ô tự đổi theo), phần Học thêm Tiếng Anh liệt kê 4 bài chữ cái + 8 chủ đề từ vựng và chặng của chúng (`STEPS_ABC/STEPS_VOC`). `SUBJ[..].note` bỏ, thay bằng `book` + `tip`; giữ câu "Tuần học tính từ ngày khai giảng…" cho Toán/TV.
