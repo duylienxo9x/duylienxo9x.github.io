@@ -39,7 +39,7 @@ function doPost(e) {
     const x0 = getX_(P, c, a), x = mergeX_(x0, b.x || {}, now);
     if (JSON.stringify(x).length > MAXV) { if (x0.bd) x.bd = x0.bd; else delete x.bd; }   // không để quá 9KB
     P.setProperty('x' + c, JSON.stringify(x));
-    delete m.x;
+    m.x = Object.assign({}, x); delete m.x.bd;          // bản sao nhỏ để lùi về Code-v3 vẫn đọc được cài đặt
     while (JSON.stringify(m).length > MAXV && m.h.length) m.h.shift();
     P.setProperty('p' + c, JSON.stringify(m));
     if (fresh && b.m && typeof b.m === 'object') writeM_(P, c, b.m, now);
