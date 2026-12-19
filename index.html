@@ -783,11 +783,14 @@ function clockGame(){
  next();
 }
 function river(){
- const N=5;let n=0,q;$('#playTitle').textContent='🦉 Cú Bông qua suối';setProg(0,N);
+ let n=0,q;$('#playTitle').textContent='🦉 Cú Bông qua suối';
+ const valid=q=>q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9);
+ const qs=genUniqueQs(cur,5,valid),seen=new Set(qs.map(q=>[String(q.q||'').trim().toLocaleLowerCase('vi'),String(q.ans??''),String(q.pic||'')].join('|')));
+ for(let i=0;qs.length<5&&i<30;i++){const a=21+i*3,b=3+i,ans=a+b,q={q:`${a} + ${b} = ?`,ans:String(ans),opts:opts(ans,[ans+10,ans-10,ans+1]),say:sayM(`${a} + ${b} = ?`)};const key=[q.q.toLocaleLowerCase('vi'),q.ans,''].join('|');if(!seen.has(key)){qs.push(q);seen.add(key)}}
+ const N=qs.length;setProg(0,N);
  $('#stage').innerHTML=`<div class="rv"><div class="rvq" id="rvq"></div><div class="rvn">🪺</div><div class="rvw"></div><div class="rvst" id="rvs"></div><div class="rvo" id="rvo">${OWL}</div></div><div class="rvh hide" id="rvh"></div>`;
  const owl=$('#rvo'),home=()=>{owl.style.left='4%';owl.style.bottom='40%'};
- const qs=genUniqueQs(cur,N);const next=()=>{q=qs[n];let t=0;while(t++<40&&!(q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9))){q=genQ(cur)}
-  if(!q.opts||q.col){const a=RN(21,69),b=RN(3,9),ans=a+b;q={q:`${a} + ${b} = ?`,ans:String(ans),opts:opts(ans,[ans+10,ans-10,ans+1]),say:sayM(`${a} + ${b} = ?`)}}
+ const next=()=>{q=qs[n];
   if(TST)__cb.q={opts:q.opts.map(String),ans:String(q.ans)};
   $('#rvq').innerHTML=`<small>Câu ${n+1}/${N}</small>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><button id="rvSay">🔊 Nghe đề</button>`;
   $('#rvh').classList.add('hide');
@@ -938,7 +941,7 @@ const G={
 function genQ(u){const g=pk(u.gen),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}
 /* Không lặp lại cùng một câu trong một lượt làm bài.
    Với câu có hình, hình và đáp án cũng được tính để phân biệt các bài toán khác nhau. */
-function genUniqueQs(u,n){
+function genUniqueQs(u,n,accept){
  const out=[],seen=new Set();
  for(let i=0;i<n;i++){
   let q,key,tries=0;
@@ -946,8 +949,8 @@ function genUniqueQs(u,n){
    q=genQ(u);
    key=[String(q.q||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('vi'),String(q.ans??''),String(q.pic||'')].join('|');
    tries++;
-  }while(seen.has(key)&&tries<160);
-  if(seen.has(key))break; // Không đủ câu mới: kết thúc bộ đề thay vì lặp câu cũ.
+  }while((seen.has(key)||(accept&&!accept(q)))&&tries<160);
+  if(seen.has(key)||(accept&&!accept(q)))break; // Hết câu mới hợp lệ: không chèn câu trùng hoặc câu không dùng được.
   seen.add(key);out.push(q);
  }
  return out;
