@@ -20,8 +20,29 @@ const ghi = (ma, kiem, tt, bangChung) => { KQ.push({ ma, kiem, trangThai: tt, ba
 const DAT = 'Đã chạy – Đạt', KHONG = 'Đã chạy – Không đạt', KTC = 'Không thể chạy';
 
 async function moTrinhDuyet() {
+  // Windows: ưu tiên Google Chrome đã cài trên máy
+  if (process.platform === 'win32') {
+    const exe = [
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+      `${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`
+    ].find(p => fs.existsSync(p));
+
+    if (exe) {
+      return pw.chromium.launch({
+        executablePath: exe,
+        headless: true
+      });
+    }
+  }
+
+  // Linux/CI: nhận diện Chrome hoặc Chromium
   const exe = ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(fs.existsSync);
-  return pw.chromium.launch(exe ? { executablePath: exe } : {});
+
+  return pw.chromium.launch({
+    ...(exe ? { executablePath: exe } : {}),
+    headless: true
+  });
 }
 async function trangMoi(b) {
   const ctx = await b.newContext({ serviceWorkers: 'block', acceptDownloads: true });
