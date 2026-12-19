@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { F } = require('../fixtures');
-const { prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress, DEVICE_LOCAL, SENSITIVE_LEGACY, KNOWN_LEGACY_KEYS, sha256 } = require('./data-v2-model');
+const { prepareMigration, applyShadowMigration, commitShadowMigration, mergeEvents, aggregateMinutes, mergeProgress, DEVICE_LOCAL, SENSITIVE_LEGACY, KNOWN_LEGACY_KEYS, sha256 } = require('./data-v2-model');
 let pass = 0;
 function test(name, fn) { fn(); pass++; console.log('ĐẠT', name); }
 
@@ -94,4 +94,21 @@ test('MIG-07: mọi khóa legacy đã biết được phân nhóm hoặc loại 
   for (const k of KNOWN_LEGACY_KEYS) assert.ok(classified.has(k)||unclassified.has(k),'unclassified mapping missing: '+k);
   assert.equal(classified.size+unclassified.size,KNOWN_LEGACY_KEYS.length);
 });
-console.log('Tổng:',pass+'/15 ca đạt');
+test('MIG-08: lỗi quota giữa chừng rollback toàn bộ manifest, giữ nguyên legacy', () => {
+  const src=F('F2'), map=new Map(Object.entries(src)), before=[...map.entries()];
+  const r=commitShadowMigration(map,123,2);
+  assert.equal(r.committed,false);
+  assert.equal(r.error,'QUOTA_EXCEEDED');
+  assert.deepEqual([...map.entries()],before);
+});
+test('MIG-09: ghi shadow thành công có thể chạy lại mà không ghi thêm hoặc đổi nguồn', () => {
+  const src=F('F1'), map=new Map(Object.entries(src));
+  const a=commitShadowMigration(map,123);
+  assert.equal(a.committed,true);
+  const after=[...map.entries()];
+  const b=commitShadowMigration(map,999);
+  assert.equal(b.committed,true);
+  assert.equal(b.written,0);
+  assert.deepEqual([...map.entries()],after);
+});
+console.log('Tổng:',pass+'/17 ca đạt');
