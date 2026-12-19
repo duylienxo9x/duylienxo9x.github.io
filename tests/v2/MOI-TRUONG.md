@@ -11,7 +11,11 @@ node tests/v2/chay.js --nhom=S1      # dữ liệu, lưu trữ, sao lưu/khôi p
 
 Cần Node + Playwright (Chromium). Kết quả ở `tests/v2/bang-chung/<ngày>_<commit>/` (không đưa lên GitHub, xem .gitignore).
 
-## Kiểm thử sao lưu/khôi phục (Giai đoạn 1)\n\nNhóm `S1` bổ sung các ca: khôi phục vào máy có dữ liệu và loại khoá cũ; rollback khi ghi lỗi giữa chừng; dừng nếu không tạo được bản sao lưu trước; từ chối schema không hỗ trợ; giữ `shushi_scr` khi dùng bản sao lưu Gọn. Chạy trên dữ liệu giả F0–F10, origin localhost; không dùng dữ liệu thật của bé.\n\n## Ranh giới dữ liệu
+## Kiểm thử sao lưu/khôi phục (Giai đoạn 1)
+
+Nhóm `S1` bổ sung các ca: khôi phục vào máy có dữ liệu và loại khoá cũ; rollback khi ghi lỗi giữa chừng; dừng nếu không tạo được bản sao lưu trước; từ chối schema không hỗ trợ; giữ `shushi_scr` khi dùng bản sao lưu Gọn. Chạy trên dữ liệu giả F0–F10, origin localhost; không dùng dữ liệu thật của bé.
+
+## Ranh giới dữ liệu
 
 | Môi trường | Địa chỉ (origin) | Dữ liệu | Có chạm app thật? |
 |---|---|---|---|
