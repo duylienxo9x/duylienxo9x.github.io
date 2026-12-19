@@ -82,7 +82,7 @@ testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 th
   assert.ok(t10.sgk.includes('13–14'));
 });
 testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt',()=>{
-  const block=index.match(/function genUniqueQs\\(u,n\\)\\{[\\s\\S]*?\\n\\}/);
+  const block=index.match(/function genUniqueQs\(u,n\)\{[\s\S]*?\n\}/);
   assert.ok(block,'thiếu bộ sinh câu hỏi không trùng');
   const A={q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',pic:''};
   const B={q:'Một giờ có bao nhiêu phút?',ans:'60 phút',pic:''};
@@ -93,8 +93,8 @@ testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt
   const got=sandbox.makeUnique({},3);
   assert.deepEqual(got.map(q=>q.q),[A.q,B.q,C.q]);
   assert.ok(calls>=4,'bộ sinh chưa thử lại khi gặp câu trùng');
-  assert.match(index,/function tpractice\\(i\\)\\{tquiz\\(i,genUniqueQs\\(cur,8\\)\\)\\}/);
-  assert.match(index,/function tchallenge\\(i\\)\\{tquiz\\(i,genUniqueQs\\(cur,6\\),4\\)\\}/);
+  assert.match(index,/function tpractice\(i\)\{tquiz\(i,genUniqueQs\(cur,8\)\)\}/);
+  assert.match(index,/function tchallenge\(i\)\{tquiz\(i,genUniqueQs\(cur,6\),4\)\}/);
 });
 testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời giải từng bước',()=>{
   const p=index.indexOf("'ngay-thang':()=>");
