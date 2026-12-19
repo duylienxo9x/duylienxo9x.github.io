@@ -1,6 +1,6 @@
-# Giai đoạn 2 – Đặc tả schema V2 và cổng migration an toàn
+# Schema V2 và cổng migration an toàn
 
-Trạng thái: **đặc tả + mô hình hợp đồng kiểm thử**, chưa phải migration production.
+Trạng thái: **đặc tả + mô hình hợp đồng kiểm thử**, chưa phải migration production. Đây là phần nền tảng bảo vệ dữ liệu; Giai đoạn 2 của roadmap tổng thể là nâng chất lượng giáo dục.
 Nhánh: `phase2/sync-data-foundation`.
 
 ## Nguyên tắc bất biến
