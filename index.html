@@ -786,7 +786,7 @@ function river(){
  const N=5;let n=0,q;$('#playTitle').textContent='🦉 Cú Bông qua suối';setProg(0,N);
  $('#stage').innerHTML=`<div class="rv"><div class="rvq" id="rvq"></div><div class="rvn">🪺</div><div class="rvw"></div><div class="rvst" id="rvs"></div><div class="rvo" id="rvo">${OWL}</div></div><div class="rvh hide" id="rvh"></div>`;
  const owl=$('#rvo'),home=()=>{owl.style.left='4%';owl.style.bottom='40%'};
- const next=()=>{let t=0;do{q=genQ(cur)}while(t++<40&&!(q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9)));
+ const qs=genUniqueQs(cur,N);const next=()=>{q=qs[n];let t=0;while(t++<40&&!(q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9))){q=genQ(cur)}
   if(!q.opts||q.col){const a=RN(21,69),b=RN(3,9),ans=a+b;q={q:`${a} + ${b} = ?`,ans:String(ans),opts:opts(ans,[ans+10,ans-10,ans+1]),say:sayM(`${a} + ${b} = ?`)}}
   if(TST)__cb.q={opts:q.opts.map(String),ans:String(q.ans)};
   $('#rvq').innerHTML=`<small>Câu ${n+1}/${N}</small>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><button id="rvSay">🔊 Nghe đề</button>`;
@@ -925,6 +925,21 @@ const G={
    {q:'Một tuần lễ có mấy ngày?',ans:'7 ngày',opts:opts('7 ngày',['5 ngày','10 ngày','30 ngày'])},{q:`Hôm nay là ${D[k]}. Ngày mai là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[k-1],D[k],D[(k+2)%7]])}])}
 };
 function genQ(u){const g=pk(u.gen),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}
+/* Không lặp lại cùng một câu trong một lượt làm bài.
+   Với câu có hình, hình và đáp án cũng được tính để phân biệt các bài toán khác nhau. */
+function genUniqueQs(u,n){
+ const out=[],seen=new Set();
+ for(let i=0;i<n;i++){
+  let q,key,tries=0;
+  do{
+   q=genQ(u);
+   key=[String(q.q||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('vi'),String(q.ans??''),String(q.pic||'')].join('|');
+   tries++;
+  }while(seen.has(key)&&tries<160);
+  seen.add(key);out.push(q);
+ }
+ return out;
+}
 /* ---------- giấy nháp ---------- */
 function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
@@ -1386,7 +1401,7 @@ const LVIS={t8:()=>[{s:'Khi cộng, ta cộng hàng đơn vị trước.'},{s:'V
 LVIS.tp1=LVIS.t8;
 function lsteps(u){if(LVIS[u.id])return LVIS[u.id]();const t=String(u.intro||u.title||'').trim(),P=t.split(/(?<=[.!?;])\s+/).map(x=>x.trim()).filter(Boolean),R=[];
  P.forEach(x=>{if(R.length&&R[R.length-1].s.split(' ').length<5)R[R.length-1].s+=' '+x;else R.push({s:x})});return R.length?R:[{s:u.title||''}]}
-function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=[genQ(gu),genQ(gu)];
+function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(gu,2);
  const LS_=lsteps(cur);let li=0;
  const intro=()=>{setProg(0,3);const x=LS_[li],last=li===LS_.length-1;
   $('#stage').innerHTML=`${li?'':'<div class="tq">'+cur.sticker+' '+esc(cur.title)+'</div>'}<div class="ldots">${LS_.map((_,k)=>'<span class="'+(k<li?'d':k===li?'n':'')+'"></span>').join('')}</div><div class="lsay">${esc(x.s)}</div>${x.v||''}<div class="row"><button class="ghost" id="hear">🔊 Nghe lại</button><button class="big" id="go">${last?'Xem ví dụ →':'Tiếp →'}</button></div>`;
@@ -1400,8 +1415,8 @@ function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=[genQ(gu),gen
    n++;n<2?show1():stepDone(i)}};
  intro();
 }
-function tpractice(i){tquiz(i,[...Array(8)].map(()=>genQ(cur)))}
-function tchallenge(i){tquiz(i,[...Array(6)].map(()=>genQ(cur)),4)}
+function tpractice(i){tquiz(i,genUniqueQs(cur,8))}
+function tchallenge(i){tquiz(i,genUniqueQs(cur,6),4)}
 function treview(){const T=DATA.filter(u=>u.gen&&u.gen.length&&!u.test),d=T.filter(u=>unitStars(u)>0),pool=d.length?d:T.slice(0,1),K=mSet(pool.flatMap(u=>u.gen).map(g=>'t:'+g).concat(mWeak('t',g=>!!G[g])),8);cur=null;$('#playTitle').textContent='🔁 Ôn tập Toán';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>show('home'));
  tquiz(-1,([...Array(8)].map((_,j)=>{const g=K[j%K.length].slice(2),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q})))}
 function vlisten(i){const W=cur.words,others=DATA.filter(u=>u.id!==cur.id).flatMap(u=>u.words);
