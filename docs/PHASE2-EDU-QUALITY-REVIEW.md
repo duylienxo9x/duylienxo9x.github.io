@@ -53,3 +53,14 @@ Chạy: node tests/v2/cong-cu/education-pilot-test.js .
 - Phát hiện t5 (Bài 11–12) đứng trước t6 (Bài 9–10), khiến thứ tự trong Chủ đề 2 không khớp trình tự SGK.
 - Đã sắp xếp lại dữ liệu thành t4 (Bài 7–8) → t6 (Bài 9–10, số hiển thị 5) → t5 (Bài 11–12, số hiển thị 6) → t10 (Bài 13–14, số hiển thị 10). Giữ nguyên ID bài, generator, nội dung, lịch tuần và tiến độ gắn theo ID.
 - Bổ sung MATRIX-08 để kiểm tra thứ tự phần tử, số hiển thị và nhãn SGK. Chỉ thay đổi trong nhánh PR nháp; chưa phát hành lên website.
+
+
+## Cập nhật căn cứ chương trình hiện hành (19/12/2026)
+
+Đã rà soát văn bản mới được công bố trên Cổng Thông tin điện tử Chính phủ:
+- Thông tư 101/2026/TT-BGDĐT ngày 30/11/2026 sửa đổi một số nội dung của Chương trình GDPT; bài công bố ngày 17/12/2026, văn bản ghi hiệu lực 15/01/2026. Nguồn: https://xaydungchinhsach.chinhphu.vn/thong-tu-so-101-2026-tt-bgddt-sua-doi-bo-sung-chuong-trinh-giao-duc-pho-thong-119261207131312543.htm và PDF toàn văn: https://xdcs.cdnchinhphu.vn/446259493575335936/2026/12/7/101-2026-tt-bgddt-signed-c8cf-975fb-1796623416386298361797.pdf
+- Phần sửa đổi cấp tiểu học liên quan kế hoạch giáo dục; phần Ngoại ngữ làm rõ lựa chọn Ngoại ngữ 1. Các lớp chọn Tiếng Anh là Ngoại ngữ 1 triển khai bắt buộc từ lớp 1; cơ sở chưa đáp ứng thực hiện theo lộ trình nêu tại Thông tư (lớp 1 từ năm học 2028–2029, lớp 2 từ năm học 2029–2030). Các lớp chọn ngoại ngữ khác ngoài Tiếng Anh có thể tổ chức tự chọn ở lớp 1–2 nếu đủ điều kiện.
+- Trong phần được công bố, Thông tư 101 không sửa trực tiếp yêu cầu cần đạt môn Toán/Tiếng Việt lớp 2. Tuy vậy, trước khi chốt ma trận phải đối chiếu chuỗi văn bản sửa đổi được nêu tại Thông tư 101 (32/2018, 20/2021, 13/2022, 17/2025 và 101/2026), không coi bản VBHN cũ là bản cập nhật đầy đủ.
+- Hệ quả sản phẩm: nội dung Tiếng Anh lớp 2 trong Cú Bông phải được định vị là hỗ trợ/luyện tập phù hợp lựa chọn của gia đình/nhà trường; không mặc định mọi học sinh lớp 2 đều học Tiếng Anh bắt buộc.
+
+Đây là kiểm soát nguồn/chính sách, chưa thay đổi bài học, nội dung hay cách phân phối môn Tiếng Anh trên app.
