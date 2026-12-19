@@ -66,7 +66,9 @@
   }
   async function snapshot() {
     const values = allLocal();
-    const record = { id: crypto.randomUUID(), createdAt: Date.now(), values };
+    const previous = await listSnapshots();
+    const createdAt = Math.max(Date.now(), previous.reduce((m, row) => Math.max(m, row.createdAt + 1), 0));
+    const record = { id: crypto.randomUUID(), createdAt, values };
     const db = await openDb();
     try {
       const tx = db.transaction(STORE, 'readwrite');
