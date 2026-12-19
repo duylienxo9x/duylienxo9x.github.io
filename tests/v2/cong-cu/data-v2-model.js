@@ -10,7 +10,7 @@ const GROUPS = {
 };
 const SENSITIVE_LEGACY = new Set(['shushi_fam','shushi_pw','shushi_role','shushi_name','shushi_name_t']);
 const DEVICE_LOCAL = new Set(['cb_may','cb_ms','cb_mt','cb_g','cb_snap','cb_ak']);
-const KNOWN_LEGACY_KEYS = ['shushi_alog','shushi_amic','shushi_anx','shushi_bdg','shushi_bdgw','shushi_dst','shushi_en_v1','shushi_engrp','shushi_err','shushi_fam','shushi_fg','shushi_fun','shushi_funs','shushi_hist','shushi_inst_x','shushi_log','shushi_mins','shushi_mst','shushi_name','shushi_name_t','shushi_place','shushi_plan','shushi_prz','shushi_rec','shushi_role','shushi_scores','shushi_scr','shushi_sub','shushi_synct','shushi_v_'];
+const KNOWN_LEGACY_KEYS = ['shushi_alog','shushi_amic','shushi_anx','shushi_bdg','shushi_bdgw','shushi_dst','shushi_en_v1','shushi_engrp','shushi_err','shushi_fam','shushi_fg','shushi_fun','shushi_funs','shushi_hist','shushi_inst_x','shushi_log','shushi_mins','shushi_mst','shushi_name','shushi_name_t','shushi_pw','shushi_place','shushi_plan','shushi_prz','shushi_rec','shushi_role','shushi_scores','shushi_scr','shushi_sub','shushi_synct','shushi_v_','shushi_x'];
 const stable = value => Array.isArray(value) ? '[' + value.map(stable).join(',') + ']' : value && typeof value === 'object' ? '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stable(value[k])).join(',') + '}' : JSON.stringify(value);
 const sha256 = value => crypto.createHash('sha256').update(String(value), 'utf8').digest('hex');
 
