@@ -96,4 +96,14 @@ testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt
   assert.match(index,/function tpractice\\(i\\)\\{tquiz\\(i,genUniqueQs\\(cur,8\\)\\)\\}/);
   assert.match(index,/function tchallenge\\(i\\)\\{tquiz\\(i,genUniqueQs\\(cur,6\\),4\\)\\}/);
 });
-console.log('Tổng:',passed+'/12 ca đạt');
+testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời giải từng bước',()=>{
+  const p=index.indexOf("'ngay-thang':()=>");
+  assert.ok(p>=0,'thiếu generator ngày–tháng');
+  const end=index.indexOf("\n };\nfunction genQ",p);
+  assert.ok(end>p,'không xác định được phạm vi generator ngày–tháng');
+  const block=index.slice(p,end);
+  assert.ok((block.match(/\bq:/g)||[]).length>=8,'ngân hàng ngày–tháng chưa đủ biến thể');
+  assert.ok((block.match(/hint0:/g)||[]).length>=8,'mỗi dạng cần gợi ý');
+  assert.ok((block.match(/sol0:/g)||[]).length>=8,'mỗi dạng cần lời giải');
+});
+console.log('Tổng:',passed+'/13 ca đạt');
