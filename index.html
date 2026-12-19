@@ -105,6 +105,17 @@ details.chap>summary{font-weight:800;font-size:19px;cursor:pointer;min-height:48
 details.chap>.map{margin:8px 0 4px}
 .tools2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}.tools2 button{font-size:19px;box-shadow:0 4px 0 var(--soft)}
 details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48px;display:flex;align-items:center;text-decoration:none}details.about summary{color:var(--mute);font-size:15px;cursor:pointer;min-height:48px;display:flex;align-items:center}
+/* Ô Về chương trình kiểu nổi 2.5D nhẹ (19n): chỉ bóng đổ + gradient */
+.abt{background:var(--card);background-image:linear-gradient(160deg,#ffffff14,#0000 60%);border-radius:24px;padding:16px;box-shadow:0 6px 0 var(--soft),0 14px 22px rgba(29,42,77,.12);display:grid;gap:10px;margin:4px 0 8px;color:var(--ink)}
+.abt h4{margin:6px 0 0;font-size:17px}.abt h4 em{font-style:normal;font-weight:600;font-size:14px;color:var(--mute)}
+.abk{display:flex;gap:12px;align-items:center}.abk>div{display:grid}.abk b{font-size:19px}.abk small{color:var(--mute);font-size:14px}
+.abi{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff9,#0000 55%),var(--sun);box-shadow:0 5px 0 var(--sunD),inset 0 -4px 0 #0001}
+.abs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.abs li{background:var(--bg);border-radius:18px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;box-shadow:0 4px 0 var(--soft)}
+.abs i{grid-row:span 2;font-style:normal;font-size:24px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--card);box-shadow:0 3px 0 var(--soft),inset 0 -3px 0 #0000000d}
+.abs b{font-size:15px}.abs small{font-size:13px;color:var(--mute);line-height:1.3}
+.abx{display:flex;flex-wrap:wrap;gap:8px}.abx span{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.abn{margin:0;font-size:14px;color:var(--mute)}
 @media(max-width:620px){main{padding-top:6px}.subj:not(.grp){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.subj:not(.grp) button{font-size:16px;padding:6px 4px;line-height:1.15}
  .isle{grid-template-columns:58px minmax(0,1fr);padding:12px;border-radius:22px}.isle .ball{width:58px;height:58px;font-size:30px}.map{gap:12px}}
 #inst{display:flex;gap:8px;margin:0 0 12px}#inst .big{flex:1;min-height:56px;font-size:19px;background:#fff;color:#0b6fb0;box-shadow:0 4px 0 #0b6fb055}#inst .ghost{min-width:48px;padding:0}
@@ -121,7 +132,7 @@ details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48
   <div class="subj" id="subj"></div>
   <div class="map" id="map"><p>Đang tải bài học…</p></div>
   <div class="tools2"><button class="ghost" id="btnReview">🔁 Ôn tập</button><button class="ghost" id="btnStickers">🏅 Sticker</button><button class="ghost" id="btnBadge">🎖️ Huy hiệu</button><button class="ghost hide" id="btnBook">📒 Sổ tay từ</button></div>
-  <details class="about"><summary>ℹ️ Về chương trình</summary><p class="note" id="subjNote"></p></details><a class="hdl" href="huong-dan.html">📖 Hướng dẫn cho bố mẹ</a>
+  <details class="about"><summary>ℹ️ Về chương trình</summary><div class="abt" id="subjNote"></div></details><a class="hdl" href="huong-dan.html">📖 Hướng dẫn cho bố mẹ</a>
 </main>
 
 <style>
@@ -363,7 +374,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-19m';
+const APPV='2026-12-19n';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -388,9 +399,9 @@ const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, 
 const STEP_STORY={k:'vstory',ic:'🖼️',t:'Xếp tranh kể chuyện',d:'Xếp tranh đúng thứ tự rồi kể lại'};const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi chọn đúng từ'},{k:'vgap',ic:'🔤',t:'Điền vần',d:'Chọn vần hoặc chữ còn thiếu'},{k:'vorder',ic:'🧩',t:'Ghép câu',d:'Nghe câu rồi xếp lại cho đúng'}];
 const STEPS_ABC=[{k:'abcLearn',ic:'🔤',t:'Học chữ cái',d:'Xem chữ, nghe tên chữ và từ mẫu'},{k:'abcPick',ic:'👂',t:'Nghe chọn chữ',d:'Nghe tên chữ rồi chọn đúng'},{k:'abcWord',ic:'🖼️',t:'Chữ và hình',d:'Chọn từ bắt đầu bằng chữ cái'},{k:'abcOrder',ic:'🧩',t:'Xếp thứ tự',d:'Xếp chữ cái theo thứ tự A B C'},{k:'game',ic:'🎮',t:'Lật thẻ',d:'Tìm cặp hình và chữ'}];
 const STEPS_VOC=[{k:'learn',ic:'🃏',t:'Học từ mới',d:'Nhìn hình, nghe và nói theo'},{k:'pick',ic:'👂',t:'Nghe chọn hình',d:'Nghe từ rồi bấm đúng hình'},{k:'miss',ic:'✍️',t:'Điền chữ thiếu',d:'Nghe từ, chọn chữ cái còn thiếu'},{k:'say',ic:'🗣️',t:'Nói câu',d:'Nghe, nói theo và ghép câu'},{k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}];
-const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',note:'Theo sách Tiếng Anh 2 – Global Success. Mỗi đảo 5 chặng: Học từ · Nghe chọn hình · Chữ cái · Nói câu · Trò chơi.'},
- toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',note:'Theo sách Toán 2 – Kết nối tri thức. Mỗi bài 3 chặng: Cùng học · Luyện tập · Thử thách. Đề bài được đọc to bằng tiếng Việt.'},
- tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',note:'Theo Tiếng Việt 2 – Kết nối tri thức: mỗi tuần một bài luyện vần, chữ dễ lẫn và từ theo chủ điểm (câu luyện tự soạn, không chép sách). Mỗi bài: Nghe chọn từ · Điền vần · Ghép câu · Xếp tranh kể chuyện. Từ đã học vào Sổ tay từ.'}};
+const SUBJ={en:{name:'Tiếng Anh',ic:'🇬🇧',file:'units.json',steps:STEPS_EN,label:'Unit',book:'Tiếng Anh 2 – Global Success',tip:'Từ và câu được đọc mẫu bằng giọng tiếng Anh ghi sẵn.'},
+ toan:{name:'Toán',ic:'🔢',file:'toan.json',steps:STEPS_T,label:'Bài',book:'Toán 2 – Kết nối tri thức',tip:'Đề bài được đọc to bằng tiếng Việt.'},
+ tv:{name:'Tiếng Việt',ic:'📖',file:'tiengviet.json',steps:STEPS_V,label:'Bài',book:'Tiếng Việt 2 – Kết nối tri thức',tip:'Mỗi tuần một bài luyện vần, chữ dễ lẫn và từ theo chủ điểm (câu luyện tự soạn, không chép sách). Từ đã học vào Sổ tay từ.'}};
 const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind==='abc'?STEPS_ABC:u.kind==='voc'?STEPS_VOC:u.lvls?(u.id[0]==='t'?[STEPS_T[0]]:[]).concat(u.lvls.map(L=>({k:u.id[0]==='t'?'tlv':'vlv',ic:L.ic||'🧪',t:L.t,d:L.d}))):u.test?[{k:'ttest',ic:'📝',t:'Làm bài kiểm tra',d:u.exam?u.exam.length+' bài, thang 10 điểm, chấm như bài thi thật (từ 5 điểm: Hoàn thành, từ 9: Hoàn thành tốt)':(u.n||10)+' câu, làm một lượt như thi thật, đúng từ 7/10 là đạt'}]:u.story?STEPS_V.concat(STEP_STORY):SUBJ[subOf(u)].steps,nSteps=u=>stepsOf(u).length,done=u=>unitStars(u)>=nSteps(u);
 let ALL={},sub='en',engrp='lop';try{engrp=CB.get('shushi_engrp')||'lop'}catch(e){}try{sub=CB.get('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
@@ -518,7 +529,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(
 function renderMap(){
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
- $('#subjNote').textContent=SUBJ[sub].note+(sub==='en'?' Phần "Học thêm": bảng chữ cái và từ vựng theo chủ đề, ngoài sách giáo khoa.':'')+(sub==='toan'||sub==='tv'?' Tuần học tính từ ngày khai giảng, bố mẹ chỉnh trong Góc bố mẹ.':'');
  $('#btnBook').classList.toggle('hide',sub!=='tv');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
@@ -532,7 +542,7 @@ function renderMap(){
  const sum=a=>a.reduce((t,u)=>t+Math.min(unitStars(u),nSteps(u)),0)+'/'+a.reduce((t,u)=>t+nSteps(u),0);
  const pickG=mapG[sub]&&groups.some(x=>x.g===mapG[sub])?mapG[sub]:curG;
  const isl=groups.length>1?`<div class="islands" id="islands">${groups.map((G,k)=>`${k?'<span class="sea"></span>':''}<button class="iland${G.g===pickG?' on':''}${G.u.every(done)?' ok':''}" data-isl="${k}" aria-label="${esc(G.g)}">${G.g===curG?'<span class="owlm">'+OWL+'</span>':''}<span class="ib"><i>${G.u[0].sticker||'🏝️'}</i></span><small>${esc(G.g.replace(/^Chủ đề (\d+):\s*/,'$1. '))}</small><small>⭐ ${sum(G.u)}</small></button>`).join('')}</div>`:'';
- ISL=groups.map(G=>G.g);
+ ISL=groups.map(G=>G.g);aboutDraw(groups,main,tests,extra,L);
  groups.sort((a,b)=>(b.g===pickG)-(a.g===pickG));
  let html=isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
  if(tests.length){/* đề Toán gom theo cấp (trường lv trong toan.json), cấp xếp theo số */
@@ -544,6 +554,19 @@ function renderMap(){
  {const I=document.getElementById('islands'),o=I&&I.querySelector('.on');if(o)I.scrollLeft=o.offsetLeft-I.clientWidth/2+o.offsetWidth/2}
  renderToday();renderInstall();
 }
+/* Ô "Về chương trình" (từ 19n): dựng từ dữ liệu thật (chặng, đảo, Học thêm) để luôn khớp app; kiểu nổi 2.5D nhẹ. */
+function aboutDraw(groups,main,tests,extra,L){L=sub==='en'?L:L.toLowerCase();const S=SUBJ[sub],rg=a=>{const n=a.map(u=>u.no).filter(x=>x!=null);return n.length?(n[0]===n[n.length-1]?n[0]:n[0]+'–'+n[n.length-1]):''};
+ const chips=a=>'<ol class="abs">'+a.map((s,i)=>`<li><i>${s.ic}</i><b>${i+1}. ${esc(s.t)}</b><small>${esc(s.d)}</small></li>`).join('')+'</ol>';
+ const isl=groups.length>1?(groups.length<=4?groups.map(G=>`<span>🏝️ ${esc(G.g)} · ${L} ${rg(G.u)}</span>`).join(''):`<span>🏝️ ${groups.length} đảo, mỗi đảo một chủ đề</span>`):'';
+ let h=`<div class="abk"><span class="abi">${sub==='en'?'📗':sub==='toan'?'📘':'📕'}</span><div><small>Theo sách</small><b>${esc(S.book)}</b><small>${main.length} ${L} trên bản đồ${tests.length?' · '+tests.length+' đề kiểm tra':''}</small></div></div>`;
+ if(isl)h+=`<div class="abx">${isl}</div>`;
+ h+=`<h4>Mỗi ${L} ${main.every(u=>stepsOf(u)===S.steps)?'':'thường '}có ${S.steps.length} chặng</h4>`+chips(S.steps);
+ if(sub==='tv'&&main.some(u=>u.story))h+=`<p class="abn">Bài có truyện thêm chặng ${STEP_STORY.ic} ${STEP_STORY.t}.</p>`;
+ if(sub==='en'&&extra.length){const A=extra.filter(u=>u.kind==='abc'),W=extra.filter(u=>u.kind==='voc');
+  h+=`<h4>🌟 Học thêm <em>ngoài sách giáo khoa</em></h4><div class="abx">${A.length?`<span>🔤 ${A.length} bài Bảng chữ cái (A–Z)</span>`:''}${W.length?`<span>🃏 ${W.length} chủ đề từ vựng: ${W.map(u=>esc(u.title)).join(', ')}</span>`:''}</div><p class="abn">Bài chữ cái: ${STEPS_ABC.map(s=>s.t).join(' · ')}. Bài từ vựng: ${STEPS_VOC.map(s=>s.t).join(' · ')}.</p>`}
+ else if(extra.length)h+=`<h4>🚀 Thử thách thêm</h4><div class="abx"><span>${extra.length} bài luyện thêm ngoài bài chính</span></div>`;
+ h+=`<p class="abn">${esc(S.tip)}${sub!=='en'?' Tuần học tính từ ngày khai giảng, bố mẹ chỉnh trong Góc bố mẹ.':''}</p>`;
+ $('#subjNote').innerHTML=h}
 function openUnit(id){
  cur=DATA.find(u=>u.id===id);if(!cur)return;
  $('#unitTitle').textContent=SUBJ[subOf(cur)].label+' '+cur.no+': '+cur.title;
