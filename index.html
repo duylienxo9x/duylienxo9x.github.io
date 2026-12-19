@@ -947,6 +947,7 @@ function genUniqueQs(u,n){
    key=[String(q.q||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('vi'),String(q.ans??''),String(q.pic||'')].join('|');
    tries++;
   }while(seen.has(key)&&tries<160);
+  if(seen.has(key))break; // Không đủ câu mới: kết thúc bộ đề thay vì lặp câu cũ.
   seen.add(key);out.push(q);
  }
  return out;
