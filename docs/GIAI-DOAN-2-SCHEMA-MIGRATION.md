@@ -1,12 +1,12 @@
 # Giai đoạn 2 – Đặc tả schema V2 và cổng migration an toàn
 
 Trạng thái: **đặc tả + mô hình hợp đồng kiểm thử**, chưa phải migration production.
-Nhánh: \`phase2/sync-data-foundation\`.
+Nhánh: `phase2/sync-data-foundation`.
 
 ## Nguyên tắc bất biến
 
-1. Không sửa hoặc xóa bất kỳ khóa \`shushi_*\` nào trong giai đoạn shadow.
-2. Không copy \`cb_may\`, \`cb_g\`, \`cb_ms\`, \`cb_mt\`, \`cb_snap\`, \`cb_ak\` sang thiết bị khác.
+1. Không sửa hoặc xóa bất kỳ khóa `shushi_*` nào trong giai đoạn shadow.
+2. Không copy `cb_may`, `cb_g`, `cb_ms`, `cb_mt`, `cb_snap`, `cb_ak` sang thiết bị khác.
 3. Không parse rồi serialize lại JSON legacy trong bước lập manifest; dữ liệu hỏng phải giữ nguyên byte/chuỗi gốc.
 4. Nếu khóa V2 đã tồn tại, không ghi đè. Schema lạ hoặc JSON hỏng phải dừng migration và báo lỗi rõ ràng.
 5. Không tự động chuyển trạng thái từ prepared sang committed. Chỉ được commit sau backup, kiểm tra checksum, đối chiếu dữ liệu và phê duyệt riêng.
@@ -16,19 +16,19 @@ Nhánh: \`phase2/sync-data-foundation\`.
 
 | Kho | Phạm vi | Ghi chú |
 |---|---|---|
-| \`cb_meta\` | schema, migration state, danh sách nguồn/checksum, generation metadata | Không chứa bí mật quản trị hoặc định danh máy khác |
-| \`cb_px\` | tiến độ, sao, điểm, lịch sử hoàn thành | Cần adapter tương thích khóa cũ |
-| \`cb_kn\` | bằng chứng theo kỹ năng, sự kiện học tập | Sự kiện có ID ổn định; không suy ra năng lực chỉ từ phút |
-| \`cb_tm\` | phiên học theo máy–ngày–môn | Mỗi phiên có session/event ID; retry cùng ID không cộng lần hai |
+| `cb_meta` | schema, migration state, danh sách nguồn/checksum, generation metadata | Không chứa bí mật quản trị hoặc định danh máy khác |
+| `cb_px` | tiến độ, sao, điểm, lịch sử hoàn thành | Cần adapter tương thích khóa cũ |
+| `cb_kn` | bằng chứng theo kỹ năng, sự kiện học tập | Sự kiện có ID ổn định; không suy ra năng lực chỉ từ phút |
+| `cb_tm` | phiên học theo máy–ngày–môn | Mỗi phiên có session/event ID; retry cùng ID không cộng lần hai |
 
 ## Bước shadow đầu tiên
 
-Mô hình \`data-v2-model.js\` chỉ chạy trong Node test. Nó tạo manifest tham chiếu các khóa legacy và SHA-256 của chuỗi gốc, không di chuyển nội dung. Đây là bước kiểm chứng mapping và tính lặp an toàn, chưa phải data migration thật.
+Mô hình `data-v2-model.js` chỉ chạy trong Node test. Nó tạo manifest tham chiếu các khóa legacy và SHA-256 của chuỗi gốc, không di chuyển nội dung. Đây là bước kiểm chứng mapping và tính lặp an toàn, chưa phải data migration thật.
 
 ### Quy tắc phút học
 
-- Một phiên học là một event bất biến: \`id, deviceId, date, subject, minutes\`.
-- Máy chủ dedupe theo \`id\`; cùng ID + cùng payload là retry hợp lệ, cùng ID + payload khác là xung đột cần báo.
+- Một phiên học là một event bất biến: `id, deviceId, date, subject, minutes`.
+- Máy chủ dedupe theo `id`; cùng ID + cùng payload là retry hợp lệ, cùng ID + payload khác là xung đột cần báo.
 - Tổng phút được tính từ tập event duy nhất, phân chiều theo máy–ngày–môn.
 - Không dùng phép cộng trực tiếp một gói tổng phút mỗi lần đồng bộ.
 
@@ -57,32 +57,32 @@ Mô hình \`data-v2-model.js\` chỉ chạy trong Node test. Nó tạo manifest 
 
 ## Kết quả kiểm thử
 
-Chạy \`node tests/v2/cong-cu/data-v2-test.js\`. Bộ test chỉ dùng fixture giả \`F0–F10\`. CI cần chạy cùng nhóm test hiện có.
+Chạy `node tests/v2/cong-cu/data-v2-test.js`. Bộ test chỉ dùng fixture giả `F0–F10`. CI cần chạy cùng nhóm test hiện có.
 
 
 ## Phát hiện khi rà soát mã đồng bộ hiện có (cần xử lý trước tích hợp)
 
-Đối chiếu \`tests/v2/cong-cu/gs-v4.js\` cho thấy các điểm chưa đủ an toàn để coi là đồng bộ V2 hoàn chỉnh:
+Đối chiếu `tests/v2/cong-cu/gs-v4.js` cho thấy các điểm chưa đủ an toàn để coi là đồng bộ V2 hoàn chỉnh:
 
-- Mức thành thạo đang so sánh thời gian client \`e[1]\` để chọn bản mới hơn; \`e[4]\` là thời điểm server nhận nhưng chưa dùng làm quy tắc conflict. Máy có đồng hồ lệch có thể thắng sai. V2 phải dùng revision logic/server sequencing hoặc giữ cả hai evidence và tính lại.
-- Nhật ký server dedupe theo \`timestamp + unit\`, chưa có event ID bền vững; hai sự kiện hợp lệ trùng mili-giây/cùng unit có thể bị gộp.
-- Giao thức hiện tại không có ledger phút học theo session ID. Không được diễn giải \`shushi_mins\` là số phút đã đồng bộ idempotent.
+- Mức thành thạo đang so sánh thời gian client `e[1]` để chọn bản mới hơn; `e[4]` là thời điểm server nhận nhưng chưa dùng làm quy tắc conflict. Máy có đồng hồ lệch có thể thắng sai. V2 phải dùng revision logic/server sequencing hoặc giữ cả hai evidence và tính lại.
+- Nhật ký server dedupe theo `timestamp + unit`, chưa có event ID bền vững; hai sự kiện hợp lệ trùng mili-giây/cùng unit có thể bị gộp.
+- Giao thức hiện tại không có ledger phút học theo session ID. Không được diễn giải `shushi_mins` là số phút đã đồng bộ idempotent.
 - Bản server test hiện tại dùng Script Properties và mô phỏng quota; chưa có bản Apps Script production source trong repo để chứng minh deployment đang chạy đúng nội dung. Ghi chú CHANGELOG không thay thế bằng chứng deployment.
 - Test model V2 chủ động báo xung đột khi hai payload cùng revision khác nhau, thay vì chọn theo thứ tự nhận. Đây là hợp đồng mong muốn, chưa phải hành vi của app/server hiện tại.
 
 Các điểm trên là **blocker trước khi bật V2**, không phải lý do để chỉnh trực tiếp server production trong PR hiện tại.
 
 
-## Mapping khóa legacy đã rà soát trên \`index.html\` (main)
+## Mapping khóa legacy đã rà soát trên `index.html` (main)
 
 Danh sách hiện diện: 32 tên/nhóm khóa. Manifest chỉ chứa hash + độ dài, không sao chép giá trị.
 
 | Nhóm V2 | Khóa legacy |
 |---|---|
-| \`cb_px\` – tiến độ/phần thưởng | \`shushi_en_v1\`, \`shushi_scores\`, \`shushi_hist\`, \`shushi_dst\`, \`shushi_bdg\`, \`shushi_bdgw\`, \`shushi_fun\`, \`shushi_funs\` |
-| \`cb_kn\` – bằng chứng/kỹ năng | \`shushi_mst\`, \`shushi_alog\`, \`shushi_err\` |
-| \`cb_tm\` – thời gian | \`shushi_mins\` (chỉ là tổng hợp legacy; không phải ledger idempotent) |
-| Chưa phân loại, phải giữ nguyên | \`shushi_log\`, \`shushi_scr\`, \`shushi_plan\`, \`shushi_place\`, \`shushi_amic\`, \`shushi_anx\`, \`shushi_fg\`, \`shushi_prz\`, \`shushi_rec\`, \`shushi_inst_x\`, \`shushi_sub\`, \`shushi_engrp\`, \`shushi_v_*\`, \`shushi_synct\` |
-| Loại khỏi manifest vì riêng tư/định danh | \`shushi_fam\`, \`shushi_pw\`, \`shushi_role\`, \`shushi_name\`, \`shushi_name_t\` |
+| `cb_px` – tiến độ/phần thưởng | `shushi_en_v1`, `shushi_scores`, `shushi_hist`, `shushi_dst`, `shushi_bdg`, `shushi_bdgw`, `shushi_fun`, `shushi_funs` |
+| `cb_kn` – bằng chứng/kỹ năng | `shushi_mst`, `shushi_alog`, `shushi_err` |
+| `cb_tm` – thời gian | `shushi_mins` (chỉ là tổng hợp legacy; không phải ledger idempotent) |
+| Chưa phân loại, phải giữ nguyên | `shushi_log`, `shushi_scr`, `shushi_plan`, `shushi_place`, `shushi_amic`, `shushi_anx`, `shushi_fg`, `shushi_prz`, `shushi_rec`, `shushi_inst_x`, `shushi_sub`, `shushi_engrp`, `shushi_v_*`, `shushi_synct` |
+| Loại khỏi manifest vì riêng tư/định danh | `shushi_fam`, `shushi_pw`, `shushi_role`, `shushi_name`, `shushi_name_t` |
 
-Các khóa \`cb_*\` mang tính thiết bị, cursor, generation hoặc quyền quản trị cũng không được đưa vào manifest legacy. Danh sách trên phải được rà soát lại nếu thêm khóa mới trong app. Nhóm “chưa phân loại” không có nghĩa là được phép bỏ; adapter tương lai phải giữ nguyên và có quyết định rõ ràng trước khi thay đổi.
+Các khóa `cb_*` mang tính thiết bị, cursor, generation hoặc quyền quản trị cũng không được đưa vào manifest legacy. Danh sách trên phải được rà soát lại nếu thêm khóa mới trong app. Nhóm “chưa phân loại” không có nghĩa là được phép bỏ; adapter tương lai phải giữ nguyên và có quyết định rõ ràng trước khi thay đổi.
