@@ -10,8 +10,8 @@ const GROUPS = {
 };
 const SENSITIVE_LEGACY = new Set(['shushi_fam','shushi_pw','shushi_role','shushi_name','shushi_name_t']);
 const DEVICE_LOCAL = new Set(['cb_may','cb_ms','cb_mt','cb_g','cb_snap','cb_ak']);
+const stable = value => Array.isArray(value) ? '[' + value.map(stable).join(',') + ']' : value && typeof value === 'object' ? '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stable(value[k])).join(',') + '}' : JSON.stringify(value);
 const sha256 = value => crypto.createHash('sha256').update(String(value), 'utf8').digest('hex');
-const canonical = value => JSON.stringify(value, Object.keys(value || {}).sort());
 
 function prepareMigration(storage, now = 0) {
   const source = {};
@@ -46,7 +46,7 @@ function mergeEvents(...batches) {
   const merged = new Map();
   for (const event of batches.flat()) {
     if (!event || typeof event.id !== 'string' || !event.id || !Number.isFinite(event.minutes) || event.minutes < 0) throw new Error('INVALID_EVENT');
-    const digest = sha256(JSON.stringify(event));
+    const digest = sha256(stable(event));
     const prior = merged.get(event.id);
     if (prior && prior.digest !== digest) throw new Error('EVENT_ID_COLLISION:' + event.id);
     if (!prior) merged.set(event.id, { digest, event: structuredClone(event) });
@@ -76,6 +76,7 @@ function mergeProgress(records, tombstones, currentGeneration) {
     if ((deleted.get(r.key) || -1) >= r.generation) continue; // deletion wins ties
     const old = byKey.get(r.key);
     if (!old || (r.revision || 0) > (old.revision || 0)) byKey.set(r.key, structuredClone(r));
+    else if ((r.revision || 0) === (old.revision || 0) && stable(r) !== stable(old)) throw new Error('PROGRESS_CONFLICT:' + r.key);
   }
   return [...byKey.values()].sort((a,b) => a.key.localeCompare(b.key));
 }
