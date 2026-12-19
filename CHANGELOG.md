@@ -33,7 +33,7 @@
 
 ## Các lần sửa
 
-### 2026-12-19 · bản 2026-12-19r · Góc bố mẹ V2: 3 khu Tổng quan / Học tập / Thiết lập (nhánh `feature/parent-ui-v2`, CHƯA đăng, chờ bố mẹ duyệt)
+### 2026-12-19 · bản 2026-12-19r · Góc bố mẹ V2: 3 khu Tổng quan / Học tập / Thiết lập (bố mẹ duyệt đăng 19/12 ~13:31 giờ VN; làm trên nhánh `feature/parent-ui-v2`, mốc lùi `backup/truoc-19r` = 19q 2c65ac1)
 - Theo prototype bố mẹ gửi (`cu_bong_goc_bo_me_v2_prototype.html`) và chỉ thị UI/UX Góc bố mẹ V2. Chỉ sắp lại giao diện: KHÔNG đổi khoá `shushi_*`/`cb_*`, đồng bộ (sync/pull/syncNow/famSet/famNew), mã gia đình, mật khẩu (adultGate/pwSet), sao lưu/khôi phục (saoLuu/khoiPhuc), Xoá tiến độ (rsDo, bấm 2 lần), Apps Script.
 - 4 tab cũ (🌟 Tóm tắt, 📊 Hôm nay, 📝 Xem lại bài, ⚙️ Tiến độ & cài đặt) → 3 khu: **🏠 Tổng quan** (`parentSum`: phút/câu hôm nay, theo môn, 4 nhóm kỹ năng, 1–2 gợi ý kèm căn cứ, bài hôm nay, 🟢 Con đang học + tự cập nhật 20 giây chuyển từ tab Hôm nay), **📚 Học tập** (`parentLearn` 🧩 Kỹ năng: lọc môn/mức, Vì sao (psWhy), lỗi hay gặp, câu sai làm bằng chứng, gợi ý, tiến độ theo tuần, so với tuần trước, mCard; `parentRev` 📝 Bài con làm giữ nguyên; `parentAch` 🏅 Thành tích: huy hiệu, lịch sử, điểm kiểm tra, bảng sao), **⚙️ Thiết lập** (`parentAll`, 5 mục: Học tập · Trải nghiệm · Kết nối thiết bị · Sao lưu và khôi phục · Bảo mật, Xoá tiến độ trong ô "Thao tác cần cẩn thận" kèm nút Sao lưu Đầy đủ trước).
 - Giữ mọi id cũ; `data-pt` cũ vẫn chạy (`day` → Tổng quan, `rev` → Bài con làm); `__cb.parent()` mở Tổng quan. Ô "Đây là máy của bố mẹ" (`#roleP`) chuyển vào mục Kết nối thiết bị, cạnh ô mã. Bỏ ô biệt danh trùng `#nick` (giữ `#kidName`/`#saveName`, cùng khoá). Thẻ cảnh báo dữ liệu `CB.canhBao()` hiện ở đầu Tổng quan và Thiết lập (trước đây hiện 2 lần trong cùng tab).
