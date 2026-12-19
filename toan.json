@@ -76,26 +76,8 @@
    "sgk": "Bài 7–8"
   },
   {
-   "id": "t5",
-   "no": 5,
-   "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
-   "title": "Phép trừ qua 10",
-   "vi": "Trừ trong phạm vi 20",
-   "color": "#f2a900",
-   "sticker": "➖",
-   "intro": "Để trừ qua 10, ta trừ về 10 trước. Ví dụ 13 trừ 5: tách 5 thành 3 và 2, lấy 13 trừ 3 được 10, 10 trừ 2 được 8.",
-   "gen": [
-    "tru-qua10"
-   ],
-   "weeks": [
-    5,
-    6
-   ],
-   "sgk": "Bài 11–12"
-  },
-  {
    "id": "t6",
-   "no": 6,
+   "no": 5,
    "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
    "title": "Bài toán thêm, bớt",
    "vi": "Toán có lời văn",
@@ -110,6 +92,24 @@
     5
    ],
    "sgk": "Bài 9–10"
+  },
+  {
+   "id": "t5",
+   "no": 6,
+   "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
+   "title": "Phép trừ qua 10",
+   "vi": "Trừ trong phạm vi 20",
+   "color": "#f2a900",
+   "sticker": "➖",
+   "intro": "Để trừ qua 10, ta trừ về 10 trước. Ví dụ 13 trừ 5: tách 5 thành 3 và 2, lấy 13 trừ 3 được 10, 10 trừ 2 được 8.",
+   "gen": [
+    "tru-qua10"
+   ],
+   "weeks": [
+    5,
+    6
+   ],
+   "sgk": "Bài 11–12"
   },
   {
    "id": "t7",
@@ -172,7 +172,7 @@
   {
    "id": "t10",
    "no": 10,
-   "chap": "Chủ đề 4: Cộng, trừ có nhớ trong phạm vi 100",
+   "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
    "title": "Bài toán nhiều hơn, ít hơn",
    "vi": "Toán có lời văn",
    "color": "#bb6bd9",

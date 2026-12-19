@@ -1,0 +1,38 @@
+name: Cú Bông - Education Quality
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "toan.json"
+      - "tiengviet.json"
+      - "units.json"
+      - "tests/v2/cong-cu/education-**"
+      - "docs/PHASE2-EDU-QUALITY-REVIEW.md"
+      - "docs/MA-TRAN-TOAN-HK1-CD8-DRAFT.md"
+      - "docs/ma-tran-toan-hk1-cd8-draft.json"
+      - ".github/workflows/cubong-education-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  education-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run educational pilot quality tests
+        run: node tests/v2/cong-cu/education-pilot-test.js .
+
+      - name: Run draft math knowledge matrix coverage tests
+        run: node tests/v2/cong-cu/education-matrix-test.js .

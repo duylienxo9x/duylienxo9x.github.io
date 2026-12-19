@@ -33,6 +33,12 @@
 
 ## Các lần sửa
 
+### 2026-12-19 · PR nháp Giai đoạn 2 – sửa metadata bài Toán t10
+- Đổi chap của t10 (Bài 13–14, bài toán nhiều hơn/ít hơn) từ Chủ đề 4 về Chủ đề 2: Phép cộng, phép trừ trong phạm vi 20.
+- Đối chiếu tài liệu hướng dẫn giáo viên Toán 2 KNTT và SGK: Bài 13 thuộc Chủ đề 2. Không thay generator, câu hỏi, đáp án hoặc dữ liệu học.
+- Chỉ nằm trên nhánh PR nháp; chưa merge/đăng app. Nguồn đối chiếu: https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/3/1823/UserFiles/29-cf9ec60c-1ed3-4d2d-8162-6d50b7d2392f.pdf#page=62.
+
+
 ### 2026-12-19 · bản 2026-12-19s · Giai đoạn 1: an toàn dữ liệu (đang chờ bố mẹ duyệt PR)
 - Khôi phục sao lưu kiểm tra schema 0/1, loại tệp, SHA-256, danh sách khoá, kiểu dữ liệu và giới hạn dung lượng trước khi hiển thị nút xác nhận.
 - Trước khi khôi phục, tạo bản sao lưu Đầy đủ; nếu không tạo được bản sao lưu thì dừng, không đụng dữ liệu hiện tại.

@@ -1,0 +1,83 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const assert = require('node:assert/strict');
+const ROOT = path.resolve(process.argv[2] || '.');
+const read = name => fs.readFileSync(path.join(ROOT,name),'utf8');
+const math = JSON.parse(read('toan.json'));
+const viet = JSON.parse(read('tiengviet.json'));
+const index = read('index.html');
+let passed = 0;
+function testCase(name, fn) { fn(); passed++; console.log('ĐẠT',name); }
+function checkQuestion(q, where) {
+  assert.ok(q.q && q.q.trim(), where+': thiếu câu hỏi');
+  assert.ok(q.a != null, where+': thiếu đáp án');
+  assert.ok(Array.isArray(q.o) && q.o.length >= 2, where+': thiếu lựa chọn');
+  assert.ok(q.o.includes(q.a), where+': đáp án không có trong lựa chọn');
+  assert.equal(new Set(q.o).size,q.o.length,where+': lựa chọn trùng');
+  assert.ok(q.why && q.why.trim(),where+': thiếu giải thích');
+  assert.ok(q.src && q.src.trim(),where+': thiếu nguồn');
+  assert.equal(q.st,'da-doi-chieu',where+': trạng thái nguồn chưa đối chiếu');
+  assert.ok(q.dc,where+': thiếu ngày đối chiếu');
+}
+const tp1=math.units.find(x=>x.id==='tp1');
+const vp1=viet.units.find(x=>x.id==='vp1');
+const vp2=viet.units.find(x=>x.id==='vp2');
+testCase('EDU-01: bài Toán pilot có nguồn, trạng thái và ngày đối chiếu',()=>{
+  assert.ok(tp1 && tp1.pilot===1);
+  assert.ok(tp1.src && tp1.src.includes('PILOT_SRC'));
+  assert.equal(tp1.st,'da-doi-chieu');
+  assert.ok(tp1.dc);
+});
+testCase('EDU-02: Toán pilot có đủ 4 cấp nhận thức theo thứ tự',()=>{
+  assert.deepEqual(tp1.lvls.map(x=>x.lv),['NB','TH','VD','VDM']);
+  assert.ok(tp1.lvls.every(x=>x.gen.length && x.n>0));
+});
+testCase('EDU-03: mọi dạng pc trong Toán pilot có generator và nguồn riêng',()=>{
+  const block=index.match(/const PILOT_SRC=\{([\s\S]*?)\};/);
+  assert.ok(block,'không tìm thấy PILOT_SRC');
+  for(const g of [...new Set(tp1.gen.filter(x=>x.startsWith('pc')))]) {
+    assert.ok(block[1].includes("'"+g+"'"),'thiếu nguồn '+g);
+    assert.ok(index.includes("G['"+g+"']"),'thiếu generator '+g);
+  }
+});
+testCase('EDU-04: mọi dạng trong 4 cấp Toán đều có generator',()=>{
+  for(const level of tp1.lvls) for(const g of level.gen)
+    assert.ok(index.includes("G['"+g+"']"),'thiếu generator '+g+' ở '+level.t);
+});
+testCase('EDU-05: bài ng/ngh có 4 cấp NB–TH–VD–VDM',()=>{
+  assert.ok(vp1 && vp1.pilot===1 && vp1.lvls.length===4);
+  assert.deepEqual(vp1.lvls.map(x=>x.lv),['NB','TH','VD','VDM']);
+  assert.ok(vp1.src && vp1.src.includes('Tiếng Việt 2'));
+  assert.equal(vp1.st,'da-doi-chieu');
+});
+testCase('EDU-06: toàn bộ câu ng/ngh có đáp án, lựa chọn, nguồn và giải thích',()=>{
+  let n=0;
+  for(const level of vp1.lvls) for(const q of level.qs) { checkQuestion(q,level.t+' #'+(++n)); assert.equal(q.lv,level.lv); }
+  assert.ok(n>=15,'số câu pilot quá ít: '+n);
+});
+testCase('EDU-07: pilot đọc hiểu có đúng 2 bài đọc tự soạn, không chép sách',()=>{
+  assert.ok(vp2 && vp2.pilot===1 && vp2.lvls.length===2);
+  assert.ok(vp2.src.includes('TỰ SOẠN'));
+  assert.ok(vp2.lvls.every(x=>x.text && x.text.length>=180 && x.note && x.note.includes('tự soạn')));
+});
+testCase('EDU-08: mỗi bài đọc có 4 câu và đủ chi tiết–suy luận–ý chính',()=>{
+  for(const p of vp2.lvls) {
+    assert.equal(p.qs.length,4,p.title);
+    const levels=new Set(p.qs.map(q=>q.lv));
+    assert.ok(levels.has('NB') && levels.has('TH') && levels.has('VD'),p.title+' thiếu mức đọc hiểu');
+  }
+});
+testCase('EDU-09: câu đọc hiểu đều có đáp án, nguồn, giải thích và lựa chọn không trùng',()=>{
+  for(const p of vp2.lvls) for(const q of p.qs) checkQuestion(q,p.title);
+});
+testCase('EDU-10: hai bài đọc và các câu hỏi không bị lặp nguyên văn',()=>{
+  assert.notEqual(vp2.lvls[0].text,vp2.lvls[1].text);
+  for(const p of vp2.lvls) assert.equal(new Set(p.qs.map(q=>q.q)).size,p.qs.length,p.title);
+});
+testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 theo SGK',()=>{
+  const t10=math.units.find(x=>x.id==='t10');
+  assert.ok(t10.chap.includes('Chủ đề 2'));
+  assert.ok(t10.sgk.includes('13–14'));
+});
+console.log('Tổng:',passed+'/11 ca đạt');
