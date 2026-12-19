@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { F } = require('../fixtures');
-const { prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress, DEVICE_LOCAL, SENSITIVE_LEGACY, sha256 } = require('./cong-cu/data-v2-model');
+const { prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress, DEVICE_LOCAL, SENSITIVE_LEGACY, KNOWN_LEGACY_KEYS, sha256 } = require('./cong-cu/data-v2-model');
 let pass = 0;
 function test(name, fn) { fn(); pass++; console.log('ĐẠT', name); }
 
@@ -88,4 +88,10 @@ test('MIG-06: toàn bộ fixture F0–F10 đều lập được manifest mà kh�
     assert.equal(p.cb_meta.schema,2,name+' schema');
   }
 });
-console.log('Tổng:',pass+'/14 ca đạt');
+test('MIG-07: mọi khóa legacy đã biết được phân nhóm hoặc loại trừ tường minh', () => {
+  const classified = new Set([...Object.values(require('./data-v2-model').GROUPS).flat(),...SENSITIVE_LEGACY]);
+  const unclassified = new Set(prepareMigration(Object.fromEntries(KNOWN_LEGACY_KEYS.map(k=>[k,'x']))).cb_meta.migration.unclassifiedKeys);
+  for (const k of KNOWN_LEGACY_KEYS) assert.ok(classified.has(k)||unclassified.has(k),'unclassified mapping missing: '+k);
+  assert.equal(classified.size+unclassified.size,KNOWN_LEGACY_KEYS.length);
+});
+console.log('Tổng:',pass+'/15 ca đạt');
