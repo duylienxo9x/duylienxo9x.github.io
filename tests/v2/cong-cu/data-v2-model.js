@@ -6,8 +6,9 @@ const crypto = require('crypto');
 const GROUPS = {
   cb_px: ['shushi_en_v1','shushi_scores','shushi_hist','shushi_dst','shushi_bdg','shushi_bdgw','shushi_fun','shushi_funs'],
   cb_kn: ['shushi_mst','shushi_alog','shushi_err'],
-  cb_tm: ['shushi_mins','shushi_log']
+  cb_tm: ['shushi_mins']
 };
+const SENSITIVE_LEGACY = new Set(['shushi_fam','shushi_pw','shushi_role','shushi_name','shushi_name_t']);
 const DEVICE_LOCAL = new Set(['cb_may','cb_ms','cb_mt','cb_g','cb_snap','cb_ak']);
 const sha256 = value => crypto.createHash('sha256').update(String(value), 'utf8').digest('hex');
 const canonical = value => JSON.stringify(value, Object.keys(value || {}).sort());
@@ -15,12 +16,12 @@ const canonical = value => JSON.stringify(value, Object.keys(value || {}).sort()
 function prepareMigration(storage, now = 0) {
   const source = {};
   for (const key of Object.keys(storage).sort()) {
-    if (DEVICE_LOCAL.has(key) || key.startsWith('cb_') || key.startsWith('_')) continue;
+    if (DEVICE_LOCAL.has(key) || SENSITIVE_LEGACY.has(key) || key.startsWith('cb_') || key.startsWith('_')) continue;
     if (key.startsWith('shushi_')) source[key] = { sha256: sha256(storage[key]), length: String(storage[key]).length };
   }
   const refs = group => Object.fromEntries(GROUPS[group].filter(k => Object.hasOwn(source,k)).map(k => [k, source[k]]));
   const plan = {
-    cb_meta: { schema: 2, migration: { id: 'legacy-to-v2-shadow-1', state: 'prepared', preparedAt: now, sourceKeys: Object.keys(source), sourceSha256: sha256(JSON.stringify(source)) }, deviceLocalExcluded: [...DEVICE_LOCAL].sort() },
+    cb_meta: { schema: 2, migration: { id: 'legacy-to-v2-shadow-1', state: 'prepared', preparedAt: now, sourceKeys: Object.keys(source), unclassifiedKeys: Object.keys(source).filter(k => !Object.values(GROUPS).some(a => a.includes(k))), sourceSha256: sha256(JSON.stringify(source)) }, deviceLocalExcluded: [...DEVICE_LOCAL].sort(), sensitiveLegacyExcluded: [...SENSITIVE_LEGACY].sort() },
     cb_px: { schema: 2, mode: 'legacy-reference-only', keys: refs('cb_px') },
     cb_kn: { schema: 2, mode: 'legacy-reference-only', keys: refs('cb_kn') },
     cb_tm: { schema: 2, mode: 'legacy-reference-only', keys: refs('cb_tm') }
@@ -78,4 +79,4 @@ function mergeProgress(records, tombstones, currentGeneration) {
   }
   return [...byKey.values()].sort((a,b) => a.key.localeCompare(b.key));
 }
-module.exports = { GROUPS, DEVICE_LOCAL, sha256, prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress };
+module.exports = { GROUPS, DEVICE_LOCAL, SENSITIVE_LEGACY, sha256, prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress };
