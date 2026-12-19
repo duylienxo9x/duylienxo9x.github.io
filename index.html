@@ -121,7 +121,7 @@ details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48
 #inst{display:flex;gap:8px;margin:0 0 12px}#inst .big{flex:1;min-height:56px;font-size:19px;background:#fff;color:#0b6fb0;box-shadow:0 4px 0 #0b6fb055}#inst .ghost{min-width:48px;padding:0}
 .ptabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ptabs button{padding:6px 10px;font-size:16px;min-height:48px}.rvf .row button{padding:6px 12px;font-size:16px;min-height:48px}.ptabs .on{background:#0b6fb0;color:#fff}.psI summary{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer;font-size:17px}.psI summary::-webkit-details-marker{display:none}.psI summary::marker{content:''}
 .pcard{text-align:left;background:var(--soft);border-radius:16px;padding:12px}.pcard h4{margin:0 0 6px;font-size:19px}
-/* Góc bố mẹ V2 (2026-12-19r): khung rộng, 3 khu, thẻ, nhãn trạng thái; dùng biến màu nên chế độ tối vẫn đúng */
+/* Góc bố mẹ V2 (2026-12-19s): khung rộng, 3 khu, thẻ, nhãn trạng thái; dùng biến màu nên chế độ tối vẫn đúng */
 .box.wide{max-width:1100px;text-align:left}.box.wide>.pv2{display:grid;gap:12px;min-width:0}.pv2 h3{text-align:center;margin:0}
 .pvnav{position:sticky;top:-26px;z-index:2;background:var(--card);padding:6px 0;border-bottom:1px solid #8884}.pvnav button{font-weight:800;font-size:17px}.pvsub{justify-content:flex-start}.pvsub button{font-size:15px}
 .pvsubt{margin:0;font-size:19px;font-weight:700}.pvmu{color:light-dark(#5b6687,#b9c3dd);font-size:14px}.pvh{margin:6px 0 0;font-size:19px}
@@ -398,7 +398,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-19r';
+const APPV='2026-12-19s';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -1592,7 +1592,7 @@ function adultGate(cb){if(role()==='parent')return cb();
  const ok=()=>{const w=Math.ceil((pwWait-Date.now())/1e3);if(w>0)return $('#agM').textContent='Sai nhiều lần. Chờ '+w+' giây rồi thử lại.';
   if(pwOk($('#agIn').value)){pwBad=0;return cb()}$('#agIn').value='';pwBad++;if(pwBad>=5){pwBad=0;pwWait=Date.now()+30e3;$('#agM').textContent='Sai 5 lần. Chờ 30 giây rồi thử lại.'}else $('#agM').textContent='Chưa đúng mật khẩu.'};
  $('#agOk').onclick=ok;$('#agIn').onkeydown=e=>{if(e.key==='Enter')ok()};setTimeout(()=>{const e=$('#agIn');e&&e.focus()},50)}
-/* ---------- Góc bố mẹ V2 (bản 2026-12-19r): 3 khu Tổng quan / Học tập / Thiết lập. CHỈ sắp lại giao diện: giữ mọi id, khoá dữ liệu, đồng bộ, mật khẩu, sao lưu như cũ.
+/* ---------- Góc bố mẹ V2 (bản 2026-12-19s): 3 khu Tổng quan / Học tập / Thiết lập. CHỈ sắp lại giao diện: giữ mọi id, khoá dữ liệu, đồng bộ, mật khẩu, sao lưu như cũ.
    data-pt cũ vẫn chạy: sum (Tổng quan), day (→ Tổng quan), rev (Học tập › Bài con làm), all (Thiết lập); mới: learn (Học tập › Kỹ năng), ach (Học tập › Thành tích). ---------- */
 const ptabs=t=>{const L=['learn','rev','ach'].includes(t),b=(k,n,on)=>`<button class="ghost ${on?'on':''}" data-pt="${k}" ${on?'aria-current="page"':''}>${n}</button>`;
  return `<div class="ptabs pvnav" aria-label="Góc bố mẹ">${b('sum','🏠 Tổng quan',t==='sum'||t==='day')}${b('learn','📚 Học tập',L)}${b('all','⚙️ Thiết lập',t==='all')}</div>`+(L?`<div class="ptabs pvsub" aria-label="Học tập">${b('learn','🧩 Kỹ năng',t==='learn')}${b('rev','📝 Bài con làm',t==='rev')}${b('ach','🏅 Thành tích',t==='ach')}</div>`:'')};
