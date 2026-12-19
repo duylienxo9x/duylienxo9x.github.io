@@ -110,4 +110,13 @@ testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời g
   assert.ok((block.match(/hint0:/g)||[]).length>=8,'mỗi dạng cần gợi ý');
   assert.ok((block.match(/sol0:/g)||[]).length>=8,'mỗi dạng cần lời giải');
 });
-console.log('Tổng:',passed+'/13 ca đạt');
+testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không sinh lại câu ngẫu nhiên ngoài bộ duy nhất',()=>{
+  const p=index.indexOf('function river()');
+  const end=index.indexOf('\nfunction scaleGame',p);
+  assert.ok(p>=0 && end>p,'không tìm thấy trò chơi qua suối');
+  const block=index.slice(p,end);
+  assert.ok(block.includes('genUniqueQs(cur,5,valid)'),'trò chơi chưa lọc câu hợp lệ');
+  assert.ok(!block.includes('q=genQ(cur)'),'trò chơi còn đường sinh câu ngoài bộ đã lọc');
+  assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
+});
+console.log('Tổng:',passed+'/14 ca đạt');
