@@ -83,8 +83,9 @@ testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 th
 testCase('EDU-12: bố mẹ có thể bật/tắt 5 khu vực trên màn hình con',()=>{
   for(const k of ['today','games','subjects','lessons','review'])
     assert.ok(index.includes('data-screen="'+k+'"'),'thiếu thiết lập '+k);
-  for(const id of ['#today','#btnGames','#subj','#map','#btnReview'])
+  for(const id of ['#todayPlan','#btnGames','#subj','#map','#btnReview'])
     assert.ok(index.includes("show('"+id+"'"),'chưa áp dụng thiết lập cho '+id);
+  assert.ok(index.includes('el.innerHTML=ntHtml+`<div id="todayPlan">'),'bài hôm nay được ẩn riêng, không ẩn thông báo mới');
 });
 testCase('EDU-13: tùy chọn màn hình lưu riêng trong X và đồng bộ, không ghi vào tiến độ',()=>{
   assert.match(index,/setX\('screen',v\)/);
