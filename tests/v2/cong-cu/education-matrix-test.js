@@ -46,4 +46,13 @@ tc('MATRIX-07: metadata t10 thuộc đúng Chủ đề 2 theo Bài 13–14',()=>
  const t10=math.units.find(x=>x.id==='t10');
  assert.ok(t10.chap.includes('Chủ đề 2') && t10.sgk.includes('13–14'));
 });
-console.log('Tổng:',passed+'/7 ca đạt');
+tc('MATRIX-08: thứ tự bài Chủ đề 2 khớp SGK Bài 7–14 và số bài hiển thị',()=>{
+ const ids=math.units.map(x=>x.id);
+ const pos=['t4','t6','t5','t10'].map(id=>ids.indexOf(id));
+ assert.ok(pos.every(x=>x>=0));
+ assert.ok(pos[0]<pos[1] && pos[1]<pos[2] && pos[2]<pos[3],'thứ tự phải là Bài 7–8, 9–10, 11–12, 13–14');
+ const units=['t4','t6','t5','t10'].map(id=>math.units.find(x=>x.id===id));
+ assert.deepEqual(units.map(x=>x.no),[4,5,6,10]);
+ assert.deepEqual(units.map(x=>x.sgk),['Bài 7–8','Bài 9–10','Bài 11–12','Bài 13–14']);
+});
+console.log('Tổng:',passed+'/8 ca đạt');
