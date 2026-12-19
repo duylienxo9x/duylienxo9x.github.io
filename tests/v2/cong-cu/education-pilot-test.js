@@ -80,4 +80,16 @@ testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 th
   assert.ok(t10.chap.includes('Chủ đề 2'));
   assert.ok(t10.sgk.includes('13–14'));
 });
-console.log('Tổng:',passed+'/11 ca đạt');
+testCase('EDU-12: bố mẹ có thể bật/tắt 5 khu vực trên màn hình con',()=>{
+  for(const k of ['today','games','subjects','lessons','review'])
+    assert.ok(index.includes('data-screen="'+k+'"'),'thiếu thiết lập '+k);
+  for(const id of ['#today','#btnGames','#subj','#map','#btnReview'])
+    assert.ok(index.includes("show('"+id+"'"),'chưa áp dụng thiết lập cho '+id);
+});
+testCase('EDU-13: tùy chọn màn hình lưu riêng trong X và đồng bộ, không ghi vào tiến độ',()=>{
+  assert.match(index,/setX\('screen',v\)/);
+  assert.match(index,/k==='screen'/);
+  assert.match(index,/function applyKidScreenSettings\(\)[\s\S]*?if\(role\(\)==='parent'\)return/);
+  assert.ok(index.includes("data-screen"),'thiếu điều khiển thiết lập màn hình');
+});
+console.log('Tổng:',passed+'/13 ca đạt');
