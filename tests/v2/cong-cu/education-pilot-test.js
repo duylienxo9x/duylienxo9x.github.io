@@ -82,7 +82,7 @@ testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 th
   assert.ok(t10.sgk.includes('13–14'));
 });
 testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt',()=>{
-  const block=index.match(/function genUniqueQs\(u,n\)\{[\s\S]*?\n\}/);
+  const block=index.match(/function genUniqueQs\(u,n(?:,accept)?\)\{[\s\S]*?\n\}/);
   assert.ok(block,'thiếu bộ sinh câu hỏi không trùng');
   const A={q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',pic:''};
   const B={q:'Một giờ có bao nhiêu phút?',ans:'60 phút',pic:''};
