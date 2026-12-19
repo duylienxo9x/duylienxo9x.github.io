@@ -93,13 +93,16 @@ testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt
   const got=sandbox.makeUnique({},3);
   assert.deepEqual(got.map(q=>q.q),[A.q,B.q,C.q]);
   assert.ok(calls>=4,'bộ sinh chưa thử lại khi gặp câu trùng');
+  const limited={genQ:(()=>{const pool=[A,B];let i=0;return()=>pool[Math.min(i++,pool.length-1)]})()};
+  const short=sandbox.makeUnique(limited,3);
+  assert.deepEqual(short.map(q=>q.q),[A.q,B.q],'không được thêm lại câu trùng khi hết câu mới');
   assert.match(index,/function tpractice\(i\)\{tquiz\(i,genUniqueQs\(cur,8\)\)\}/);
   assert.match(index,/function tchallenge\(i\)\{tquiz\(i,genUniqueQs\(cur,6\),4\)\}/);
 });
 testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời giải từng bước',()=>{
   const p=index.indexOf("'ngay-thang':()=>");
   assert.ok(p>=0,'thiếu generator ngày–tháng');
-  const end=index.indexOf("\n };\nfunction genQ",p);
+  const end=index.indexOf("\n }\n};\nfunction genQ",p);
   assert.ok(end>p,'không xác định được phạm vi generator ngày–tháng');
   const block=index.slice(p,end);
   assert.ok((block.match(/\bq:/g)||[]).length>=8,'ngân hàng ngày–tháng chưa đủ biến thể');
