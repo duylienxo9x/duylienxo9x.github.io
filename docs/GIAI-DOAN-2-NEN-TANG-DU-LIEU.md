@@ -1,6 +1,6 @@
-# Giai đoạn 2 – Nền tảng dữ liệu và đồng bộ
+# Nền tảng bảo vệ dữ liệu – hiện trạng và đồng bộ
 
-Ngày 19/12/2026. Nhánh làm việc: `phase2/sync-data-foundation`.
+Ngày 19/12/2026. Đây là workstream bảo vệ dữ liệu trong lộ trình V2, không phải Giai đoạn 2 (Nội dung giáo dục) của backlog tổng thể. Nhánh làm việc: `phase2/sync-data-foundation`.
 Phạm vi: chỉ kiểm tra mã nguồn và kiểm thử bằng dữ liệu giả lập. **Không ghi dữ liệu học thật, không thay đổi Apps Script production, không triển khai lên `main`.**
 
 ## 1. Mục tiêu
