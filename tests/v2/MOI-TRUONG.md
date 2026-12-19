@@ -6,7 +6,7 @@
 node tests/v2/fixtures.js            # xem kích thước các bộ dữ liệu giả
 node tests/v2/chay.js --nhom=TB,DL   # nhanh (~1 phút)
 node tests/v2/chay.js --nhom=BL      # mốc bản hiện tại: đề Toán, bộ nhớ E1–E4, đồng bộ S1–S9 (~5 phút)
-node tests/v2/chay.js --nhom=S1      # dữ liệu, lưu trữ, sao lưu/khôi phục TC-SL-01..17 (cần Chromium)
+node tests/v2/chay.js --nhom=S1      # dữ liệu, lưu trữ, sao lưu/khôi phục TC-SL-01..19 (cần Chromium)
 ```
 
 Cần Node + Playwright (Chromium). Kết quả ở `tests/v2/bang-chung/<ngày>_<commit>/` (không đưa lên GitHub, xem .gitignore).
