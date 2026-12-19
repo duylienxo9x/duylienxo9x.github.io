@@ -86,3 +86,16 @@ Danh sách hiện diện: 32 tên/nhóm khóa. Manifest chỉ chứa hash + đ�
 | Loại khỏi manifest vì riêng tư/định danh | `shushi_fam`, `shushi_pw`, `shushi_role`, `shushi_name`, `shushi_name_t` |
 
 Các khóa `cb_*` mang tính thiết bị, cursor, generation hoặc quyền quản trị cũng không được đưa vào manifest legacy. Danh sách trên phải được rà soát lại nếu thêm khóa mới trong app. Nhóm “chưa phân loại” không có nghĩa là được phép bỏ; adapter tương lai phải giữ nguyên và có quyết định rõ ràng trước khi thay đổi.
+
+
+## Đối chiếu luồng dữ liệu thực tế trong client hiện tại
+
+- `CB.keys()` liệt kê các khóa trong localStorage; lớp `CB` đọc/ghi chuỗi, còn `LS/LW` parse/serialize JSON. Adapter tương lai phải đi qua lớp này, không gọi localStorage trực tiếp ngoài `CB`.
+- `shushi_x` là túi cấu hình dùng chung, có cả kế hoạch học và `mins`; không được chuyển nguyên túi này thành dữ liệu tiến độ. Phải tách cấu hình khỏi sổ thời gian trong migration thực tế.
+- `shushi_plan` là kế hoạch trong ngày; `shushi_place` là dữ liệu kiểm tra đầu vào; `shushi_scr` là nét vẽ nháp; `shushi_v_*` là lựa chọn giọng đọc. Hiện tạm để nhóm chưa phân loại và giữ nguyên.
+- `shushi_log` và `shushi_alog` có dữ liệu câu trả lời tương tự, nhưng được dùng cho hàng đợi gửi và lịch sử xem lại. Không được gộp/xóa một khóa chỉ vì nội dung trông giống nhau.
+- `shushi_mins` là bộ đếm cục bộ theo ngày; client đồng bộ thêm `x.mins` và lấy giá trị lớn hơn giữa local/shared. Cách này chưa phải phép cộng hợp nhất nhiều thiết bị: hai máy cùng học có thể làm thiếu phút. V2 cần session ledger, không được migration bằng cách cộng hai tổng cũ.
+- `payload()` gửi tối đa 120 bản ghi nhật ký mỗi lượt; server v4 hiện dedupe nhật ký bằng timestamp + unit, chưa có event ID. Đây là lý do V2 cần ID sự kiện ổn định.
+- Client gửi tối đa 400 mục mastery mỗi lượt; server chia 8 ngăn. Client và server hiện vẫn dùng timestamp client để quyết định mục mastery nào thắng. V2 cần xử lý conflict không dựa vào đồng hồ máy.
+
+Những điểm này cần được đưa vào test harness trước khi viết adapter production. Không dùng dữ liệu học thật để suy đoán lại hoặc tự động cộng bù thời gian đã học.
