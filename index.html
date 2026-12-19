@@ -473,8 +473,15 @@ function beep(ok){if(!ok)return;/* 19j: sai không phát âm chê */try{ac=ac||n
 const PRZ=['dung-roi','dung-roi','dung-roi-gioi-lam','dung-roi-tuyet-voi','dung-roi-gioi-qua'];let przEl=null,przP=null,przT=0;
 function praise(f){if(LS('shushi_prz',1)===0)return;przT=Date.now();try{if(przEl){przEl.onended=przEl.onerror=null;przEl.pause()}const a=przEl=new Audio('audio/vi/'+(f||PRZ[Math.floor(Math.random()*PRZ.length)])+'.mp3');
  przP=new Promise(r=>{a.onended=a.onerror=()=>r();setTimeout(r,2600);a.play().catch(()=>r())})}catch(e){przP=null}}
-function yes(f){beep(true);praise(f)}
-let lastU=null,voices=[];
+function yes(f){beep(true)}
+let lastU=null,voices=[],speechSeq=0;
+function stopSpeech(){
+ speechSeq++;
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ [audEl,przEl].forEach(a=>{if(a)try{a.onended=a.onerror=null;a.pause();a.currentTime=0}catch(e){}});
+ try{if(ttsApi&&typeof ttsApi.stop==='function')ttsApi.stop();else if(ttsApi&&typeof ttsApi.cancel==='function')ttsApi.cancel()}catch(e){}
+ return speechSeq;
+}
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 const mute=l=>!ttsApi&&!(window.speechSynthesis&&voices.some(v=>v.lang.toLowerCase().startsWith(l)));
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
@@ -488,14 +495,14 @@ function edgeTip(){if(!/Windows/.test(navigator.userAgent)||/Edg\//.test(navigat
  const d=document.createElement('div');d.id='edgeTip';d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;background:#1d2a4d;color:#fff;padding:14px 16px;border-radius:16px;font-size:17px;z-index:21;text-align:center;box-shadow:0 6px 20px #0005';
  d.innerHTML='Trình duyệt này chưa có giọng đọc tiếng Việt nên Cú Bông chưa đọc được. Mở bằng Microsoft Edge để nghe tiếng Việt nhé.<div class="row" style="justify-content:center;margin-top:10px;gap:10px"><a class="big" id="edgeGo" href="microsoft-edge:'+location.href.split('#')[0].split('?')[0]+'" style="text-decoration:none;display:inline-block;padding:12px 20px;border-radius:16px">🔊 Mở bằng Edge</a><button class="ghost" id="edgeNo" style="background:#ffffff26;color:#fff">Để sau</button></div>';
  document.body.appendChild(d);d.querySelector('#edgeNo').onclick=()=>d.remove();return true}
-function synth(text,lang){return new Promise(r=>{try{const s=window.speechSynthesis;if(!s){toast('Trình duyệt này không có giọng đọc. Bố mẹ thử mở bằng Chrome nhé.');return r()}
- const busy=s.speaking||s.pending;if(busy)s.cancel();
+function synth(text,lang,run){return new Promise(r=>{try{const s=window.speechSynthesis;if(!s||run!==speechSeq)return r();
  const code=lang==='vi'?'vi-VN':'en-US',u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=lang==='vi'?1:.8;u.volume=1;
  if(!voices.length)loadVoices();const v=pickVoice(code);if(v)u.voice=v;
  if(!v&&voices.length&&lang==='vi'){if(edgeTip())return r();toast('Máy này chưa có giọng đọc tiếng Việt nên Cú Bông không đọc đề được. Máy tính: dùng trình duyệt Microsoft Edge (có sẵn giọng Việt) hoặc cài giọng tiếng Việt trong Windows. Điện thoại: tải giọng Tiếng Việt trong Dịch vụ lời nói của Google.');return r()}
- let started=false;u.onstart=()=>{started=true};u.onend=r;u.onerror=()=>r();lastU=u;
- setTimeout(()=>{try{s.resume();s.speak(u)}catch(e){r()}},busy?150:30);
- setTimeout(()=>{if(!started&&!s.speaking){toast(lang==='vi'?'Máy chưa đọc được tiếng Việt.':'Máy chưa phát được giọng đọc. Bố mẹ vào Cài đặt > Chuyển văn bản thành giọng nói, chọn "Dịch vụ lời nói của Google" và tải giọng Tiếng Anh nhé.');r()}},5000)
+ let ended=false,started=false;const done=()=>{if(ended)return;ended=true;r()};
+ u.onstart=()=>{started=true};u.onend=done;u.onerror=done;lastU=u;
+ setTimeout(()=>{if(run!==speechSeq)return done();try{s.resume();s.speak(u)}catch(e){done()}},30);
+ setTimeout(()=>{if(run===speechSeq&&!started&&!s.speaking){toast(lang==='vi'?'Máy chưa đọc được tiếng Việt.':'Máy chưa phát được giọng đọc. Bố mẹ vào Cài đặt > Chuyển văn bản thành giọng nói, chọn "Dịch vụ lời nói của Google" và tải giọng Tiếng Anh nhé.');done()}},5000)
 }catch(e){r()}})}
 /* Tiếng Anh: ưu tiên file ghi âm sẵn (audio/en, giọng AI Kokoro), thiếu thì dùng giọng của máy */
 let AUD=null,audEl=null;fetch('audio/en/index.json').then(r=>r.json()).then(j=>{AUD=j}).catch(()=>{});let VIA=null;fetch('audio/vi/index.json').then(r=>r.json()).then(j=>{VIA=j}).catch(()=>{});
@@ -503,15 +510,17 @@ const akey=t=>String(t).replace(/’/g,"'").trim().replace(/[.!?]+$/,'').trim().
 function audParts(text){if(!AUD||LS('shushi_rec',1)===0)return null;const k=akey(text);if(AUD[k])return [AUD[k]];
  let P=k.split(/\s*\.\.\.\s*|\.\s+/).map(akey).filter(Boolean).flatMap(x=>AUD[x]?[x]:x.split(/,\s+/).map(akey));if(P.length<2&&/^([a-z] )+[a-z]$/.test(k))P=k.split(' ');
  return P.length>1&&P.every(x=>AUD[x])?P.map(x=>AUD[x]):null}
-function playAud(files,rate){return new Promise(res=>{let n=0;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
- if(audEl){audEl.onended=audEl.onerror=null;audEl.pause()}const a=audEl=new Audio();const nx=()=>{if(a!==audEl)return res(true);if(n>=files.length)return res(true);a.src='audio/en/'+files[n++];a.playbackRate=rate;a.play().catch(()=>res(n>1))};
- a.onended=()=>setTimeout(nx,files.length>1?180:0);a.onerror=()=>res(n>1);nx()})}
+function playAud(files,rate,run,base='audio/en/'){return new Promise(res=>{let n=0,ended=false;const done=v=>{if(ended)return;ended=true;res(v)};
+ const a=audEl=new Audio();const nx=()=>{if(run!==speechSeq||a!==audEl)return done(false);if(n>=files.length)return done(true);a.src=base+files[n++];a.playbackRate=rate;a.play().catch(()=>done(n>1))};
+ a.onended=()=>{if(run!==speechSeq)return done(false);setTimeout(nx,files.length>1?180:0)};a.onerror=()=>done(n>1);nx()})}
 async function speak(text,lang='en'){
- if(przP&&Date.now()-przT<2600){const pz=przP;await pz;if(lang==='vi'){text=String(text).replace(/^\s*Đúng rồi[!.,]*\s*/,'');if(!text.trim())return}}
- if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(text)];if(f&&await playAud(['../vi/'+f],1))return}
- if(lang==='en'){const f=audParts(text);if(TST&&!f)(__cb.miss=__cb.miss||[]).push(String(text));if(f&&await playAud(f,/\.\.\./.test(text)?.75:1))return}
+ const run=stopSpeech();
+ if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(text)];if(f&&await playAud([f],1,run,'audio/vi/'))return}
+ if(run!==speechSeq)return;
+ if(lang==='en'){const f=audParts(text);if(TST&&!f)(__cb.miss=__cb.miss||[]).push(String(text));if(f&&await playAud(f,/\.\.\./.test(text)?.75:1,run))return}
+ if(run!==speechSeq)return;
  if(ttsApi){try{await ttsApi.speak(text,{language:lang==='vi'?'vi':'en',rate:lang==='vi'?1:.8,voice:'airy'});return}catch(e){if(e&&e.code==='not_granted')ttsApi=null}}
- return synth(text,lang);
+ if(run===speechSeq)return synth(text,lang,run);
 }
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
 function matchSpeech(heard,target){const h=norm(heard).split(' '),t=norm(target).split(' ').filter(Boolean);let hit=t.filter(w=>h.includes(w)).length;return hit/Math.max(1,t.length)>=.6}
@@ -613,7 +622,7 @@ function openUnit(id){
  $('#stepList').innerHTML=stepsOf(cur).map((s,i)=>`<button class="step ${p[i]?'done':''}" data-s="${i}"><span class="ic">${s.ic}</span><strong>${i+1}. ${s.t}</strong><small>${s.d}</small><span>${p[i]?'⭐ Xong rồi':'Chưa học'}</span></button>`).join('')+funCard();
  show('unitView');
 }
-function setProg(n,of){$('#progBar').style.width=Math.round(n/of*100)+'%';LIVE={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),n,of};qT0=Date.now()}
+function setProg(n,of){stopSpeech();$('#progBar').style.width=Math.round(n/of*100)+'%';LIVE={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),n,of};qT0=Date.now()}
 /* bấm "← Quay lại" giữa bài (đã trả lời ít nhất 1 câu, chưa nhận sao) thì hỏi trước để không mất bài (từ 19b) */
 let QZ=0;
 function askLeave(go){if(!QZ)return go();modal('<div class="confetti">🤔</div><h3>Con dừng bài đang làm?</h3><p>Bài đang làm dở sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');speak('Con muốn dừng bài đang làm à?','vi');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();QZ=0;PLAN=null;go()}}
