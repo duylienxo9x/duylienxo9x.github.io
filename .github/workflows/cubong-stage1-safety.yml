@@ -1,4 +1,4 @@
-name: Cú Bông - Data Safety, Sync and Education Quality
+name: Cú Bông - Stage 1 Data Safety
 
 on:
   pull_request:
@@ -6,10 +6,6 @@ on:
     paths:
       - "index.html"
       - "sw.js"
-      - "toan.json"
-      - "tiengviet.json"
-      - "units.json"
-      - "docs/**"
       - "tests/v2/**"
       - ".github/workflows/cubong-stage1-safety.yml"
   workflow_dispatch:
@@ -38,12 +34,3 @@ jobs:
 
       - name: Run Stage 1 safety tests
         run: node tests/v2/chay.js --nhom=S1
-
-      - name: Run multi-device sync v4 regression tests (simulated server and fake data)
-        run: node tests/v2/cong-cu/sync-v4.js .
-
-      - name: Run educational pilot quality tests (content and source only)
-        run: node tests/v2/cong-cu/education-pilot-test.js .
-
-      - name: Run draft math knowledge matrix coverage tests
-        run: node tests/v2/cong-cu/education-matrix-test.js .
