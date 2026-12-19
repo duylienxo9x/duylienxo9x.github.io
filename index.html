@@ -558,7 +558,14 @@ function autoMic(p){if(!dict||(TST&&!__cb.amic)||micErr||LS('shushi_amic',1)===0
 function show(v){micStop();clearInterval(nxT);{const t=document.getElementById('trip');if(t)t.innerHTML=''}if(v!=='playView')QZ=0;['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){if(window._upd&&!window._rl){window._rl=1;return location.reload()}renderMap()}}
 let mapG={},ISL=[];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
+function applyKidScreenSettings(){
+ if(role()==='parent')return;
+ const v=(X().screen&&X().screen.v)||{};
+ const show=(id,k)=>{const el=$(id);if(el)el.classList.toggle('hide',v[k]===false)};
+ show('#today','today');show('#btnGames','games');show('#subj','subjects');show('#map','lessons');show('#btnReview','review');
+}
 function renderMap(){
+ applyKidScreenSettings();
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
  $('#btnBook').classList.toggle('hide',sub!=='tv');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
@@ -1476,7 +1483,7 @@ function notifyChildUpdate(k,e,previous){
  const old=current&&current.t||0;
  if(!current||notice.t>=old)LW('shushi_kid_notice',notice);
 }
-function mergeX(r){const x=X();let ch=0,notice=null;for(const k in r){if(r[k]&&(+r[k].t||0)>((x[k]&&+x[k].t)||0)){const previous=x[k];x[k]=r[k];ch=1;if((k==='plan'||k==='wk')&&(previous||Date.now()-(+r[k].t||0)<600000)&&(!notice||k==='plan'))notice={k,e:r[k],previous}}}
+function mergeX(r){const x=X();let ch=0,notice=null;for(const k in r){if(r[k]&&(+r[k].t||0)>((x[k]&&+x[k].t)||0)){const previous=x[k];x[k]=r[k];ch=1;if((k==='plan'||k==='wk'||k==='screen')&&(previous||Date.now()-(+r[k].t||0)<600000)&&(!notice||k==='plan'||k==='screen'))notice={k,e:r[k],previous}}}}
  if(ch){LW('shushi_x',x);if(notice)notifyChildUpdate(notice.k,notice.e,notice.previous);if(DATA.length&&!$('#home').classList.contains('hide'))renderMap()}}
 const YEAR0=+new Date(2026,8,7);/* ngày khai giảng (thứ Hai) – bố mẹ chỉnh tuần trong Góc bố mẹ */
 function wkNow(){const w=X().wk&&X().wk.v,base=w?[+w.w,monday(+w.at)]:[1,monday(YEAR0)];return Math.max(1,Math.min(35,base[0]+Math.round((monday(Date.now())-base[1])/6048e5)))}
@@ -1493,7 +1500,7 @@ function buildPlan(){const T=(ALL.toan||[]).filter(u=>!u.test||u.weeks),w=wkNow(
 function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&&as.d===d?as.u:'')+'|tv';let P=LS('shushi_plan',null);
  if(!P||P.d!==d||P.src!==src||!P.items.length){P={d,src,items:buildPlan()};LW('shushi_plan',P)}P.items.forEach(x=>{if(x.u&&(prog[x.u]||[])[x.i])x.ok=1});return P}
 function planMark(i){const P=getPlan(),t=P.items[PLAN.k];if(!t)return false;if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;LW('shushi_plan',P);return true}return false}
-function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
+function renderToday(){applyKidScreenSettings();const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
  if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button>';$('#tdWatch').onclick=()=>parentSum();return}
  const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,notice=LS('shushi_kid_notice',null);
  const assigned=notice&&notice.kind==='plan'&&X().plan&&X().plan.v?(ALL.toan||[]).find(u=>u.id===X().plan.v.u):null;
@@ -1843,10 +1850,11 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  setTimeout(()=>$('#modalBox').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>role()==='parent'?toast('Máy bố mẹ chỉ để xem. Bố mẹ mở Cú Bông trên máy của con để con làm nhé.'):placeIntro(b.dataset.place)),0);
  const mins=Math.floor((Date.now()-t0)/60000);
  const PL=LS('shushi_place',{}),plS=k=>PL[k]?' (đã làm '+new Date(PL[k].t).toLocaleDateString('vi-VN')+': biết '+PL[k].known.length+' bài)':'';
- const d=dayStr(),w=wkNow(),T=(ALL.toan||[]).filter(u=>(u.weeks||[]).some(x=>x>=w-1&&x<=w+1)),as=X().plan&&X().plan.v;
+ const d=dayStr(),w=wkNow(),T=(ALL.toan||[]).filter(u=>(u.weeks||[]).some(x=>x>=w-1&&x<=w+1)),as=X().plan&&X().plan.v,screen=(X().screen&&X().screen.v)||{};
  modal(`<div class="pv2" data-v="all"><h3>Góc bố mẹ</h3>${ptabs('all')}${CB.canhBao()}
  <div class="pvjump"><button class="ghost" data-jump="pvHt">📚 Học tập</button><button class="ghost" data-jump="pvTn">🎧 Trải nghiệm</button><button class="ghost" data-jump="pvKn">📲 Kết nối thiết bị</button><button class="ghost" data-jump="pvSl">💾 Sao lưu</button><button class="ghost" data-jump="pvBm">🔒 Bảo mật</button></div>
  <section class="pvsec " id="pvHt"><h4>📚 Thiết lập học tập</h4><p class="pvmu">Tuần học, bài hôm nay, giờ học, kiểm tra đầu vào, biệt danh.</p>
+ <div class="pcard"><h4>🖥️ Cá nhân hóa màn hình của con</h4><p class="note" style="margin:0 0 8px">Bố mẹ chọn những khu vực con nhìn thấy ở trang chính. Cài đặt này đồng bộ sang máy của con, không ảnh hưởng tiến độ hay sao.</p><div style="display:grid;gap:8px"><label><input type="checkbox" data-screen="today" ${screen.today!==false?"checked":""}> 📅 Bài học hôm nay</label><label><input type="checkbox" data-screen="games" ${screen.games!==false?"checked":""}> 🎮 Góc trò chơi</label><label><input type="checkbox" data-screen="subjects" ${screen.subjects!==false?"checked":""}> 📚 Chọn môn học</label><label><input type="checkbox" data-screen="lessons" ${screen.lessons!==false?"checked":""}> 🧩 Danh sách bài học</label><label><input type="checkbox" data-screen="review" ${screen.review!==false?"checked":""}> 🔁 Nút ôn tập</label></div></div>
  <div class="pcard"><h4>📅 Tuần học và bài hôm nay</h4><p style="margin:0 0 4px"><b>Lớp đang học tuần:</b></p><div class="row" style="justify-content:flex-start;flex-wrap:nowrap"><button class="big" id="wkM" aria-label="Lùi 1 tuần" style="min-width:56px">−</button> <b style="font-size:28px;min-width:44px;text-align:center">${w}</b> <button class="big" id="wkP" aria-label="Thêm 1 tuần" style="min-width:56px">+</button></div>
  <label><b>Hôm nay trên lớp học bài:</b><br><select id="asU" style="font:inherit;max-width:100%;margin-top:4px"><option value="">Tự chọn theo tuần</option>${T.map(u=>`<option value="${u.id}" ${as&&as.d===d&&as.u===u.id?'selected':''}>${esc((u.sgk?'SGK '+u.sgk+' · ':'')+u.title)}</option>`).join('')}</select></label>
  <p class="note" style="margin:4px 0 0">App tự giao bài về nhà theo tuần học. Chọn bài ở đây nếu hôm nay lớp học bài khác. Có mã gia đình thì máy của bé tự nhận.</p><p style="margin:6px 0 0"><b>Bài hôm nay của con:</b> ${getPlan().items.map(x=>(x.ok?'✅':'⬜')+' '+esc(x.why)).join(' · ')||'Chưa có bài'}</p></div>
@@ -1881,7 +1889,9 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  <a class="hdl" href="huong-dan.html" target="_blank" rel="noopener">📖 Hướng dẫn cho bố mẹ (gửi link cho bạn bè: duylienxo9x.github.io/huong-dan.html)</a><p class="note">Phiên bản: ${APPV}</p>
  <div class="row"><button class="big" id="mOk">Đóng</button></div></div>`);
  if(sc)$('#modalBox').scrollTop=sc;
- $('#mOk').onclick=closeModal;ptabsOn();timeOn();slOn();$('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);
+ $('#mOk').onclick=closeModal;ptabsOn();timeOn();slOn();
+ $('#modalBox').querySelectorAll('[data-screen]').forEach(el=>el.onchange=()=>{const v=Object.assign({today:true,games:true,subjects:true,lessons:true,review:true},(X().screen&&X().screen.v)||{});v[el.dataset.screen]=el.checked;setX('screen',v);applyKidScreenSettings()});
+ $('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
   $('#tvr').textContent=!s?'Trình duyệt không hỗ trợ giọng đọc.':'Máy có '+voices.length+' giọng ('+en.length+' tiếng Anh, '+vi.length+' tiếng Việt). Đang đọc thử…';
   if(s){const u=new SpeechSynthesisUtterance('Hello! I am Bong the owl.');u.lang='en-US';u.volume=1;const v=pickVoice('en-US');if(v)u.voice=v;
