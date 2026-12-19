@@ -8,55 +8,44 @@
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#7c5cff">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2540;background:#f6f3ff}
-header{background:linear-gradient(135deg,#7c5cff,#a78bfa);color:#fff;padding:22px 16px 26px;text-align:center}
-header h1{margin:6px 0 4px;font-size:1.6em}
-header p{margin:0;opacity:.95}
-.owl{font-size:52px;line-height:1}
-main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
-.card{background:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 10px rgba(80,60,160,.08)}
-h2{margin:0 0 8px;font-size:1.25em;color:#5b3fd6}
-h3{margin:14px 0 4px;font-size:1.05em}
-ol,ul{padding-left:22px;margin:6px 0}
-li{margin:3px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:14px;background:#7c5cff;color:#fff;font-weight:700;text-decoration:none;margin:4px 6px 4px 0}
-.btn.ghost{background:#efeaff;color:#5b3fd6}
-.k{display:inline-block;background:#efeaff;color:#4b32b8;border-radius:8px;padding:0 7px;font-weight:600}td .k{white-space:normal}
-.tip{background:#fff8e1;border-left:5px solid #ffb300;border-radius:10px;padding:8px 12px;margin:10px 0}
-.toc a{display:block;padding:8px 4px;color:#4b32b8;text-decoration:none;border-bottom:1px dashed #ddd6ff;min-height:40px}
-.toc a:last-child{border-bottom:0}
-table{border-collapse:collapse;width:100%;margin:6px 0}
-td,th{border:1px solid #e6e0ff;overflow-wrap:anywhere;padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#f3efff}
-footer{text-align:center;color:#6b6585;font-size:.9em;padding:10px}
-@media (prefers-color-scheme:dark){body{background:#16131f;color:#ece9f6}.card{background:#221d31;box-shadow:none}h2{color:#b9a8ff}.k,.btn.ghost{background:#332a52;color:#d6ccff}.tip{background:#3a3118;color:#f6e7bf}.toc a{color:#c7b9ff;border-color:#3a3156}td,th{border-color:#3a3156}th{background:#2a2340}footer{color:#a49fbb}}
+:root{color-scheme:light;--blue:#0b6fb0;--blue2:#e8f5ff;--navy:#1d2a4d;--yellow:#ffc93c;--cream:#fff8e7;--muted:#5b6687;--line:#d9e8f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--cream);color:var(--navy);font:17px/1.65 "Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}header{position:relative;overflow:hidden;background:linear-gradient(125deg,#07558d,#0b6fb0 62%,#38b6ff);color:#fff;padding:30px 18px 36px}
+header:before{content:"";position:absolute;width:280px;height:280px;right:-55px;top:-120px;border-radius:50%;background:#ffffff12}
+.hero-inner{position:relative;max-width:1040px;margin:auto;display:grid;grid-template-columns:100px 1fr;gap:20px;align-items:center}
+.owl{width:92px;height:92px;border-radius:26px;background:#ffffff20;display:grid;place-items:center;font-size:64px}
+header h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.12}header p{margin:8px 0 0;font-size:18px;color:#f2f9ff}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hero-tags span{background:#ffffff20;border:1px solid #ffffff50;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+main{max-width:1040px;margin:auto;padding:18px 16px 48px}.card{background:#fff;border:1px solid #e8e4d8;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 7px 20px #1d2a4d0b}
+h2{margin:0 0 12px;color:var(--blue);font-size:clamp(22px,3vw,27px);line-height:1.2}h3{margin:20px 0 8px;font-size:20px;line-height:1.3;color:#174f78}
+p{margin:8px 0}ul,ol{padding-left:24px;margin:8px 0}li{margin:7px 0;padding-left:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 18px;border-radius:15px;background:var(--yellow);color:var(--navy);font-weight:800;text-decoration:none;margin:4px 7px 4px 0;box-shadow:0 4px 0 #d99a00}
+.btn.ghost{background:var(--blue2);color:var(--blue);box-shadow:none;border:1px solid #c5e4fa}
+.k{display:inline-block;background:#eaf5ff;color:#07558d;border:1px solid #d1eaff;border-radius:8px;padding:1px 8px;font-weight:700;overflow-wrap:anywhere}
+.tip,.warn,.good{border-radius:14px;padding:12px 15px;margin:14px 0}.tip{background:#fff7dc;border:1px solid #f6df9b;border-left:5px solid var(--yellow)}.warn{background:#fff0ed;border:1px solid #ffd1c8;border-left:5px solid #e06b51}.good{background:#eaf8f0;border:1px solid #c9ead7;border-left:5px solid #39a66a}
+.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toc a{display:flex;align-items:center;gap:10px;min-height:50px;padding:9px 12px;border:1px solid var(--line);border-radius:13px;background:#f8fcff;color:#174f78;text-decoration:none;font-weight:700;line-height:1.3}
+.toc a b{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--yellow);color:var(--navy)}
+.quick-grid,.guide-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick,.map-item{border:1px solid var(--line);border-radius:17px;padding:14px;background:linear-gradient(180deg,#f7fcff,#fff)}
+.quick .ico{font-size:28px}.quick b,.map-title{display:block;font-size:18px;color:#174f78;font-weight:800}.quick small,.map-sub{color:var(--muted);font-size:14px}
+.map-item ul{font-size:15px;margin:8px 0 0;padding-left:18px}.sub-map{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.sub-map span{background:#eaf5ff;border:1px solid #d1eaff;border-radius:99px;padding:5px 10px;font-size:14px;font-weight:700;color:#07558d}
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.status{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:10px 12px}.dot{width:12px;height:12px;border-radius:50%;flex:none;background:#8994a5}.dot.ok{background:#238653}.dot.mid{background:#d69b13}.dot.warn{background:#d66b45}
+.step-list{counter-reset:step;list-style:none;padding:0;margin:12px 0}.step-list li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfdff}.step-list li:before{content:counter(step);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--yellow);font-weight:800}
+.flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:8px;align-items:center;margin:14px 0}.flow-card{background:#f4faff;border:1px solid #cfe7f8;border-radius:15px;padding:13px;text-align:center;min-height:110px;display:grid;align-content:center}.flow-card b{color:#07558d}.flow-card small{color:var(--muted);font-size:14px}.flow-arrow{text-align:center;font-size:25px;color:var(--blue);font-weight:800}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:10px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden}td,th{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}td:last-child,th:last-child{border-right:0}tr:last-child td{border-bottom:0}th{background:#eaf5ff;color:#174f78}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 16px 26px}.backtop{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.hero-inner{grid-template-columns:68px 1fr;gap:13px}.owl{width:66px;height:66px;font-size:46px;border-radius:19px}.quick-grid,.guide-map{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg)}main{padding:10px 12px 32px}.card{padding:17px 15px;border-radius:18px}.toc-grid,.status-grid{grid-template-columns:1fr}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:#fff}.card{box-shadow:none;break-inside:avoid}.btn{box-shadow:none;border:1px solid #bbb}}
 </style>
 </head>
 <body>
-<header id="top">
-  <div class="owl">🦉</div>
-  <h1>Cú Bông – Hướng dẫn cho bố mẹ</h1>
-  <p>App học lớp 2 miễn phí: Tiếng Anh, Toán, Tiếng Việt.<br>Đọc 5 phút là dùng được.</p>
-</header>
+<header id="top"><div class="hero-inner"><div class="owl" aria-hidden="true">🦉</div><div><h1>Cú Bông – Cẩm nang dành cho bố mẹ</h1><p>Cùng con học lớp 2 nhẹ nhàng mỗi ngày. Hướng dẫn cách mở app, theo dõi việc học, xem bằng chứng và quản lý dữ liệu gia đình.</p><div class="hero-tags"><span>📚 Toán · Tiếng Việt · Tiếng Anh</span><span>📱 Điện thoại và máy tính</span><span>🧭 Hướng dẫn từng bước</span></div></div></div></header>
 <main>
 
-<div class="card">
-  <a class="btn" href="./">▶ Mở app Cú Bông</a>
-  <p style="margin:8px 0 0">Địa chỉ app: <b>duylienxo9x.github.io</b><br>Không cần tạo tài khoản, không cần đăng nhập, không có quảng cáo.</p>
-</div>
+<div class="card"><a class="btn" href="./">▶ Mở app Cú Bông</a><p>Địa chỉ: <b>duylienxo9x.github.io</b>. Không cần tạo tài khoản hay đăng nhập.</p><div class="quick-grid"><div class="quick"><span class="ico">👀</span><b>Muốn xem nhanh?</b><small>Đọc Tổng quan để biết con học gì hôm nay.</small></div><div class="quick"><span class="ico">🧩</span><b>Muốn hiểu con đang học đến đâu?</b><small>Vào Học tập → Kỹ năng để xem căn cứ.</small></div><div class="quick"><span class="ico">📲</span><b>Muốn kết nối máy?</b><small>Vào Thiết lập → Kết nối thiết bị.</small></div></div></div>
 
-<div class="card toc">
-  <h2>📋 Mục lục</h2>
-  <a href="#cai">1. Mở app và cài lên màn hình chính</a>
-  <a href="#hoc">2. Con học thế nào: các môn và Bài hôm nay</a>
-  <a href="#bai">3. Làm bài, gợi ý, chữa bài, sao và huy hiệu</a>
-  <a href="#game">4. Góc trò chơi</a>
-  <a href="#bome">5. Góc bố mẹ và mật khẩu</a>
-  <a href="#dongbo">6. Xem bài con làm từ điện thoại bố mẹ (mã số)</a>
-  <a href="#gio">7. Giờ học: nhắc nghỉ và khoá app</a>
-  <a href="#loi">8. Không nghe tiếng, micro, câu hỏi hay gặp</a>
-</div>
+<div class="card toc"><h2>🧭 Chọn nội dung cần xem</h2><div class="toc-grid"><a href="#cai"><b>1</b> Mở app và cài lên máy</a><a href="#hoc"><b>2</b> Con học thế nào</a><a href="#bai"><b>3</b> Làm bài, gợi ý và chữa bài</a><a href="#game"><b>4</b> Góc trò chơi</a><a href="#bome"><b>5</b> Góc bố mẹ – theo dõi và thiết lập</a><a href="#dongbo"><b>6</b> Kết nối máy con với máy bố mẹ</a><a href="#gio"><b>7</b> Giờ học và giới hạn thời gian</a><a href="#loi"><b>8</b> Âm thanh, micro và câu hỏi thường gặp</a></div></div>
 
 <div class="card" id="cai">
   <h2>1. 📲 Mở app và cài lên màn hình chính</h2>
@@ -128,46 +117,61 @@ footer{text-align:center;color:#6b6585;font-size:.9em;padding:10px}
 </div>
 
 <div class="card" id="bome">
-  <h2>5. 👨‍👩‍👧 Góc bố mẹ và mật khẩu</h2>
-  <p>Bấm nút <b>👨‍👩‍👧</b> ở góc trên bên phải.</p>
+  <h2>5. 👨‍👩‍👧 Góc bố mẹ: theo dõi việc học và thiết lập</h2>
+  <ol class="step-list"><li><div><b>Mở app Cú Bông</b><br>Bấm biểu tượng <span class="k">👨‍👩‍👧</span> ở góc trên bên phải.</div></li><li><div><b>Xác nhận là người lớn</b><br>Làm phép tính xác nhận theo yêu cầu trên màn hình.</div></li><li><div><b>Đặt mật khẩu</b><br>Lần đầu đặt mật khẩu cho Góc bố mẹ trên thiết bị đó. Những lần sau nhập mật khẩu để mở.</div></li></ol><div class="tip">🔐 Mật khẩu được lưu riêng trên từng thiết bị. Đặt mật khẩu trên điện thoại không tự đặt mật khẩu trên máy tính.</div>
+  <p>Góc bố mẹ có 3 khu chính. Bố mẹ có thể bắt đầu ở Tổng quan, rồi mở Học tập khi muốn xem kỹ hơn. Thiết lập dành cho việc thay đổi cách học và quản lý dữ liệu.</p><div class="guide-map" aria-label="Sơ đồ điều hướng Góc bố mẹ"><div class="map-item"><div class="map-title">🏠 Tổng quan</div><div class="map-sub">Xem nhanh tình hình hôm nay</div><ul><li>Thời gian và câu hỏi hôm nay</li><li>Tình hình theo môn</li><li>Nhóm kỹ năng và gợi ý</li></ul></div><div class="map-item"><div class="map-title">📚 Học tập</div><div class="map-sub">Xem chi tiết bằng chứng</div><div class="sub-map"><span>🧩 Kỹ năng</span><span>📝 Bài con làm</span><span>🏅 Thành tích</span></div></div><div class="map-item"><div class="map-title">⚙️ Thiết lập</div><div class="map-sub">Điều chỉnh và quản lý</div><ul><li>Học tập và trải nghiệm</li><li>Kết nối thiết bị</li><li>Sao lưu và bảo mật</li></ul></div></div><div class="tip">💡 Đây là sơ đồ chỉ đường, không phải ảnh chụp màn hình. Tên khu và các mục được đối chiếu với giao diện hiện tại.</div>
+  <h3>🏠 Tổng quan – xem nhanh tình hình của con</h3>
+  <ul>
+    <li><b>Thời gian học hôm nay:</b> thời gian app ghi nhận con đang sử dụng; có thể xem thêm tổng thời gian làm bài trong 7 ngày gần đây.</li>
+    <li><b>Câu con làm hôm nay:</b> số câu đã ghi nhận, số câu đúng ngay lần đầu và số câu sai.</li>
+    <li><b>Bài có ghi nhận:</b> số bài/kỹ năng đã có dữ liệu để theo dõi.</li>
+    <li><b>Tình hình theo môn:</b> chọn Toán, Tiếng Việt hoặc Tiếng Anh để mở phần Học tập đã lọc theo môn.</li>
+    <li><b>Kỹ năng của con:</b> xem số bài thuộc 4 nhóm: <b>Có bằng chứng nắm vững</b>, <b>Đang hình thành</b>, <b>Cần ôn hoặc quan sát thêm</b>, <b>Chưa đủ dữ liệu</b>. Bấm một nhóm để xem các bài tương ứng.</li>
+    <li><b>Bố mẹ có thể giúp con:</b> tối đa một vài gợi ý kèm căn cứ từ câu trả lời gần đây. Bấm <b>Xem bằng chứng</b> để mở bài trong mục Kỹ năng.</li>
+    <li><b>Bài hôm nay của con:</b> xem các phần app đang giao theo tuần học; có thể bấm liên kết để đổi tuần hoặc chọn bài học trên lớp.</li>
+  </ul>
+  <div class="status-grid"><div class="status"><span class="dot ok"></span><b>Có bằng chứng nắm vững</b></div><div class="status"><span class="dot mid"></span><b>Đang hình thành</b></div><div class="status"><span class="dot warn"></span><b>Cần ôn hoặc quan sát thêm</b></div><div class="status"><span class="dot"></span><b>Chưa đủ dữ liệu</b></div></div><div class="tip">🤖 Các mức kỹ năng là nhận định tạm thời của máy dựa trên nhật ký câu trả lời, không phải điểm kiểm tra hay kết luận chắc chắn về năng lực. Nếu chưa đủ số câu hoặc số ngày quan sát, app hiển thị “Chưa đủ dữ liệu”. App nhắc rằng cần khoảng 14 ngày học để nhận định có thêm cơ sở. Bố mẹ nên xem phần “Vì sao” và trao đổi với con trước khi kết luận.</div>
+  <h3>📚 Học tập – xem kỹ từng kỹ năng và bài đã làm</h3>
+  <p>Khu này có 3 mục nhỏ:</p>
+  <ul>
+    <li><b>🧩 Kỹ năng:</b> chọn môn và nhóm trạng thái để lọc danh sách. Bấm vào từng bài để xem số câu đã ghi nhận, số câu đúng, số ngày học, lý do máy đưa ra nhận định, lỗi thường gặp (nếu có), câu sai gần nhất và gợi ý bố mẹ hỗ trợ. Với Toán và Tiếng Việt, có thể xem tiến độ theo tuần học; phần so sánh tuần trước chỉ xuất hiện khi dữ liệu của cả hai giai đoạn đủ điều kiện. Mục này cũng có thông tin ôn tập theo mức thành thạo do app ghi nhận.</li>
+    <li><b>📝 Bài con làm:</b> xem nhật ký theo ngày. Dùng nút <b>❌ Câu sai</b> để tập trung vào câu sai hoặc <b>📋 Tất cả</b> để xem toàn bộ câu trong ngày; có thể chuyển ngày trước/sau. Nếu có dữ liệu nháp, phần nháp được hiển thị cùng câu trả lời.</li>
+    <li><b>🏅 Thành tích:</b> xem huy hiệu, 10 lần làm bài gần nhất, điểm kiểm tra cao nhất và bảng sao theo từng bài. Sao/huy hiệu ghi nhận quá trình hoàn thành; muốn xem bằng chứng về kỹ năng, bố mẹ chuyển sang mục <b>🧩 Kỹ năng</b>.</li>
+  </ul>
+  <h3>⚙️ Thiết lập – điều chỉnh và quản lý dữ liệu</h3>
+  <p>Có 5 mục. Bấm nút tên mục ở đầu khu Thiết lập để cuộn tới phần tương ứng:</p>
   <ol>
-    <li><b>Lần đầu:</b> app ra một phép nhân (ví dụ 17 × 8) để chắc là người lớn. Tính đúng rồi đặt mật khẩu (ít nhất 4 ký tự), bấm <b>Lưu mật khẩu</b>.</li>
-    <li><b>Các lần sau:</b> nhập mật khẩu, bấm <b>Vào</b>. Sai 5 lần phải chờ 30 giây.</li>
-    <li><b>Quên mật khẩu:</b> bấm <b>Quên mật khẩu?</b>, giải một phép nhân khó hơn rồi đặt mật khẩu mới.</li>
-    <li><b>Đổi mật khẩu:</b> ⚙️ Thiết lập → 🔒 Bảo mật → <b>🔑 Mật khẩu Góc bố mẹ</b>.</li>
+    <li><b>📚 Thiết lập học tập:</b> chỉnh tuần học bằng nút − / +; chọn bài hôm nay trên lớp hoặc để app tự chọn theo tuần; cài giờ học mỗi ngày; làm kiểm tra đầu vào Toán/Tiếng Anh; đặt biệt danh cho bé.</li>
+    <li><b>🎧 Tùy chọn trải nghiệm:</b> chọn giọng đọc tiếng Anh/tiếng Việt và nghe thử; bật/tắt ngón tay chỉ dẫn, lời khen bằng giọng nói, tự bật micro khi con đọc, tự chuyển chặng sau 5 giây và giọng ghi âm sẵn cho tiếng Anh; cài app lên máy.</li>
+    <li><b>📲 Kết nối thiết bị:</b> tạo hoặc nhập mã gia đình để đồng bộ; đánh dấu <b>Đây là máy của bố mẹ (chỉ xem, không tính sao cho bé)</b> trên điện thoại bố mẹ. Có thêm cách chuyển bằng mã số dài khi không có mạng.</li>
+    <li><b>💾 Sao lưu và khôi phục:</b> tải tệp sao lưu Đầy đủ hoặc Gọn; chọn tệp JSON để xem thông tin trước khi khôi phục.</li>
+    <li><b>🔒 Bảo mật và quản lý dữ liệu:</b> đặt/đổi mật khẩu Góc bố mẹ và thao tác Xoá tiến độ. Đây là thao tác ảnh hưởng dữ liệu học nên cần đọc kỹ cảnh báo.</li>
   </ol>
-  <p>Mật khẩu chỉ lưu trên từng máy, mỗi máy đặt riêng.</p>
   <h3>💾 Sao lưu và khôi phục</h3>
   <ol>
-    <li>Vào Góc bố mẹ → ⚙️ Thiết lập → mục <b>💾 Sao lưu dữ liệu học của con</b>.</li>
-    <li><b>💾 Sao lưu Đầy đủ</b>: tải về một tệp giữ toàn bộ bài con làm (cả nét vẽ nháp). <b>Sao lưu Gọn</b>: tệp nhỏ hơn, bỏ nét vẽ tay. Nên sao lưu mỗi tuần một lần.</li>
-    <li><b>📂 Khôi phục từ tệp</b>: chọn tệp đã tải, app cho xem số bài, số câu trong tệp rồi mới hỏi. Trước khi khôi phục app tự tải thêm một tệp sao lưu của dữ liệu đang có, để quay lại được. Mật khẩu và vai trò máy (máy bé / máy bố mẹ) không bị thay.</li>
-    <li>Nếu bộ nhớ máy đầy hoặc có dữ liệu bị hỏng, thẻ này hiện cảnh báo màu cam: bố mẹ nên tải sao lưu đầy đủ ngay.</li>
+    <li>Vào <b>Thiết lập → Sao lưu và khôi phục</b>.</li>
+    <li><b>Sao lưu Đầy đủ:</b> tải tệp chứa dữ liệu Cú Bông trên máy, bao gồm cả nét vẽ nháp. <b>Sao lưu Gọn:</b> tệp nhỏ hơn, không gồm nét vẽ nháp. Nên tải bản Đầy đủ định kỳ và cất tệp ở nơi riêng tư.</li>
+    <li><b>Khôi phục từ tệp:</b> chọn tệp sao lưu JSON. App kiểm tra loại tệp và mã toàn vẹn, hiển thị thời điểm tạo cùng số bài/câu trong tệp và dữ liệu hiện có trên máy trước khi bố mẹ xác nhận.</li>
+    <li>Sau khi xác nhận, app tự tải một bản sao lưu Đầy đủ của dữ liệu hiện tại rồi mới khôi phục. Mật khẩu và vai trò máy (máy bé/máy bố mẹ) được giữ nguyên.</li>
   </ol>
-  <div class="tip">🔒 Tệp sao lưu có mã gia đình, giữ riêng như mật khẩu.</div>
-  <h3>Ba khu trong Góc bố mẹ</h3>
-  <table>
-    <tr><th>Khu</th><th>Có gì</th></tr>
-    <tr><td>🏠 Tổng quan (mở đầu tiên)</td><td>Hôm nay con học bao nhiêu phút, bao nhiêu câu, đúng bao nhiêu; tình hình từng môn; kỹ năng chia 4 nhóm: <b>có bằng chứng nắm vững</b>, <b>đang hình thành</b>, <b>cần ôn hoặc quan sát thêm</b>, <b>chưa đủ dữ liệu</b>; 1–2 việc bố mẹ nên làm kèm căn cứ; bài hôm nay. Bấm một nhóm hay một môn để xem chi tiết. Khi con đang học hiện <b>🟢 Con đang học</b> và tự cập nhật. Mức kỹ năng là <b>nhận định của máy</b>, không phải điểm; cần khoảng 14 ngày học thì mới đáng tin.</td></tr>
-    <tr><td>📚 Học tập</td><td><b>🧩 Kỹ năng:</b> lọc theo môn và mức; bấm từng bài để xem vì sao máy nói vậy, lỗi hay gặp, câu sai gần nhất (con chọn gì, nháp), gợi ý cho bố mẹ; tiến độ theo tuần học (Toán, Tiếng Việt); so với tuần trước; mức thành thạo ôn tập. <b>📝 Bài con làm:</b> chọn ngày, xem từng câu (lọc <b>❌ Câu sai</b> / <b>📋 Tất cả</b>). <b>🏅 Thành tích:</b> huy hiệu, lịch sử làm bài, điểm kiểm tra, bảng sao.</td></tr>
-    <tr><td>⚙️ Thiết lập</td><td>Chia 5 mục: <b>📚 Học tập</b> (tuần học, bài hôm nay, giờ học, kiểm tra đầu vào, biệt danh) · <b>🎧 Trải nghiệm</b> (giọng đọc, các công tắc, cài app) · <b>📲 Kết nối thiết bị</b> (mã gia đình, ô “Đây là máy của bố mẹ”, mã số dài khi không có mạng) · <b>💾 Sao lưu và khôi phục</b> · <b>🔒 Bảo mật</b> (mật khẩu, Xoá tiến độ trong ô cẩn thận). Bấm tên mục ở đầu trang để nhảy tới.</td></tr>
-  </table>
+  <div class="tip">🔒 Tệp sao lưu có thể chứa nhật ký học và mã gia đình. Bố mẹ không gửi công khai hoặc chia sẻ tệp này cho người không được phép.</div>
 </div>
 
 <div class="card" id="dongbo">
-  <h2>6. 📲 Xem bài con làm từ điện thoại bố mẹ</h2>
-  <p>Con học trên một máy (máy tính bảng, máy tính), bố mẹ xem từ điện thoại của mình bằng <b>mã số gia đình</b>. Cần có mạng.</p>
+  <h2>6. 📲 Kết nối máy con với điện thoại bố mẹ</h2>
+  <p>Dùng mã gia đình để các thiết bị cùng xem và cập nhật tiến độ. Nên thực hiện khi cả hai thiết bị có kết nối Internet.</p>
+  <div class="flow" aria-label="Quy trình kết nối hai thiết bị"><div class="flow-card"><b>1. Máy con</b><span>📱</span><small>Bấm “Tạo mã số”</small></div><div class="flow-arrow">→</div><div class="flow-card"><b>2. Điện thoại bố mẹ</b><span>⌨️</span><small>Nhập mã, bấm “Dùng mã”</small></div><div class="flow-arrow">→</div><div class="flow-card"><b>3. Hoàn tất</b><span>🔄</span><small>Đánh dấu máy bố mẹ, đồng bộ</small></div></div><ol class="step-list"><li><div><b>Trên máy con:</b> vào <b>Thiết lập → Kết nối thiết bị</b>, bấm <b>Tạo mã số</b>. Mã mới thường có 10 chữ số; mã 6 chữ số cũ vẫn được hỗ trợ.</div></li><li><div><b>Trên điện thoại bố mẹ:</b> mở cùng trang Cú Bông, vào <b>Thiết lập → Kết nối thiết bị</b>, nhập mã rồi bấm <b>Dùng mã</b>. Nếu máy đang nối mã khác, bấm <b>Nhập mã khác</b>.</div></li><li><div><b>Chỉ trên điện thoại bố mẹ:</b> đánh dấu <b>Đây là máy của bố mẹ (chỉ xem, không tính sao cho bé)</b>. Máy con để trống.</div></li><li><div><b>Kiểm tra kết nối:</b> chờ app đồng bộ. Khi cần cập nhật ngay, bấm <b>🔄 Đồng bộ ngay</b>.</div></li></ol>
+  <p>Sau khi kết nối, Tổng quan trên điện thoại bố mẹ hiển thị dữ liệu đã đồng bộ và có thể tự làm mới định kỳ. Khi con đang học, nếu trạng thái học trực tiếp được gửi về, màn hình có thể hiện <b>🟢 Con đang học</b>.</p>
+  <p>Mã gia đình dùng để nhận diện dữ liệu chung giữa các thiết bị. Giữ kín mã như mật khẩu; người có mã có thể truy cập dữ liệu đồng bộ của gia đình. Nếu đổi máy hoặc cài lại trình duyệt, hãy kết nối lại bằng mã và nên khôi phục từ tệp sao lưu khi cần.</p>
+  <h3>📴 Chuyển dữ liệu khi không có mạng</h3>
+  <p>Mở mục <b>Khi không có mạng: chuyển bằng mã số dài</b> trong phần Kết nối thiết bị:</p>
   <ol>
-    <li><b>Trên máy con:</b> Góc bố mẹ → ⚙️ Thiết lập → 📲 Kết nối thiết bị → thẻ <b>📲 Chuyển và đồng bộ sang máy khác bằng mã số</b> → bấm <span class="k">Tạo mã số</span>. App hiện mã số gia đình 10 chữ số (dạng 12345 67890).</li>
-    <li><b>Trên điện thoại bố mẹ:</b> mở app, vào cùng thẻ đó, gõ mã số vào ô ở <b>Bước 2</b> rồi bấm <span class="k">Dùng mã</span>. Nếu máy này đã có mã khác, bấm <span class="k">Nhập mã khác</span> trước.</li>
-    <li><b>Vẫn trên điện thoại bố mẹ:</b> ⚙️ Thiết lập → 📲 Kết nối thiết bị (ngay dưới ô mã) → đánh dấu ô <b>Đây là máy của bố mẹ (chỉ xem, không tính sao cho bé)</b>.</li>
+    <li>Trên máy cũ, bấm <b>📤 Lấy mã</b>, sau đó sao chép/gửi dãy số cho máy mới.</li>
+    <li>Trên máy mới, dán dãy số vào ô và bấm <b>📥 Nhập mã</b>.</li>
   </ol>
-  <p>Xong. Điện thoại bố mẹ hiện “👨‍👩‍👧 Máy của bố mẹ” và nút <span class="k">📊 Xem bài con làm</span>, vào thẳng 🏠 Tổng quan, không hỏi mật khẩu. Khi con đang học, Tổng quan hiện <b>🟢 Con đang học</b> và tự cập nhật.</p>
-  <p>Mọi máy dùng chung một mã là chung một tiến độ: sao, điểm, từng câu con làm, mức thành thạo và lịch ôn tự chuyển qua lại khi có mạng. Con học trên máy tính hay máy tính bảng đều cộng vào cùng một chỗ. Giao bài, đổi tuần học, đổi giờ học trên máy bố mẹ sẽ tự sang máy con. Bấm <span class="k">🔄 Đồng bộ ngay</span> nếu muốn cập nhật liền.</p>
-  <h3>🗑️ Xoá tiến độ khi đã có mã</h3>
-  <p>Nút <b>Xoá tiến độ</b> ở ⚙️ Thiết lập → 🔒 Bảo mật, trong ô “Thao tác cần cẩn thận” (nên bấm 💾 Sao lưu Đầy đủ trước; bấm Xoá 2 lần để xác nhận). Khi đã nối mã gia đình, xoá là xoá cho <b>cả gia đình</b>, cần có mạng. Chỉ máy con đã bấm xoá lần đầu mới có quyền xoá về sau; máy khác bấm sẽ được báo “Máy này chưa có quyền xoá tiến độ chung”. Nên <b>sao lưu</b> trước khi xoá.</p>
-  <p><b>Không có mạng?</b> Mở mục <b>Khi không có mạng: chuyển bằng mã số dài</b> trong cùng thẻ: bấm <span class="k">📤 Lấy mã</span> ở máy cũ, <span class="k">📥 Nhập mã</span> ở máy mới. Cách này chỉ chuyển sao và điểm.</p>
-  <div class="tip">🔒 Giữ kín mã số như mật khẩu, ai có mã đều xem được bài của con. Mã số cũng giúp giữ lại tiến độ khi đổi máy: trên máy mới chỉ cần <b>Dùng mã</b>.</div>
+  <div class="tip">Cách chuyển ngoại tuyến này chỉ chuyển sao và điểm; không chuyển nhật ký từng câu trả lời như đồng bộ trực tuyến. Nếu cần xem lại từng câu con đã làm, hãy dùng đồng bộ trực tuyến.</div>
+  <h3>🗑️ Xoá tiến độ</h3>
+  <p>Nút <b>Xoá tiến độ</b> nằm trong <b>Thiết lập → Bảo mật và quản lý dữ liệu → Thao tác cần cẩn thận</b>. App yêu cầu bấm lần thứ hai để xác nhận. Hãy tải <b>Sao lưu Đầy đủ</b> trước khi xoá. Khi thiết bị đã kết nối mã gia đình, thao tác xoá có thể ảnh hưởng tiến độ chung của gia đình và cần có mạng; một số thiết bị không có quyền thực hiện thao tác này sẽ nhận được thông báo từ app.</p>
 </div>
 
 <div class="card" id="gio">
@@ -199,10 +203,7 @@ footer{text-align:center;color:#6b6585;font-size:.9em;padding:10px}
   <p>App tự cập nhật khi có mạng. Xem phiên bản ở cuối ⚙️ Thiết lập.</p>
 </div>
 
-<div class="card" style="text-align:center">
-  <a class="btn" href="./">▶ Mở app Cú Bông</a>
-  <a class="btn ghost" href="#top">⬆ Lên đầu trang</a>
-</div>
+<div class="card backtop"><a class="btn" href="./">▶ Mở app Cú Bông</a><a class="btn ghost" href="#top">⬆ Lên đầu trang</a></div>
 </main>
 <footer>Cú Bông – app học lớp 2 làm cho con, chia sẻ miễn phí 🦉</footer>
 </body>
