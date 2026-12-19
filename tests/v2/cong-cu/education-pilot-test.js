@@ -88,7 +88,7 @@ testCase('EDU-12: bố mẹ có thể bật/tắt 5 khu vực trên màn hình c
 });
 testCase('EDU-13: tùy chọn màn hình lưu riêng trong X và đồng bộ, không ghi vào tiến độ',()=>{
   assert.match(index,/setX\('screen',v\)/);
-  assert.match(index,/k==='screen'/);
+  assert.match(index,/function setX\(k,v\)\{const x=X\(\);x\[k\]=\{v,t:Date\.now\(\)\};LW\('shushi_x',x\);sync\(\)\}/);
   assert.match(index,/function applyKidScreenSettings\(\)[\s\S]*?if\(role\(\)==='parent'\)return/);
   assert.ok(index.includes("data-screen"),'thiếu điều khiển thiết lập màn hình');
 });
