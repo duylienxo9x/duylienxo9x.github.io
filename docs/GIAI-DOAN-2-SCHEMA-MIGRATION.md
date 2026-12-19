@@ -71,3 +71,18 @@ Chạy \`node tests/v2/cong-cu/data-v2-test.js\`. Bộ test chỉ dùng fixture 
 - Test model V2 chủ động báo xung đột khi hai payload cùng revision khác nhau, thay vì chọn theo thứ tự nhận. Đây là hợp đồng mong muốn, chưa phải hành vi của app/server hiện tại.
 
 Các điểm trên là **blocker trước khi bật V2**, không phải lý do để chỉnh trực tiếp server production trong PR hiện tại.
+
+
+## Mapping khóa legacy đã rà soát trên \`index.html\` (main)
+
+Danh sách hiện diện: 32 tên/nhóm khóa. Manifest chỉ chứa hash + độ dài, không sao chép giá trị.
+
+| Nhóm V2 | Khóa legacy |
+|---|---|
+| \`cb_px\` – tiến độ/phần thưởng | \`shushi_en_v1\`, \`shushi_scores\`, \`shushi_hist\`, \`shushi_dst\`, \`shushi_bdg\`, \`shushi_bdgw\`, \`shushi_fun\`, \`shushi_funs\` |
+| \`cb_kn\` – bằng chứng/kỹ năng | \`shushi_mst\`, \`shushi_alog\`, \`shushi_err\` |
+| \`cb_tm\` – thời gian | \`shushi_mins\` (chỉ là tổng hợp legacy; không phải ledger idempotent) |
+| Chưa phân loại, phải giữ nguyên | \`shushi_log\`, \`shushi_scr\`, \`shushi_plan\`, \`shushi_place\`, \`shushi_amic\`, \`shushi_anx\`, \`shushi_fg\`, \`shushi_prz\`, \`shushi_rec\`, \`shushi_inst_x\`, \`shushi_sub\`, \`shushi_engrp\`, \`shushi_v_*\`, \`shushi_synct\` |
+| Loại khỏi manifest vì riêng tư/định danh | \`shushi_fam\`, \`shushi_pw\`, \`shushi_role\`, \`shushi_name\`, \`shushi_name_t\` |
+
+Các khóa \`cb_*\` mang tính thiết bị, cursor, generation hoặc quyền quản trị cũng không được đưa vào manifest legacy. Danh sách trên phải được rà soát lại nếu thêm khóa mới trong app. Nhóm “chưa phân loại” không có nghĩa là được phép bỏ; adapter tương lai phải giữ nguyên và có quyết định rõ ràng trước khi thay đổi.
