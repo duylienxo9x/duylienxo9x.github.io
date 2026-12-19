@@ -71,6 +71,16 @@ test('SYNC-06: revision mới hơn thắng khi hai thiết bị cập nhật cù
   const rows=[{key:'x',generation:2,revision:1,value:10},{key:'x',generation:2,revision:2,value:12}];
   assert.equal(mergeProgress(rows,[],2)[0].value,12);
 });
+test('SYNC-07: cùng revision nhưng payload khác phải báo xung đột, không phụ thuộc thứ tự máy', () => {
+  const a={key:'x',generation:2,revision:2,value:12}, b={key:'x',generation:2,revision:2,value:15};
+  assert.throws(()=>mergeProgress([a,b],[],2),/PROGRESS_CONFLICT/);
+  assert.throws(()=>mergeProgress([b,a],[],2),/PROGRESS_CONFLICT/);
+});
+test('SYNC-08: event cùng ID và cùng nội dung nhưng thứ tự thuộc tính khác vẫn dedupe', () => {
+  const a={id:'same',deviceId:'A',date:'2026-12-19',subject:'toan',minutes:8};
+  const b={minutes:8,subject:'toan',date:'2026-12-19',deviceId:'A',id:'same'};
+  assert.equal(mergeEvents([a],[b]).length,1);
+});
 test('MIG-06: toàn bộ fixture F0–F10 đều lập được manifest mà không đổi dữ liệu nguồn', () => {
   for (const name of ['F0','F1','F2','F2b','F3','F4','F5','F6','F7','F8','F9','F10A','F10B']) {
     const src=F(name), before=structuredClone(src), p=prepareMigration(src, 99);
@@ -78,4 +88,4 @@ test('MIG-06: toàn bộ fixture F0–F10 đều lập được manifest mà kh�
     assert.equal(p.cb_meta.schema,2,name+' schema');
   }
 });
-console.log('Tổng:',pass+'/12 ca đạt');
+console.log('Tổng:',pass+'/14 ca đạt');
