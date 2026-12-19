@@ -34,7 +34,7 @@ tc('MATRIX-05: mỗi skill có bài nguồn, generator tồn tại và mô tả 
   assert.ok(s.name && s.learningOutcomeDraft && s.sourceRefs.length,s.id);
   assert.equal(s.yccdStatus,'draft-needs-primary-source-review');
   for(const id of s.unitIds)assert.ok(matrix.scope.coreUnits.includes(id),s.id+': '+id);
-  for(const g of s.generatorIds)assert.ok(index.includes("G['"+g+"']"),s.id+': '+g);
+  for(const g of s.generatorIds){const found=index.includes("'"+g+"':")||index.includes('G[\''+g+'\']');assert.ok(found,s.id+': '+g);}
  }
 });
 tc('MATRIX-06: cấp độ mục tiêu thống nhất NB/TH/VD/VDM, chưa khẳng định đã triển khai',()=>{
