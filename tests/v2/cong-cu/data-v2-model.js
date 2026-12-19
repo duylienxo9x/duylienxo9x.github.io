@@ -43,6 +43,25 @@ function applyShadowMigration(storage, now = 0) {
   }
   return { writes, plan, legacyUnchanged: true };
 }
+function commitShadowMigration(map, now = 0, failAfter = Infinity) {
+  if (!(map instanceof Map)) throw new Error('MAP_REQUIRED');
+  const before = new Map(map), input = Object.fromEntries(map);
+  const { writes, plan } = applyShadowMigration(input, now);
+  let written = 0;
+  try {
+    for (const [key, value] of Object.entries(writes)) {
+      if (map.has(key)) continue;
+      if (written >= failAfter) throw new Error('QUOTA_EXCEEDED');
+      map.set(key, value); written++;
+      if (map.get(key) !== value) throw new Error('WRITE_VERIFY_FAILED');
+    }
+    return { committed: true, written, plan };
+  } catch (error) {
+    map.clear();
+    for (const [key, value] of before) map.set(key, value);
+    return { committed: false, written, error: error.message, plan };
+  }
+}
 function mergeEvents(...batches) {
   const merged = new Map();
   for (const event of batches.flat()) {
@@ -81,4 +100,4 @@ function mergeProgress(records, tombstones, currentGeneration) {
   }
   return [...byKey.values()].sort((a,b) => a.key.localeCompare(b.key));
 }
-module.exports = { GROUPS, DEVICE_LOCAL, SENSITIVE_LEGACY, KNOWN_LEGACY_KEYS, sha256, prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress };
+module.exports = { GROUPS, DEVICE_LOCAL, SENSITIVE_LEGACY, KNOWN_LEGACY_KEYS, sha256, prepareMigration, applyShadowMigration, commitShadowMigration, mergeEvents, aggregateMinutes, mergeProgress };
