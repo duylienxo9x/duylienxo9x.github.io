@@ -37,3 +37,6 @@ jobs:
 
       - name: Run multi-device sync v4 regression tests (simulated server and fake data)
         run: node tests/v2/cong-cu/sync-v4.js .
+
+      - name: Run V2 migration and sync contract tests (fake data only)
+        run: node tests/v2/cong-cu/data-v2-test.js
