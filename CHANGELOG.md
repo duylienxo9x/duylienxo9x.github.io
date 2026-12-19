@@ -33,6 +33,10 @@
 
 ## Các lần sửa
 
+### 2026-12-19 · bản 2026-12-19q · Hướng dẫn cho bố mẹ bổ sung theo 19d–19p
+- `huong-dan.html`: thêm Toán đủ cả năm (HK2 đến Bài 75, đề cuối năm, câu tự gõ đáp án), Bài thử 2 tuần (Cộng có nhớ 4 cấp tự gõ, ng/ngh, đọc hiểu), dải hành trình, Cùng học từng bước (Tiếp →, que tính), sai màu cam không kêu, câu tự gõ sai lần 1 chỉ chỉ lỗi, màn Toán co vừa điện thoại, bản đồ đảo (Anh mỗi đảo một học kì, máy tính trải ngang), trỏ ô "ℹ️ Về chương trình" thay vì viết cứng số chặng; đồng bộ chung tiến độ (sao, mức thành thạo), "Nhập mã khác", Xoá tiến độ khi đã nối mã, chuyển khi không có mạng; tên nút Sao lưu đúng app. Sửa: Tiếng Việt 3 chặng + Xếp tranh chỉ bài có truyện; "🔊 Nghe lại".
+- Chỉ đổi `huong-dan.html`, nhãn `APPV`, `VER` sw.js. Không đổi JS app, id nút, khoá dữ liệu. Ghép trên 19p (e6b1057).
+
 ### 2026-12-18 · bản 2026-12-19p · Toán học kỳ 2 còn thiếu (Bài 46–75) và ôn tập HK1 (Bài 33–36)
 - Thêm 26 bài học t50–t75 theo SGK Toán 2 KNTT: Chủ đề 7 (Bài 33–36, chèn trước Chủ đề 8), Chủ đề 9–14 (Bài 46–75, chèn trước t37). Mỗi bài có `sgk`, `weeks` (theo kế hoạch dạy học tham khảo trong `ke-hoach-v2/s4a`) và trường mới `nguon` (sách, bài, trang; đối chiếu lời giải vietjack.com/toan-2-ket-noi; Chương trình GDPT 2018 môn Toán lớp 2).
 - Thêm 4 bài kiểm tra t76–t79 (`lv` Cấp 9–12) và Đề kiểm tra cuối năm t80 (6 bài, 10 điểm, `lv` Cấp 13).
