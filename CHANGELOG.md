@@ -33,6 +33,11 @@
 
 ## Các lần sửa
 
+### 2026-12-19 · bản 2026-12-19m · Bản đồ đảo trên máy tính trải hết bề ngang (bố mẹ duyệt đăng 19/12 ~09:55 giờ VN)
+- Bản đồ đảo ở trang chủ (`#islands`, nằm trong lưới `.map`) trước chỉ chiếm 1 cột (~250px) trên máy tính → nay trải hết bề ngang (`.map>.islands{grid-column:1/-1}`). Ít đảo thì căn giữa (margin auto đảo đầu/cuối), nhiều đảo thì vẫn vuốt ngang, cú vẫn ở giữa đảo đang học.
+- Điện thoại không đổi (vốn đã vừa màn hình, 1 cột). Không đổi JS, khoá dữ liệu, id nút.
+- Kiểm: 1440/1024/390/360px bản đồ rộng bằng khung bài, không tràn ngang trang.
+
 ### 2026-12-19 · bản 2026-12-19l · Sửa nhỏ bài thử
 - Câu "Phép tính nào đúng?" (`pc2-dung`) đôi khi có 2 lựa chọn giống hệt nhau (bot phát hiện, khoảng 1/300 đề): nay 4 phép tính luôn khác nhau. Nhãn 19k để dành cho bản Toán HK2 chưa đăng.
 
