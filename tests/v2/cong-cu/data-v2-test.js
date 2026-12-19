@@ -18,7 +18,7 @@ test('MIG-01: lập manifest đủ các khóa legacy và không chạm khóa ngu
 test('MIG-02: dữ liệu hỏng JSON vẫn chỉ được băm nguyên văn, không parse/ghi lại', () => {
   const src = F('F4'), bad = src.shushi_x, plan = prepareMigration(src);
   assert.equal(plan.cb_meta.migration.sourceKeys.includes('shushi_x'), true);
-  assert.equal(plan.cb_meta.migration.sourceSha256, sha256(JSON.stringify(Object.fromEntries(Object.keys(src).filter(k=>k.startsWith('shushi_')).sort().map(k=>[k,{sha256:sha256(src[k]),length:src[k].length}])))));
+  assert.equal(plan.cb_meta.migration.sourceSha256, sha256(JSON.stringify(Object.fromEntries(Object.keys(src).filter(k=>k.startsWith('shushi_') && !SENSITIVE_LEGACY.has(k)).sort().map(k=>[k,{sha256:sha256(src[k]),length:src[k].length}])))));
   assert.equal(src.shushi_x, bad);
 });
 test('MIG-03: không đưa định danh máy, generation/cursor hoặc khóa quản trị vào migration', () => {
