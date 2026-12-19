@@ -1,0 +1,49 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
+const root=path.resolve(process.argv[2]||'.');
+const read=n=>fs.readFileSync(path.join(root,n),'utf8');
+const matrix=JSON.parse(read('docs/ma-tran-toan-hk1-cd8-draft.json'));
+const math=JSON.parse(read('toan.json'));
+const index=read('index.html');
+let passed=0;
+function tc(name,fn){fn();passed++;console.log('ĐẠT',name)}
+tc('MATRIX-01: ma trận ở trạng thái nháp, không được dùng production',()=>{
+ assert.equal(matrix.status,'draft-not-for-production');
+ assert.equal(matrix.schemaVersion,0);
+ assert.ok(matrix.notes.some(x=>x.includes('YCCĐ')));
+});
+tc('MATRIX-02: không trùng ID kỹ năng',()=>{
+ const ids=matrix.skills.map(x=>x.id);
+ assert.equal(new Set(ids).size,ids.length);
+});
+tc('MATRIX-03: mọi bài học trong phạm vi đều tồn tại',()=>{
+ const ids=new Set(math.units.map(x=>x.id));
+ for(const id of matrix.scope.coreUnits)assert.ok(ids.has(id),'missing '+id);
+});
+tc('MATRIX-04: mọi generator thuộc phạm vi HK1 + CĐ8 được gắn đúng một skill',()=>{
+ const unitMap=new Map(math.units.map(u=>[u.id,u]));
+ const expected=new Set();
+ for(const id of matrix.scope.coreUnits)for(const g of (unitMap.get(id).gen||[]))expected.add(g);
+ const actual=matrix.skills.flatMap(s=>s.generatorIds);
+ assert.equal(new Set(actual).size,actual.length,'generator mapped more than once');
+ assert.deepEqual([...new Set(actual)].sort(),[...expected].sort());
+});
+tc('MATRIX-05: mỗi skill có bài nguồn, generator tồn tại và mô tả dự thảo',()=>{
+ const unitMap=new Map(math.units.map(u=>[u.id,u]));
+ for(const s of matrix.skills){
+  assert.ok(s.name && s.learningOutcomeDraft && s.sourceRefs.length,s.id);
+  assert.equal(s.yccdStatus,'draft-needs-primary-source-review');
+  for(const id of s.unitIds)assert.ok(matrix.scope.coreUnits.includes(id),s.id+': '+id);
+  for(const g of s.generatorIds)assert.ok(index.includes("G['"+g+"']"),s.id+': '+g);
+ }
+});
+tc('MATRIX-06: cấp độ mục tiêu thống nhất NB/TH/VD/VDM, chưa khẳng định đã triển khai',()=>{
+ for(const s of matrix.skills)assert.deepEqual(s.targetLevels,['NB','TH','VD','VDM']);
+});
+tc('MATRIX-07: cảnh báo metadata t10 không bị bỏ sót',()=>{
+ const s=matrix.skills.find(x=>x.id==='T.GT.02');
+ assert.ok(s && s.notes.some(x=>x.includes('t10')));
+ const t10=math.units.find(x=>x.id==='t10');
+ assert.ok(t10.chap.includes('Chủ đề 4') && t10.sgk.includes('13–14'));
+});
+console.log('Tổng:',passed+'/7 ca đạt');
