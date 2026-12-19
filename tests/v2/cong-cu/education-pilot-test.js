@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('node:assert/strict');
+const vm = require('node:vm');
 const ROOT = path.resolve(process.argv[2] || '.');
 const read = name => fs.readFileSync(path.join(ROOT,name),'utf8');
 const math = JSON.parse(read('toan.json'));
@@ -80,4 +81,19 @@ testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 th
   assert.ok(t10.chap.includes('Chủ đề 2'));
   assert.ok(t10.sgk.includes('13–14'));
 });
-console.log('Tổng:',passed+'/11 ca đạt');
+testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt',()=>{
+  const block=index.match(/function genUniqueQs\\(u,n\\)\\{[\\s\\S]*?\\n\\}/);
+  assert.ok(block,'thiếu bộ sinh câu hỏi không trùng');
+  const A={q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',pic:''};
+  const B={q:'Một giờ có bao nhiêu phút?',ans:'60 phút',pic:''};
+  const C={q:'Đồng hồ chỉ mấy giờ?',ans:'3 giờ',pic:'clock-3'};
+  const queue=[A,A,B,C]; let calls=0;
+  const sandbox={genQ:()=>queue[Math.min(calls++,queue.length-1)]};
+  vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',sandbox);
+  const got=sandbox.makeUnique({},3);
+  assert.deepEqual(got.map(q=>q.q),[A.q,B.q,C.q]);
+  assert.ok(calls>=4,'bộ sinh chưa thử lại khi gặp câu trùng');
+  assert.match(index,/function tpractice\\(i\\)\\{tquiz\\(i,genUniqueQs\\(cur,8\\)\\)\\}/);
+  assert.match(index,/function tchallenge\\(i\\)\\{tquiz\\(i,genUniqueQs\\(cur,6\\),4\\)\\}/);
+});
+console.log('Tổng:',passed+'/12 ca đạt');
