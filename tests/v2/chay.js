@@ -101,7 +101,7 @@ function nhomBL() {
 async function nhomS1() {
   const b = await moTrinhDuyet();
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const i0 = html.indexOf('const CB=(()=>{'), i1 = html.indexOf('return {get,set,keys,hongCo,canhBao,st}})();');
+  const i0 = html.indexOf('const CB=(()=>{'), i1 = html.indexOf('return {get,set,remove,keys,hongCo,canhBao,st}})();');
   const ngoai = (html.slice(0, i0) + html.slice(i1)).match(/localStorage/g) || [];
   ghi('TC-DL-02', 'Không còn gọi localStorage trực tiếp ngoài khối CB', i0 > 0 && i1 > i0 && !ngoai.length ? DAT : KHONG, { ngoaiKhoi: ngoai.length });
   const moApp = async (bo, them) => { const t = await trangMoi(b); await t.p.goto(URL0 + '/do-du-lieu.html'); await nap(t.p, typeof bo === 'string' ? F(bo) : bo); if (them) await t.p.evaluate(them); await t.p.goto(URL0 + '/?test=1'); await t.p.waitForFunction(() => window.__cb && __cb.ALL && Object.keys(__cb.ALL()).length === 3, null, { timeout: 30000 }); return t; };
