@@ -39,9 +39,10 @@ Không phải mọi kỹ năng đều cần câu hỏi trắc nghiệm ở cả 
 ## Điểm cần xử lý trước khi chuyển thành ma trận chính thức
 
 1. Metadata t10 đã được sửa trong nhánh này từ Chủ đề 4 sang Chủ đề 2, phù hợp Bài 13–14; cần kiểm tra lại hiển thị sau khi ghép.
-2. Đối chiếu từng YCCĐ với Chương trình GDPT 2018 và SGV/sách giáo viên; các mô tả trong JSON ở bản này chỉ là diễn đạt dự thảo.
-3. Phân biệt bài học, bài luyện tập, bài kiểm tra và đề nâng cao; không tính mỗi generator là một kỹ năng riêng.
-4. Gắn mỗi câu hỏi vào skill ID + cấp độ + kiểu trả lời + có/không gợi ý để tạo evidence đáng tin.
-5. Thẩm định ngữ cảnh thực tế, độ khó và cách giải thích trước khi đưa vào bài học chính.
+2. Thứ tự phần tử hiện tại trong nhóm Chủ đề 2 vẫn là t4, t5, t6, t10; trong khi SGK xếp Bài 9–10 (t6) trước Bài 11–12 (t5). renderMap giữ thứ tự mảng, vì vậy cần quyết định riêng cách sắp xếp và nhãn số bài trước khi đổi thứ tự, tránh làm nhãn app bị đảo.
+3. Đối chiếu từng YCCĐ với Chương trình GDPT 2018 và SGV/sách giáo viên; các mô tả trong JSON ở bản này chỉ là diễn đạt dự thảo.
+4. Phân biệt bài học, bài luyện tập, bài kiểm tra và đề nâng cao; không tính mỗi generator là một kỹ năng riêng.
+5. Gắn mỗi câu hỏi vào skill ID + cấp độ + kiểu trả lời + có/không gợi ý để tạo evidence đáng tin.
+6. Thẩm định ngữ cảnh thực tế, độ khó và cách giải thích trước khi đưa vào bài học chính.
 
 Tệp máy đọc: docs/ma-tran-toan-hk1-cd8-draft.json.
