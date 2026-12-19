@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 0,
+  "status": "draft-not-for-production",
+  "curriculum": "Toán 2 – Kết nối tri thức",
+  "scope": {
+    "coreUnits": [
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8",
+      "t9",
+      "t10",
+      "t11",
+      "t12",
+      "t26",
+      "t27",
+      "t28",
+      "t29",
+      "t30",
+      "t31",
+      "t32",
+      "t33",
+      "t34"
+    ],
+    "assessmentUnits": [
+      "t13",
+      "t14",
+      "t15",
+      "t16",
+      "t35"
+    ],
+    "excludedUnits": [
+      "t17",
+      "t18",
+      "t19",
+      "t20",
+      "t21",
+      "t22",
+      "t23",
+      "t24",
+      "t25",
+      "t36"
+    ]
+  },
+  "notes": [
+    "Đây là mapping nháp từ trường gen và sgk trong toan.json, chưa phải ma trận YCCĐ chính thức.",
+    "Không chép nguyên văn YCCĐ khi chưa đối chiếu Chương trình GDPT 2018 và SGV/sách giáo viên.",
+    "Tuần trong JSON là mapping kế hoạch tham khảo, không dùng để kết luận tiến độ thực tế của trẻ."
+  ],
+  "skills": [
+    {
+      "id": "T.NS.01",
+      "name": "Đọc, viết, cấu tạo và so sánh số đến 100",
+      "unitIds": [
+        "t1"
+      ],
+      "generatorIds": [
+        "so-sanh",
+        "lien-truoc-sau",
+        "chuc-dv"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 1–2"
+      ],
+      "learningOutcomeDraft": "Đọc/viết số; nhận biết chục và đơn vị; xác định số liền trước/liền sau; so sánh hai số.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.PT.01",
+      "name": "Thành phần phép cộng, phép trừ và quan hệ hơn kém",
+      "unitIds": [
+        "t2"
+      ],
+      "generatorIds": [
+        "thanh-phan",
+        "hon-kem"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 3–4"
+      ],
+      "learningOutcomeDraft": "Gọi đúng tên thành phần phép tính; xác định tổng/hiệu và tìm phần hơn kém bằng phép trừ.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.CP.01",
+      "name": "Cộng, trừ không nhớ trong phạm vi 100",
+      "unitIds": [
+        "t3"
+      ],
+      "generatorIds": [
+        "dat-tinh-kn",
+        "cong-kn",
+        "tru-kn"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 5–6"
+      ],
+      "learningOutcomeDraft": "Đặt tính thẳng cột và thực hiện cộng/trừ không nhớ theo hàng đơn vị, hàng chục.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.CP.02",
+      "name": "Cộng, trừ qua 10 trong phạm vi 20",
+      "unitIds": [
+        "t4",
+        "t5"
+      ],
+      "generatorIds": [
+        "cong-qua10",
+        "tru-qua10"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 7–8, Bài 11–12"
+      ],
+      "learningOutcomeDraft": "Tính cộng/trừ qua 10; lựa chọn cách tách số phù hợp và giải thích được cách tính.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.GT.01",
+      "name": "Giải toán có lời văn dạng thêm và bớt",
+      "unitIds": [
+        "t6"
+      ],
+      "generatorIds": [
+        "loi-van-them",
+        "loi-van-bot"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 9–10"
+      ],
+      "learningOutcomeDraft": "Đọc tình huống, xác định dữ kiện và câu hỏi, chọn phép cộng hoặc phép trừ để giải bài toán một bước.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.DL.01",
+      "name": "Đo lường khối lượng và dung tích",
+      "unitIds": [
+        "t7"
+      ],
+      "generatorIds": [
+        "kg-lit"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 15–18"
+      ],
+      "learningOutcomeDraft": "Nhận biết, đọc và sử dụng đơn vị ki-lô-gam, lít trong tình huống quen thuộc.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.CP.03",
+      "name": "Cộng có nhớ trong phạm vi 100",
+      "unitIds": [
+        "t8"
+      ],
+      "generatorIds": [
+        "dat-tinh-cong",
+        "cong-nho"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 19–21"
+      ],
+      "learningOutcomeDraft": "Đặt tính và cộng có nhớ một lượt; giải thích việc viết chữ số đơn vị và nhớ 1 sang hàng chục.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": [
+        "Đã có pilot tp1 4 cấp; cần kiểm tra mức độ chuyển giao sang bài học chính."
+      ]
+    },
+    {
+      "id": "T.CP.04",
+      "name": "Trừ có nhớ trong phạm vi 100",
+      "unitIds": [
+        "t9"
+      ],
+      "generatorIds": [
+        "dat-tinh-tru",
+        "tru-nho"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 22–24"
+      ],
+      "learningOutcomeDraft": "Đặt tính và thực hiện trừ có nhớ/mượn đúng theo hàng; giải thích bước mượn và trừ ở hàng chục.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.GT.02",
+      "name": "Giải toán có lời văn dạng nhiều hơn, ít hơn",
+      "unitIds": [
+        "t10"
+      ],
+      "generatorIds": [
+        "loi-van-nhieu",
+        "loi-van-it"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 13–14 (metadata hiện tại cần đối chiếu lại)"
+      ],
+      "learningOutcomeDraft": "Phân biệt tình huống nhiều hơn/ít hơn; xác định số đã biết, phần chênh lệch và phép tính phù hợp.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": [
+        "CẢNH BÁO: trường chap của t10 hiện ghi Chủ đề 4 nhưng sgk là Bài 13–14; cần xác minh và sửa metadata trước khi dùng để phân phối bài."
+      ]
+    },
+    {
+      "id": "T.HH.01",
+      "name": "Nhận biết hình phẳng và tính độ dài đường gấp khúc",
+      "unitIds": [
+        "t11"
+      ],
+      "generatorIds": [
+        "hinh",
+        "gap-khuc"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 25–28"
+      ],
+      "learningOutcomeDraft": "Nhận biết hình phẳng cơ bản; xác định đoạn thẳng và tính độ dài đường gấp khúc bằng tổng độ dài các đoạn.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.TG.01",
+      "name": "Đọc giờ, xem lịch và nhận biết ngày tháng",
+      "unitIds": [
+        "t12"
+      ],
+      "generatorIds": [
+        "dong-ho",
+        "ngay-thang"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 29–32"
+      ],
+      "learningOutcomeDraft": "Đọc giờ trên đồng hồ theo nội dung đã học; đọc lịch và xác định ngày/tháng trong tình huống quen thuộc.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.NH.01",
+      "name": "Ý nghĩa phép nhân và bảng nhân 2, 5",
+      "unitIds": [
+        "t26",
+        "t27",
+        "t28",
+        "t29"
+      ],
+      "generatorIds": [
+        "nhan-y-nghia",
+        "thua-so-tich",
+        "bang-nhan-2",
+        "bang-nhan-5",
+        "loi-van-nhan"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 37–40"
+      ],
+      "learningOutcomeDraft": "Hiểu phép nhân là tổng các số hạng bằng nhau; gọi tên thừa số/tích; vận dụng bảng nhân 2 và 5 vào tình huống đơn giản.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.NH.02",
+      "name": "Ý nghĩa phép chia và bảng chia 2, 5",
+      "unitIds": [
+        "t30",
+        "t31",
+        "t32",
+        "t33"
+      ],
+      "generatorIds": [
+        "chia-y-nghia",
+        "thanh-phan-chia",
+        "bang-chia-2",
+        "bang-chia-5",
+        "loi-van-chia"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 41–44"
+      ],
+      "learningOutcomeDraft": "Hiểu phép chia theo chia đều/nhóm; gọi tên số bị chia, số chia, thương; vận dụng bảng chia 2 và 5.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    },
+    {
+      "id": "T.NH.03",
+      "name": "Vận dụng và liên hệ phép nhân – phép chia",
+      "unitIds": [
+        "t34"
+      ],
+      "generatorIds": [
+        "so-sanh-nhan"
+      ],
+      "sourceRefs": [
+        "Toán 2 KNTT tập 1, Bài 45"
+      ],
+      "learningOutcomeDraft": "Lựa chọn phép nhân hoặc phép chia phù hợp; nhận biết quan hệ giữa phép nhân và phép chia trong bài toán đơn giản.",
+      "yccdStatus": "draft-needs-primary-source-review",
+      "targetLevels": [
+        "NB",
+        "TH",
+        "VD",
+        "VDM"
+      ],
+      "notes": []
+    }
+  ]
+}
