@@ -76,26 +76,26 @@
    "sgk": "Bài 7–8"
   },
   {
-   "id": "t5",
+   "id": "t6",
    "no": 5,
    "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
-   "title": "Phép trừ qua 10",
-   "vi": "Trừ trong phạm vi 20",
-   "color": "#f2a900",
-   "sticker": "➖",
-   "intro": "Để trừ qua 10, ta trừ về 10 trước. Ví dụ 13 trừ 5: tách 5 thành 3 và 2, lấy 13 trừ 3 được 10, 10 trừ 2 được 8.",
+   "title": "Bài toán thêm, bớt",
+   "vi": "Toán có lời văn",
+   "color": "#eb5757",
+   "sticker": "🍎",
+   "intro": "Bài toán hỏi có tất cả bao nhiêu thì ta làm phép cộng. Bài toán hỏi còn lại bao nhiêu sau khi cho đi, ăn hết hoặc bớt đi thì ta làm phép trừ.",
    "gen": [
-    "tru-qua10"
+    "loi-van-them",
+    "loi-van-bot"
    ],
    "weeks": [
-    5,
-    6
+    5
    ],
-   "sgk": "Bài 11–12"
+   "sgk": "Bài 9–10"
   },
   {
    "id": "t6",
-   "no": 6,
+   "no": 5,
    "chap": "Chủ đề 2: Cộng, trừ trong phạm vi 20",
    "title": "Bài toán thêm, bớt",
    "vi": "Toán có lời văn",
