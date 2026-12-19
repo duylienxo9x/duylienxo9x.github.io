@@ -24,6 +24,8 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
  await run('BROWSER-03: IndexedDB chỉ giữ 7 snapshot gần nhất',async()=>{
   const n=await page.evaluate(async()=>{localStorage.clear();for(let i=0;i<8;i++){localStorage.setItem('counter',String(i));await CBDataV2Test.snapshot()}return (await CBDataV2Test.listSnapshots()).length});
   assert.equal(n,7);
+  const retained=await page.evaluate(async()=>(await CBDataV2Test.listSnapshots()).map(x=>x.values.counter));
+  assert.deepEqual(retained,['1','2','3','4','5','6','7']);
  });
  await run('BROWSER-04: shadow migration ghi manifest sau khi snapshot và giữ nguyên legacy',async()=>{
   const r=await page.evaluate(async()=>{localStorage.clear();localStorage.setItem('shushi_en_v1','{"t3":[true]}');localStorage.setItem('shushi_mst','{"math":{"r":"11"}}');return await CBDataV2Test.migrateShadow()});
