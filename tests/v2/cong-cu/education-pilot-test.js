@@ -91,12 +91,12 @@ testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt
   const sandbox={genQ:()=>queue[Math.min(calls++,queue.length-1)]};
   vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',sandbox);
   const got=sandbox.makeUnique({},3);
-  assert.deepEqual(got.map(q=>q.q),[A.q,B.q,C.q]);
+  assert.deepEqual([...got].map(q=>q.q),[A.q,B.q,C.q]);
   assert.ok(calls>=4,'bộ sinh chưa thử lại khi gặp câu trùng');
   const limited={genQ:(()=>{const pool=[A,B];let i=0;return()=>pool[Math.min(i++,pool.length-1)]})()};
   vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',limited);
   const short=limited.makeUnique({},3);
-  assert.deepEqual(short.map(q=>q.q),[A.q,B.q],'không được thêm lại câu trùng khi hết câu mới');
+  assert.deepEqual([...short].map(q=>q.q),[A.q,B.q],'không được thêm lại câu trùng khi hết câu mới');
   assert.match(index,/function tpractice\(i\)\{tquiz\(i,genUniqueQs\(cur,8\)\)\}/);
   assert.match(index,/function tchallenge\(i\)\{tquiz\(i,genUniqueQs\(cur,6\),4\)\}/);
 });
