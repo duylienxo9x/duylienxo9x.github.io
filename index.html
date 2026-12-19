@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cú Bông – Học lớp 2</title>
-<meta name="claude:search" content="Ứng dụng học tiếng Anh cho bé lớp 2, bám theo sách Tiếng Anh 2 Global Success. Bé đi qua bản đồ đảo các Unit, học từ bằng thẻ hình, nghe chọn hình, học chữ cái, nói theo mẫu câu, ghép câu và chơi lật thẻ để nhận sao và sticker. Giao diện tươi sáng kiểu game cho trẻ em, có linh vật cú, giọng đọc và góc bố mẹ theo dõi tiến độ.">
+<meta name="claude:search" content="Ứng dụng học tập lớp 2 với ba môn Toán, Tiếng Việt và Tiếng Anh. Bé học theo bài, luyện tập, làm kiểm tra và nhận sao; bố mẹ giao bài, chọn nội dung hiển thị và theo dõi tiến độ. Linh vật Cú Bông đồng hành cùng bé.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b6fb0">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -438,7 +438,7 @@ const subOf=u=>u.id[0]==='t'?'toan':u.id[0]==='v'?'tv':'en',stepsOf=u=>u.kind===
 let ALL={},sub='en',engrp='lop';try{engrp=CB.get('shushi_engrp')||'lop'}catch(e){}try{sub=CB.get('shushi_sub')||'en'}catch(e){}if(!SUBJ[sub])sub='en';
 let DATA=[],prog={},cur=null,ttsApi=null,dict=null,warned=false,kid='';
 try{kid=CB.get('shushi_name')||''}catch(e){}
-const hi=()=>{$('#hello').textContent='Chào '+(kid||'bạn nhỏ')+'!'};
+const hi=()=>{$('#hello').textContent='Chào '+(kid||'bạn nhỏ')+'! Cùng Cú Bông khám phá Toán, Tiếng Việt và Tiếng Anh nhé.'};
 const t0=Date.now();
 try{prog=JSON.parse(CB.get(KEY)||'{}')}catch(e){prog={}}
 const SYNC_URL='https://script.google.com/macros/s/AKfycbz4ooAde4IFrnPX0SV0hBPVDn5mR2mhxNrFIwPWnCmkgijGqiV7mA-wv61STXjDKNlZvQ/exec';/* link /exec của Apps Script đồng bộ; để trống = tắt */
@@ -569,9 +569,10 @@ let mapG={},ISL=[];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
 function applyKidScreenSettings(){
  if(role()==='parent')return;
- const v=(X().screen&&X().screen.v)||{};
+ const v=(X().screen&&X().screen.v)||{},mode=v.mode||'all';
  const show=(id,k)=>{const el=$(id);if(el)el.classList.toggle('hide',v[k]===false)};
  show('#todayPlan','today');show('#btnGames','games');show('#subj','subjects');show('#map','lessons');show('#btnReview','review');
+ if(mode==='tests'||mode==='selected'){['#todayPlan','#btnGames','#btnReview'].forEach(id=>{const el=$(id);if(el)el.classList.add('hide')})}
 }
 function renderMap(){
  applyKidScreenSettings();
@@ -581,7 +582,9 @@ function renderMap(){
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
- const main=DATA.filter(u=>!u.test&&(u.grp||'lop')==='lop'),tests=DATA.filter(u=>u.test),extra=DATA.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
+ const screenCfg=(X().screen&&X().screen.v)||{},viewMode=screenCfg.mode||'all',chosen=Array.isArray(screenCfg.items)?screenCfg.items:[];
+ const viewData=viewMode==='tests'?DATA.filter(u=>u.test):viewMode==='selected'?DATA.filter(u=>chosen.includes(u.id)):DATA;
+ const main=viewData.filter(u=>!u.test&&(u.grp||'lop')==='lop'),tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
  const gOf=u=>u.chap||(sub==='en'?(u.no<=8?'Học kì 1':'Học kì 2'):'Bài học');
  let nx=null;if(wk){const T=main.filter(u=>(u.weeks||[]).includes(wk));nx=T.find(u=>!done(u))||null}
  if(!nx)nx=main.find(u=>!done(u))||null;
@@ -598,7 +601,14 @@ function renderMap(){
   const inner=LV.length>1||LV[0].g?LV.map(G=>`<details class="chap"><summary>${G.u.every(done)?'✅':'📂'} ${esc(G.g||'Đề khác')} <small>(${G.u.length} đề) ⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join(''):tests.map(u=>card(u,false)).join('');
   html+=`<details class="chap"><summary>📝 Kiểm tra và đề thi (${tests.length})${LV.length>1?' · '+LV.length+' cấp':''} <small>⭐ ${sum(tests)}</small></summary><div class="map">${inner}</div></details>`}
  if(extra.length)html+=`<details class="chap"><summary>${sub==='en'?'🌟 Học thêm: bảng chữ cái, từ vựng':'🚀 Thử thách thêm'} <small>⭐ ${sum(extra)}</small></summary><div class="map">${extra.map(u=>card(u,false)).join('')}</div></details>`;
- $('#map').innerHTML=DATA.length?html:'<p>Môn này đang được soạn bài.</p>';
+ if(viewMode==='selected'&&!chosen.length)html='<div class="pcard"><h3>🎯 Hôm nay chưa có bài được giao</h3><p>Bố mẹ hãy chọn các bài trong Góc bố mẹ nhé.</p></div>';
+ else if(viewMode!=='all'&&!viewData.length)html='<div class="pcard"><h3>📭 Chưa có nội dung trong mục này</h3><p>Bố mẹ có thể chọn bài cụ thể hoặc quay lại chế độ hiển thị tất cả.</p></div>';
+ else if(viewMode==='selected'||viewMode==='tests'){
+  const taskItems=viewData.filter(u=>viewMode==='selected'?chosen.includes(u.id):u.test);
+  const finished=taskItems.length>0&&taskItems.every(done);
+  html=(finished?'<div class="pcard"><h3>🎉 Tuyệt vời! Con đã hoàn thành tất cả bài được giao.</h3><p>Con có thể báo bố mẹ và nghỉ ngơi nhé!</p></div>':'<div class="pcard"><h3>🎯 Nhiệm vụ của con</h3><p>Hoàn thành '+taskItems.filter(done).length+'/'+taskItems.length+' bài được giao để báo bố mẹ là xong nhé!</p></div>')+html;
+ }
+ $('#map').innerHTML=html||'<p>Môn này đang được soạn bài.</p>';
  {const I=document.getElementById('islands'),o=I&&I.querySelector('.on');if(o)I.scrollLeft=o.offsetLeft-I.clientWidth/2+o.offsetWidth/2}
  renderToday();renderInstall();
 }
@@ -1893,6 +1903,7 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  <div class="pvjump"><button class="ghost" data-jump="pvHt">📚 Học tập</button><button class="ghost" data-jump="pvTn">🎧 Trải nghiệm</button><button class="ghost" data-jump="pvKn">📲 Kết nối thiết bị</button><button class="ghost" data-jump="pvSl">💾 Sao lưu</button><button class="ghost" data-jump="pvBm">🔒 Bảo mật</button></div>
  <section class="pvsec " id="pvHt"><h4>📚 Thiết lập học tập</h4><p class="pvmu">Tuần học, bài hôm nay, giờ học, kiểm tra đầu vào, biệt danh.</p>
  <div class="pcard"><h4>🖥️ Cá nhân hóa màn hình của con</h4><p class="note" style="margin:0 0 8px">Bố mẹ chọn những khu vực con nhìn thấy ở trang chính. Cài đặt này đồng bộ sang máy của con, không ảnh hưởng tiến độ hay sao.</p><div style="display:grid;gap:8px"><label><input type="checkbox" data-screen="today" ${screen.today!==false?"checked":""}> 📅 Bài học hôm nay</label><label><input type="checkbox" data-screen="games" ${screen.games!==false?"checked":""}> 🎮 Góc trò chơi</label><label><input type="checkbox" data-screen="subjects" ${screen.subjects!==false?"checked":""}> 📚 Chọn môn học</label><label><input type="checkbox" data-screen="lessons" ${screen.lessons!==false?"checked":""}> 🧩 Danh sách bài học</label><label><input type="checkbox" data-screen="review" ${screen.review!==false?"checked":""}> 🔁 Nút ôn tập</label></div></div>
+ <div class="pcard"><h4>🎯 Giao bài và giới hạn nội dung con nhìn thấy</h4><p class="note" style="margin:0 0 8px">Bố mẹ chọn chế độ cho con. Cấu hình sẽ đồng bộ qua mã gia đình, không ghi đè tiến độ hoặc sao đã có.</p><label><b>Chế độ học của con</b><br><select id="kidWorkMode" style="font:inherit;max-width:100%;margin-top:5px"><option value="all" \${screen.mode==='all'||!screen.mode?'selected':''}>Hiện tất cả bài học như bình thường</option><option value="tests" \${screen.mode==='tests'?'selected':''}>Chỉ hiện bài kiểm tra</option><option value="selected" \${screen.mode==='selected'?'selected':''}>Chỉ hiện các bài bố mẹ chọn</option></select></label><div id="kidAssignedPicker" style="margin-top:10px;\${screen.mode==='selected'?'':'display:none'}"><b>Chọn bài giao cho con</b><p class="note" style="margin:4px 0 8px">Tích các bài cần hoàn thành. Có thể chọn nhiều môn.</p><div style="display:grid;gap:8px;max-height:260px;overflow:auto;padding:8px;background:var(--soft);border-radius:12px">\${Object.entries(ALL).map(([sk,arr])=>\`<div><b>\${SUBJ[sk].ic} \${SUBJ[sk].name}</b>\${arr.filter(u=>!u.test).map(u=>\`<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" data-assigned-unit="\${esc(u.id)}" \${(screen.items||[]).includes(u.id)?'checked':''}><span>\${esc((u.lb||SUBJ[sk].label)+' '+u.no+' · '+u.title)}</span></label>\`).join('')}</div>\`).join('')}</div><p class="note" id="kidAssignedCount" style="margin:6px 0 0">Đã chọn \${(screen.items||[]).length} bài.</p></div><p class="note" style="margin:8px 0 0">Lưu ý: ngân hàng hiện có 31 đề kiểm tra Toán; Tiếng Anh và Tiếng Việt chưa có đề kiểm tra riêng. Khi chọn “Chỉ hiện bài kiểm tra”, con sẽ thấy các đề hiện có của môn đang chọn.</p></div>
  <div class="pcard"><h4>📅 Tuần học và bài hôm nay</h4><p style="margin:0 0 4px"><b>Lớp đang học tuần:</b></p><div class="row" style="justify-content:flex-start;flex-wrap:nowrap"><button class="big" id="wkM" aria-label="Lùi 1 tuần" style="min-width:56px">−</button> <b style="font-size:28px;min-width:44px;text-align:center">${w}</b> <button class="big" id="wkP" aria-label="Thêm 1 tuần" style="min-width:56px">+</button></div>
  <label><b>Hôm nay trên lớp học bài:</b><br><select id="asU" style="font:inherit;max-width:100%;margin-top:4px"><option value="">Tự chọn theo tuần</option>${T.map(u=>`<option value="${u.id}" ${as&&as.d===d&&as.u===u.id?'selected':''}>${esc((u.sgk?'SGK '+u.sgk+' · ':'')+u.title)}</option>`).join('')}</select></label>
  <p class="note" style="margin:4px 0 0">App tự giao bài về nhà theo tuần học. Chọn bài ở đây nếu hôm nay lớp học bài khác. Có mã gia đình thì máy của bé tự nhận.</p><p style="margin:6px 0 0"><b>Bài hôm nay của con:</b> ${getPlan().items.map(x=>(x.ok?'✅':'⬜')+' '+esc(x.why)).join(' · ')||'Chưa có bài'}</p></div>
@@ -1929,6 +1940,8 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  if(sc)$('#modalBox').scrollTop=sc;
  $('#mOk').onclick=closeModal;ptabsOn();timeOn();slOn();
  $('#modalBox').querySelectorAll('[data-screen]').forEach(el=>el.onchange=()=>{const v=Object.assign({today:true,games:true,subjects:true,lessons:true,review:true},(X().screen&&X().screen.v)||{});v[el.dataset.screen]=el.checked;setX('screen',v);applyKidScreenSettings()});
+ $('#kidWorkMode').onchange=e=>{const v=Object.assign({today:true,games:true,subjects:true,lessons:true,review:true,items:[]},(X().screen&&X().screen.v)||{});v.mode=e.target.value;setX('screen',v);parentAll(1)};
+ $('#modalBox').querySelectorAll('[data-assigned-unit]').forEach(el=>el.onchange=()=>{const v=Object.assign({today:true,games:true,subjects:true,lessons:true,review:true,items:[]},(X().screen&&X().screen.v)||{});const ids=new Set(v.items||[]);if(el.checked)ids.add(el.dataset.assignedUnit);else ids.delete(el.dataset.assignedUnit);v.items=[...ids];setX('screen',v);const c=$('#kidAssignedCount');if(c)c.textContent='Đã chọn '+v.items.length+' bài.';});
  $('#pwCh').onclick=()=>pwSet(pwGet()?'Đổi mật khẩu':'Đặt mật khẩu','Nhập mật khẩu mới cho Góc bố mẹ trên máy này.',parentAll);
  $('#tv').onclick=()=>{const s=window.speechSynthesis;loadVoices();const en=voices.filter(v=>/^en/i.test(v.lang)),vi=voices.filter(v=>/^vi/i.test(v.lang));
   $('#tvr').textContent=!s?'Trình duyệt không hỗ trợ giọng đọc.':'Máy có '+voices.length+' giọng ('+en.length+' tiếng Anh, '+vi.length+' tiếng Việt). Đang đọc thử…';
