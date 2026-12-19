@@ -1,4 +1,4 @@
-name: Cú Bông - Stage 1 Data Safety
+name: Cú Bông - Data Safety and Sync Regression
 
 on:
   pull_request:
@@ -34,3 +34,6 @@ jobs:
 
       - name: Run Stage 1 safety tests
         run: node tests/v2/chay.js --nhom=S1
+
+      - name: Run multi-device sync v4 regression tests (simulated server and fake data)
+        run: node tests/v2/cong-cu/sync-v4.js .
