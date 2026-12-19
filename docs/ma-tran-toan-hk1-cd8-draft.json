@@ -49,7 +49,8 @@
   "notes": [
     "Đây là mapping nháp từ trường gen và sgk trong toan.json, chưa phải ma trận YCCĐ chính thức.",
     "Không chép nguyên văn YCCĐ khi chưa đối chiếu Chương trình GDPT 2018 và SGV/sách giáo viên.",
-    "Tuần trong JSON là mapping kế hoạch tham khảo, không dùng để kết luận tiến độ thực tế của trẻ."
+    "Tuần trong JSON là mapping kế hoạch tham khảo, không dùng để kết luận tiến độ thực tế của trẻ.",
+    "Metadata t10 đã được sửa trên nhánh nháp: Chủ đề 2, phù hợp Bài 13–14; xác minh theo tài liệu hướng dẫn giáo viên."
   ],
   "skills": [
     {
@@ -251,7 +252,8 @@
         "loi-van-it"
       ],
       "sourceRefs": [
-        "Toán 2 KNTT tập 1, Bài 13–14 (metadata hiện tại cần đối chiếu lại)"
+        "Toán 2 KNTT tập 1, Bài 13–14",
+        "Sách giáo viên Toán 2 KNTT tập 1, mục Chủ đề 2 (đối chiếu trang hướng dẫn Bài 13)"
       ],
       "learningOutcomeDraft": "Phân biệt tình huống nhiều hơn/ít hơn; xác định số đã biết, phần chênh lệch và phép tính phù hợp.",
       "yccdStatus": "draft-needs-primary-source-review",
@@ -261,9 +263,7 @@
         "VD",
         "VDM"
       ],
-      "notes": [
-        "CẢNH BÁO: trường chap của t10 hiện ghi Chủ đề 4 nhưng sgk là Bài 13–14; cần xác minh và sửa metadata trước khi dùng để phân phối bài."
-      ]
+      "notes": []
     },
     {
       "id": "T.HH.01",
