@@ -99,3 +99,14 @@ Các khóa `cb_*` mang tính thiết bị, cursor, generation hoặc quyền qu�
 - Client gửi tối đa 400 mục mastery mỗi lượt; server chia 8 ngăn. Client và server hiện vẫn dùng timestamp client để quyết định mục mastery nào thắng. V2 cần xử lý conflict không dựa vào đồng hồ máy.
 
 Những điểm này cần được đưa vào test harness trước khi viết adapter production. Không dùng dữ liệu học thật để suy đoán lại hoặc tự động cộng bù thời gian đã học.
+
+
+## Mô phỏng ghi shadow và rollback
+
+Bộ test có `commitShadowMigration(Map)` để mô phỏng việc ghi các manifest vào storage:
+- Chỉ tạo khóa V2 còn thiếu; không ghi đè khóa đã tồn tại.
+- Đọc lại giá trị sau ghi để xác minh.
+- Khi giả lập quota/lỗi ghi giữa chừng, khôi phục toàn bộ Map về snapshot trước thao tác.
+- Chạy lại không ghi thêm và không đổi dữ liệu legacy.
+
+Đây là kiểm thử logic giao dịch trong bộ nhớ Node, chưa chứng minh hành vi quota của trình duyệt thật. Trước khi bật migration trên browser phải bổ sung test Playwright trên origin riêng, bao gồm quota thật, IndexedDB, reload/crash và backup restore.
