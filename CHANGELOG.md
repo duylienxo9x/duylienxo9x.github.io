@@ -33,6 +33,15 @@
 
 ## Các lần sửa
 
+### 2026-12-19 · bản 2026-12-19s · Giai đoạn 1: an toàn dữ liệu (đang chờ bố mẹ duyệt PR)
+- Khôi phục sao lưu kiểm tra schema 0/1, loại tệp, SHA-256, danh sách khoá, kiểu dữ liệu và giới hạn dung lượng trước khi hiển thị nút xác nhận.
+- Trước khi khôi phục, tạo bản sao lưu Đầy đủ; nếu không tạo được bản sao lưu thì dừng, không đụng dữ liệu hiện tại.
+- Khôi phục theo giao dịch: loại bỏ khoá Cú Bông cũ không còn trong tệp, ghi dữ liệu mới; nếu thao tác xoá/ghi lỗi thì rollback toàn bộ khoá `shushi_*`/`cb_*` về snapshot trước đó. Giữ vai trò/mật khẩu và cài đặt cục bộ được bảo vệ.
+- Bản sao lưu Gọn không có `shushi_scr`: giữ nét vẽ nháp đang có trên máy đích, không xoá hoặc ghi đè.
+- `save()` và `LW()` không còn nuốt im lặng lỗi ghi: hiện cảnh báo một lần khi bộ nhớ đầy.
+- Bổ sung TC-SL-14..19: rollback khi lỗi giữa chừng, dừng nếu sao lưu trước thất bại, từ chối schema/khoá/giá trị dữ liệu không hợp lệ, giữ nét vẽ khi khôi phục bản Gọn. Tăng APPV và cache service worker.
+- Phạm vi: không đổi cấu trúc dữ liệu, logic học, đồng bộ hoặc Apps Script. Chưa chạy Playwright/Chromium trong môi trường thực thi hiện tại; các ca kiểm thử đã được bổ sung nhưng cần chạy trước khi merge/đăng.
+ 
 ### 2026-12-19 · Cải tiến UI/UX tài liệu hướng dẫn cho bố mẹ (đang chờ duyệt PR)
 - Làm mới phần trình bày `huong-dan.html`: nhận diện xanh dương/vàng theo Cú Bông, bố cục mobile-first, tiêu đề và mục lục trực quan, các thẻ gợi ý lối đi nhanh.
 - Thêm sơ đồ điều hướng 3 khu Tổng quan / Học tập / Thiết lập; trình bày trực quan 4 trạng thái kỹ năng; chuyển hướng dẫn kết nối thiết bị thành quy trình từng bước.

@@ -121,7 +121,7 @@ details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48
 #inst{display:flex;gap:8px;margin:0 0 12px}#inst .big{flex:1;min-height:56px;font-size:19px;background:#fff;color:#0b6fb0;box-shadow:0 4px 0 #0b6fb055}#inst .ghost{min-width:48px;padding:0}
 .ptabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ptabs button{padding:6px 10px;font-size:16px;min-height:48px}.rvf .row button{padding:6px 12px;font-size:16px;min-height:48px}.ptabs .on{background:#0b6fb0;color:#fff}.psI summary{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer;font-size:17px}.psI summary::-webkit-details-marker{display:none}.psI summary::marker{content:''}
 .pcard{text-align:left;background:var(--soft);border-radius:16px;padding:12px}.pcard h4{margin:0 0 6px;font-size:19px}
-/* Góc bố mẹ V2 (2026-12-19r): khung rộng, 3 khu, thẻ, nhãn trạng thái; dùng biến màu nên chế độ tối vẫn đúng */
+/* Góc bố mẹ V2 (2026-12-19s): khung rộng, 3 khu, thẻ, nhãn trạng thái; dùng biến màu nên chế độ tối vẫn đúng */
 .box.wide{max-width:1100px;text-align:left}.box.wide>.pv2{display:grid;gap:12px;min-width:0}.pv2 h3{text-align:center;margin:0}
 .pvnav{position:sticky;top:-26px;z-index:2;background:var(--card);padding:6px 0;border-bottom:1px solid #8884}.pvnav button{font-weight:800;font-size:17px}.pvsub{justify-content:flex-start}.pvsub button{font-size:15px}
 .pvsubt{margin:0;font-size:19px;font-weight:700}.pvmu{color:light-dark(#5b6687,#b9c3dd);font-size:14px}.pvh{margin:6px 0 0;font-size:19px}
@@ -398,7 +398,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-19r';
+const APPV='2026-12-19s';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -409,7 +409,8 @@ const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|e
  function hongCo(){return keys().filter(k=>/^cb_hong_/.test(k))}
  function canhBao(){const H=hongCo();if(!st.day&&!H.length)return '';
   return `<div class="pcard" style="border:2px solid #e5533d"><b>⚠️ Cần bố mẹ chú ý</b>${st.day?'<p class="note" style="margin:4px 0">Bộ nhớ trên máy này đã đầy, một số dữ liệu mới <b>chưa lưu được</b>. Bố mẹ bấm “Sao lưu” bên dưới (tab Tiến độ &amp; cài đặt) rồi báo lại để xử lý.</p>':''}${H.length?`<p class="note" style="margin:4px 0">Có ${H.length} phần dữ liệu bị hỏng. App đã <b>giữ lại bản gốc</b> để có thể cứu, không xoá. Bố mẹ bấm “Sao lưu Đầy đủ” rồi báo lại.</p>`:''}</div>`}
- return {get,set,keys,hongCo,canhBao,st}})();
+ function remove(k){try{L.removeItem(k);return true}catch(e){st.day=1;st.loi.push({k,t:Date.now(),n:e&&e.name});return false}}
+ return {get,set,remove,keys,hongCo,canhBao,st}})();
 const TST=/[?&]test=1/.test(location.search);if(TST)window.__cb={CB};/* chế độ kiểm thử tự động: ?test=1 */
 const KEY='shushi_en_v1';
 const STEPS_EN=[
@@ -451,7 +452,7 @@ let syncT=null;function sync(now){if(!SYNC_URL||!fam)return Promise.resolve(-1);
    let R=null;if(mt){R=LS('shushi_log',[]).filter(x=>x.t>mt);LW('shushi_log',R)}if(j.data&&j.data.x)mergeX(j.data.x);const n=acc+(role()==='parent'?0:applyRemote(j.data));
    if(R&&R.length&&k<12)return go(k+1,n);if(n&&DATA.length)renderMap();return n}).catch(()=>-2)};
  if(now)return go();syncT=setTimeout(go,1500);return Promise.resolve(0)}
-const save=()=>{try{CB.set(KEY,JSON.stringify(prog))}catch(e){}sync()};
+const save=()=>{const ok=CB.set(KEY,JSON.stringify(prog));if(!ok){if(!warned){warned=true;toast('Chưa lưu được tiến độ vì bộ nhớ trên máy đã đầy. Bố mẹ hãy sao lưu dữ liệu và giải phóng dung lượng.')}return false}sync();return true};
 const vn=x=>String(x).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1452,7 +1453,7 @@ function miss(i){const AZ='abcdefghijklmnopqrstuvwxyz'.split(''),W=shuf(cur.word
 /* ---------- kế hoạch hôm nay, tuần học, nhật ký cho bố mẹ ---------- */
 var LIM={practice:2,test:1},PLAN=null,LIVE=null,qT0=Date.now(),watchT=null,lastSend=0;
 function LS(k,d){try{const v=JSON.parse(CB.get(k));return v==null?d:v}catch(e){return d}}
-function LW(k,v){try{CB.set(k,JSON.stringify(v))}catch(e){}}
+function LW(k,v){const ok=CB.set(k,JSON.stringify(v));if(!ok&&!warned){warned=true;toast('Một phần tiến độ chưa lưu được vì bộ nhớ trên máy đã đầy. Bố mẹ hãy sao lưu dữ liệu và giải phóng dung lượng.')}return ok}
 function dayStr(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function monday(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return +d}
 const role=()=>LS('shushi_role','kid');
@@ -1591,7 +1592,7 @@ function adultGate(cb){if(role()==='parent')return cb();
  const ok=()=>{const w=Math.ceil((pwWait-Date.now())/1e3);if(w>0)return $('#agM').textContent='Sai nhiều lần. Chờ '+w+' giây rồi thử lại.';
   if(pwOk($('#agIn').value)){pwBad=0;return cb()}$('#agIn').value='';pwBad++;if(pwBad>=5){pwBad=0;pwWait=Date.now()+30e3;$('#agM').textContent='Sai 5 lần. Chờ 30 giây rồi thử lại.'}else $('#agM').textContent='Chưa đúng mật khẩu.'};
  $('#agOk').onclick=ok;$('#agIn').onkeydown=e=>{if(e.key==='Enter')ok()};setTimeout(()=>{const e=$('#agIn');e&&e.focus()},50)}
-/* ---------- Góc bố mẹ V2 (bản 2026-12-19r): 3 khu Tổng quan / Học tập / Thiết lập. CHỈ sắp lại giao diện: giữ mọi id, khoá dữ liệu, đồng bộ, mật khẩu, sao lưu như cũ.
+/* ---------- Góc bố mẹ V2 (bản 2026-12-19s): 3 khu Tổng quan / Học tập / Thiết lập. CHỈ sắp lại giao diện: giữ mọi id, khoá dữ liệu, đồng bộ, mật khẩu, sao lưu như cũ.
    data-pt cũ vẫn chạy: sum (Tổng quan), day (→ Tổng quan), rev (Học tập › Bài con làm), all (Thiết lập); mới: learn (Học tập › Kỹ năng), ach (Học tập › Thành tích). ---------- */
 const ptabs=t=>{const L=['learn','rev','ach'].includes(t),b=(k,n,on)=>`<button class="ghost ${on?'on':''}" data-pt="${k}" ${on?'aria-current="page"':''}>${n}</button>`;
  return `<div class="ptabs pvnav" aria-label="Góc bố mẹ">${b('sum','🏠 Tổng quan',t==='sum'||t==='day')}${b('learn','📚 Học tập',L)}${b('all','⚙️ Thiết lập',t==='all')}</div>`+(L?`<div class="ptabs pvsub" aria-label="Học tập">${b('learn','🧩 Kỹ năng',t==='learn')}${b('rev','📝 Bài con làm',t==='rev')}${b('ach','🏅 Thành tích',t==='ach')}</div>`:'')};
@@ -1763,30 +1764,50 @@ function syncNow(pre){const m=$('#famMsg');if(m)m.textContent='Đang đồng b�
 /* mã số dài (không cần mạng): chữ → số */
 function numEnc(s){const b=new TextEncoder().encode(s);let x=0n;b.forEach(v=>{x=x*256n+BigInt(v)});return ('9'+x.toString()).replace(/(\d{5})(?=\d)/g,'$1 ')}
 function numDec(t){let x=BigInt(t.replace(/\D/g,'').slice(1)||'0');const b=[];while(x>0n){b.unshift(Number(x%256n));x/=256n}return new TextDecoder().decode(new Uint8Array(b))}
-/* ---------- S1 sao lưu / khôi phục ra tệp ----------
-   Đầy đủ: mọi khoá shushi_* và cb_*. Gọn: bỏ nét vẽ nháp shushi_scr (ghi rõ trong tệp và trên màn hình).
-   Khôi phục: kiểm loại tệp + SHA-256, xem trước, tự tải bản sao lưu hiện tại trước, không ghi đè shushi_role/shushi_pw, rồi tải lại app. */
+/* ---------- S1 sao lưu / khôi phục an toàn ---------- 
+   Khôi phục có kiểm tra cấu trúc, sao lưu trước, thay thế dữ liệu ứng dụng và rollback nếu bất kỳ thao tác ghi nào thất bại.
+   Bản Gọn không chứa shushi_scr nên giữ nguyên nét vẽ nháp hiện có trên máy đích. */
 const SL_BO_QUA=['shushi_role','shushi_pw','cb_g','cb_ms','cb_mt','cb_snap'];
+const SL_PREFIX=/^(shushi_|cb_)/;
 async function slHash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
 function slTai(obj,ten){const u=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=ten;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-async function slTao(dayDu){const khoa={};CB.keys().filter(k=>/^(shushi_|cb_)/.test(k)&&(dayDu||k!=='shushi_scr')).sort().forEach(k=>{const v=CB.get(k);if(v!=null)khoa[k]=v});
- const than=JSON.stringify(khoa);return {loai:'cu-bong-sao-luu',schema:1,phienBan:APPV,day_du:!!dayDu,boQua:dayDu?[]:['shushi_scr'],ghiChu:dayDu?'Sao lưu Đầy đủ: mọi khoá shushi_* và cb_*.':'Sao lưu Gọn: KHÔNG gồm nét vẽ nháp (shushi_scr).',taoLuc:new Date().toISOString(),soKhoa:Object.keys(khoa).length,sha256:await slHash(than),khoa}}
-async function saoLuu(dayDu){const t=await slTao(dayDu);slTai(t,'cu-bong-sao-luu-'+(dayDu?'day-du':'gon')+'-'+t.taoLuc.slice(0,10)+'.json');const m=$('#slMsg');if(m)m.textContent=`Đã tải tệp ${dayDu?'Đầy đủ':'Gọn'}: ${t.soKhoa} phần dữ liệu. Bố mẹ giữ riêng tệp này (có mã gia đình).`;return t}
-function slTom(k){const n=x=>{try{return JSON.parse(k[x]||'null')}catch(e){return null}},p=n('shushi_en_v1')||{},a=n('shushi_alog')||[];return {bai:Object.keys(p).filter(i=>(p[i]||[]).some(Boolean)).length,cau:a.length,ten:k.shushi_name||''}}
-async function khoiPhuc(file){const m=$('#slMsg');let t=null;try{t=JSON.parse(await file.text())}catch(e){}
- if(!t||t.loai!=='cu-bong-sao-luu'||!t.khoa||typeof t.khoa!=='object'){m.textContent='Tệp không phải tệp sao lưu Cú Bông, không khôi phục.';return}
- const h=await slHash(JSON.stringify(t.khoa));if(!t.sha256||h!==t.sha256){m.textContent='Tệp đã bị sửa hoặc bị cắt (mã kiểm tra không khớp), không khôi phục.';return}
- const moi=slTom(t.khoa),cu={};CB.keys().forEach(k=>{cu[k]=CB.get(k)});const hien=slTom(cu);
+async function slTao(dayDu){const khoa={};CB.keys().filter(k=>SL_PREFIX.test(k)&&(dayDu||k!=='shushi_scr')).sort().forEach(k=>{const v=CB.get(k);if(v!=null)khoa[k]=v});
+ const than=JSON.stringify(khoa),sha256=await slHash(than);if(!sha256)throw new Error('Không tạo được mã kiểm tra SHA-256. Hãy dùng trình duyệt hỗ trợ Web Crypto rồi thử lại.');
+ return {loai:'cu-bong-sao-luu',schema:1,phienBan:APPV,day_du:!!dayDu,boQua:dayDu?[]:['shushi_scr'],ghiChu:dayDu?'Sao lưu Đầy đủ: mọi khoá shushi_* và cb_*.':'Sao lưu Gọn: KHÔNG gồm nét vẽ nháp (shushi_scr).',taoLuc:new Date().toISOString(),soKhoa:Object.keys(khoa).length,sha256,khoa}}
+async function saoLuu(dayDu){const t=await slTao(dayDu);slTai(t,'cu-bong-sao-luu-'+(dayDu?'day-du':'gon')+'-'+t.taoLuc.slice(0,10)+'.json');const m=$('#slMsg');if(m)m.textContent=`Đã tạo tệp sao lưu ${dayDu?'Đầy đủ':'Gọn'}: ${t.soKhoa} phần dữ liệu. Hãy kiểm tra tệp đã tải về và giữ riêng tệp này.`;return t}
+function slTom(k){const n=x=>{try{return JSON.parse(k[x]||'null')}catch(e){return null}},p=n('shushi_en_v1')||{},a=n('shushi_alog')||[];return {bai:Object.keys(p).filter(i=>(p[i]||[]).some(Boolean)).length,cau:Array.isArray(a)?a.length:0,ten:k.shushi_name||''}}
+function slLoi(m,s){if(m)m.textContent=s}
+async function khoiPhuc(file){const m=$('#slMsg');let t=null;try{if(!file||file.size>20*1024*1024)throw new Error('Tệp trống hoặc lớn hơn 20 MB.');t=JSON.parse(await file.text())}catch(e){slLoi(m,e.message||'Không đọc được tệp sao lưu.');return}
+ if(!t||t.loai!=='cu-bong-sao-luu'||!t.khoa||typeof t.khoa!=='object'||Array.isArray(t.khoa)){slLoi(m,'Tệp không đúng định dạng sao lưu Cú Bông.');return}
+ if(![0,1].includes(t.schema)||typeof t.day_du!=='boolean'||!t.sha256){slLoi(m,'Phiên bản hoặc cấu trúc tệp sao lưu không được hỗ trợ.');return}
+ const keys=Object.keys(t.khoa);if(keys.length>10000){slLoi(m,'Tệp có quá nhiều mục dữ liệu, không khôi phục.');return}
+ let tong=0;for(const k of keys){const v=t.khoa[k];if(!SL_PREFIX.test(k)||typeof v!=='string'||k.length>200||v.length>5*1024*1024){slLoi(m,'Tệp chứa tên khoá hoặc kiểu dữ liệu không hợp lệ: '+String(k).slice(0,80));return}tong+=k.length+v.length;if(tong>20*1024*1024){slLoi(m,'Dung lượng dữ liệu trong tệp vượt giới hạn 20 MB.');return}}
+ const h=await slHash(JSON.stringify(t.khoa));if(!h||h!==t.sha256){slLoi(m,'Tệp đã bị sửa, bị cắt hoặc không xác minh được mã SHA-256; không khôi phục.');return}
+ const moi=slTom(t.khoa),cu={};CB.keys().filter(k=>SL_PREFIX.test(k)).forEach(k=>{const v=CB.get(k);if(v!=null)cu[k]=v});const hien=slTom(cu);
  m.innerHTML='';const box=document.createElement('div');box.className='pcard';
- const p=document.createElement('p');p.className='note';p.textContent=`Tệp tạo lúc ${new Date(t.taoLuc).toLocaleString('vi-VN')} (${t.day_du?'Đầy đủ':'Gọn, không có nét vẽ nháp'}): ${moi.bai} bài đã học, ${moi.cau} câu trong nhật ký. Máy này hiện có: ${hien.bai} bài, ${hien.cau} câu. Khôi phục sẽ thay dữ liệu học trên máy này bằng dữ liệu trong tệp (giữ mật khẩu và vai trò máy). App sẽ tự tải bản sao lưu hiện tại trước.`;
+ const p=document.createElement('p');p.className='note';p.textContent=`Tệp tạo lúc ${t.taoLuc&&Number.isFinite(Date.parse(t.taoLuc))?new Date(t.taoLuc).toLocaleString('vi-VN'):'không rõ'} (${t.day_du?'Đầy đủ':'Gọn, không có nét vẽ nháp'}): ${moi.bai} bài đã học, ${moi.cau} câu trong nhật ký. Máy này hiện có: ${hien.bai} bài, ${hien.cau} câu. Khôi phục sẽ thay dữ liệu Cú Bông trên máy này bằng dữ liệu trong tệp; với bản Gọn, nét vẽ nháp đang có trên máy này được giữ nguyên. Vai trò, mật khẩu và cài đặt cục bộ được bảo vệ. Nếu có lỗi khi ghi, dữ liệu trước khôi phục sẽ được phục hồi.`;
  const ok=document.createElement('button');ok.className='big';ok.textContent='Khôi phục';const huy=document.createElement('button');huy.className='ghost';huy.textContent='Huỷ';
  huy.onclick=()=>{m.textContent=''};box.append(p,ok,huy);m.appendChild(box);
- ok.onclick=async()=>{ok.disabled=true;await saoLuu(true);let loi=0;for(const k of Object.keys(t.khoa)){if(!/^(shushi_|cb_)/.test(k)||SL_BO_QUA.includes(k))continue;if(!CB.set(k,String(t.khoa[k])))loi++}
-  if(loi){m.textContent=`Bộ nhớ đầy, ${loi} phần chưa ghi được. Tệp sao lưu dữ liệu cũ vừa được tải về, bố mẹ giữ lại và báo để xử lý.`;return}
-  CB.set('cb_mt','0');m.textContent='Đã khôi phục. App tải lại…';setTimeout(()=>location.reload(),800)}}
+ ok.onclick=async()=>{ok.disabled=true;huy.disabled=true;
+  let backup;try{backup=await saoLuu(true);if(!backup.sha256)throw new Error('Không xác minh được bản sao lưu trước khôi phục.');}
+  catch(e){slLoi(m,'Không tạo được bản sao lưu an toàn trước khi khôi phục. Đã dừng, dữ liệu hiện tại chưa bị thay đổi. '+(e.message||''));return}
+  const giu=new Set(SL_BO_QUA);if(!t.day_du)giu.add('shushi_scr');
+  const dich=Object.create(null);for(const k of keys)if(!giu.has(k))dich[k]=t.khoa[k];
+  for(const k of Object.keys(cu))if(giu.has(k)&&cu[k]!=null)dich[k]=cu[k];
+  if(!t.day_du&&cu.shushi_scr!=null)dich.shushi_scr=cu.shushi_scr;
+  const laKhoa=k=>SL_PREFIX.test(k);
+  const phucHoi=()=>{let ok=true;for(const k of CB.keys().filter(laKhoa))if(!CB.remove(k))ok=false;for(const k of Object.keys(cu))if(!CB.set(k,cu[k]))ok=false;return ok};
+  try{
+   for(const k of CB.keys().filter(k=>laKhoa(k)&&!Object.prototype.hasOwnProperty.call(dich,k)))if(!CB.remove(k))throw new Error('Không thể loại bỏ dữ liệu cũ '+k+'.');
+   for(const k of Object.keys(dich))if(!CB.set(k,dich[k]))throw new Error('Không ghi được mục '+k+' (có thể bộ nhớ đã đầy).');
+   if(!CB.set('cb_mt','0'))throw new Error('Không cập nhật được trạng thái khôi phục.');
+  }catch(e){const rollback=phucHoi();slLoi(m,rollback?'Khôi phục không thành công. Cú Bông đã phục hồi dữ liệu trước đó trên máy này. Bản sao lưu trước khôi phục cũng đã được tải về. Chi tiết: '+e.message:'LỖI NGHIÊM TRỌNG: thao tác khôi phục lỗi và không thể xác nhận rollback hoàn tất. Hãy giữ tệp sao lưu vừa tải về, không đóng trình duyệt và liên hệ hỗ trợ.');return}
+  slLoi(m,'Khôi phục thành công. Đang tải lại Cú Bông…');setTimeout(()=>location.reload(),800)
+ }
+}
 function slCard(){return `<div class="pcard"><b>💾 Sao lưu dữ liệu học của con</b><p class="note" style="margin:4px 0">Tải tệp về máy để giữ. <b>Đầy đủ</b>: mọi dữ liệu, kể cả nét vẽ nháp. <b>Gọn</b>: bỏ nét vẽ nháp nên tệp nhỏ hơn. Nên sao lưu Đầy đủ mỗi tuần.</p><div class="row" style="justify-content:flex-start"><button class="ghost" id="slFull">💾 Sao lưu Đầy đủ</button><button class="ghost" id="slGon">Sao lưu Gọn</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;cursor:pointer">📂 Khôi phục từ tệp<input type="file" id="slFile" accept=".json,application/json" style="display:none"></label></div><div id="slMsg" class="note"></div></div>`}
 if(TST)Object.assign(window.__cb,{slTao,saoLuu,khoiPhuc,rsDo,sync,syG,prog:()=>prog});
-function slOn(){const f=$('#slFull'),g=$('#slGon'),i=$('#slFile');if(f)f.onclick=()=>saoLuu(true);if(g)g.onclick=()=>saoLuu(false);if(i)i.onchange=e=>{const x=e.target.files&&e.target.files[0];if(x)khoiPhuc(x);e.target.value=''}}
+function slOn(){const f=$('#slFull'),g=$('#slGon'),i=$('#slFile'),run=d=>saoLuu(d).catch(e=>slLoi($('#slMsg'),'Không tạo được tệp sao lưu: '+(e.message||'lỗi không xác định')));if(f)f.onclick=()=>run(true);if(g)g.onclick=()=>run(false);if(i)i.onchange=e=>{const x=e.target.files&&e.target.files[0];if(x)khoiPhuc(x);e.target.value=''}}
 function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#modalBox').querySelector('[data-v="all"]')?$('#modalBox').scrollTop:0;
  setTimeout(()=>$('#modalBox').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>role()==='parent'?toast('Máy bố mẹ chỉ để xem. Bố mẹ mở Cú Bông trên máy của con để con làm nhé.'):placeIntro(b.dataset.place)),0);
  const mins=Math.floor((Date.now()-t0)/60000);
