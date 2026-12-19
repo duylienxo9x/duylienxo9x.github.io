@@ -110,3 +110,14 @@ Bộ test có `commitShadowMigration(Map)` để mô phỏng việc ghi các man
 - Chạy lại không ghi thêm và không đổi dữ liệu legacy.
 
 Đây là kiểm thử logic giao dịch trong bộ nhớ Node, chưa chứng minh hành vi quota của trình duyệt thật. Trước khi bật migration trên browser phải bổ sung test Playwright trên origin riêng, bao gồm quota thật, IndexedDB, reload/crash và backup restore.
+
+
+## Browser harness – cổng kiểm thử kế tiếp
+
+Đã bổ sung adapter **test-only** và bộ Playwright chạy trên origin localhost cô lập, không import vào `index.html`:
+- Lập manifest SHA-256 trong Web Crypto; loại trừ khóa riêng tư và định danh/cursor thiết bị.
+- Chụp toàn bộ localStorage nguyên chuỗi vào IndexedDB `cubong-saoluu`, giữ tối đa 7 snapshot; thử restore và đối chiếu.
+- Chạy shadow migration: snapshot trước, chỉ tạo manifest còn thiếu, xác minh ghi và không sửa khóa legacy.
+- Giả lập lỗi ghi giữa chừng để kiểm tra rollback; khóa V2 JSON hỏng phải dừng.
+
+Bộ kiểm thử `data-v2-browser-test.js` có 7 ca. Đây vẫn là harness thử nghiệm; chưa được import vào ứng dụng thật, chưa chứng minh quota thật trên mọi trình duyệt và chưa thay thế backup/export hiện có. Chỉ coi cổng này đạt sau khi GitHub Actions chạy xanh.
