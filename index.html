@@ -562,7 +562,7 @@ function applyKidScreenSettings(){
  if(role()==='parent')return;
  const v=(X().screen&&X().screen.v)||{};
  const show=(id,k)=>{const el=$(id);if(el)el.classList.toggle('hide',v[k]===false)};
- show('#today','today');show('#btnGames','games');show('#subj','subjects');show('#map','lessons');show('#btnReview','review');
+ show('#todayPlan','today');show('#btnGames','games');show('#subj','subjects');show('#map','lessons');show('#btnReview','review');
 }
 function renderMap(){
  applyKidScreenSettings();
@@ -1500,14 +1500,15 @@ function buildPlan(){const T=(ALL.toan||[]).filter(u=>!u.test||u.weeks),w=wkNow(
 function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&&as.d===d?as.u:'')+'|tv';let P=LS('shushi_plan',null);
  if(!P||P.d!==d||P.src!==src||!P.items.length){P={d,src,items:buildPlan()};LW('shushi_plan',P)}P.items.forEach(x=>{if(x.u&&(prog[x.u]||[])[x.i])x.ok=1});return P}
 function planMark(i){const P=getPlan(),t=P.items[PLAN.k];if(!t)return false;if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;LW('shushi_plan',P);return true}return false}
-function renderToday(){applyKidScreenSettings();const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
+function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
  if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button>';$('#tdWatch').onclick=()=>parentSum();return}
  const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,notice=LS('shushi_kid_notice',null);
  const assigned=notice&&notice.kind==='plan'&&X().plan&&X().plan.v?(ALL.toan||[]).find(u=>u.id===X().plan.v.u):null;
  const ntTitle=notice&&notice.kind==='plan'?'Bố mẹ vừa giao bài học mới!':'Bố mẹ vừa cập nhật chương trình học!';
  const ntDesc=notice&&notice.kind==='plan'?(assigned?'Bài mới: '+assigned.title:'Con có bài mới trong chương trình học.'):'Chương trình học đã được cập nhật. Tuần học hiện tại: '+wkNow()+'.';
  const ntHtml=notice?'<section id="kidNotice" role="status" aria-live="polite"><b>🔔 '+esc(ntTitle)+'</b><p>'+esc(ntDesc)+'</p><div class="knActions"><button class="big" id="kidNoticeGo">▶ Học ngay</button><button class="ghost" id="kidNoticeLater">Để sau</button></div></section>':'';
- el.innerHTML=ntHtml+`<h2>${all?'🎉 Con xong bài hôm nay rồi!':'📅 Bài hôm nay'}</h2><small>Tuần học ${wkNow()} · ${n}/${N} việc</small><div class="meter"><i style="width:${N?Math.round(n/N*100):0}%"></i></div><ol>${P.items.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✅':'⬜'} <span>${esc(x.why)}</span></li>`).join('')}</ol>${N?`<button class="big" id="tdGo">${all?'🔁 Học thêm: ôn lại':n?'▶ Học tiếp':'▶ Bắt đầu học'}</button>`:'<small>Chưa có bài cho tuần này. Con chọn bài ở dưới nhé.</small>'}`;
+ el.innerHTML=ntHtml+`<div id="todayPlan"><h2>${all?'🎉 Con xong bài hôm nay rồi!':'📅 Bài hôm nay'}</h2><small>Tuần học ${wkNow()} · ${n}/${N} việc</small><div class="meter"><i style="width:${N?Math.round(n/N*100):0}%"></i></div><ol>${P.items.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✅':'⬜'} <span>${esc(x.why)}</span></li>`).join('')}</ol>${N?`<button class="big" id="tdGo">${all?'🔁 Học thêm: ôn lại':n?'▶ Học tiếp':'▶ Bắt đầu học'}</button>`:'<small>Chưa có bài cho tuần này. Con chọn bài ở dưới nhé.</small>'}</div>`;
+ applyKidScreenSettings();
  const go=$('#kidNoticeGo'),later=$('#kidNoticeLater');
  if(go)go.onclick=()=>{LW('shushi_kid_notice',null);renderToday();runPlan()};
  if(later)later.onclick=()=>{const seen=LS('shushi_kid_notice_seen',{});seen[notice.id]=1;LW('shushi_kid_notice_seen',seen);LW('shushi_kid_notice',null);renderToday()};
