@@ -58,3 +58,16 @@ Mô hình \`data-v2-model.js\` chỉ chạy trong Node test. Nó tạo manifest 
 ## Kết quả kiểm thử
 
 Chạy \`node tests/v2/cong-cu/data-v2-test.js\`. Bộ test chỉ dùng fixture giả \`F0–F10\`. CI cần chạy cùng nhóm test hiện có.
+
+
+## Phát hiện khi rà soát mã đồng bộ hiện có (cần xử lý trước tích hợp)
+
+Đối chiếu \`tests/v2/cong-cu/gs-v4.js\` cho thấy các điểm chưa đủ an toàn để coi là đồng bộ V2 hoàn chỉnh:
+
+- Mức thành thạo đang so sánh thời gian client \`e[1]\` để chọn bản mới hơn; \`e[4]\` là thời điểm server nhận nhưng chưa dùng làm quy tắc conflict. Máy có đồng hồ lệch có thể thắng sai. V2 phải dùng revision logic/server sequencing hoặc giữ cả hai evidence và tính lại.
+- Nhật ký server dedupe theo \`timestamp + unit\`, chưa có event ID bền vững; hai sự kiện hợp lệ trùng mili-giây/cùng unit có thể bị gộp.
+- Giao thức hiện tại không có ledger phút học theo session ID. Không được diễn giải \`shushi_mins\` là số phút đã đồng bộ idempotent.
+- Bản server test hiện tại dùng Script Properties và mô phỏng quota; chưa có bản Apps Script production source trong repo để chứng minh deployment đang chạy đúng nội dung. Ghi chú CHANGELOG không thay thế bằng chứng deployment.
+- Test model V2 chủ động báo xung đột khi hai payload cùng revision khác nhau, thay vì chọn theo thứ tự nhận. Đây là hợp đồng mong muốn, chưa phải hành vi của app/server hiện tại.
+
+Các điểm trên là **blocker trước khi bật V2**, không phải lý do để chỉnh trực tiếp server production trong PR hiện tại.
