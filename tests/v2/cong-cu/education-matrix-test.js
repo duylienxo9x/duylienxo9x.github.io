@@ -40,10 +40,10 @@ tc('MATRIX-05: mỗi skill có bài nguồn, generator tồn tại và mô tả 
 tc('MATRIX-06: cấp độ mục tiêu thống nhất NB/TH/VD/VDM, chưa khẳng định đã triển khai',()=>{
  for(const s of matrix.skills)assert.deepEqual(s.targetLevels,['NB','TH','VD','VDM']);
 });
-tc('MATRIX-07: cảnh báo metadata t10 không bị bỏ sót',()=>{
+tc('MATRIX-07: metadata t10 thuộc đúng Chủ đề 2 theo Bài 13–14',()=>{
  const s=matrix.skills.find(x=>x.id==='T.GT.02');
- assert.ok(s && s.notes.some(x=>x.includes('t10')));
+ assert.ok(s && s.notes.length===0);
  const t10=math.units.find(x=>x.id==='t10');
- assert.ok(t10.chap.includes('Chủ đề 4') && t10.sgk.includes('13–14'));
+ assert.ok(t10.chap.includes('Chủ đề 2') && t10.sgk.includes('13–14'));
 });
 console.log('Tổng:',passed+'/7 ca đạt');
