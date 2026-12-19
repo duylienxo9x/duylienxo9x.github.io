@@ -519,7 +519,7 @@ async function speak(text,lang='en'){
  if(run!==speechSeq)return;
  if(lang==='en'){const f=audParts(text);if(TST&&!f)(__cb.miss=__cb.miss||[]).push(String(text));if(f&&await playAud(f,/\.\.\./.test(text)?.75:1,run))return}
  if(run!==speechSeq)return;
- if(ttsApi){try{await ttsApi.speak(text,{language:lang==='vi'?'vi':'en',rate:lang==='vi'?1:.8,voice:'airy'});return}catch(e){if(e&&e.code==='not_granted')ttsApi=null}}
+ if(ttsApi&&(typeof ttsApi.stop==='function'||typeof ttsApi.cancel==='function')){try{await ttsApi.speak(text,{language:lang==='vi'?'vi':'en',rate:lang==='vi'?1:.8,voice:'airy'});return}catch(e){if(e&&e.code==='not_granted')ttsApi=null}}
  if(run===speechSeq)return synth(text,lang,run);
 }
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
