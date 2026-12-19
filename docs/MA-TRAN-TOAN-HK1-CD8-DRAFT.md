@@ -20,7 +20,7 @@ Trạng thái: **DRAFT – chưa dùng để chấm năng lực hoặc điều p
 | T.DL.01 | Khối lượng, dung tích | kg-lit | Bài 15–18 |
 | T.CP.03 | Cộng có nhớ phạm vi 100 | dat-tinh-cong, cong-nho | Bài 19–21 |
 | T.CP.04 | Trừ có nhớ phạm vi 100 | dat-tinh-tru, tru-nho | Bài 22–24 |
-| T.GT.02 | Bài toán nhiều hơn, ít hơn | loi-van-nhieu, loi-van-it | Bài 13–14 – cần xác minh metadata |
+| T.GT.02 | Bài toán nhiều hơn, ít hơn | loi-van-nhieu, loi-van-it | Bài 13–14 |
 | T.HH.01 | Hình phẳng, đường gấp khúc | hinh, gap-khuc | Bài 25–28 |
 | T.TG.01 | Đồng hồ, ngày tháng | dong-ho, ngay-thang | Bài 29–32 |
 | T.NH.01 | Ý nghĩa phép nhân, bảng nhân 2/5 | nhan-y-nghia, thua-so-tich, bang-nhan-2, bang-nhan-5, loi-van-nhan | Bài 37–40 |
@@ -38,7 +38,8 @@ Không phải mọi kỹ năng đều cần câu hỏi trắc nghiệm ở cả 
 
 ## Điểm cần xử lý trước khi chuyển thành ma trận chính thức
 
-1. Đối chiếu từng YCCĐ với Chương trình GDPT 2018 và SGV/sách giáo viên; các mô tả trong JSON ở bản này chỉ là diễn đạt dự thảo.
+1. Metadata t10 đã được sửa trong nhánh này từ Chủ đề 4 sang Chủ đề 2, phù hợp Bài 13–14; cần kiểm tra lại hiển thị sau khi ghép.
+2. Đối chiếu từng YCCĐ với Chương trình GDPT 2018 và SGV/sách giáo viên; các mô tả trong JSON ở bản này chỉ là diễn đạt dự thảo.
 2. Kiểm tra metadata t10: chap hiện ghi Chủ đề 4 nhưng sgk ghi Bài 13–14.
 3. Phân biệt bài học, bài luyện tập, bài kiểm tra và đề nâng cao; không tính mỗi generator là một kỹ năng riêng.
 4. Gắn mỗi câu hỏi vào skill ID + cấp độ + kiểu trả lời + có/không gợi ý để tạo evidence đáng tin.
