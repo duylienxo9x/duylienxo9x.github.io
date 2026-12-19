@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('node:assert/strict');
+const vm = require('node:vm');
 const ROOT = path.resolve(process.argv[2] || '.');
 const read = name => fs.readFileSync(path.join(ROOT,name),'utf8');
 const math = JSON.parse(read('toan.json'));
@@ -93,4 +94,42 @@ testCase('EDU-13: tùy chọn màn hình lưu riêng trong X và đồng bộ, k
   assert.match(index,/function applyKidScreenSettings\(\)[\s\S]*?if\(role\(\)==='parent'\)return/);
   assert.ok(index.includes("data-screen"),'thiếu điều khiển thiết lập màn hình');
 });
-console.log('Tổng:',passed+'/13 ca đạt');
+testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt',()=>{
+  const block=index.match(/function genUniqueQs\(u,n(?:,accept)?\)\{[\s\S]*?\n\}/);
+  assert.ok(block,'thiếu bộ sinh câu hỏi không trùng');
+  const A={q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',pic:''};
+  const B={q:'Một giờ có bao nhiêu phút?',ans:'60 phút',pic:''};
+  const C={q:'Đồng hồ chỉ mấy giờ?',ans:'3 giờ',pic:'clock-3'};
+  const queue=[A,A,B,C]; let calls=0;
+  const sandbox={genQ:()=>queue[Math.min(calls++,queue.length-1)]};
+  vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',sandbox);
+  const got=sandbox.makeUnique({},3);
+  assert.deepEqual([...got].map(q=>q.q),[A.q,B.q,C.q]);
+  assert.ok(calls>=4,'bộ sinh chưa thử lại khi gặp câu trùng');
+  const limited={genQ:(()=>{const pool=[A,B];let i=0;return()=>pool[Math.min(i++,pool.length-1)]})()};
+  vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',limited);
+  const short=limited.makeUnique({},3);
+  assert.deepEqual([...short].map(q=>q.q),[A.q,B.q],'không được thêm lại câu trùng khi hết câu mới');
+  assert.match(index,/function tpractice\(i\)\{tquiz\(i,genUniqueQs\(cur,8\)\)\}/);
+  assert.match(index,/function tchallenge\(i\)\{tquiz\(i,genUniqueQs\(cur,6\),4\)\}/);
+});
+testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời giải từng bước',()=>{
+  const p=index.indexOf("'ngay-thang':()=>");
+  assert.ok(p>=0,'thiếu generator ngày–tháng');
+  const end=index.indexOf("\n }\n};\nfunction genQ",p);
+  assert.ok(end>p,'không xác định được phạm vi generator ngày–tháng');
+  const block=index.slice(p,end);
+  assert.ok((block.match(/\bq:/g)||[]).length>=8,'ngân hàng ngày–tháng chưa đủ biến thể');
+  assert.ok((block.match(/hint0:/g)||[]).length>=8,'mỗi dạng cần gợi ý');
+  assert.ok((block.match(/sol0:/g)||[]).length>=8,'mỗi dạng cần lời giải');
+});
+testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không sinh lại câu ngẫu nhiên ngoài bộ duy nhất',()=>{
+  const p=index.indexOf('function river()');
+  const end=index.indexOf('\nfunction scaleGame',p);
+  assert.ok(p>=0 && end>p,'không tìm thấy trò chơi qua suối');
+  const block=index.slice(p,end);
+  assert.ok(block.includes('genUniqueQs(cur,5,valid)'),'trò chơi chưa lọc câu hợp lệ');
+  assert.ok(!block.includes('q=genQ(cur)'),'trò chơi còn đường sinh câu ngoài bộ đã lọc');
+  assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
+});
+console.log('Tổng:',passed+'/16 ca đạt');
