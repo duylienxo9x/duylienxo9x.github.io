@@ -13,7 +13,7 @@ Cần Node + Playwright (Chromium). Kết quả ở `tests/v2/bang-chung/<ngày>
 
 ## Kiểm thử sao lưu/khôi phục (Giai đoạn 1)
 
-Nhóm `S1` bổ sung các ca: khôi phục vào máy có dữ liệu và loại khoá cũ; rollback khi ghi lỗi giữa chừng; dừng nếu không tạo được bản sao lưu trước; từ chối schema không hỗ trợ; giữ `shushi_scr` khi dùng bản sao lưu Gọn. Chạy trên dữ liệu giả F0–F10, origin localhost; không dùng dữ liệu thật của bé.
+Nhóm `S1` bổ sung các ca: khôi phục vào máy có dữ liệu và loại khoá cũ; rollback khi ghi lỗi giữa chừng; dừng nếu không tạo được bản sao lưu trước; từ chối schema không hỗ trợ, khoá ngoài allowlist và giá trị sai kiểu; giữ `shushi_scr` khi dùng bản sao lưu Gọn. Chạy trên dữ liệu giả F0–F10, origin localhost; không dùng dữ liệu thật của bé.
 
 ## Ranh giới dữ liệu
 
