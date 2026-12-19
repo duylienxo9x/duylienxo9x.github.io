@@ -33,7 +33,7 @@
 
 ## Các lần sửa
 
-### 2026-12-19 · bản 2026-12-19n · Ô "Về chương trình" đúng app, kiểu nổi 2.5D nhẹ (CHƯA đăng, chờ bố mẹ duyệt)
+### 2026-12-19 · bản 2026-12-19o · Ô "Về chương trình" đúng app, kiểu nổi 2.5D nhẹ (bố mẹ duyệt đăng 19/12 ~11:08 giờ VN; nhãn 19n để cho bản Toán HK2)
 - Lời cũ của Tiếng Anh ghi sai "Mỗi đảo 5 chặng": thật ra mỗi **đảo** là một học kì (Học kì 1 Unit 1–8, Học kì 2 Unit 9–16), mỗi **Unit** có 5 chặng.
 - `#subjNote` đổi từ đoạn chữ xám (`<p class="note">`) thành thẻ `.abt` dựng bằng `aboutDraw()` trong `renderMap()` từ dữ liệu thật: tên sách (`SUBJ[..].book`), số bài/đề, các đảo, các chặng lấy thẳng từ `STEPS_EN/STEPS_T/STEPS_V` (đổi chặng thì ô tự đổi theo), phần Học thêm Tiếng Anh liệt kê 4 bài chữ cái + 8 chủ đề từ vựng và chặng của chúng (`STEPS_ABC/STEPS_VOC`). `SUBJ[..].note` bỏ, thay bằng `book` + `tip`; giữ câu "Tuần học tính từ ngày khai giảng…" cho Toán/TV.
 - Kiểu 2.5D chỉ CSS (bóng đổ, gradient), theo tông "Áo nổi"; dùng biến màu nên chế độ tối vẫn đúng. Không đổi khoá dữ liệu, id nút, bot test.
