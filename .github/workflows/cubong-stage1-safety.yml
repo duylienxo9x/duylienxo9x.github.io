@@ -41,3 +41,6 @@ jobs:
 
       - name: Run V2 migration and sync contract tests (fake data only)
         run: node tests/v2/cong-cu/data-v2-test.js
+
+      - name: Run isolated browser migration and IndexedDB backup tests (fake data only)
+        run: node tests/v2/cong-cu/data-v2-browser-test.js .
