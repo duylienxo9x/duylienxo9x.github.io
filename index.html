@@ -2088,7 +2088,7 @@ if(!window.claude){dict=nativeDict();
    document.body.appendChild(d);d.querySelector('#swUpdateReload').onclick=()=>location.reload();d.querySelector('#swUpdateLater').onclick=()=>d.remove();
   });
  }
- if(navigator.serviceWorker){setInterval(()=>{if(!document.hidden&&role()!=='parent'&&fam)pull()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role()!=='parent'&&fam)pull()})}
+ if(navigator.serviceWorker){setInterval(()=>{if(!document.hidden&&role()!=='parent'&&fam)pull().then(()=>{if(role()!=='parent')applyKidScreenSettings()})},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role()!=='parent'&&fam)pull().then(()=>applyKidScreenSettings())})}
 }
 if(window.claude&&claude.use){
  claude.use('tts').then(t=>{if(t)ttsApi=t}).catch(()=>{});
