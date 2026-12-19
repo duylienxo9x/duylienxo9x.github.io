@@ -790,11 +790,14 @@ function clockGame(){
  next();
 }
 function river(){
- const N=5;let n=0,q;$('#playTitle').textContent='🦉 Cú Bông qua suối';setProg(0,N);
+ let n=0,q;$('#playTitle').textContent='🦉 Cú Bông qua suối';
+ const valid=q=>q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9);
+ const qs=genUniqueQs(cur,5,valid),seen=new Set(qs.map(q=>[String(q.q||'').trim().toLocaleLowerCase('vi'),String(q.ans??''),String(q.pic||'')].join('|')));
+ for(let i=0;qs.length<5&&i<30;i++){const a=21+i*3,b=3+i,ans=a+b,q={q:`${a} + ${b} = ?`,ans:String(ans),opts:opts(ans,[ans+10,ans-10,ans+1]),say:sayM(`${a} + ${b} = ?`)};const key=[q.q.toLocaleLowerCase('vi'),q.ans,''].join('|');if(!seen.has(key)){qs.push(q);seen.add(key)}}
+ const N=qs.length;setProg(0,N);
  $('#stage').innerHTML=`<div class="rv"><div class="rvq" id="rvq"></div><div class="rvn">🪺</div><div class="rvw"></div><div class="rvst" id="rvs"></div><div class="rvo" id="rvo">${OWL}</div></div><div class="rvh hide" id="rvh"></div>`;
  const owl=$('#rvo'),home=()=>{owl.style.left='4%';owl.style.bottom='40%'};
- const next=()=>{let t=0;do{q=genQ(cur)}while(t++<40&&!(q.opts&&!q.col&&q.opts.length>=2&&q.opts.every(o=>String(o).length<=9)));
-  if(!q.opts||q.col){const a=RN(21,69),b=RN(3,9),ans=a+b;q={q:`${a} + ${b} = ?`,ans:String(ans),opts:opts(ans,[ans+10,ans-10,ans+1]),say:sayM(`${a} + ${b} = ?`)}}
+ const next=()=>{q=qs[n];
   if(TST)__cb.q={opts:q.opts.map(String),ans:String(q.ans)};
   $('#rvq').innerHTML=`<small>Câu ${n+1}/${N}</small>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><button id="rvSay">🔊 Nghe đề</button>`;
   $('#rvh').classList.add('hide');
@@ -927,11 +930,36 @@ const G={
   pic:`<svg viewBox="0 0 240 150"><polyline points="20,120 80,30 150,110 220,40" fill="none" stroke="#1d2a4d" stroke-width="5"/><g font-size="16" font-weight="800" fill="#ff5c8a"><text x="8" y="140">A</text><text x="76" y="22">B</text><text x="146" y="132">C</text><text x="222" y="34">D</text></g><g font-size="14" fill="#1d2a4d"><text x="22" y="72">${a}cm</text><text x="118" y="62">${b}cm</text><text x="190" y="94">${c}cm</text></g></svg>`,
   ans:s+' cm',opts:opts(s+' cm',[(a+b)+' cm',(s+1)+' cm',(s-1)+' cm'])}},
  'dong-ho':()=>{const hh=RN(1,12),mm=pk([0,15,30]),f=(x,y)=>y?`${x} giờ ${y} phút`:`${x} giờ`;return{q:'Đồng hồ chỉ mấy giờ?',pic:clockSVG(hh,mm),ans:f(hh,mm),opts:opts(f(hh,mm),[f(hh,mm===30?0:30),f(hh%12+1,mm),f((hh+5)%12+1,mm===15?30:15)])}},
- 'ngay-thang':()=>{const D=['Chủ nhật','thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy'],k=RN(1,6);
-  return pk([{q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',opts:opts('24 giờ',['12 giờ','60 giờ','7 giờ'])},{q:'Một giờ có bao nhiêu phút?',ans:'60 phút',opts:opts('60 phút',['24 phút','100 phút','30 phút'])},
-   {q:'Một tuần lễ có mấy ngày?',ans:'7 ngày',opts:opts('7 ngày',['5 ngày','10 ngày','30 ngày'])},{q:`Hôm nay là ${D[k]}. Ngày mai là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[k-1],D[k],D[(k+2)%7]])}])}
+ 'ngay-thang':()=>{
+  const D=['Chủ nhật','thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy'],k=RN(0,6);
+  const hint='Các ngày trong tuần nối tiếp nhau theo vòng. Ngày mai là ngày ngay sau hôm nay; hôm qua là ngày ngay trước hôm nay.';
+  return pk([
+   {q:'Một ngày có bao nhiêu giờ?',ans:'24 giờ',opts:opts('24 giờ',['12 giờ','60 giờ','7 giờ']),hint0:'Một ngày có 24 giờ.',sol0:['1 ngày = 24 giờ.']},
+   {q:'Một giờ có bao nhiêu phút?',ans:'60 phút',opts:opts('60 phút',['24 phút','100 phút','30 phút']),hint0:'Một giờ có 60 phút.',sol0:['1 giờ = 60 phút.']},
+   {q:'Một tuần lễ có mấy ngày?',ans:'7 ngày',opts:opts('7 ngày',['5 ngày','10 ngày','30 ngày']),hint0:'Một tuần lễ có 7 ngày.',sol0:['1 tuần = 7 ngày.']},
+   {q:`Hôm nay là ${D[k]}. Ngày mai là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[(k+6)%7],D[k],D[(k+2)%7]]),hint0:hint,sol0:[`Hôm nay là ${D[k]}.`,`Ngày mai là ${D[(k+1)%7]}.`]},
+   {q:`Hôm nay là ${D[k]}. Hôm qua là thứ mấy?`,ans:D[(k+6)%7],opts:opts(D[(k+6)%7],[D[(k+1)%7],D[k],D[(k+5)%7]]),hint0:hint,sol0:[`Hôm nay là ${D[k]}.`,`Hôm qua là ${D[(k+6)%7]}.`]},
+   {q:`Ngày mai là ${D[k]}. Hôm nay là thứ mấy?`,ans:D[(k+6)%7],opts:opts(D[(k+6)%7],[D[k],D[(k+5)%7],D[(k+1)%7]]),hint0:'Hôm nay là ngày liền trước ngày mai.',sol0:[`Ngày mai là ${D[k]}.`,`Hôm nay là ${D[(k+6)%7]}.`]},
+   {q:`Hôm qua là ${D[k]}. Hôm nay là thứ mấy?`,ans:D[(k+1)%7],opts:opts(D[(k+1)%7],[D[k],D[(k+2)%7],D[(k+6)%7]]),hint0:'Hôm nay là ngày liền sau hôm qua.',sol0:[`Hôm qua là ${D[k]}.`,`Hôm nay là ${D[(k+1)%7]}.`]},
+   {q:`Hôm nay là ${D[k]}. Hai ngày sau là thứ mấy?`,ans:D[(k+2)%7],opts:opts(D[(k+2)%7],[D[k],D[(k+1)%7],D[(k+3)%7]]),hint0:'Đếm tiếp hai ngày sau hôm nay.',sol0:[`Ngày tiếp theo là ${D[(k+1)%7]}.`,`Hai ngày sau là ${D[(k+2)%7]}.`]}
+  ])
+ }
 };
 function genQ(u){const g=pk(u.gen),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}
+function genUniqueQs(u,n,accept){
+ const out=[],seen=new Set();
+ for(let i=0;i<n;i++){
+  let q,key,tries=0;
+  do{
+   q=genQ(u);
+   key=[String(q.q||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('vi'),String(q.ans??''),String(q.pic||'')].join('|');
+   tries++;
+  }while((seen.has(key)||(accept&&!accept(q)))&&tries<160);
+  if(seen.has(key)||(accept&&!accept(q)))break; // Hết câu mới hợp lệ: không chèn câu trùng hoặc câu không dùng được.
+  seen.add(key);out.push(q);
+ }
+ return out;
+}
 /* ---------- giấy nháp ---------- */
 function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
@@ -1393,7 +1421,7 @@ const LVIS={t8:()=>[{s:'Khi cộng, ta cộng hàng đơn vị trước.'},{s:'V
 LVIS.tp1=LVIS.t8;
 function lsteps(u){if(LVIS[u.id])return LVIS[u.id]();const t=String(u.intro||u.title||'').trim(),P=t.split(/(?<=[.!?;])\s+/).map(x=>x.trim()).filter(Boolean),R=[];
  P.forEach(x=>{if(R.length&&R[R.length-1].s.split(' ').length<5)R[R.length-1].s+=' '+x;else R.push({s:x})});return R.length?R:[{s:u.title||''}]}
-function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=[genQ(gu),genQ(gu)];
+function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(gu,2);
  const LS_=lsteps(cur);let li=0;
  const intro=()=>{setProg(0,3);const x=LS_[li],last=li===LS_.length-1;
   $('#stage').innerHTML=`${li?'':'<div class="tq">'+cur.sticker+' '+esc(cur.title)+'</div>'}<div class="ldots">${LS_.map((_,k)=>'<span class="'+(k<li?'d':k===li?'n':'')+'"></span>').join('')}</div><div class="lsay">${esc(x.s)}</div>${x.v||''}<div class="row"><button class="ghost" id="hear">🔊 Nghe lại</button><button class="big" id="go">${last?'Xem ví dụ →':'Tiếp →'}</button></div>`;
