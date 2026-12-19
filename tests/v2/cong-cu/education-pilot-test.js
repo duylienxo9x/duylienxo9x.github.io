@@ -75,4 +75,9 @@ testCase('EDU-10: hai bài đọc và các câu hỏi không bị lặp nguyên 
   assert.notEqual(vp2.lvls[0].text,vp2.lvls[1].text);
   for(const p of vp2.lvls) assert.equal(new Set(p.qs.map(q=>q.q)).size,p.qs.length,p.title);
 });
-console.log('Tổng:',passed+'/10 ca đạt');
+testCase('EDU-11: bài toán nhiều hơn, ít hơn t10 thuộc Chủ đề 2 theo SGK',()=>{
+  const t10=math.units.find(x=>x.id==='t10');
+  assert.ok(t10.chap.includes('Chủ đề 2'));
+  assert.ok(t10.sgk.includes('13–14'));
+});
+console.log('Tổng:',passed+'/11 ca đạt');
