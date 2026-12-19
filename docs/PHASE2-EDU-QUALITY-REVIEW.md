@@ -9,7 +9,7 @@ Giai đoạn giáo dục phải nâng chất lượng học thật, không chỉ
 - 81 bài/đề trong toan.json; đã có Bài 46–75 cho học kỳ 2, 18 dạng Toán mới và nhiều dạng tự nhập.
 - Đã có pilot tp1 “Cộng có nhớ: 4 cấp” với NB / TH / VD / VDM; có 11 generator pc và nguồn từng dạng trong PILOT_SRC.
 - CHANGELOG ghi đã chạy 89 dạng × 300 đề, không lỗi ở vòng kiểm thử đó.
-- Khoảng trống: ma trận kỹ năng chưa gắn đồng nhất toàn bộ dạng Toán vào yêu cầu cần đạt; 4 cấp mới là pilot cho một chủ đề, chưa thành chuẩn cho 10 dạng cốt lõi.
+- Khoảng trống: ma trận kỹ năng chưa gắn đồng nhất toàn bộ dạng Toán vào yêu cầu cần đạt; 4 cấp mới là pilot cho một chủ đề, chưa thành chuẩn cho 10 dạng cốt lõi. Metadata t10 (Bài 13–14) đã được sửa trên nhánh nháp về đúng Chủ đề 2.
 
 ### Tiếng Việt
 - 21 unit hiện có: v1–v3, v10–v17, v19–v26 và hai pilot vp1/vp2.
