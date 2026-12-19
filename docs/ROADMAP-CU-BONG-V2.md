@@ -12,8 +12,8 @@ Không làm dashboard/đánh giá trước khi dữ liệu đầu vào đủ tin
 
 | Giai đoạn | Trọng tâm | Trạng thái |
 |---|---|---|
-| 1. Bảo vệ dữ liệu | localStorage an toàn, backup/restore, migration, sync, xóa/thu hồi, Service Worker | Đang hoàn thiện |
-| 2. Chất lượng giáo dục | Ma trận kiến thức; Toán tự nhập/4 cấp; Tiếng Việt đọc hiểu/chính tả/luyện từ câu; Tiếng Anh nghe-nói | Đã có pilot, cần mở rộng và thẩm định |
+| 1. Bảo vệ dữ liệu | localStorage an toàn, backup/restore, migration, sync, xóa/thu hồi, Service Worker | PR #4 nháp; 17/17 ca model đạt; browser/app integration còn thiếu |
+| 2. Chất lượng giáo dục | Ma trận kiến thức; Toán tự nhập/4 cấp; Tiếng Việt đọc hiểu/chính tả/luyện từ câu; Tiếng Anh nghe-nói | PR #5 nháp; 18/18 ca pilot/matrix đạt; nội dung mới chưa phát hành |
 | 3. Đánh giá năng lực | Evidence theo kỹ năng; 4 trạng thái; tách “đã làm” và “đã nắm vững”; cá nhân hóa ôn tập | Chưa bật chính thức |
 | 4. Góc bố mẹ | Tóm tắt, dashboard tuần, giải thích dữ liệu, quản lý thiết bị/mã gia đình, sao lưu | Đã có bản đầu/V2; cần hoàn thiện UX và độ tin cậy dữ liệu |
 | 5. Kiểm thử toàn diện | Regression, migration, 2–3 thiết bị, offline/retry, restore, mobile thật, kiểm nội dung | Đang xây dựng nền test |
@@ -24,7 +24,7 @@ Không làm dashboard/đánh giá trước khi dữ liệu đầu vào đủ tin
 - Lớp CB bảo vệ JSON hỏng và báo lỗi ghi; test S1.
 - Backup/restore schema 1 có SHA-256, tự backup trước restore, kiểm tra ghi và rollback khi sai; TC-SL.
 - CI chạy Stage 1 safety và đồng bộ v4 giả lập.
-- Nhánh riêng PR #4 đang bổ sung schema/migration contract, event dedupe, minutes ledger model, generation/tombstone.
+- Nhánh riêng PR #4 đang bổ sung schema/migration contract, event dedupe, minutes ledger model, generation/tombstone. CI mới nhất đạt 17/17 ca model; chưa có browser migration hoặc Apps Script test deployment.
 
 Còn phải hoàn thiện:
 1. Browser adapter/migration thật nhưng ban đầu chỉ shadow; không xóa khóa cũ.
@@ -42,7 +42,7 @@ Còn phải hoàn thiện:
 - Tiếng Anh: đổi phản hồi micro để không nhầm nhận diện giọng nói với chấm phát âm; hội thoại ngắn, nghe theo tình huống và ôn theo nhóm Unit.
 - Nội dung mới phải có nguồn/chủ điểm, đáp án/giải thích được kiểm tra, có trạng thái nháp và chỉ hiện cho bé sau khi được duyệt.
 
-Đã có pilot trên main theo CHANGELOG: Toán cộng có nhớ 4 cấp; Tiếng Việt ng/ngh và 2 bài đọc hiểu. Cần thẩm định độ phù hợp lớp 2, độ khó, chất lượng câu hỏi và mở rộng theo kế hoạch.
+Đã có pilot trên main theo CHANGELOG: Toán cộng có nhớ 4 cấp; Tiếng Việt ng/ngh và 2 bài đọc hiểu. PR #5 bổ sung 18/18 ca kiểm thử, ma trận nháp 14 nhóm kỹ năng và sửa metadata t10 trên nhánh; chưa merge. Cần thẩm định độ phù hợp lớp 2, độ khó, chất lượng câu hỏi và mở rộng theo kế hoạch.
 
 ### Giai đoạn 3 – Đánh giá năng lực
 
