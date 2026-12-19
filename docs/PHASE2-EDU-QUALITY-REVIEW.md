@@ -45,3 +45,11 @@ Chạy: node tests/v2/cong-cu/education-pilot-test.js .
 
 ## Ranh giới
 Đợt này chỉ thêm test và tài liệu trên nhánh riêng. Không sửa toan.json, tiengviet.json, units.json hoặc index.html; không làm thay đổi nội dung đang học trên website.
+
+
+## Bổ sung kiểm soát thứ tự bài học (19/12/2026)
+
+- Đã rà soát `renderMap()`: giao diện nhóm bài theo `chap` và giữ thứ tự phần tử trong `DATA`; số bài hiển thị lấy từ trường `no`.
+- Phát hiện t5 (Bài 11–12) đứng trước t6 (Bài 9–10), khiến thứ tự trong Chủ đề 2 không khớp trình tự SGK.
+- Đã sắp xếp lại dữ liệu thành t4 (Bài 7–8) → t6 (Bài 9–10, số hiển thị 5) → t5 (Bài 11–12, số hiển thị 6) → t10 (Bài 13–14, số hiển thị 10). Giữ nguyên ID bài, generator, nội dung, lịch tuần và tiến độ gắn theo ID.
+- Bổ sung MATRIX-08 để kiểm tra thứ tự phần tử, số hiển thị và nhãn SGK. Chỉ thay đổi trong nhánh PR nháp; chưa phát hành lên website.
