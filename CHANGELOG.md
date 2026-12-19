@@ -33,6 +33,14 @@
 
 ## Các lần sửa
 
+### 2026-12-19 · bản 2026-12-19r · Góc bố mẹ V2: 3 khu Tổng quan / Học tập / Thiết lập (nhánh `feature/parent-ui-v2`, CHƯA đăng, chờ bố mẹ duyệt)
+- Theo prototype bố mẹ gửi (`cu_bong_goc_bo_me_v2_prototype.html`) và chỉ thị UI/UX Góc bố mẹ V2. Chỉ sắp lại giao diện: KHÔNG đổi khoá `shushi_*`/`cb_*`, đồng bộ (sync/pull/syncNow/famSet/famNew), mã gia đình, mật khẩu (adultGate/pwSet), sao lưu/khôi phục (saoLuu/khoiPhuc), Xoá tiến độ (rsDo, bấm 2 lần), Apps Script.
+- 4 tab cũ (🌟 Tóm tắt, 📊 Hôm nay, 📝 Xem lại bài, ⚙️ Tiến độ & cài đặt) → 3 khu: **🏠 Tổng quan** (`parentSum`: phút/câu hôm nay, theo môn, 4 nhóm kỹ năng, 1–2 gợi ý kèm căn cứ, bài hôm nay, 🟢 Con đang học + tự cập nhật 20 giây chuyển từ tab Hôm nay), **📚 Học tập** (`parentLearn` 🧩 Kỹ năng: lọc môn/mức, Vì sao (psWhy), lỗi hay gặp, câu sai làm bằng chứng, gợi ý, tiến độ theo tuần, so với tuần trước, mCard; `parentRev` 📝 Bài con làm giữ nguyên; `parentAch` 🏅 Thành tích: huy hiệu, lịch sử, điểm kiểm tra, bảng sao), **⚙️ Thiết lập** (`parentAll`, 5 mục: Học tập · Trải nghiệm · Kết nối thiết bị · Sao lưu và khôi phục · Bảo mật, Xoá tiến độ trong ô "Thao tác cần cẩn thận" kèm nút Sao lưu Đầy đủ trước).
+- Giữ mọi id cũ; `data-pt` cũ vẫn chạy (`day` → Tổng quan, `rev` → Bài con làm); `__cb.parent()` mở Tổng quan. Ô "Đây là máy của bố mẹ" (`#roleP`) chuyển vào mục Kết nối thiết bị, cạnh ô mã. Bỏ ô biệt danh trùng `#nick` (giữ `#kidName`/`#saveName`, cùng khoá). Thẻ cảnh báo dữ liệu `CB.canhBao()` hiện ở đầu Tổng quan và Thiết lập (trước đây hiện 2 lần trong cùng tab).
+- `modal()` thêm lớp `.wide` (khung 1100px) khi là màn Góc bố mẹ; CSS mới tiền tố `.pv*`, dùng biến màu (chế độ tối đúng). Thiết lập vẽ lại giữ chỗ cuộn; đổi tuần/bài/vai trò không tự đồng bộ lại (`parentAll(1)`).
+- `huong-dan.html`: bảng "Ba khu trong Góc bố mẹ" và mọi chỗ chỉ đường theo tên mới.
+- **Quy tắc:** mọi số trên Góc bố mẹ lấy từ dữ liệu thật trên máy; thiếu thì ghi "Chưa đủ dữ liệu". Mức kỹ năng luôn ghi là nhận định của máy và có "Vì sao".
+
 ### 2026-12-19 · bản 2026-12-19q · Hướng dẫn cho bố mẹ bổ sung theo 19d–19p
 - `huong-dan.html`: thêm Toán đủ cả năm (HK2 đến Bài 75, đề cuối năm, câu tự gõ đáp án), Bài thử 2 tuần (Cộng có nhớ 4 cấp tự gõ, ng/ngh, đọc hiểu), dải hành trình, Cùng học từng bước (Tiếp →, que tính), sai màu cam không kêu, câu tự gõ sai lần 1 chỉ chỉ lỗi, màn Toán co vừa điện thoại, bản đồ đảo (Anh mỗi đảo một học kì, máy tính trải ngang), trỏ ô "ℹ️ Về chương trình" thay vì viết cứng số chặng; đồng bộ chung tiến độ (sao, mức thành thạo), "Nhập mã khác", Xoá tiến độ khi đã nối mã, chuyển khi không có mạng; tên nút Sao lưu đúng app. Sửa: Tiếng Việt 3 chặng + Xếp tranh chỉ bài có truyện; "🔊 Nghe lại".
 - Chỉ đổi `huong-dan.html`, nhãn `APPV`, `VER` sw.js. Không đổi JS app, id nút, khoá dữ liệu. Ghép trên 19p (e6b1057).
