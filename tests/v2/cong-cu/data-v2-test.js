@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { F } = require('./fixtures');
+const { F } = require('../fixtures');
 const { prepareMigration, applyShadowMigration, mergeEvents, aggregateMinutes, mergeProgress, DEVICE_LOCAL, SENSITIVE_LEGACY, sha256 } = require('./cong-cu/data-v2-model');
 let pass = 0;
 function test(name, fn) { fn(); pass++; console.log('ĐẠT', name); }
