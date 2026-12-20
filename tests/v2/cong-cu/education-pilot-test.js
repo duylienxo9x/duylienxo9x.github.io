@@ -292,7 +292,7 @@ testCase('EDU-27: parser đề học kỳ nhận diện phần, ba loại câu v
   const a=index.indexOf('function parseQuizText(raw){'),b=index.indexOf('async function readDocxText',a);
   assert.ok(a>=0&&b>a,'thiếu parser đề');
   const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.parse=parseQuizText;',sandbox);
-  const raw=['PHẦN I: TRẮC NGHIỆM','Câu 1: 8 + 7 bằng bao nhiêu?','Loại: Trắc nghiệm','Điểm: 0.5','A. 14','B. 15','Đáp án: B','Giải thích: Cộng được 15.','PHẦN II: TỰ LUẬN / ĐIỀN ĐÁP ÁN','Câu 2: Điền kết quả 40 + 2 = ?','Loại: Điền đáp án','Điểm: 1','Đáp án: 42','Câu 3: Giải bài toán có lời văn.','Loại: Tự luận','Điểm: 2','Đáp án mẫu: Phép tính 4 + 5 = 9. Trả lời: Có 9 cái.'].join('\\n');
+  const raw=['PHẦN I: TRẮC NGHIỆM','Câu 1: 8 + 7 bằng bao nhiêu?','Loại: Trắc nghiệm','Điểm: 0.5','A. 14','B. 15','Đáp án: B','Giải thích: Cộng được 15.','PHẦN II: TỰ LUẬN / ĐIỀN ĐÁP ÁN','Câu 2: Điền kết quả 40 + 2 = ?','Loại: Điền đáp án','Điểm: 1','Đáp án: 42','Câu 3: Giải bài toán có lời văn.','Loại: Tự luận','Điểm: 2','Đáp án mẫu: Phép tính 4 + 5 = 9. Trả lời: Có 9 cái.'].join('\n');
   const qs=sandbox.parse(raw);
   assert.equal(qs.length,3);assert.equal(qs[0].type,'choice');assert.equal(qs[0].points,0.5);
   assert.equal(qs[1].type,'short_answer');assert.equal(qs[1].ans,'42');
