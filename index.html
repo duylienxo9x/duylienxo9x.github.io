@@ -1610,8 +1610,8 @@ function parseQuizText(raw){
   const lm=line.match(/^Loại\s*[:：]\s*(.*)$/i);if(lm){const v=lm[1].toLowerCase();cur.type=/tự\s*luận|trình\s*bày|essay/.test(v)?'essay':/điền|ngắn|short/.test(v)?'short_answer':/trắc\s*nghiệm|choice/.test(v)?'choice':'';continue}
   const pm=line.match(/^Điểm\s*[:：]\s*([0-9]+(?:[.,][0-9]+)?)\s*$/i);if(pm){cur.points=Number(pm[1].replace(',','.'));continue}
   const om=line.match(/^([A-D])\s*[).:]\s*(.*)$/i);if(om){cur.opts[om[1].toUpperCase().charCodeAt(0)-65]=om[2].trim();part='opts';continue}
-  const am=line.match(/^(?:Đáp án|ĐA|Đáp án đúng|Answer)\s*[:：]\s*(.*)$/i);if(am){const v=am[1].trim();const ix=v.match(/^([A-D])(?:\s|$|[.)])/i);cur.ans=ix?(cur.opts[ix[1].toUpperCase().charCodeAt(0)-65]||''):v;cur.acceptedAnswers=v.split(/\s*\|\s*|\s*;\s*/).filter(Boolean);part='answer';continue}
   const smp=line.match(/^(?:Đáp án mẫu|Bài giải mẫu|Lời giải mẫu)\s*[:：]\s*(.*)$/i);if(smp){cur.sampleAnswer=smp[1]||'';part='sample';continue}
+  const am=line.match(/^(?:Đáp án|ĐA|Đáp án đúng|Answer)\s*[:：]\s*(.*)$/i);if(am){const v=am[1].trim();const ix=v.match(/^([A-D])(?:\s|$|[.)])/i);cur.ans=ix?(cur.opts[ix[1].toUpperCase().charCodeAt(0)-65]||''):v;cur.acceptedAnswers=v.split(/\s*\|\s*|\s*;\s*/).filter(Boolean);part='answer';continue}
   const wm=line.match(/^(?:Giải thích|Lời giải|Hướng dẫn|Explanation)\s*[:：]\s*(.*)$/i);if(wm){cur.why=wm[1]||'';part='why';continue}
   if(part==='q')cur.q+=' '+line;else if(part==='why')cur.why+=' '+line;else if(part==='sample')cur.sampleAnswer+=' '+line;else if(part==='answer'){cur.ans+=' '+line;cur.acceptedAnswers=[cur.ans.trim()]}
  }
