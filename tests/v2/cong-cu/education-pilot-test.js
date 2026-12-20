@@ -283,7 +283,7 @@ testCase('EDU-24: ngân hàng câu hỏi tách riêng và có giới hạn dung 
 testCase('EDU-26: import Word luôn có trạng thái rõ ràng và phân biệt nhập với giao bài',()=>{
   assert.ok(index.includes('id="cqImportMsg" role="status" aria-live="polite"'),'thiếu vùng thông báo import bền vững');
   assert.ok(index.includes("customDraft.importStatus='Đang đọc file Word…'"),'thiếu trạng thái đang xử lý');
-  assert.ok(index.includes("Đã nhập thành công '+qs.length+' câu từ file "),'thiếu xác nhận số câu đã nhận');
+  assert.ok(index.includes("'✓ Đã nhập '+qs.length+' câu từ file ")&&index.includes('imageCount=qs.reduce')&&index.includes("typeCount={choice:"),'thiếu xác nhận số câu, loại câu và số hình đã nhận');
   assert.ok(index.includes("Chưa nhập được file “'+file.name+'”"),'thiếu thông báo lỗi gắn với tên file');
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'chưa phân biệt nhập câu hỏi và giao bài');
   assert.ok(index.includes("toast('Import Word chưa thành công. Xem thông báo trong mục Nhập đề.')"),'thiếu thông báo lỗi nổi');
@@ -298,10 +298,11 @@ testCase('EDU-27: parser đề học kỳ nhận diện phần, ba loại câu v
   assert.equal(qs.length,3);assert.equal(qs[0].type,'choice');assert.equal(qs[0].points,0.5);assert.equal(qs[0].images.length,1);assert.equal(qs[0].images[0].area,'question');
   assert.equal(qs[1].type,'short_answer');assert.equal(qs[1].ans,'42');
   assert.equal(qs[2].type,'essay');assert.match(qs[2].sampleAnswer,/Có 9 cái/);
-  assert.match(qs[0].section,/Phần I/);assert.match(qs[1].section,/Phần II/);
+  assert.match(qs[0].section,/Phần I/);assert.match(qs[1].section,/Phần II/);assert.match(qs[2].section,/Phần III/);
 });
 testCase('EDU-28: ảnh nhúng DOCX được đọc theo relationship, nén ảnh và render responsive/phóng to',()=>{
   assert.ok(index.includes("word/_rels/document.xml.rels")&&index.includes("getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')"),'thiếu đọc quan hệ ảnh trong DOCX');
+  assert.ok(index.includes("getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')"),'thiếu fallback lấy ảnh nhúng theo namespace DrawingML');
   assert.ok(index.includes("toDataURL('image/webp',0.82)")&&index.includes('Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight))'),'thiếu nén/resize ảnh về tối đa 800px');
   assert.ok(index.includes('function examImageHtml(q)')&&index.includes('data-exam-image=')&&index.includes('max-width:min(100%,800px)'),'thiếu hiển thị ảnh co giãn');
   assert.ok(index.includes('alt="Hình phóng to"')&&index.includes('examImgClose'),'thiếu thao tác phóng to ảnh');
