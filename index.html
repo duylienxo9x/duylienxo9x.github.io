@@ -1770,11 +1770,11 @@ function assignedWorkSummary(S){
   const p=assignmentProgress(nSteps(u),remoteProg[u.id]),x=S.find(z=>z.u.id===u.id);
   const status=!remoteProgReady?'Chưa có dữ liệu đồng bộ':p.complete?'Hoàn thành':p.started?'Đang làm':'Chưa bắt đầu';
   const result=x?(' · '+x.d.ok+'/'+x.d.n+' câu đúng'):'';
-  return {u,p,status,result};
+  return {u,p,status,result,hasResult:!!x};
  });
  const done=remoteProgReady?rows.filter(x=>x.p.complete).length:0,started=remoteProgReady?rows.filter(x=>x.p.started&&!x.p.complete).length:0,not=remoteProgReady?rows.filter(x=>!x.p.started).length:0;
  const summary=remoteProgReady?done+'/'+units.length+' hoàn thành · '+started+' đang làm · '+not+' chưa bắt đầu':'Chưa nhận được tiến độ từ máy con';
- const list=mode==='selected'?'<div style="max-height:220px;overflow:auto;display:grid;gap:7px;margin-top:8px">'+rows.map(x=>'<div style="padding:7px 9px;background:var(--soft);border-radius:10px"><b>'+esc(x.u.title)+'</b><br><small class="pvmu">'+x.status+' · '+x.p.done+'/'+x.p.total+' chặng'+x.result+'</small> <button class="pvlink" data-pt="learn" data-ls="all" data-lf="all" data-lo="'+esc(x.u.id)+'">Xem kết quả →</button></div>').join('')+'</div>':'<p class="pvmu" style="margin:6px 0 0">Hiện có '+units.length+' đề kiểm tra Toán. Tiến độ trên tính cả đề con đã hoàn thành trước đó. <button class="pvlink" data-pt="ach">Xem lịch sử bài làm →</button></p>';
+ const list=mode==='selected'?'<div style="max-height:220px;overflow:auto;display:grid;gap:7px;margin-top:8px">'+rows.map(x=>'<div style="padding:7px 9px;background:var(--soft);border-radius:10px"><b>'+esc(x.u.title)+'</b><br><small class="pvmu">'+x.status+' · '+x.p.done+'/'+x.p.total+' chặng'+x.result+'</small>'+(x.hasResult?' <button class="pvlink" data-pt="learn" data-ls="all" data-lf="all" data-lo="'+esc(x.u.id)+'">Xem kết quả →</button>':'')+'</div>').join('')+'</div>':'<p class="pvmu" style="margin:6px 0 0">Hiện có '+units.length+' đề kiểm tra Toán. Tiến độ trên tính cả đề con đã hoàn thành trước đó. <button class="pvlink" data-pt="ach">Xem lịch sử bài làm →</button></p>';
  return '<div class="pvc"><h4 style="margin:0 0 6px">🎯 Tiến độ bài bố mẹ giao</h4><b>'+summary+'</b>'+list+(mode==='selected'?'<small class="pvmu" style="display:block;margin-top:7px">Tiến độ hiện tại có tính cả chặng con đã hoàn thành trước khi bố mẹ giao bài.</small>':'')+'</div>';
 }
 /* 🏠 Tổng quan (thay tab 🌟 Tóm tắt + 📊 Hôm nay): hôm nay, theo môn, 4 nhóm kỹ năng, 1–2 gợi ý có căn cứ, bài hôm nay; tự cập nhật 20 giây khi có mã gia đình */
