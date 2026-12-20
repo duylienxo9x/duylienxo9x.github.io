@@ -2668,6 +2668,1739 @@
      ]
     }
    ]
+  },
+  {
+   "id": "v27",
+   "no": 27,
+   "lb": "Tuần",
+   "chap": "Ôn tập giữa học kì II",
+   "title": "Ôn tập giữa học kì II",
+   "vi": "Ôn từ ngữ, chính tả, câu và đọc hiểu",
+   "color": "#2d9cdb",
+   "sticker": "🏝️",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    27
+   ],
+   "sgk": "Ôn tập giữa học kì II",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "mùa xuân",
+     "pic": "🌱",
+     "ex": "Mùa xuân có nhiều cây đâm chồi."
+    },
+    {
+     "w": "hạt thóc",
+     "pic": "🌾",
+     "ex": "Hạt thóc được xay thành gạo."
+    },
+    {
+     "w": "lũy tre",
+     "pic": "🎋",
+     "ex": "Lũy tre xanh ở đầu làng."
+    },
+    {
+     "w": "sao biển",
+     "pic": "⭐",
+     "ex": "Sao biển sống dưới biển."
+    },
+    {
+     "w": "chổi tre",
+     "pic": "🧹",
+     "ex": "Bác dùng chổi tre quét sân."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "mùa xuân",
+     "gap": "xuân",
+     "opts": [
+      "xuân",
+      "xuan",
+      "suân"
+     ],
+     "pic": "🌱"
+    },
+    {
+     "w": "hạt thóc",
+     "gap": "th",
+     "opts": [
+      "th",
+      "tr",
+      "ch"
+     ],
+     "pic": "🌾"
+    },
+    {
+     "w": "sao biển",
+     "gap": "s",
+     "opts": [
+      "s",
+      "x",
+      "ch"
+     ],
+     "pic": "⭐"
+    },
+    {
+     "w": "lũy tre",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "gi"
+     ],
+     "pic": "🎋"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Mùa xuân, cây cối đâm chồi nảy lộc.",
+     "pic": "🌱"
+    },
+    {
+     "s": "Em bỏ rác đúng nơi quy định.",
+     "pic": "🗑️"
+    },
+    {
+     "s": "Các bạn cùng chăm sóc vườn trường.",
+     "pic": "🌼"
+    }
+   ],
+   "story": {
+    "t": "Khu vườn xanh",
+    "f": [
+     {
+      "pic": "🌱",
+      "s": "Lớp em nhận chăm sóc một luống cây nhỏ."
+     },
+     {
+      "pic": "🚿",
+      "s": "Bạn Lan tưới nước, bạn Minh nhổ cỏ."
+     },
+     {
+      "pic": "🌼",
+      "s": "Vài tuần sau, luống cây có nhiều hoa."
+     },
+     {
+      "pic": "👏",
+      "s": "Cả lớp vui vì đã cùng chăm sóc cây."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Khu vườn của lớp",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Khu vườn của lớp",
+     "note": "Đoạn đọc tự biên soạn để ôn tập.",
+     "text": "Sáng thứ sáu, lớp 2A ra vườn trường. Cô giáo chia các bạn thành hai nhóm. Nhóm của Minh nhặt lá khô và bỏ vào thùng. Nhóm của Hà tưới nước cho những cây non. Một chú bướm vàng bay đến đậu trên bông hoa. Cô khen cả lớp biết giữ gìn khu vườn sạch đẹp.",
+     "qs": [
+      {
+       "q": "Lớp 2A ra vườn trường vào buổi nào?",
+       "a": "Sáng thứ sáu",
+       "o": [
+        "Sáng thứ sáu",
+        "Chiều chủ nhật",
+        "Trưa thứ hai"
+       ],
+       "lv": "NB",
+       "why": "Ngay câu đầu có chi tiết “Sáng thứ sáu”.",
+       "h1": "Con tìm thời gian ở câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Nhóm của Minh làm việc gì?",
+       "a": "Nhặt lá khô và bỏ vào thùng",
+       "o": [
+        "Tưới nước cho cây",
+        "Nhặt lá khô và bỏ vào thùng",
+        "Bắt bướm vàng"
+       ],
+       "lv": "NB",
+       "why": "Bài đọc nói nhóm Minh nhặt lá khô rồi bỏ vào thùng.",
+       "h1": "Con đọc câu thứ ba.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao cô giáo khen cả lớp?",
+       "a": "Vì các bạn biết giữ gìn khu vườn sạch đẹp",
+       "o": [
+        "Vì các bạn về sớm",
+        "Vì các bạn biết giữ gìn khu vườn sạch đẹp",
+        "Vì các bạn hái nhiều hoa"
+       ],
+       "lv": "TH",
+       "why": "Hai nhóm cùng dọn lá và tưới cây nên khu vườn sạch đẹp.",
+       "h1": "Con xem các nhóm đã làm gì.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Ý chính của đoạn đọc là gì?",
+       "a": "Các bạn cùng chăm sóc vườn trường",
+       "o": [
+        "Các bạn đi xem bướm",
+        "Các bạn cùng chăm sóc vườn trường",
+        "Cô giáo trồng cây một mình"
+       ],
+       "lv": "VD",
+       "why": "Cả đoạn kể việc các bạn cùng làm để khu vườn sạch đẹp.",
+       "h1": "Con chọn ý bao quát cả đoạn.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v28",
+   "no": 28,
+   "lb": "Tuần",
+   "chap": "Giao tiếp và kết nối",
+   "title": "Những cách chào độc đáo · Thư viện biết đi",
+   "vi": "Chào hỏi lịch sự, đọc sách và giới thiệu đồ dùng",
+   "color": "#9b51e0",
+   "sticker": "🌾",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    28
+   ],
+   "sgk": "Tập 2 · Bài 17–18",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "lời chào",
+     "pic": "👋",
+     "ex": "Em gửi lời chào khi gặp thầy cô."
+    },
+    {
+     "w": "giới thiệu",
+     "pic": "🗣️",
+     "ex": "Em giới thiệu tên mình với bạn mới."
+    },
+    {
+     "w": "thư viện",
+     "pic": "📚",
+     "ex": "Thư viện có nhiều sách hay."
+    },
+    {
+     "w": "truyện tranh",
+     "pic": "📖",
+     "ex": "Em đọc truyện tranh cùng bạn."
+    },
+    {
+     "w": "chiếc thẻ",
+     "pic": "🎫",
+     "ex": "Em dùng chiếc thẻ để mượn sách."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "lời chào",
+     "gap": "ch",
+     "opts": [
+      "ch",
+      "tr",
+      "s"
+     ],
+     "pic": "👋"
+    },
+    {
+     "w": "giới thiệu",
+     "gap": "gi",
+     "opts": [
+      "gi",
+      "d",
+      "r"
+     ],
+     "pic": "🗣️"
+    },
+    {
+     "w": "truyện tranh",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "th"
+     ],
+     "pic": "📖"
+    },
+    {
+     "w": "thư viện",
+     "gap": "vi",
+     "opts": [
+      "vi",
+      "di",
+      "ri"
+     ],
+     "pic": "📚"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em khoanh tay chào cô giáo.",
+     "pic": "🙋"
+    },
+    {
+     "s": "Thư viện trường em có nhiều sách.",
+     "pic": "📚"
+    },
+    {
+     "s": "Em giới thiệu cuốn truyện yêu thích với bạn.",
+     "pic": "📖"
+    }
+   ],
+   "story": {
+    "t": "Chiếc thẻ thư viện",
+    "f": [
+     {
+      "pic": "🎫",
+      "s": "An nhận một chiếc thẻ thư viện mới."
+     },
+     {
+      "pic": "📚",
+      "s": "An chọn một cuốn truyện trên giá."
+     },
+     {
+      "pic": "👩‍🏫",
+      "s": "Cô thủ thư ghi tên sách vào thẻ."
+     },
+     {
+      "pic": "😊",
+      "s": "An cảm ơn cô rồi mang sách về đọc."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Buổi đổi sách",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Buổi đổi sách",
+     "note": "Đoạn đọc tự biên soạn; không trích văn bản SGK.",
+     "text": "Thứ tư, lớp Mai tổ chức buổi đổi sách. Mỗi bạn mang đến một cuốn sách đã đọc. Mai chọn một quyển truyện về các loài chim. Bạn Nam chọn sách kể về những phát minh. Trước khi đổi sách, các bạn giới thiệu ngắn gọn cuốn sách của mình. Ai cũng vui vì được đọc thêm nhiều điều mới.",
+     "qs": [
+      {
+       "q": "Lớp Mai tổ chức buổi đổi sách vào ngày nào?",
+       "a": "Thứ tư",
+       "o": [
+        "Thứ hai",
+        "Thứ tư",
+        "Chủ nhật"
+       ],
+       "lv": "NB",
+       "why": "Câu đầu nêu rõ buổi đổi sách diễn ra vào thứ tư.",
+       "h1": "Con đọc câu đầu tiên.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Mai chọn cuốn sách nói về điều gì?",
+       "a": "Các loài chim",
+       "o": [
+        "Các loài chim",
+        "Những phát minh",
+        "Các môn thể thao"
+       ],
+       "lv": "NB",
+       "why": "Mai chọn một quyển truyện về các loài chim.",
+       "h1": "Con tìm tên cuốn sách Mai chọn.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao các bạn giới thiệu sách trước khi đổi?",
+       "a": "Để mọi người biết cuốn sách mình mang đến",
+       "o": [
+        "Để được về sớm",
+        "Để mọi người biết cuốn sách mình mang đến",
+        "Để chọn người thắng cuộc"
+       ],
+       "lv": "TH",
+       "why": "Lời giới thiệu giúp các bạn biết nội dung sách trước khi đổi.",
+       "h1": "Con nghĩ xem lời giới thiệu giúp ích gì.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Điều gì làm buổi đổi sách vui?",
+       "a": "Các bạn được đọc thêm nhiều điều mới",
+       "o": [
+        "Các bạn được đọc thêm nhiều điều mới",
+        "Các bạn không phải học",
+        "Mỗi bạn nhận cùng một cuốn sách"
+       ],
+       "lv": "VD",
+       "why": "Câu cuối cho biết mọi người vui vì được đọc thêm điều mới.",
+       "h1": "Con xem câu cuối nói về kết quả.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v29",
+   "no": 29,
+   "lb": "Tuần",
+   "chap": "Giao tiếp và kết nối",
+   "title": "Cảm ơn anh hà mã · Từ chú bồ câu đến in-tơ-nét",
+   "vi": "Lời cảm ơn, giao tiếp và kết nối",
+   "color": "#ff5c8a",
+   "sticker": "🌊",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    29
+   ],
+   "sgk": "Tập 2 · Bài 19–20",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "con mèo",
+     "pic": "🐱",
+     "ex": "Con mèo nằm sưởi nắng."
+    },
+    {
+     "w": "hoa sen",
+     "pic": "🪷",
+     "ex": "Hoa sen nở trên mặt hồ."
+    },
+    {
+     "w": "lên mạng",
+     "pic": "💻",
+     "ex": "Bố lên mạng để tìm thông tin."
+    },
+    {
+     "w": "kênh liên lạc",
+     "pic": "📞",
+     "ex": "Điện thoại là một kênh liên lạc."
+    },
+    {
+     "w": "cánh én",
+     "pic": "🐦",
+     "ex": "Cánh én chao nghiêng trên trời."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con mèo",
+     "gap": "èo",
+     "opts": [
+      "èo",
+      "eo",
+      "oe"
+     ],
+     "pic": "🐱"
+    },
+    {
+     "w": "hoa sen",
+     "gap": "en",
+     "opts": [
+      "en",
+      "ên",
+      "ênh"
+     ],
+     "pic": "🪷"
+    },
+    {
+     "w": "lên mạng",
+     "gap": "l",
+     "opts": [
+      "l",
+      "n",
+      "r"
+     ],
+     "pic": "💻"
+    },
+    {
+     "w": "kênh liên lạc",
+     "gap": "ênh",
+     "opts": [
+      "ênh",
+      "ên",
+      "en"
+     ],
+     "pic": "📞"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em nói lời cảm ơn khi được giúp đỡ.",
+     "pic": "💛"
+    },
+    {
+     "s": "Bồ câu đưa tin ngày xưa.",
+     "pic": "🕊️"
+    },
+    {
+     "s": "Bố mẹ gọi điện hỏi thăm ông bà.",
+     "pic": "📞"
+    }
+   ],
+   "story": {
+    "t": "Lời cảm ơn",
+    "f": [
+     {
+      "pic": "🧸",
+      "s": "Bình làm rơi hộp bút ở sân trường."
+     },
+     {
+      "pic": "🤝",
+      "s": "Hà nhặt hộp bút và đưa lại cho Bình."
+     },
+     {
+      "pic": "😊",
+      "s": "Bình mỉm cười nói lời cảm ơn."
+     },
+     {
+      "pic": "👫",
+      "s": "Hai bạn cùng đi vào lớp."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Tin nhắn cho bà",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Tin nhắn cho bà",
+     "note": "Đoạn đọc tự biên soạn về giao tiếp an toàn.",
+     "text": "Cuối tuần, bà về quê thăm họ hàng. Minh nhớ bà nên nhờ mẹ gọi điện. Minh kể rằng em vừa đọc xong một cuốn sách hay. Bà vui vẻ hỏi Minh có thể kể lại câu chuyện không. Minh hẹn tối hôm sau sẽ gọi lại để kể cho bà nghe. Trước khi tắt máy, Minh chúc bà đi đường bình an.",
+     "qs": [
+      {
+       "q": "Minh nhờ ai gọi điện cho bà?",
+       "a": "Mẹ",
+       "o": [
+        "Bố",
+        "Mẹ",
+        "Bạn Nam"
+       ],
+       "lv": "NB",
+       "why": "Minh nhờ mẹ gọi điện cho bà.",
+       "h1": "Con tìm người Minh nhờ giúp.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Minh muốn kể cho bà nghe điều gì?",
+       "a": "Một cuốn sách em vừa đọc",
+       "o": [
+        "Một trận bóng",
+        "Một cuốn sách em vừa đọc",
+        "Một chuyến đi biển"
+       ],
+       "lv": "NB",
+       "why": "Minh kể rằng em vừa đọc xong một cuốn sách hay.",
+       "h1": "Con đọc câu thứ ba.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao Minh hẹn tối hôm sau gọi lại?",
+       "a": "Để kể câu chuyện cho bà nghe",
+       "o": [
+        "Để nhờ bà mua quà",
+        "Để kể câu chuyện cho bà nghe",
+        "Vì điện thoại hết pin"
+       ],
+       "lv": "TH",
+       "why": "Bà muốn nghe Minh kể lại câu chuyện nên hai bà cháu hẹn gọi sau.",
+       "h1": "Con xem bà hỏi Minh điều gì.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Minh thể hiện tình cảm với bà như thế nào?",
+       "a": "Quan tâm và lễ phép",
+       "o": [
+        "Quan tâm và lễ phép",
+        "Không muốn nói chuyện",
+        "Chỉ hỏi xin quà"
+       ],
+       "lv": "VD",
+       "why": "Minh nhớ bà, chủ động gọi và chúc bà bình an.",
+       "h1": "Con chọn ý phù hợp với các hành động của Minh.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v30",
+   "no": 30,
+   "lb": "Tuần",
+   "chap": "Con người Việt Nam",
+   "title": "Mai An Tiêm · Thư gửi bố ngoài đảo",
+   "vi": "Kiên trì, tình cảm gia đình và người lính biển",
+   "color": "#ff7a59",
+   "sticker": "📚",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    30
+   ],
+   "sgk": "Tập 2 · Bài 21–22",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "đảo xa",
+     "pic": "🏝️",
+     "ex": "Bố công tác ở một hòn đảo xa."
+    },
+    {
+     "w": "bộ đội",
+     "pic": "🪖",
+     "ex": "Các chú bộ đội bảo vệ biển đảo."
+    },
+    {
+     "w": "dưa hấu",
+     "pic": "🍉",
+     "ex": "Mai An Tiêm trồng được dưa hấu."
+    },
+    {
+     "w": "xanh biếc",
+     "pic": "🌊",
+     "ex": "Biển hôm nay xanh biếc."
+    },
+    {
+     "w": "liên tiếp",
+     "pic": "🔁",
+     "ex": "Mưa rơi liên tiếp trong hai ngày."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "đảo xa",
+     "gap": "đ",
+     "opts": [
+      "đ",
+      "d",
+      "gi"
+     ],
+     "pic": "🏝️"
+    },
+    {
+     "w": "bộ đội",
+     "gap": "đ",
+     "opts": [
+      "đ",
+      "d",
+      "r"
+     ],
+     "pic": "🪖"
+    },
+    {
+     "w": "xanh biếc",
+     "gap": "x",
+     "opts": [
+      "x",
+      "s",
+      "ch"
+     ],
+     "pic": "🌊"
+    },
+    {
+     "w": "liên tiếp",
+     "gap": "iếp",
+     "opts": [
+      "iếp",
+      "iệp",
+      "iếc"
+     ],
+     "pic": "🔁"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Các chú bộ đội canh giữ biển đảo.",
+     "pic": "🪖"
+    },
+    {
+     "s": "Em viết thư hỏi thăm bố.",
+     "pic": "✉️"
+    },
+    {
+     "s": "Những quả dưa hấu lớn lên dưới nắng.",
+     "pic": "🍉"
+    }
+   ],
+   "story": {
+    "t": "Lá thư gửi bố",
+    "f": [
+     {
+      "pic": "✉️",
+      "s": "Lan ngồi bên bàn viết thư cho bố."
+     },
+     {
+      "pic": "🖍️",
+      "s": "Lan vẽ thêm lá cờ đỏ sao vàng."
+     },
+     {
+      "pic": "📮",
+      "s": "Mẹ đưa lá thư ra bưu điện."
+     },
+     {
+      "pic": "❤️",
+      "s": "Lan mong bố nhận được thư và luôn mạnh khỏe."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Vườn dưa trên đảo",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Vườn dưa trên đảo",
+     "note": "Đoạn đọc tự biên soạn, lấy cảm hứng từ chủ điểm biển đảo.",
+     "text": "Trên một hòn đảo nhỏ, các chú bộ đội trồng rau và dưa hấu. Đất ở đảo có nhiều cát nên các chú phải chăm sóc cây cẩn thận. Mỗi sáng, một nhóm tưới nước, nhóm khác nhổ cỏ. Khi dưa chín, các chú chia cho mọi người cùng thưởng thức. Vườn cây xanh tốt làm góc đảo thêm tươi vui.",
+     "qs": [
+      {
+       "q": "Các chú bộ đội trồng gì trên đảo?",
+       "a": "Rau và dưa hấu",
+       "o": [
+        "Rau và dưa hấu",
+        "Lúa và ngô",
+        "Hoa hồng và hoa cúc"
+       ],
+       "lv": "NB",
+       "why": "Câu đầu nói các chú trồng rau và dưa hấu.",
+       "h1": "Con đọc câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao các chú phải chăm sóc cây cẩn thận?",
+       "a": "Vì đất ở đảo có nhiều cát",
+       "o": [
+        "Vì trời luôn mưa",
+        "Vì đất ở đảo có nhiều cát",
+        "Vì cây không cần nước"
+       ],
+       "lv": "TH",
+       "why": "Đoạn đọc nêu đất có nhiều cát nên cây cần được chăm sóc cẩn thận.",
+       "h1": "Con tìm lý do ở câu thứ hai.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Buổi sáng, các nhóm làm những việc gì?",
+       "a": "Tưới nước và nhổ cỏ",
+       "o": [
+        "Tưới nước và nhổ cỏ",
+        "Đi câu cá và đá bóng",
+        "Thu hoạch dưa ngay"
+       ],
+       "lv": "NB",
+       "why": "Một nhóm tưới nước, nhóm khác nhổ cỏ.",
+       "h1": "Con xem câu thứ ba.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Ý chính của đoạn đọc là gì?",
+       "a": "Các chú bộ đội chăm sóc vườn cây trên đảo",
+       "o": [
+        "Các chú bộ đội chăm sóc vườn cây trên đảo",
+        "Một chuyến đi chơi trên biển",
+        "Cách làm món nước ép dưa"
+       ],
+       "lv": "VD",
+       "why": "Các câu đều kể việc trồng và chăm sóc vườn cây của bộ đội.",
+       "h1": "Con chọn ý bao quát toàn bài.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31",
+   "no": 31,
+   "lb": "Tuần",
+   "chap": "Con người Việt Nam",
+   "title": "Bóp nát quả cam · Chiếc rễ đa tròn",
+   "vi": "Lòng yêu nước, việc tốt và cách kể sự việc",
+   "color": "#3fb27f",
+   "sticker": "🕊️",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    31
+   ],
+   "sgk": "Tập 2 · Bài 23–24",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "mưu trí",
+     "pic": "🧠",
+     "ex": "Bạn nhỏ dùng cách mưu trí để giải quyết vấn đề."
+    },
+    {
+     "w": "chim non",
+     "pic": "🐦",
+     "ex": "Chim non nằm trong tổ."
+    },
+    {
+     "w": "chiêm ngưỡng",
+     "pic": "👀",
+     "ex": "Mọi người chiêm ngưỡng cây cổ thụ."
+    },
+    {
+     "w": "Bác Hồ",
+     "pic": "🌼",
+     "ex": "Các em thiếu nhi kính yêu Bác Hồ."
+    },
+    {
+     "w": "rễ cây",
+     "pic": "🌳",
+     "ex": "Rễ cây hút nước từ đất."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "mưu trí",
+     "gap": "ưu",
+     "opts": [
+      "ưu",
+      "iu",
+      "iêu"
+     ],
+     "pic": "🧠"
+    },
+    {
+     "w": "chim non",
+     "gap": "im",
+     "opts": [
+      "im",
+      "iêm",
+      "iên"
+     ],
+     "pic": "🐦"
+    },
+    {
+     "w": "chiêm ngưỡng",
+     "gap": "iêm",
+     "opts": [
+      "iêm",
+      "im",
+      "iên"
+     ],
+     "pic": "👀"
+    },
+    {
+     "w": "rễ cây",
+     "gap": "r",
+     "opts": [
+      "r",
+      "d",
+      "gi"
+     ],
+     "pic": "🌳"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Bác Hồ luôn quan tâm đến thiếu nhi.",
+     "pic": "🌼"
+    },
+    {
+     "s": "Chúng em chăm sóc cây ở sân trường.",
+     "pic": "🌳"
+    },
+    {
+     "s": "Em kể lại việc tốt mình đã làm.",
+     "pic": "⭐"
+    }
+   ],
+   "story": {
+    "t": "Chăm sóc cây đa",
+    "f": [
+     {
+      "pic": "🌳",
+      "s": "Các bạn thấy một chiếc rễ đa nằm sát mặt đất."
+     },
+     {
+      "pic": "🪴",
+      "s": "Cô giáo hướng dẫn các bạn đặt rễ vào một chiếc chậu."
+     },
+     {
+      "pic": "💧",
+      "s": "Mỗi ngày, các bạn thay nhau tưới nước."
+     },
+     {
+      "pic": "🌿",
+      "s": "Chiếc rễ mọc thành một cây nhỏ khỏe mạnh."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Việc tốt của Nam",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Việc tốt của Nam",
+     "note": "Đoạn đọc tự biên soạn về lòng tốt và trách nhiệm.",
+     "text": "Trên đường đến trường, Nam nhìn thấy một em nhỏ đang loay hoay nhặt sách. Sách trong cặp bị rơi ra vì chiếc khóa đã hỏng. Nam dừng lại, giúp em nhặt sách rồi buộc tạm chiếc cặp bằng một sợi dây. Em nhỏ cảm ơn Nam và vui vẻ đi tiếp. Nam đến lớp muộn hơn một chút nhưng thấy lòng rất vui.",
+     "qs": [
+      {
+       "q": "Nam gặp em nhỏ ở đâu?",
+       "a": "Trên đường đến trường",
+       "o": [
+        "Trong thư viện",
+        "Trên đường đến trường",
+        "Ở sân bóng"
+       ],
+       "lv": "NB",
+       "why": "Câu đầu cho biết Nam gặp em nhỏ trên đường đến trường.",
+       "h1": "Con đọc câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao sách trong cặp bị rơi ra?",
+       "a": "Vì chiếc khóa cặp bị hỏng",
+       "o": [
+        "Vì trời mưa",
+        "Vì chiếc khóa cặp bị hỏng",
+        "Vì em nhỏ làm rơi cặp xuống nước"
+       ],
+       "lv": "TH",
+       "why": "Chiếc khóa đã hỏng nên sách rơi ra khỏi cặp.",
+       "h1": "Con tìm nguyên nhân ở câu thứ hai.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Nam đã giúp em nhỏ như thế nào?",
+       "a": "Nhặt sách và buộc tạm chiếc cặp",
+       "o": [
+        "Mua chiếc cặp mới",
+        "Nhặt sách và buộc tạm chiếc cặp",
+        "Mang sách về nhà"
+       ],
+       "lv": "NB",
+       "why": "Nam nhặt sách rồi dùng sợi dây buộc tạm chiếc cặp.",
+       "h1": "Con đọc câu thứ ba.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao Nam thấy vui dù đến lớp muộn hơn?",
+       "a": "Vì Nam đã giúp được em nhỏ",
+       "o": [
+        "Vì Nam được nghỉ học",
+        "Vì Nam đã giúp được em nhỏ",
+        "Vì Nam mua được sách mới"
+       ],
+       "lv": "VD",
+       "why": "Nam vui vì đã làm một việc tốt giúp người khác.",
+       "h1": "Con nghĩ về việc Nam vừa làm.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v32",
+   "no": 32,
+   "lb": "Tuần",
+   "chap": "Việt Nam quê hương em",
+   "title": "Đất nước chúng mình · Trên các miền đất nước",
+   "vi": "Địa danh, sản phẩm truyền thống và câu giới thiệu",
+   "color": "#2d9cdb",
+   "sticker": "🏝️",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    32
+   ],
+   "sgk": "Tập 2 · Bài 25–26",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "trống đồng",
+     "pic": "🥁",
+     "ex": "Trống đồng là một hiện vật văn hóa."
+    },
+    {
+     "w": "chiếc nón",
+     "pic": "👒",
+     "ex": "Chiếc nón lá che nắng cho bà."
+    },
+    {
+     "w": "chiếu cói",
+     "pic": "🧺",
+     "ex": "Chiếu cói được đan từ sợi cói."
+    },
+    {
+     "w": "miền núi",
+     "pic": "⛰️",
+     "ex": "Miền núi có nhiều dãy núi cao."
+    },
+    {
+     "w": "truyền thống",
+     "pic": "🏺",
+     "ex": "Mỗi vùng quê có nét truyền thống riêng."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "trống đồng",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "th"
+     ],
+     "pic": "🥁"
+    },
+    {
+     "w": "chiếc nón",
+     "gap": "ch",
+     "opts": [
+      "ch",
+      "tr",
+      "s"
+     ],
+     "pic": "👒"
+    },
+    {
+     "w": "chiếu cói",
+     "gap": "iếu",
+     "opts": [
+      "iếu",
+      "iêu",
+      "iu"
+     ],
+     "pic": "🧺"
+    },
+    {
+     "w": "truyền thống",
+     "gap": "tr",
+     "opts": [
+      "tr",
+      "ch",
+      "gi"
+     ],
+     "pic": "🏺"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Việt Nam có nhiều cảnh đẹp.",
+     "pic": "🇻🇳"
+    },
+    {
+     "s": "Chiếc nón lá là một sản phẩm quen thuộc.",
+     "pic": "👒"
+    },
+    {
+     "s": "Em giới thiệu một món đồ truyền thống của quê hương.",
+     "pic": "🏺"
+    }
+   ],
+   "story": {
+    "t": "Món quà quê hương",
+    "f": [
+     {
+      "pic": "🧺",
+      "s": "Bà tặng An một chiếc giỏ đan bằng tre."
+     },
+     {
+      "pic": "👒",
+      "s": "Bà kể người làng còn làm nón lá."
+     },
+     {
+      "pic": "🗺️",
+      "s": "An tìm quê mình trên bản đồ Việt Nam."
+     },
+     {
+      "pic": "❤️",
+      "s": "An muốn giới thiệu sản phẩm quê hương với các bạn."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Phiên chợ quê",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Phiên chợ quê",
+     "note": "Đoạn đọc tự biên soạn về sản phẩm địa phương.",
+     "text": "Sáng chủ nhật, Linh theo mẹ đi chợ quê. Ở một gian hàng, bác thợ giới thiệu những chiếc nón lá do gia đình làm ra. Gian bên cạnh bày giỏ tre và chiếu cói. Mẹ mua một chiếc nón để tặng bà. Linh thích thú ngắm các sản phẩm được làm bằng đôi tay khéo léo của người dân.",
+     "qs": [
+      {
+       "q": "Linh đi chợ quê cùng ai?",
+       "a": "Mẹ",
+       "o": [
+        "Bà",
+        "Mẹ",
+        "Cô giáo"
+       ],
+       "lv": "NB",
+       "why": "Linh theo mẹ đi chợ quê.",
+       "h1": "Con đọc câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Gian hàng đầu tiên giới thiệu sản phẩm gì?",
+       "a": "Những chiếc nón lá",
+       "o": [
+        "Giỏ tre",
+        "Những chiếc nón lá",
+        "Chiếu cói"
+       ],
+       "lv": "NB",
+       "why": "Bác thợ giới thiệu những chiếc nón lá do gia đình làm ra.",
+       "h1": "Con tìm sản phẩm bác thợ giới thiệu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Mẹ mua chiếc nón để làm gì?",
+       "a": "Tặng bà",
+       "o": [
+        "Tặng bà",
+        "Để bán lại",
+        "Để trang trí lớp"
+       ],
+       "lv": "TH",
+       "why": "Con cần nối chi tiết mẹ mua chiếc nón với mục đích được nêu ngay sau đó: tặng bà.",
+       "h1": "Con đọc câu có từ “mẹ mua”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Đoạn đọc giúp em hiểu điều gì?",
+       "a": "Người dân làm ra nhiều sản phẩm khéo léo từ vật liệu quen thuộc",
+       "o": [
+        "Chợ quê chỉ bán đồ ăn",
+        "Người dân làm ra nhiều sản phẩm khéo léo từ vật liệu quen thuộc",
+        "Mọi người không thích đồ thủ công"
+       ],
+       "lv": "VD",
+       "why": "Các sản phẩm như nón lá, giỏ tre, chiếu cói đều do người dân làm ra.",
+       "h1": "Con nhìn các sản phẩm được nhắc đến.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v33",
+   "no": 33,
+   "lb": "Tuần",
+   "chap": "Việt Nam quê hương em",
+   "title": "Chuyện quả bầu · Khám phá đáy biển ở Trường Sa",
+   "vi": "Sinh vật biển, thiên nhiên và kể lại điều đã thấy",
+   "color": "#9b51e0",
+   "sticker": "🌾",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    33
+   ],
+   "sgk": "Tập 2 · Bài 27–28",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "con hươu",
+     "pic": "🦌",
+     "ex": "Con hươu có đôi chân thon."
+    },
+    {
+     "w": "cánh diều",
+     "pic": "🪁",
+     "ex": "Cánh diều bay cao trong gió."
+    },
+    {
+     "w": "sao biển",
+     "pic": "⭐",
+     "ex": "Sao biển có hình như ngôi sao."
+    },
+    {
+     "w": "cá ngựa",
+     "pic": "🐴",
+     "ex": "Cá ngựa là một loài vật sống dưới biển."
+    },
+    {
+     "w": "huýt sáo",
+     "pic": "🎵",
+     "ex": "Bạn nhỏ huýt sáo khi đi dạo."
+    },
+    {
+     "w": "xinh đẹp",
+     "pic": "⭐",
+     "ex": "Rạn san hô có nhiều màu sắc xinh đẹp."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "con hươu",
+     "gap": "ươu",
+     "opts": [
+      "ươu",
+      "iêu",
+      "ưu"
+     ],
+     "pic": "🦌"
+    },
+    {
+     "w": "cánh diều",
+     "gap": "iều",
+     "opts": [
+      "iều",
+      "iêu",
+      "iu"
+     ],
+     "pic": "🪁"
+    },
+    {
+     "w": "huýt sáo",
+     "gap": "uýt",
+     "opts": [
+      "uýt",
+      "uýp",
+      "uất"
+     ],
+     "pic": "🎵"
+    },
+    {
+     "w": "xinh đẹp",
+     "gap": "inh",
+     "opts": [
+      "inh",
+      "in",
+      "im"
+     ],
+     "pic": "⭐"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Dưới biển có nhiều loài vật đẹp.",
+     "pic": "🐠"
+    },
+    {
+     "s": "Bạn nhỏ ngắm cá bơi qua rạn san hô.",
+     "pic": "🐟"
+    },
+    {
+     "s": "Chúng em không vứt rác xuống biển.",
+     "pic": "🌊"
+    }
+   ],
+   "story": {
+    "t": "Giữ biển xanh",
+    "f": [
+     {
+      "pic": "🏖️",
+      "s": "Các bạn đi dạo trên bãi biển."
+     },
+     {
+      "pic": "🧴",
+      "s": "Một bạn nhìn thấy chai nhựa trên cát."
+     },
+     {
+      "pic": "🗑️",
+      "s": "Các bạn nhặt chai và bỏ vào thùng rác."
+     },
+     {
+      "pic": "🌊",
+      "s": "Bãi biển sạch hơn, sóng vẫn xanh trong."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Chuyến thăm rạn san hô",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Chuyến thăm rạn san hô",
+     "note": "Đoạn đọc tự biên soạn; kiến thức được diễn đạt đơn giản cho học sinh lớp 2.",
+     "text": "Trong chuyến tham quan, An được nhìn rạn san hô qua lớp kính của tàu đáy kính. Dưới làn nước trong, nhiều chú cá nhỏ bơi quanh những nhánh san hô đủ màu. Hướng dẫn viên nhắc mọi người không chạm tay vào san hô. An hiểu rằng san hô là nơi ở của nhiều sinh vật biển và cần được bảo vệ.",
+     "qs": [
+      {
+       "q": "An nhìn rạn san hô bằng cách nào?",
+       "a": "Qua lớp kính của tàu đáy kính",
+       "o": [
+        "Qua lớp kính của tàu đáy kính",
+        "Từ trên ngọn núi",
+        "Qua cửa sổ lớp học"
+       ],
+       "lv": "NB",
+       "why": "Câu đầu nêu An nhìn rạn san hô qua lớp kính tàu đáy kính.",
+       "h1": "Con đọc câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Những chú cá nhỏ bơi ở đâu?",
+       "a": "Quanh những nhánh san hô",
+       "o": [
+        "Trên bãi cát",
+        "Quanh những nhánh san hô",
+        "Trong bể cá ở nhà"
+       ],
+       "lv": "NB",
+       "why": "Câu thứ hai nói cá bơi quanh các nhánh san hô.",
+       "h1": "Con tìm câu miêu tả cá.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao mọi người không nên chạm tay vào san hô?",
+       "a": "Vì cần giữ gìn và bảo vệ san hô",
+       "o": [
+        "Vì san hô là đồ chơi",
+        "Vì cần giữ gìn và bảo vệ san hô",
+        "Vì cá không thích nước"
+       ],
+       "lv": "TH",
+       "why": "San hô là nơi ở của nhiều sinh vật biển nên cần được bảo vệ.",
+       "h1": "Con đọc câu cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Bài đọc nhắc em điều gì?",
+       "a": "Cần bảo vệ môi trường biển và sinh vật biển",
+       "o": [
+        "Cần bảo vệ môi trường biển và sinh vật biển",
+        "Nên mang san hô về nhà",
+        "Không nên ngắm cá"
+       ],
+       "lv": "VD",
+       "why": "Ý chính là ngắm vẻ đẹp biển nhưng phải giữ gìn nơi sống của sinh vật.",
+       "h1": "Con chọn lời nhắc phù hợp nhất.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v34",
+   "no": 34,
+   "lb": "Tuần",
+   "chap": "Việt Nam quê hương em",
+   "title": "Hồ Gươm · Cánh đồng quê em",
+   "vi": "Địa danh, nghề nghiệp và công việc của người thân",
+   "color": "#ff5c8a",
+   "sticker": "🌊",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    34
+   ],
+   "sgk": "Tập 2 · Bài 29–30",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "Hồ Gươm",
+     "pic": "🏞️",
+     "ex": "Hồ Gươm nằm ở thủ đô Hà Nội."
+    },
+    {
+     "w": "Tháp Rùa",
+     "pic": "🏛️",
+     "ex": "Tháp Rùa nằm giữa hồ."
+    },
+    {
+     "w": "dòng sông",
+     "pic": "🌊",
+     "ex": "Dòng sông chảy qua cánh đồng."
+    },
+    {
+     "w": "người nông dân",
+     "pic": "👩‍🌾",
+     "ex": "Người nông dân chăm sóc ruộng lúa."
+    },
+    {
+     "w": "gặt lúa",
+     "pic": "🌾",
+     "ex": "Bác nông dân gặt lúa khi lúa chín."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "Hồ Gươm",
+     "gap": "G",
+     "opts": [
+      "G",
+      "D",
+      "R"
+     ],
+     "pic": "🏞️"
+    },
+    {
+     "w": "Tháp Rùa",
+     "gap": "R",
+     "opts": [
+      "R",
+      "D",
+      "Gi"
+     ],
+     "pic": "🏛️"
+    },
+    {
+     "w": "dòng sông",
+     "gap": "d",
+     "opts": [
+      "d",
+      "r",
+      "gi"
+     ],
+     "pic": "🌊"
+    },
+    {
+     "w": "giữ gìn",
+     "gap": "gi",
+     "opts": [
+      "gi",
+      "d",
+      "r"
+     ],
+     "pic": "🧹"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Hồ Gươm là một cảnh đẹp của Hà Nội.",
+     "pic": "🏞️"
+    },
+    {
+     "s": "Người nông dân chăm sóc cánh đồng.",
+     "pic": "👩‍🌾"
+    },
+    {
+     "s": "Em kể cho bạn nghe công việc của mẹ.",
+     "pic": "👩"
+    }
+   ],
+   "story": {
+    "t": "Một ngày trên cánh đồng",
+    "f": [
+     {
+      "pic": "🌅",
+      "s": "Buổi sáng, bác nông dân ra thăm ruộng."
+     },
+     {
+      "pic": "🌾",
+      "s": "Bác kiểm tra những bông lúa đã chín."
+     },
+     {
+      "pic": "🚜",
+      "s": "Mọi người cùng thu hoạch lúa."
+     },
+     {
+      "pic": "😊",
+      "s": "Những bao thóc được đưa về nhà."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Buổi sáng ở Hồ Gươm",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Buổi sáng ở Hồ Gươm",
+     "note": "Đoạn đọc tự biên soạn về địa danh Hà Nội.",
+     "text": "Sáng sớm, gia đình Hà đi dạo quanh Hồ Gươm. Mặt hồ phẳng lặng, hàng cây soi bóng xuống làn nước. Từ xa, Hà nhìn thấy Tháp Rùa nằm giữa hồ. Bố kể đây là một địa danh nổi tiếng của thủ đô Hà Nội. Hà nhắc mình không vứt rác và luôn giữ gìn cảnh đẹp nơi công cộng.",
+     "qs": [
+      {
+       "q": "Gia đình Hà đi đâu vào sáng sớm?",
+       "a": "Đi dạo quanh Hồ Gươm",
+       "o": [
+        "Đi dạo quanh Hồ Gươm",
+        "Đến sân vận động",
+        "Ra bãi biển"
+       ],
+       "lv": "NB",
+       "why": "Câu đầu nói gia đình Hà đi dạo quanh Hồ Gươm.",
+       "h1": "Con đọc câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Hà nhìn thấy công trình nào nằm giữa hồ?",
+       "a": "Tháp Rùa",
+       "o": [
+        "Cầu Long Biên",
+        "Tháp Rùa",
+        "Nhà hát lớn"
+       ],
+       "lv": "NB",
+       "why": "Câu thứ ba nhắc Hà nhìn thấy Tháp Rùa.",
+       "h1": "Con tìm tên công trình ở câu thứ ba.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Bố nói Hồ Gươm là gì?",
+       "a": "Một địa danh nổi tiếng của Hà Nội",
+       "o": [
+        "Một cánh đồng lúa",
+        "Một địa danh nổi tiếng của Hà Nội",
+        "Một khu rừng"
+       ],
+       "lv": "TH",
+       "why": "Bố kể Hồ Gươm là địa danh nổi tiếng của thủ đô.",
+       "h1": "Con đọc lời kể của bố.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Hà tự nhắc mình điều gì?",
+       "a": "Không vứt rác và giữ gìn cảnh đẹp",
+       "o": [
+        "Không vứt rác và giữ gìn cảnh đẹp",
+        "Hái hoa mang về",
+        "Cho cá ăn bánh"
+       ],
+       "lv": "VD",
+       "why": "Hà muốn giữ gìn nơi công cộng sạch đẹp.",
+       "h1": "Con đọc câu cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v35",
+   "no": 35,
+   "lb": "Tuần",
+   "chap": "Ôn tập và đánh giá cuối học kì II",
+   "title": "Ôn tập và đánh giá cuối học kì II",
+   "vi": "Ôn đọc hiểu, chính tả, từ ngữ và đặt câu",
+   "color": "#ff7a59",
+   "sticker": "📚",
+   "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+   "weeks": [
+    35
+   ],
+   "sgk": "Ôn tập và đánh giá cuối học kì II",
+   "baseSteps": true,
+   "words": [
+    {
+     "w": "quê hương",
+     "pic": "🏡",
+     "ex": "Em yêu quê hương của mình."
+    },
+    {
+     "w": "nghề nghiệp",
+     "pic": "🧑‍🍳",
+     "ex": "Mỗi người có một nghề nghiệp."
+    },
+    {
+     "w": "biển đảo",
+     "pic": "🏝️",
+     "ex": "Biển đảo là một phần của quê hương."
+    },
+    {
+     "w": "giữ gìn",
+     "pic": "🧹",
+     "ex": "Chúng ta cùng giữ gìn môi trường."
+    },
+    {
+     "w": "cánh đồng",
+     "pic": "🌾",
+     "ex": "Cánh đồng lúa xanh trải dài."
+    }
+   ],
+   "gaps": [
+    {
+     "w": "nghề nghiệp",
+     "gap": "ngh",
+     "opts": [
+      "ngh",
+      "ng",
+      "gh"
+     ],
+     "pic": "🧑‍🍳"
+    },
+    {
+     "w": "biển đảo",
+     "gap": "đ",
+     "opts": [
+      "đ",
+      "d",
+      "gi"
+     ],
+     "pic": "🏝️"
+    },
+    {
+     "w": "cánh đồng",
+     "gap": "đ",
+     "opts": [
+      "đ",
+      "d",
+      "r"
+     ],
+     "pic": "🌾"
+    },
+    {
+     "w": "giữ gìn",
+     "gap": "gi",
+     "opts": [
+      "gi",
+      "d",
+      "r"
+     ],
+     "pic": "🧹"
+    }
+   ],
+   "sentences": [
+    {
+     "s": "Em yêu cảnh đẹp của quê hương.",
+     "pic": "🏡"
+    },
+    {
+     "s": "Chúng em cùng nhau bảo vệ môi trường.",
+     "pic": "🌳"
+    },
+    {
+     "s": "Bố em làm nghề sửa chữa xe đạp.",
+     "pic": "🚲"
+    }
+   ],
+   "story": {
+    "t": "Ngày hội quê em",
+    "f": [
+     {
+      "pic": "🎉",
+      "s": "Trường em tổ chức ngày hội quê hương."
+     },
+     {
+      "pic": "🏺",
+      "s": "Các lớp trưng bày sản phẩm thủ công."
+     },
+     {
+      "pic": "🎤",
+      "s": "Bạn Mai giới thiệu một món đồ của làng mình."
+     },
+     {
+      "pic": "👏",
+      "s": "Mọi người vỗ tay và cùng dọn dẹp sân trường."
+     }
+    ]
+   },
+   "lvls": [
+    {
+     "t": "Đọc hiểu · Ngày hội quê em",
+     "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+     "ic": "📖",
+     "title": "Ngày hội quê em",
+     "note": "Đoạn đọc tự biên soạn dùng để ôn tập cuối học kì.",
+     "text": "Trường của Phúc tổ chức ngày hội quê em vào sáng thứ bảy. Mỗi lớp chuẩn bị một góc trưng bày sản phẩm địa phương. Lớp Phúc mang đến chiếc nón lá, chiếc giỏ tre và vài bức tranh về cánh đồng. Phúc giới thiệu các món đồ với khách tham quan. Cuối buổi, cả lớp cùng thu dọn bàn ghế và bỏ rác đúng nơi quy định.",
+     "qs": [
+      {
+       "q": "Ngày hội được tổ chức vào lúc nào?",
+       "a": "Sáng thứ bảy",
+       "o": [
+        "Sáng thứ bảy",
+        "Chiều chủ nhật",
+        "Tối thứ hai"
+       ],
+       "lv": "NB",
+       "why": "Câu đầu nêu thời gian là sáng thứ bảy.",
+       "h1": "Con đọc câu đầu.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Lớp Phúc trưng bày những gì?",
+       "a": "Nón lá, giỏ tre và tranh về cánh đồng",
+       "o": [
+        "Đồ chơi điện tử",
+        "Nón lá, giỏ tre và tranh về cánh đồng",
+        "Chỉ có sách vở"
+       ],
+       "lv": "NB",
+       "why": "Câu thứ ba liệt kê các sản phẩm của lớp Phúc.",
+       "h1": "Con đọc câu thứ ba.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Phúc làm gì trong ngày hội?",
+       "a": "Giới thiệu các món đồ với khách tham quan",
+       "o": [
+        "Giới thiệu các món đồ với khách tham quan",
+        "Đi đá bóng",
+        "Bán vé vào cửa"
+       ],
+       "lv": "TH",
+       "why": "Câu thứ tư nói Phúc giới thiệu các món đồ.",
+       "h1": "Con tìm hành động của Phúc.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      },
+      {
+       "q": "Việc làm nào thể hiện ý thức giữ gìn môi trường?",
+       "a": "Thu dọn bàn ghế và bỏ rác đúng nơi",
+       "o": [
+        "Bỏ rác dưới gốc cây",
+        "Thu dọn bàn ghế và bỏ rác đúng nơi",
+        "Để nguyên đồ sau ngày hội"
+       ],
+       "lv": "VD",
+       "why": "Cả lớp thu dọn và bỏ rác đúng nơi quy định.",
+       "h1": "Con xem các bạn làm gì cuối buổi.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-20"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

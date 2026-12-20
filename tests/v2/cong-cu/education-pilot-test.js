@@ -146,4 +146,33 @@ testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp
   assert.equal(sandbox.route('en','all',[]),'en','không tự đổi môn ở chế độ bình thường');
   assert.equal(sandbox.route('en','selected',[]),'en','không đổi môn khi chưa có bài được chọn');
 });
-console.log('Tổng:',passed+'/17 ca đạt');
+testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiểu và đáp án hợp lệ',()=>{
+  const units=viet.units.filter(x=>x.no>=27&&x.no<=35);
+  assert.equal(units.length,9,'phải có đủ 9 tuần từ 27 đến 35');
+  assert.ok(index.includes('u.baseSteps?STEPS_V.concat(u.story?[STEP_STORY]:[]):[]'),'chưa ghép bài luyện cơ bản với đọc hiểu');
+  assert.ok(index.includes('function vlv(i){const offset=cur.baseSteps?STEPS_V.length+(cur.story?1:0):0,L=cur.lvls[i-offset],psg='),'chặng đọc hiểu không ánh xạ đúng cấp khi được nối sau bài luyện');
+  for(const u of units){
+    assert.ok(u.weeks.includes(u.no),u.id+': sai tuần');
+    assert.equal(u.baseSteps,true,u.id+': thiếu các bước luyện cơ bản');
+    assert.ok(u.words.length>=5 && u.gaps.length>=4 && u.sentences.length>=3,u.id+': thiếu dữ liệu luyện');
+    assert.equal(u.story.f.length,4,u.id+': câu chuyện cần 4 tranh');
+    assert.equal(u.lvls.length,1,u.id+': cần một bài đọc hiểu');
+    const L=u.lvls[0];
+    assert.ok(L.text && L.text.length>=180,u.id+': đoạn đọc quá ngắn');
+    assert.ok(L.qs.length>=4,u.id+': thiếu câu hỏi đọc hiểu');
+    const levels=new Set(L.qs.map(q=>q.lv));
+    assert.ok(levels.has('NB')&&levels.has('TH')&&levels.has('VD'),u.id+': thiếu câu hỏi theo mức độ');
+    for(const q of L.qs){
+      assert.ok(q.q&&q.a!=null&&q.why&&q.src&&q.dc,u.id+': câu hỏi thiếu đáp án/giải thích/nguồn');
+      assert.ok(q.o.includes(q.a),u.id+': đáp án không có trong lựa chọn');
+      assert.equal(new Set(q.o).size,q.o.length,u.id+': lựa chọn bị trùng');
+      assert.equal(q.st,'tu-bien-soan',u.id+': trạng thái nguồn không rõ');
+    }
+    for(const g of u.gaps){
+      assert.ok(g.opts.includes(g.gap),u.id+': đáp án điền vần không có trong lựa chọn');
+      assert.ok(g.w.normalize('NFC').toLocaleLowerCase('vi').includes(g.gap.normalize('NFC').toLocaleLowerCase('vi')),u.id+': đáp án điền vần không khớp từ');
+      assert.equal(new Set(g.opts).size,g.opts.length,u.id+': lựa chọn điền vần bị trùng');
+    }
+  }
+});
+console.log('Tổng:',passed+'/18 ca đạt');
