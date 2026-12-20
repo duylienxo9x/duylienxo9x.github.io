@@ -589,7 +589,7 @@ function renderMap(){
  if(role()!=='parent'){const target=assignedSubjectForMode(sub,viewMode,chosen,screenCfg.subject);if(target!==sub){sub=target;DATA=ALL[sub]||DATA}}
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  const visibleSubjects=viewMode==='tests'?[sub]:viewMode==='selected'?Object.entries(SUBJ).filter(([k])=>(ALL[k]||[]).some(u=>chosen.includes(u.id))).map(([k])=>k):Object.keys(SUBJ);$('#subj').innerHTML=visibleSubjects.map(k=>`<button class="${k===sub?'on':''}" data-sub="${k}">${SUBJ[k].ic} ${SUBJ[k].name}</button>`).join('');$('#subj').classList.toggle('hide',viewMode==='tests'||(viewMode==='selected'&&visibleSubjects.length<=1));
- $('#btnBook').classList.toggle('hide',sub!=='tv');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
+ $('#btnBook').classList.toggle('hide',sub!=='tv'||viewMode==='tests'||viewMode==='selected');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
