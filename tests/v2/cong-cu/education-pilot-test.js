@@ -175,4 +175,23 @@ testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiể
     }
   }
 });
-console.log('Tổng:',passed+'/18 ca đạt');
+testCase('EDU-17: Tiếng Việt phủ đủ tuần 1–9 và 18, không ghi đè bài cũ',()=>{
+  const units=viet.units.filter(x=>/^vb(0[1-9]|18)$/.test(x.id));
+  assert.equal(units.length,10,'phải có 10 bài tuần 1–9 và 18');
+  assert.deepEqual(units.map(x=>x.no),[1,2,3,4,5,6,7,8,9,18],'thứ tự tuần chưa đúng');
+  assert.equal(new Set(viet.units.map(x=>x.id)).size,viet.units.length,'mã bài bị trùng');
+  for(const id of ['v1','v2','v3','v10','v17','v19','v35'])assert.ok(viet.units.some(x=>x.id===id),'thiếu bài cũ '+id);
+  for(const u of units){
+    assert.ok(u.weeks.includes(u.no),u.id+': sai tuần');
+    assert.equal(u.baseSteps,true,u.id+': thiếu bước luyện cơ bản');
+    assert.ok(u.words.length>=5&&u.gaps.length>=4&&u.sentences.length>=3,u.id+': thiếu dữ liệu luyện');
+    assert.equal(u.story.f.length,4,u.id+': câu chuyện cần 4 tranh');
+    assert.equal(u.lvls.length,1,u.id+': cần một bài đọc hiểu');
+    const L=u.lvls[0],levels=new Set(L.qs.map(q=>q.lv));
+    assert.ok(L.text&&L.text.length>=180,u.id+': đoạn đọc quá ngắn');
+    assert.ok(L.qs.length>=4&&levels.has('NB')&&levels.has('TH')&&levels.has('VD'),u.id+': thiếu câu hỏi theo mức độ');
+    for(const q of L.qs)assert.ok(q.o.includes(q.a)&&q.why&&q.src&&q.st==='tu-bien-soan',u.id+': câu hỏi thiếu đáp án hoặc giải thích');
+    for(const g of u.gaps)assert.ok(g.opts.includes(g.gap)&&g.w.normalize('NFC').toLocaleLowerCase('vi').includes(g.gap.normalize('NFC').toLocaleLowerCase('vi')),u.id+': đáp án điền vần không hợp lệ');
+  }
+});
+console.log('Tổng:',passed+'/19 ca đạt');
