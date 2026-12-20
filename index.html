@@ -1606,8 +1606,9 @@ function parseQuizText(raw){
  const lines=String(raw||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean),out=[];let cur=null,part='q',section='Phần I: Trắc nghiệm';
  const addImage=(line)=>{const re=/\[\[CBIMG:(data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+)\]\]/g;let m;while((m=re.exec(line))){if(cur){cur.images=cur.images||[];cur.images.push({data:m[1],area:part==='opts'?'option':part==='answer'?'answer':'question'})}}return line.replace(re,'').trim()};
  const finish=()=>{if(!cur)return;cur.q=cur.q.trim();cur.why=cur.why.trim();cur.opts=Array.from(cur.opts,x=>String(x||'').trim());const inferred=cur.type||(cur.opts.length>=2?'choice':cur.sampleAnswer?'essay':'short_answer');cur.type=inferred;
+  const sourceSection=cur.section||section,combined=/điền[\s\S]*tự\s*luận|tự\s*luận[\s\S]*điền/i.test(sourceSection),displaySection=combined?(inferred==='short_answer'?'Phần II: Điền đáp án':inferred==='essay'?'Phần III: Tự luận':sourceSection):sourceSection;
   if(cur.q&&((inferred==='choice'&&cur.opts.length>=2&&cur.opts.length<=4&&cur.opts.every(Boolean)&&new Set(cur.opts).size===cur.opts.length&&cur.ans&&cur.opts.includes(cur.ans))||(inferred==='short_answer'&&String(cur.ans||'').trim())||(inferred==='essay'&&String(cur.sampleAnswer||cur.ans||'').trim()))){
-   out.push({q:cur.q,type:inferred,opts:cur.opts,ans:cur.ans||'',why:cur.why||'',h1:'Con đọc kỹ đề bài và suy nghĩ từng bước nhé.',section:cur.section||section,points:cur.points>0?cur.points:0,images:cur.images||[],sampleAnswer:cur.sampleAnswer||'',acceptedAnswers:cur.acceptedAnswers||[]});
+   out.push({q:cur.q,type:inferred,opts:cur.opts,ans:cur.ans||'',why:cur.why||'',h1:'Con đọc kỹ đề bài và suy nghĩ từng bước nhé.',section:displaySection,points:cur.points>0?cur.points:0,images:cur.images||[],sampleAnswer:cur.sampleAnswer||'',acceptedAnswers:cur.acceptedAnswers||[]});
   }cur=null;
  };
  for(const rawLine of lines){
@@ -1648,6 +1649,8 @@ async function readDocxText(file){
  const b64=b=>{let bin='';const a=new Uint8Array(b);for(let i=0;i<a.length;i+=0x8000)bin+=String.fromCharCode(...a.subarray(i,i+0x8000));return btoa(bin)};
  const shrink=async data=>{try{const im=new Image();im.src=data;await new Promise((ok,no)=>{im.onload=ok;im.onerror=no});const ratio=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*ratio);c.height=Math.round(im.naturalHeight*ratio);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/webp',0.82)}catch(e){return data}};
  for(const para of paras){let line='',rids=[];const walk=n=>{for(const c of n.childNodes){if(c.localName==='t')line+=c.textContent;else if(c.localName==='tab')line+='\t';else if(c.localName==='br'||c.localName==='cr')line+=' ';else if(c.localName==='blip'){const id=c.getAttribute('r:embed')||c.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed');if(id)rids.push(id)}else walk(c)}};walk(para);
+  /* Fallback chuẩn theo namespace DrawingML: một số DOCX có blip lồng sâu trong drawing/pic. */
+  const blips=para.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip');for(const blip of blips){const id=blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')||blip.getAttribute('r:embed');if(id&&!rids.includes(id))rids.push(id)}
   if(line.trim())lines.push(line.trim());
   for(const id of rids){const path=rels[id],e=path&&entries.get(path);if(!e)continue;const bytes=await inflate(e.method,e.lo,e.cs,e.us),ext=(path.split('.').pop()||'png').toLowerCase(),mime=({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp'})[ext];if(!mime)continue;const data=await shrink('data:'+mime+';base64,'+b64(bytes));totalImageBytes+=Math.ceil(data.length*3/4);if(totalImageBytes>2*1024*1024)throw new Error('Tổng dung lượng ảnh sau khi nén vượt 2 MB. Vui lòng giảm số lượng hoặc kích thước ảnh trong Word rồi import lại.');lines.push('[[CBIMG:'+data+']]')}
  }
@@ -2217,7 +2220,8 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
   if(!qs.length)throw new Error('Không tìm thấy câu hỏi hợp lệ. Mỗi câu cần nhãn Câu, ít nhất 2 lựa chọn A/B, Đáp án và Giải thích. Hãy tải mẫu Word Cú Bông để đối chiếu.');
   if(customDraft.questions.length+qs.length>50)throw new Error('Chỉ được tối đa 50 câu mỗi đề. File có '+qs.length+' câu hợp lệ nhưng đề hiện có '+customDraft.questions.length+' câu.');
   customDraft.questions.push(...qs);
-  customDraft.importStatus='✓ Đã nhập thành công '+qs.length+' câu từ file “'+file.name+'”. Hiện có '+customDraft.questions.length+'/50 câu trong đề. Các câu đã nằm trong danh sách bên dưới, chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.';
+  const imageCount=qs.reduce((a,q)=>a+(q.images||[]).length,0),typeCount={choice:qs.filter(q=>q.type==='choice').length,short_answer:qs.filter(q=>q.type==='short_answer').length,essay:qs.filter(q=>q.type==='essay').length};
+  customDraft.importStatus='✓ Đã nhập '+qs.length+' câu từ file “'+file.name+'”: '+typeCount.choice+' trắc nghiệm, '+typeCount.short_answer+' điền đáp án, '+typeCount.essay+' tự luận; nhận diện '+imageCount+' hình. Các câu đã nằm trong danh sách bên dưới, chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.';
   parentAll(1);toast('Đã nhập '+qs.length+' câu từ file Word.');
  }catch(err){
   customDraft.importStatus='✕ Chưa nhập được file “'+file.name+'”: '+(err.message||'Lỗi không xác định.');
