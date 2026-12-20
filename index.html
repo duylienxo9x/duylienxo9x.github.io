@@ -577,7 +577,8 @@ function applyKidScreenSettings(){
   ['#subj','#map'].forEach(id=>{const el=$(id);if(el)el.classList.remove('hide')});
  }
 }
-function assignedSubjectForMode(current,mode,chosen,assignedSubject){
+function assignedSubjectForMode(current,mode,chosen){
+ const assignedSubject=arguments[3];
  if(mode==='tests')return assignedSubject&&ALL[assignedSubject]&&(ALL[assignedSubject]||[]).some(u=>u.test)?assignedSubject:(Object.keys(SUBJ).find(k=>(ALL[k]||[]).some(u=>u.test))||current);
  if(mode==='selected'){const hasItems=k=>(ALL[k]||[]).some(u=>chosen.includes(u.id));return hasItems(current)?current:(Object.keys(SUBJ).find(hasItems)||current)}
  return current;
@@ -1904,12 +1905,23 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))doInsta
 
 /* ---------- mở app: hỏi bé làm môn nào trước ---------- */
 let askedSubj=false;
-function askSubject(){if(askedSubj||TST||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;askedSubj=true;
- const P=getPlan(),left=P.items.filter(x=>!x.ok),S=[...new Set(left.map(x=>x.s||subOf({id:x.u||'t'})))];if(S.length<2)return;
- const nm=S.map(s=>SUBJ[s].name),txt=(kid?kid+' ơi, ':'Con ơi, ')+'hôm nay con có bài '+nm.join(' và ')+'. Con muốn làm môn nào trước?';
- modal(`<div class="confetti">🦉</div><h3>${esc(kid?kid+' ơi!':'Con ơi!')}</h3><p style="font-size:20px">Hôm nay con có bài <b>${nm.map(esc).join('</b> và <b>')}</b>.<br>Con muốn làm môn nào trước?</p><div class="row">${S.map(s=>`<button class="big" data-first="${s}" style="min-height:72px;font-size:24px">${SUBJ[s].ic} ${SUBJ[s].name}</button>`).join('')}</div><div class="row"><button class="ghost" id="askHear">🔊 Nghe Cú Bông nói</button><button class="ghost" id="askLater">Để sau</button></div>`);
+function askSubject(){
+ if(askedSubj||TST||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;
+ const P=getPlan(),left=P.items.filter(x=>!x.ok);
+ // Bài hôm nay là luồng mặc định; khi đã hoàn thành thì không bật hộp thoại hỏi lại.
+ if(!left.length)return;
+ askedSubj=true;
+ const sc=(X().screen&&X().screen.v)||{},ids=sc.mode==='tests'?(ALL[sc.subject||sub]||[]).filter(u=>u.test).map(u=>u.id):sc.mode==='selected'?(sc.items||[]):[];
+ const assigned=ids.map(id=>Object.values(ALL).flat().find(u=>u.id===id)).filter(u=>u&&u.test&&!done(u));
+ const names=[...new Set(left.map(x=>SUBJ[x.s||subOf({id:x.u||'t'})].name))];
+ const todayTxt=left.map(x=>'<li>'+esc(x.why)+'</li>').join('');
+ const testHtml=assigned.length?'<section class="pcard" style="text-align:left;margin-top:12px"><h4>📝 Bài kiểm tra bố mẹ giao</h4><ul>'+assigned.map(u=>'<li><b>'+esc(u.title)+'</b> · '+esc(SUBJ[u.subject||subOf(u)].name)+'</li>').join('')+'</ul><button class="ghost" id="askTestGo">▶ Làm bài kiểm tra</button></section>':'';
+ const txt=(kid?kid+' ơi, ':'Con ơi, ')+'hôm nay con còn '+left.length+' việc cần hoàn thành. Bài hôm nay là nhiệm vụ chính của con.';
+ modal(`<div class="confetti">🦉</div><h3>${esc(kid?kid+' ơi!':'Con ơi!')}</h3><div style="text-align:left"><h4>📅 Bài hôm nay ${names.length?'· '+names.map(esc).join(' và '):''}</h4><p>Con còn ${left.length} việc chưa hoàn thành:</p><ol>${todayTxt}</ol><button class="big" id="askTodayGo">▶ Bắt đầu bài hôm nay</button></div>${testHtml}<div class="row"><button class="ghost" id="askHear">🔊 Nghe Cú Bông nói</button><button class="ghost" id="askLater">Để sau</button></div>`);
  $('#askHear').onclick=()=>speak(txt,'vi');$('#askLater').onclick=closeModal;speak(txt,'vi');
- $('#modalBox').querySelectorAll('[data-first]').forEach(b=>b.onclick=()=>{const s=b.dataset.first;P.items.sort((a,c)=>(!!a.ok-!!c.ok)||((a.s===s?0:1)-(c.s===s?0:1)));LW('shushi_plan',P);closeModal();speak(SUBJ[s].name+'. Bắt đầu nhé!','vi');runPlan()})}
+ $('#askTodayGo').onclick=()=>{closeModal();runPlan()};
+ const tg=$('#askTestGo');if(tg)tg.onclick=()=>{const u=assigned[0];closeModal();if(u){sub=u.subject||subOf(u);DATA=ALL[sub]||[];cur=u;play(0)}};
+}
 /* ---------- góc bố mẹ & sticker ---------- */
 /* đồng bộ: nút Đồng bộ ngay, gửi lại cả bài đã làm trước khi có mã */
 let syncMsg='';
