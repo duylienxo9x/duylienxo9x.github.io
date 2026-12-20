@@ -129,6 +129,10 @@ async function nhomS1() {
   const anhDe = html.includes("getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')") && html.includes('function examImageHtml(q)') && html.includes('images:(v.images||[]).map');
   ghi('TC-DL-22', 'DOCX: tách riêng trắc nghiệm / điền đáp án / tự luận khi Phần II gộp hai dạng', nhomDe ? DAT : KHONG, { nhomDe });
   ghi('TC-DL-23', 'DOCX: dự phòng đọc ảnh nhúng theo namespace và giữ ảnh khi lưu đề', anhDe ? DAT : KHONG, { anhDe });
+  const essayDraw = html.includes('id="essayCanvas"') && html.includes('touch-action:none') && html.includes('paintStrokes(g,R.S)') && html.includes("if(P&&P.d)saveDraw(e.t+e.u,P.d)");
+  const essayVoice = html.includes('window.SpeechRecognition||window.webkitSpeechRecognition') && html.includes("recognition.lang='vi-VN'") && html.includes('essayVoiceStatus') && html.includes('e.essay=String(got');
+  ghi('TC-DL-24', 'Tự luận: viết tay bằng pointer/touch, lưu nét vẽ để bố mẹ xem', essayDraw ? DAT : KHONG, { essayDraw });
+  ghi('TC-DL-25', 'Tự luận: nhận dạng giọng nói tiếng Việt, có trạng thái và giữ văn bản để sửa', essayVoice ? DAT : KHONG, { essayVoice });
   const moApp = async (bo, them) => { const t = await trangMoi(b); await t.p.goto(URL0 + '/do-du-lieu.html'); await nap(t.p, typeof bo === 'string' ? F(bo) : bo); if (them) await t.p.evaluate(them); await t.p.goto(URL0 + '/?test=1'); await t.p.waitForFunction(() => window.__cb && __cb.ALL && Object.keys(__cb.ALL()).length === 3, null, { timeout: 30000 }); return t; };
   // TC-DL-03: dữ liệu F1, F2 đọc đúng, không lỗi JS
   for (const bo of ['F1', 'F2']) { const d = F(bo); const t = await moApp(bo); await t.p.waitForTimeout(1500); const sau = await chup(t.p); const giu = ['shushi_alog', 'shushi_scores', 'shushi_mst', 'shushi_hist'].every(k => sau[k] === d[k]); ghi('TC-DL-03-' + bo, 'Mở app với ' + bo + ': dữ liệu cũ còn nguyên, không lỗi JS', giu && !t.loi.length ? DAT : KHONG, { giu, loiJS: t.loi.slice(0, 3) }); await t.ctx.close(); }
