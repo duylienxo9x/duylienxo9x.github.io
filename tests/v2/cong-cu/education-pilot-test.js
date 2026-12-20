@@ -279,4 +279,12 @@ testCase('EDU-24: ngân hàng câu hỏi tách riêng và có giới hạn dung 
   assert.ok(index.includes('next.length<100'),'ngân hàng chưa có giới hạn dung lượng');
   assert.ok(index.includes('sourceUrl:d.sourceUrl||\'\''),'thiếu lưu nguồn đề');
 });
-console.log('Tổng:',passed+'/25 ca đạt');
+testCase('EDU-26: import Word luôn có trạng thái rõ ràng và phân biệt nhập với giao bài',()=>{
+  assert.ok(index.includes('id="cqImportMsg" role="status" aria-live="polite"'),'thiếu vùng thông báo import bền vững');
+  assert.ok(index.includes("customDraft.importStatus='Đang đọc file Word…'"),'thiếu trạng thái đang xử lý');
+  assert.ok(index.includes("Đã nhập thành công '+qs.length+' câu từ file "),'thiếu xác nhận số câu đã nhận');
+  assert.ok(index.includes("Chưa nhập được file “'+file.name+'”"),'thiếu thông báo lỗi gắn với tên file');
+  assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'chưa phân biệt nhập câu hỏi và giao bài');
+  assert.ok(index.includes("toast('Import Word chưa thành công. Xem thông báo trong mục Nhập đề.')"),'thiếu thông báo lỗi nổi');
+});
+console.log('Tổng:',passed+'/26 ca đạt');
