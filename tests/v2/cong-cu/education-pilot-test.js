@@ -236,6 +236,7 @@ testCase('EDU-21: nhập đề từ văn bản nhận diện 3–4 lựa chọn,
   assert.equal(parsed[1].opts.length,3);
   assert.equal(parsed[1].ans,'38');
   assert.equal(sandbox.parse('Câu 1: Thiếu đáp án\nA. Một\nB. Hai\nC. Ba').length,0);
+  assert.equal(sandbox.parse('Câu 1: Thiếu phương án B\nA. Một\nC. Ba\nD. Bốn\nĐáp án: C\nGiải thích: Kiểm tra.').length,0);
 });
 testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 3–4 phương án',()=>{
   const a=index.indexOf('function validateCustomQuizDraft(d){'),b=index.indexOf('\nfunction parseQuizText',a);
@@ -251,6 +252,7 @@ testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc l
   assert.ok(index.includes("new DecompressionStream('deflate-raw')"),'thiếu giải nén DOCX');
   assert.ok(index.includes('id="cqWord"')&&index.includes('id="cqSourceUrl"'),'thiếu đầu vào Word hoặc URL');
   assert.ok(index.includes('id="cqFetchSource"')&&index.includes('id="cqImportBtn"'),'thiếu luồng lấy link hoặc nhận diện câu hỏi');
+  assert.ok(index.includes('data-cq-edit=')&&index.includes('[data-cq-edit]'),'thiếu chức năng chỉnh sửa câu đã nhập');
   assert.ok(index.includes("setX('custom',saved.concat(item))"),'bài kiểm tra không được lưu trong vùng dữ liệu riêng');
   const start=index.indexOf('function parseQuizText(raw){'),end=index.indexOf('function customUnitsForSubject',start),block=index.slice(start,end);
   assert.ok(!block.includes('setProg(')&&!block.includes("LW('shushi_hist'")&&!block.includes('shushi_scores')&&!block.includes('prog['),'bộ nhập đề không được phép ghi tiến độ, sao hoặc lịch sử');
