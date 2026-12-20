@@ -1438,7 +1438,7 @@ function cquiz(i){
  const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.q,after:q.ans,lang:'vi',show:true}));
  const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total,points,totalPoints})=>{
   if(assessment.finished||assessment.expired)return;assessment.finished=true;clearTimeout(assessment.timer);
-  saveCustomQuizResult(u.id,ok,total,false,points,totalPoints);toast('Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng.');
+  saveCustomQuizResult(u.id,ok,total,false,points,totalPoints);toast('Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng · '+(Math.round((points/Math.max(1,totalPoints))*100)/10).toString().replace('.',',')+'/10 điểm.');
  }};
  activeCustomAssessment=assessment;
  if(+u.timeLimit>0)assessment.timer=setTimeout(()=>{
