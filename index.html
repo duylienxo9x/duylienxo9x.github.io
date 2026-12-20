@@ -577,8 +577,7 @@ function applyKidScreenSettings(){
   ['#subj','#map'].forEach(id=>{const el=$(id);if(el)el.classList.remove('hide')});
  }
 }
-function assignedSubjectForMode(current,mode,chosen){
- const assignedSubject=arguments[3];
+function assignedSubjectForMode(current,mode,chosen,assignedSubject){
  if(mode==='tests')return assignedSubject&&ALL[assignedSubject]&&(ALL[assignedSubject]||[]).some(u=>u.test)?assignedSubject:(Object.keys(SUBJ).find(k=>(ALL[k]||[]).some(u=>u.test))||current);
  if(mode==='selected'){const hasItems=k=>(ALL[k]||[]).some(u=>chosen.includes(u.id));return hasItems(current)?current:(Object.keys(SUBJ).find(hasItems)||current)}
  return current;
