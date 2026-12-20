@@ -267,4 +267,4 @@ testCase('EDU-24: ngân hàng câu hỏi tách riêng và có giới hạn dung 
   assert.ok(index.includes('next.length<100'),'ngân hàng chưa có giới hạn dung lượng');
   assert.ok(index.includes('sourceUrl:d.sourceUrl||\'\''),'thiếu lưu nguồn đề');
 });
-console.log('Tổng:',passed+'/24 ca đạt');
+console.log('Tổng:',passed+'/25 ca đạt');
