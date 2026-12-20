@@ -579,13 +579,18 @@ function applyKidScreenSettings(){
 }
 function renderMap(){
  applyKidScreenSettings();
+ const screenCfg=(X().screen&&X().screen.v)||{},viewMode=screenCfg.mode||'all',chosen=Array.isArray(screenCfg.items)?screenCfg.items:[];
+ // Trong chế độ giới hạn, tự chuyển tới môn có nội dung được giao nếu môn đang mở không có bài phù hợp.
+ if(role()!=='parent'&&(viewMode==='tests'||viewMode==='selected')){
+  const hasItems=k=>(ALL[k]||[]).some(u=>viewMode==='tests'?!!u.test:chosen.includes(u.id));
+  if(!hasItems(sub)){const target=Object.keys(SUBJ).find(hasItems);if(target){sub=target;DATA=ALL[sub]||DATA}}
+ }
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
  $('#btnBook').classList.toggle('hide',sub!=='tv');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
- const screenCfg=(X().screen&&X().screen.v)||{},viewMode=screenCfg.mode||'all',chosen=Array.isArray(screenCfg.items)?screenCfg.items:[];
  const viewData=viewMode==='tests'?DATA.filter(u=>u.test):viewMode==='selected'?DATA.filter(u=>chosen.includes(u.id)):DATA;
  const main=viewData.filter(u=>!u.test&&(u.grp||'lop')==='lop'),tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
  const gOf=u=>u.chap||(sub==='en'?(u.no<=8?'Học kì 1':'Học kì 2'):'Bài học');
