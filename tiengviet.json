@@ -3861,6 +3861,11 @@
           "w": "huýt sáo",
           "pic": "🎵",
           "ex": "Bạn nhỏ huýt sáo khi đi dạo."
+        },
+        {
+          "w": "xinh đẹp",
+          "pic": "⭐",
+          "ex": "Rạn san hô có nhiều màu sắc xinh đẹp."
         }
       ],
       "gaps": [
@@ -3886,16 +3891,16 @@
         },
         {
           "w": "huýt sáo",
-          "gap": "uyt",
+          "gap": "uýt",
           "opts": [
-            "uyt",
             "uýt",
-            "uýp"
+            "uýp",
+            "uất"
           ],
           "pic": "🎵"
         },
         {
-          "w": "sao biển",
+          "w": "xinh đẹp",
           "gap": "inh",
           "opts": [
             "inh",
