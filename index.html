@@ -1592,12 +1592,14 @@ function parseQuizText(raw){
   }cur=null;
  };
  for(const rawLine of lines){
-  const line=addImage(rawLine);if(!line)continue;
+  const markers=[...String(rawLine).matchAll(/\[\[CBIMG:(data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+)\]\]/g)].map(m=>m[1]);const line=String(rawLine).replace(/\[\[CBIMG:data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+\]\]/g,'').trim();if(!line&&!markers.length)continue;
   const sm=line.match(/^(?:PHẦN|PHAN)\s*([IVX0-9]+)\s*[:：.\-]?\s*(.*)$/i);
   if(sm){finish();section='Phần '+sm[1].toUpperCase()+': '+(sm[2]|| (sm[1]==='I'?'Trắc nghiệm':'Tự luận')).trim();continue}
   const qm=line.match(/^(?:Câu|Question)\s*\d+\s*[.:)\-]?\s*(.*)$/i);
-  if(qm){finish();cur={q:qm[1]||'',opts:[],ans:'',why:'',type:'',section,points:0,images:[],acceptedAnswers:[]};part='q';continue}
+  if(qm){finish();cur={q:qm[1]||'',opts:[],ans:'',why:'',type:'',section,points:0,images:[],acceptedAnswers:[]};part='q';markers.forEach(data=>cur.images.push({data,area:'question'}));continue}
   if(!cur)continue;
+  markers.forEach(data=>{cur.images.push({data,area:part==='opts'?'option':part==='answer'?'answer':'question'})});
+  if(!line)continue;
   const lm=line.match(/^Loại\s*[:：]\s*(.*)$/i);if(lm){const v=lm[1].toLowerCase();cur.type=/tự\s*luận|trình\s*bày|essay/.test(v)?'essay':/điền|ngắn|short/.test(v)?'short_answer':/trắc\s*nghiệm|choice/.test(v)?'choice':'';continue}
   const pm=line.match(/^Điểm\s*[:：]\s*([0-9]+(?:[.,][0-9]+)?)\s*$/i);if(pm){cur.points=Number(pm[1].replace(',','.'));continue}
   const om=line.match(/^([A-D])\s*[).:]\s*(.*)$/i);if(om){cur.opts[om[1].toUpperCase().charCodeAt(0)-65]=om[2].trim();part='opts';continue}
