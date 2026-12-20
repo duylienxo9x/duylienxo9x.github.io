@@ -195,7 +195,7 @@ testCase('EDU-17: Tiếng Việt phủ đủ tuần 1–9 và 18, không ghi đ�
   }
 });
 testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài chỉ đọc',()=>{
-  const block=index.match(/function assignmentProgress\\(total,bits\\)\\{[\\s\\S]*?\\n\\}/);
+  const start=index.indexOf('function assignmentProgress(total,bits){'),end=index.indexOf('\n}',start),block=start>=0&&end>start?index.slice(start,end+2):'';
   assert.ok(block,'thiếu hàm tính tiến độ giao bài');
   const sandbox={};
   vm.runInNewContext(block[0]+';this.progress=assignmentProgress;',sandbox);
