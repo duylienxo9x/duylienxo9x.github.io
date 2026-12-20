@@ -225,7 +225,7 @@ assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,as
   assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
 });
 
-testCase('EDU-21: nhập đề từ văn bản nhận diện 3–4 lựa chọn, đáp án và lời giải',()=>{
+testCase('EDU-21: nhập đề từ văn bản nhận diện 2–4 lựa chọn, đáp án và lời giải',()=>{
   const a=index.indexOf('function parseQuizText(raw){'),b=index.indexOf('\nasync function readDocxText',a);
   assert.ok(a>=0&&b>a,'thiếu bộ phân tích nội dung đề');
   const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.parse=parseQuizText;',sandbox);
@@ -239,7 +239,7 @@ testCase('EDU-21: nhập đề từ văn bản nhận diện 3–4 lựa chọn,
   assert.equal(sandbox.parse('Câu 1: Thiếu đáp án\nA. Một\nB. Hai\nC. Ba').length,0);
   assert.equal(sandbox.parse('Câu 1: Thiếu phương án B\nA. Một\nC. Ba\nD. Bốn\nĐáp án: C\nGiải thích: Kiểm tra.').length,0);
 });
-testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 3–4 phương án',()=>{
+testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 2–4 phương án',()=>{
   const a=index.indexOf('function validateCustomQuizDraft(d){'),b=index.indexOf('\nfunction parseQuizText',a);
   assert.ok(a>=0&&b>a,'thiếu hàm kiểm tra đề tự tạo');
   const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.validate=validateCustomQuizDraft;',sandbox);
