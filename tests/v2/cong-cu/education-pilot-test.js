@@ -204,8 +204,13 @@ testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài ch�
   assert.equal(partial.done,2);assert.equal(partial.started,true);assert.equal(partial.complete,false);
   assert.equal(complete.done,5);assert.equal(complete.complete,true);
   assert.equal(testDone.complete,true,'đề kiểm tra một chặng phải hoàn thành khi bit đầu tiên đã ghi nhận');
-  assert.ok(index.includes("remoteProg=j.data.p;remoteProgReady=true"),'máy bố mẹ chưa nhận tiến độ chỉ đọc từ máy con');
+  assert.ok(index.includes('remoteProg=mergeRemoteProgress(remoteProg,j.data.p,+j.g||0,remoteProgGen)'), 'máy bố mẹ chưa nhận tiến độ chỉ đọc từ máy con');
   assert.ok(index.includes('${assignedWorkSummary(S)}'),'chưa hiển thị thẻ tiến độ giao bài ở Tổng quan');
-  assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
+  const a=index.indexOf('function mergeRemoteProgress('),z=index.indexOf('\n',a),merge=a>=0?index.slice(a,z):'';
+  assert.ok(merge,'thiếu hàm gộp tiến độ đồng bộ');
+  const mbox={};vm.runInNewContext(merge+';this.merge=mergeRemoteProgress;',mbox);
+  const same=mbox.merge({u:1},{u:2,v:4},7,7),reset=mbox.merge({u:7},{v:2},8,7);
+  assert.equal(same.u,3);assert.equal(same.v,4);assert.equal(reset.u,undefined);assert.equal(reset.v,2);
+  assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
 });
 console.log('Tổng:',passed+'/20 ca đạt');
