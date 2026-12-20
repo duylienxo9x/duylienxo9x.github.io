@@ -8,6 +8,7 @@ const read = name => fs.readFileSync(path.join(ROOT,name),'utf8');
 const math = JSON.parse(read('toan.json'));
 const viet = JSON.parse(read('tiengviet.json'));
 const index = read('index.html');
+const sw = read('sw.js');
 let passed = 0;
 function testCase(name, fn) { fn(); passed++; console.log('ĐẠT',name); }
 function checkQuestion(q, where) {
@@ -320,4 +321,8 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('qs.length>50'),'thiếu giới hạn 50 câu');
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
-console.log('Tổng:',passed+'/31 ca đạt');
+testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
+  assert.ok(sw.includes("const VER = 'cubong-v20261220c';"),'chưa bump cache Service Worker cho bản phát hành đề thi');
+  assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
+});
+console.log('Tổng:',passed+'/32 ca đạt');
