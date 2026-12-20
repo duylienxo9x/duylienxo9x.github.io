@@ -343,7 +343,7 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
 testCase('EDU-34: tự luận có bảng viết tay, lưu nét vẽ cùng nhật ký để phụ huynh xem',()=>{
   assert.ok(index.includes('id="essayCanvas"')&&index.includes('touch-action:none'),'thiếu canvas viết tay có hỗ trợ cảm ứng');
   assert.ok(index.includes('R.S.push(stroke)')&&index.includes('saveDraw(e.t+e.u,P.d)'),'nét viết chưa được lưu cùng bài làm');
-  assert.ok(index.includes('data-dr=')&&index.includes('paintDraws($('#modalBox'),D)'),'thiếu luồng hiển thị nét vẽ trong lịch sử phụ huynh');
+  assert.ok(index.includes('data-dr=')&&index.includes("paintDraws($('#modalBox'),D)"),'thiếu luồng hiển thị nét vẽ trong lịch sử phụ huynh');
 });
 testCase('EDU-35: tự luận hỗ trợ nhận dạng tiếng Việt nhưng người học được sửa trước khi nộp',()=>{
   assert.ok(index.includes('window.SpeechRecognition||window.webkitSpeechRecognition'),'thiếu kiểm tra API nhận dạng giọng nói');
