@@ -198,7 +198,7 @@ testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài ch�
   const start=index.indexOf('function assignmentProgress(total,bits){'),end=index.indexOf('\n}',start),block=start>=0&&end>start?index.slice(start,end+2):'';
   assert.ok(block,'thiếu hàm tính tiến độ giao bài');
   const sandbox={};
-  vm.runInNewContext(block[0]+';this.progress=assignmentProgress;',sandbox);
+  vm.runInNewContext(block+';this.progress=assignmentProgress;',sandbox);
   const none=sandbox.progress(5,0),partial=sandbox.progress(5,9),complete=sandbox.progress(5,31),testDone=sandbox.progress(1,1);
   assert.equal(none.done,0);assert.equal(none.started,false);assert.equal(none.complete,false);
   assert.equal(partial.done,2);assert.equal(partial.started,true);assert.equal(partial.complete,false);
