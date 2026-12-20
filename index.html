@@ -1537,7 +1537,7 @@ function notifyChildUpdate(k,e,previous){
  if(seen&&seen[id])return;
  const current=LS('shushi_kid_notice',null);
  if(current&&current.id===id)return;
- const notice={id,kind:k,t:+e.t||Date.now()};
+ let unitId='';if(k==='custom'&&Array.isArray(e.v)){const prev=new Set((previous&&previous.v||[]).map(x=>x.id));for(let i=e.v.length-1;i>=0;i--)if(!prev.has(e.v[i].id)){unitId=e.v[i].id;break}}const notice={id,kind:k,t:+e.t||Date.now(),unitId};
  const old=current&&current.t||0;
  if(!current||notice.t>=old)LW('shushi_kid_notice',notice);
 }
@@ -1560,7 +1560,7 @@ function applyCustomUnits(){
  for(const sk of Object.keys(SUBJ))ALL[sk]=customUnitsForSubject(ALL[sk],custom,sk);
  if(ALL[sub])DATA=ALL[sub];
 }
-function mergeX(r){const x=X();let ch=0,notice=null;for(const k in r){if(r[k]&&(+r[k].t||0)>((x[k]&&+x[k].t)||0)){const previous=x[k];x[k]=r[k];ch=1;if((k==='plan'||k==='wk'||k==='screen')&&(previous||Date.now()-(+r[k].t||0)<600000)&&(!notice||k==='plan'||k==='screen'))notice={k,e:r[k],previous}}}
+function mergeX(r){const x=X();let ch=0,notice=null;for(const k in r){if(r[k]&&(+r[k].t||0)>((x[k]&&+x[k].t)||0)){const previous=x[k];x[k]=r[k];ch=1;if((k==='plan'||k==='wk'||k==='screen'||k==='custom')&&(previous||Date.now()-(+r[k].t||0)<600000)&&(!notice||k==='plan'||k==='screen'))notice={k,e:r[k],previous}}}
  if(ch){LW('shushi_x',x);if(r.custom)applyCustomUnits();if(notice)notifyChildUpdate(notice.k,notice.e,notice.previous);if(DATA.length&&!$('#home').classList.contains('hide'))renderMap()}}
 const YEAR0=+new Date(2026,8,7);/* ngày khai giảng (thứ Hai) – bố mẹ chỉnh tuần trong Góc bố mẹ */
 function wkNow(){const w=X().wk&&X().wk.v,base=w?[+w.w,monday(+w.at)]:[1,monday(YEAR0)];return Math.max(1,Math.min(35,base[0]+Math.round((monday(Date.now())-base[1])/6048e5)))}
