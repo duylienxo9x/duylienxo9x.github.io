@@ -1598,12 +1598,12 @@ function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&
 function planMark(i){const P=getPlan(),t=P.items[PLAN.k];if(!t)return false;if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;LW('shushi_plan',P);return true}return false}
 function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
  if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button>';$('#tdWatch').onclick=()=>parentSum();return}
- const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,notice=LS('shushi_kid_notice',null);
- const assigned=notice&&notice.kind==='plan'&&X().plan&&X().plan.v?(ALL.toan||[]).find(u=>u.id===X().plan.v.u):null,customAssigned=notice&&notice.kind==='custom'&&notice.unitId?Object.values(ALL).flat().find(u=>u.id===notice.unitId):null,sc=(X().screen&&X().screen.v)||{},assignedCount=(sc.items||[]).length;
+ const sc=(X().screen&&X().screen.v)||{},restricted=sc.mode==='tests'||sc.mode==='selected',P=restricted?{items:[]}:getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,notice=LS('shushi_kid_notice',null);
+ const assigned=notice&&notice.kind==='plan'&&X().plan&&X().plan.v?(ALL.toan||[]).find(u=>u.id===X().plan.v.u):null,customAssigned=notice&&notice.kind==='custom'&&notice.unitId?Object.values(ALL).flat().find(u=>u.id===notice.unitId):null,assignedCount=(sc.items||[]).length;
  const ntTitle=notice&&notice.kind==='custom'?'Bố mẹ vừa giao bài kiểm tra riêng!':notice&&notice.kind==='plan'?'Bố mẹ vừa giao bài học mới!':notice&&notice.kind==='screen'?'Bố mẹ vừa giao nhiệm vụ học tập!':'Bố mẹ vừa cập nhật chương trình học!';
  const ntDesc=notice&&notice.kind==='custom'?(customAssigned?'Bài mới: '+customAssigned.title+' · '+(customAssigned.questions||[]).length+' câu.':'Con có một bài kiểm tra riêng mới.'):notice&&notice.kind==='plan'?(assigned?'Bài mới: '+assigned.title:'Con có bài mới trong chương trình học.'):notice&&notice.kind==='screen'?(sc.mode==='tests'?'Hôm nay con chỉ cần hoàn thành các bài kiểm tra được giao.':sc.mode==='selected'?'Bố mẹ đã chọn '+assignedCount+' bài cho con. Con hoàn thành các bài này nhé!':'Bố mẹ đã cập nhật cách hiển thị bài học cho con.'):'Chương trình học đã được cập nhật. Tuần học hiện tại: '+wkNow()+'.';
  const ntHtml=notice?'<section id="kidNotice" role="status" aria-live="polite"><b>🔔 '+esc(ntTitle)+'</b><p>'+esc(ntDesc)+'</p><div class="knActions"><button class="big" id="kidNoticeGo">'+(notice.kind==='custom'?'▶ Làm bài ngay':notice.kind==='screen'?'▶ Xem nhiệm vụ':'▶ Học ngay')+'</button><button class="ghost" id="kidNoticeLater">Để sau</button></div></section>':'';
- el.innerHTML=ntHtml+`<div id="todayPlan"><h2>${all?'🎉 Con xong bài hôm nay rồi!':'📅 Bài hôm nay'}</h2><small>Tuần học ${wkNow()} · ${n}/${N} việc</small><div class="meter"><i style="width:${N?Math.round(n/N*100):0}%"></i></div><ol>${P.items.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✅':'⬜'} <span>${esc(x.why)}</span></li>`).join('')}</ol>${N?`<button class="big" id="tdGo">${all?'🔁 Học thêm: ôn lại':n?'▶ Học tiếp':'▶ Bắt đầu học'}</button>`:'<small>Chưa có bài cho tuần này. Con chọn bài ở dưới nhé.</small>'}</div>`;
+ el.innerHTML=ntHtml+(restricted?'':`<div id="todayPlan"><h2>${all?'🎉 Con xong bài hôm nay rồi!':'📅 Bài hôm nay'}</h2><small>Tuần học ${wkNow()} · ${n}/${N} việc</small><div class="meter"><i style="width:${N?Math.round(n/N*100):0}%"></i></div><ol>${P.items.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✅':'⬜'} <span>${esc(x.why)}</span></li>`).join('')}</ol>${N?`<button class="big" id="tdGo">${all?'🔁 Học thêm: ôn lại':n?'▶ Học tiếp':'▶ Bắt đầu học'}</button>`:'<small>Chưa có bài cho tuần này. Con chọn bài ở dưới nhé.</small>'}</div>`);
  applyKidScreenSettings();
  const go=$('#kidNoticeGo'),later=$('#kidNoticeLater');
  if(go)go.onclick=()=>{LW('shushi_kid_notice',null);renderToday();if(notice.kind==='custom'){const u=Object.values(ALL).flat().find(x=>x.id===notice.unitId);if(u){sub=subOf(u);DATA=ALL[sub]||[];cur=u;play(0)}else renderMap()}else if(notice.kind==='screen'){const sc=(X().screen&&X().screen.v)||{};if(sc.mode==='selected'){const u=(sc.items||[]).map(id=>Object.values(ALL).flat().find(x=>x.id===id)).find(x=>x&&firstUndone(x)>=0);if(u){sub=subOf(u);DATA=ALL[sub];cur=u;play(firstUndone(u))}else renderMap()}else if(sc.mode==='tests'){sub='toan';DATA=ALL.toan||[];renderMap()}else renderMap()}else runPlan()};
@@ -1906,11 +1906,24 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))doInsta
 let askedSubj=false;
 function askSubject(){
  if(askedSubj||TST||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;
+ const sc=(X().screen&&X().screen.v)||{};
+ // Chế độ chỉ kiểm tra: không dùng kế hoạch học hằng ngày để hỏi môn; chỉ hiển thị đúng đề thuộc môn bố mẹ đã chọn.
+ if(sc.mode==='tests'){
+  const sk=sc.subject||sub,assigned=(ALL[sk]||[]).filter(u=>u.test&&!done(u));
+  if(!assigned.length)return;
+  askedSubj=true;
+  const subject=SUBJ[sk]?.name||'môn học';
+  const txt=(kid?kid+' ơi, ':'Con ơi, ')+'bố mẹ đã giao '+assigned.length+' bài kiểm tra '+subject+'. Con chọn bắt đầu nhé!';
+  modal(`<div class="confetti">🦉</div><h3>${esc(kid?kid+' ơi!':'Con ơi!')}</h3><div style="text-align:left"><h4>📝 Bài kiểm tra bố mẹ giao · ${esc(subject)}</h4><p>Con có ${assigned.length} bài kiểm tra cần hoàn thành:</p><ol>${assigned.map(u=>'<li>'+esc(u.title)+'</li>').join('')}</ol><button class="big" id="askTestGo">▶ Bắt đầu bài kiểm tra</button></div><div class="row"><button class="ghost" id="askHear">🔊 Nghe Cú Bông nói</button><button class="ghost" id="askLater">Để sau</button></div>`);
+  $('#askHear').onclick=()=>speak(txt,'vi');$('#askLater').onclick=closeModal;speak(txt,'vi');
+  $('#askTestGo').onclick=()=>{const u=assigned[0];closeModal();if(u){sub=sk;DATA=ALL[sub]||[];cur=u;play(0)}};
+  return;
+ }
  const P=getPlan(),left=P.items.filter(x=>!x.ok);
  // Bài hôm nay là luồng mặc định; khi đã hoàn thành thì không bật hộp thoại hỏi lại.
  if(!left.length)return;
  askedSubj=true;
- const sc=(X().screen&&X().screen.v)||{},ids=sc.mode==='tests'?(ALL[sc.subject||sub]||[]).filter(u=>u.test).map(u=>u.id):sc.mode==='selected'?(sc.items||[]):[];
+ const ids=sc.mode==='selected'?(sc.items||[]):[];
  const assigned=ids.map(id=>Object.values(ALL).flat().find(u=>u.id===id)).filter(u=>u&&u.test&&!done(u));
  const names=[...new Set(left.map(x=>SUBJ[x.s||subOf({id:x.u||'t'})].name))];
  const todayTxt=left.map(x=>'<li>'+esc(x.why)+'</li>').join('');

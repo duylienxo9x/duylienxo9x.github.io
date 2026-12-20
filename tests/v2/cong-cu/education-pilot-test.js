@@ -200,6 +200,15 @@ testCase('EDU-19: bài hôm nay là mặc định, bài kiểm tra bố mẹ gia
   assert.ok(block.includes('📅 Bài hôm nay')&&block.includes('📝 Bài kiểm tra bố mẹ giao'),'bài hôm nay và bài kiểm tra bố mẹ giao chưa tách riêng');
   assert.ok(block.includes('id="askTodayGo"')&&block.includes('id="askTestGo"'),'thiếu hành động riêng cho bài hôm nay hoặc bài kiểm tra');
 });
+testCase('EDU-20: chế độ chỉ kiểm tra chỉ hỏi đúng môn bố mẹ chọn, không hỏi kế hoạch 3 môn',()=>{
+  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
+  assert.ok(block.includes("if(sc.mode==='tests')"),'thiếu nhánh riêng cho chế độ chỉ kiểm tra');
+  assert.ok(block.includes("(ALL[sk]||[]).filter(u=>u.test&&!done(u))"),'không lọc đề theo đúng môn được chọn');
+  assert.ok(block.includes("const subject=SUBJ[sk]?.name"),'tên môn phải lấy từ môn bố mẹ chọn');
+  assert.ok(block.includes("return;")&&block.includes('id="askTestGo"'),'nhánh kiểm tra chưa tách khỏi lời hỏi bài hôm nay');
+  const testBranch=block.slice(block.indexOf("if(sc.mode==='tests')"),block.indexOf("const P=getPlan()"));
+  assert.ok(!testBranch.includes('getPlan()')&&!testBranch.includes('Bài hôm nay'),'chế độ chỉ kiểm tra không được lấy nội dung kế hoạch học hằng ngày');
+});
 testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài chỉ đọc',()=>{
   const start=index.indexOf('function assignmentProgress(total,bits){'),end=index.indexOf('\n}',start),block=start>=0&&end>start?index.slice(start,end+2):'';
 assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,assignedSubject)')&&index.includes("const taskItems=viewMode==='selected'?Object.values(ALL).flat().filter(u=>chosen.includes(u.id)):(ALL[screenCfg.subject||sub]||[]).filter(u=>u.test);"),'chế độ bài kiểm tra chưa giới hạn theo môn được chọn');
@@ -224,4 +233,10 @@ assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,as
   assert.equal(same.u,3);assert.equal(same.v,4);assert.equal(reset.u,undefined);assert.equal(reset.v,2);
   assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
 });
-console.log('Tổng:',passed+'/20 ca đạt');
+testCase('EDU-21: chế độ chỉ kiểm tra hoặc bài được chọn không hiển thị kế hoạch hôm nay mặc định',()=>{
+  const start=index.indexOf('function renderToday(){'),end=index.indexOf('\nfunction runPlan()',start),block=start>=0&&end>start?index.slice(start,end):'';
+  assert.ok(block.includes("restricted=sc.mode==='tests'||sc.mode==='selected'"),'màn hình con chưa nhận biết chế độ giới hạn');
+  assert.ok(block.includes("P=restricted?{items:[]}:getPlan()"),'chế độ giới hạn vẫn nạp kế hoạch học tự động');
+  assert.ok(block.includes("ntHtml+(restricted?'':"),'khối Bài hôm nay vẫn được render trong chế độ giới hạn');
+});
+console.log('Tổng:',passed+'/21 ca đạt');
