@@ -195,7 +195,7 @@ testCase('EDU-17: Tiếng Việt phủ đủ tuần 1–9 và 18, không ghi đ�
   }
 });
 testCase('EDU-19: bài hôm nay là mặc định, bài kiểm tra bố mẹ giao tách riêng và không hỏi lại khi đã xong',()=>{
-  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
+  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
   assert.ok(block.includes('if(!left.length)return;'),'đã hoàn thành bài hôm nay nhưng vẫn hiện hộp thoại hỏi');
   assert.ok(block.includes('📅 Bài hôm nay')&&block.includes('📝 Bài kiểm tra bố mẹ giao'),'bài hôm nay và bài kiểm tra bố mẹ giao chưa tách riêng');
   assert.ok(block.includes('id="askTodayGo"')&&block.includes('id="askTestGo"'),'thiếu hành động riêng cho bài hôm nay hoặc bài kiểm tra');
