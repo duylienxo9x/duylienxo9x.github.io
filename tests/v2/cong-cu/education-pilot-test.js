@@ -242,7 +242,8 @@ testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 3–4 phư
   const a=index.indexOf('function validateCustomQuizDraft(d){'),b=index.indexOf('\nfunction parseQuizText',a);
   assert.ok(a>=0&&b>a,'thiếu hàm kiểm tra đề tự tạo');
   const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.validate=validateCustomQuizDraft;',sandbox);
-  const base={title:'Đề thử',difficulty:'Vừa',timeLimit:0,questions:[{q:'Câu hỏi?',opts:['A','B','C','D'],ans:'B',why:'Giải thích.'}]};
+  const sample={q:'Câu hỏi?',opts:['A','B','C','D'],ans:'B',why:'Giải thích.'};
+  const base={title:'Đề thử',difficulty:'Vừa',timeLimit:0,questions:[sample,{...sample,q:'Câu hỏi 2?'},{...sample,q:'Câu hỏi 3?'}]};
   assert.equal(sandbox.validate(base),'');
   assert.match(sandbox.validate({...base,questions:Array.from({length:51},()=>base.questions[0])}),/50 câu/);
   assert.match(sandbox.validate({...base,questions:[{q:'Câu hỏi?',opts:['A','B'],ans:'A',why:'Giải thích.'}]}),/3–4 lựa chọn/);
