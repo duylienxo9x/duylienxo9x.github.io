@@ -2057,6 +2057,34 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  $('#modalBox').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const x=$('#'+b.dataset.jump);x&&x.scrollIntoView({block:'start'})});$('#modalBox').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>saoLuu(true));
  $('#wkM').onclick=()=>{setX('wk',{w:Math.max(1,w-1),at:Date.now()});parentAll(1)};$('#wkP').onclick=()=>{setX('wk',{w:Math.min(35,w+1),at:Date.now()});parentAll(1)};
  $('#asU').onchange=e=>{setX('plan',{d,u:e.target.value});parentAll(1)};$('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');parentAll(1)};
+ const cqBind=(id,key)=>{const el=$('#'+id);if(el)el.oninput=e=>customDraft[key]=e.target.value};
+ [['cqTitle','title'],['cqQuestion','question'],['cqA','a'],['cqB','b'],['cqC','c'],['cqWhy','why']].forEach(([id,key])=>cqBind(id,key));
+ if($('#cqSubject'))$('#cqSubject').onchange=e=>customDraft.subject=e.target.value;
+ if($('#cqDifficulty'))$('#cqDifficulty').onchange=e=>customDraft.difficulty=e.target.value;
+ if($('#cqTime'))$('#cqTime').onchange=e=>customDraft.timeLimit=+e.target.value;
+ if($('#cqAnswer'))$('#cqAnswer').onchange=e=>customDraft.answer=+e.target.value;
+ if($('#cqAdd'))$('#cqAdd').onclick=()=>{
+  const d=customDraft;d.subject=$('#cqSubject').value;d.title=$('#cqTitle').value.trim();d.difficulty=$('#cqDifficulty').value;d.timeLimit=+$('#cqTime').value;
+  const q=$('#cqQuestion').value.trim(),opts=[$('#cqA').value.trim(),$('#cqB').value.trim(),$('#cqC').value.trim()],ans=opts[+$('#cqAnswer').value],why=$('#cqWhy').value.trim(),msg=$('#cqMsg');
+  if(d.questions.length>=20){if(msg)msg.textContent='Mỗi bài tối đa 20 câu.';return}
+  if(!q||opts.some(x=>!x)||new Set(opts).size!==3||!why){if(msg)msg.textContent='Cần nhập câu hỏi, 3 lựa chọn khác nhau và phần giải thích.';return}
+  d.questions.push({q,opts,ans,why,h1:'Con đọc kỹ câu hỏi và các lựa chọn nhé.'});
+  d.question='';d.a='';d.b='';d.c='';d.answer=0;d.why='';parentAll(1);
+ };
+ $('#modalBox').querySelectorAll('[data-cq-del]').forEach(b=>b.onclick=()=>{customDraft.questions.splice(+b.dataset.cqDel,1);parentAll(1)});
+ if($('#cqSave'))$('#cqSave').onclick=()=>{
+  const d=customDraft;d.subject=$('#cqSubject').value;d.title=$('#cqTitle').value.trim();d.difficulty=$('#cqDifficulty').value;d.timeLimit=+$('#cqTime').value;
+  const err=validateCustomQuizDraft(d),msg=$('#cqMsg');if(err){if(msg)msg.textContent=err;return}
+  const saved=(X().custom&&X().custom.v)||[];if(saved.length>=50){if(msg)msg.textContent='Đã đạt giới hạn 50 bài kiểm tra tự tạo. Bố mẹ có thể dùng lại các bài hiện có.';return}
+  const prefix=d.subject==='toan'?'t':d.subject==='tv'?'v':'e',id=prefix+'custom_'+Date.now().toString(36)+'_'+Math.floor(Math.random()*1e6).toString(36);
+  const item={id,no:saved.length+1,lb:'Bài kiểm tra',chap:'Bài kiểm tra riêng',title:d.title,vi:'Bài kiểm tra riêng · Mức độ '+d.difficulty,subject:d.subject,test:true,kind:'cquiz',custom:true,difficulty:d.difficulty,timeLimit:+d.timeLimit||0,questions:d.questions.map(q=>({q:q.q,opts:q.opts.slice(),ans:q.ans,why:q.why,h1:q.h1})),weeks:[wkNow()],createdAt:Date.now()};
+  const cfg=Object.assign({today:true,games:true,subjects:true,lessons:true,review:true,items:[]},(X().screen&&X().screen.v)||{}),mode=cfg.mode||'all';
+  if(mode==='selected'){cfg.items=[id,...(cfg.items||[]).filter(x=>x!==id)];setX('screen',cfg)}
+  else if(mode==='all'){cfg.mode='selected';cfg.items=[id];setX('screen',cfg)}
+  setX('custom',saved.concat(item));applyCustomUnits();
+  customDraft={subject:d.subject,title:'',difficulty:'Vừa',timeLimit:0,question:'',a:'',b:'',c:'',answer:0,why:'',questions:[]};
+  parentAll(1);toast('Đã lưu và gửi bài kiểm tra cho con.');
+ };
 }
 function stickerSVG(u,got,cls){
  const n=18,pts=[];for(let k=0;k<n*2;k++){const a=Math.PI*k/n,r=k%2?52:57;pts.push((60+r*Math.cos(a)).toFixed(1)+','+(58+r*Math.sin(a)).toFixed(1))}
