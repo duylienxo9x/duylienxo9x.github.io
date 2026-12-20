@@ -1593,8 +1593,8 @@ function examImageHtml(q){const a=Array.isArray(q&&q.images)?q.images.filter(x=>
 function parseQuizText(raw){
  const lines=String(raw||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean),out=[];let cur=null,part='q',section='Phần I: Trắc nghiệm';
  const addImage=(line)=>{const re=/\[\[CBIMG:(data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+)\]\]/g;let m;while((m=re.exec(line))){if(cur){cur.images=cur.images||[];cur.images.push({data:m[1],area:part==='opts'?'option':part==='answer'?'answer':'question'})}}return line.replace(re,'').trim()};
- const finish=()=>{if(!cur)return;cur.q=cur.q.trim();cur.why=cur.why.trim();cur.opts=cur.opts.map(x=>String(x||'').trim()).filter(Boolean);const inferred=cur.type||(cur.opts.length>=2?'choice':cur.sampleAnswer?'essay':'short_answer');cur.type=inferred;
-  if(cur.q&&((inferred==='choice'&&cur.opts.length>=2&&cur.opts.length<=4&&new Set(cur.opts).size===cur.opts.length&&cur.ans&&cur.opts.includes(cur.ans))||(inferred==='short_answer'&&String(cur.ans||'').trim())||(inferred==='essay'&&String(cur.sampleAnswer||cur.ans||'').trim()))){
+ const finish=()=>{if(!cur)return;cur.q=cur.q.trim();cur.why=cur.why.trim();cur.opts=cur.opts.map(x=>String(x||'').trim());const inferred=cur.type||(cur.opts.length>=2?'choice':cur.sampleAnswer?'essay':'short_answer');cur.type=inferred;
+  if(cur.q&&((inferred==='choice'&&cur.opts.length>=2&&cur.opts.length<=4&&cur.opts.every(Boolean)&&new Set(cur.opts).size===cur.opts.length&&cur.ans&&cur.opts.includes(cur.ans))||(inferred==='short_answer'&&String(cur.ans||'').trim())||(inferred==='essay'&&String(cur.sampleAnswer||cur.ans||'').trim()))){
    out.push({q:cur.q,type:inferred,opts:cur.opts,ans:cur.ans||'',why:cur.why||'',h1:'Con đọc kỹ đề bài và suy nghĩ từng bước nhé.',section:cur.section||section,points:cur.points>0?cur.points:0,images:cur.images||[],sampleAnswer:cur.sampleAnswer||'',acceptedAnswers:cur.acceptedAnswers||[]});
   }cur=null;
  };
