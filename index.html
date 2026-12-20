@@ -496,7 +496,7 @@ function edgeTip(){if(!/Windows/.test(navigator.userAgent)||/Edg\//.test(navigat
  d.innerHTML='Trình duyệt này chưa có giọng đọc tiếng Việt nên Cú Bông chưa đọc được. Mở bằng Microsoft Edge để nghe tiếng Việt nhé.<div class="row" style="justify-content:center;margin-top:10px;gap:10px"><a class="big" id="edgeGo" href="microsoft-edge:'+location.href.split('#')[0].split('?')[0]+'" style="text-decoration:none;display:inline-block;padding:12px 20px;border-radius:16px">🔊 Mở bằng Edge</a><button class="ghost" id="edgeNo" style="background:#ffffff26;color:#fff">Để sau</button></div>';
  document.body.appendChild(d);d.querySelector('#edgeNo').onclick=()=>d.remove();return true}
 function synth(text,lang,run){return new Promise(r=>{try{const s=window.speechSynthesis;if(!s||run!==speechSeq)return r();
- const code=lang==='vi'?'vi-VN':'en-US',u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=lang==='vi'?1:.8;u.volume=1;
+ const code=lang==='vi'?'vi-VN':'en-US',u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=lang==='vi'?.88:.8;u.volume=1;
  if(!voices.length)loadVoices();const v=pickVoice(code);if(v)u.voice=v;
  if(!v&&voices.length&&lang==='vi'){if(edgeTip())return r();toast('Máy này chưa có giọng đọc tiếng Việt nên Cú Bông không đọc đề được. Máy tính: dùng trình duyệt Microsoft Edge (có sẵn giọng Việt) hoặc cài giọng tiếng Việt trong Windows. Điện thoại: tải giọng Tiếng Việt trong Dịch vụ lời nói của Google.');return r()}
  let ended=false,started=false;const done=()=>{if(ended)return;ended=true;r()};
@@ -513,14 +513,26 @@ function audParts(text){if(!AUD||LS('shushi_rec',1)===0)return null;const k=akey
 function playAud(files,rate,run,base='audio/en/'){return new Promise(res=>{let n=0,ended=false;const done=v=>{if(ended)return;ended=true;res(v)};
  const a=audEl=new Audio();const nx=()=>{if(run!==speechSeq||a!==audEl)return done(false);if(n>=files.length)return done(true);a.src=base+files[n++];a.playbackRate=rate;a.play().catch(()=>done(n>1))};
  a.onended=()=>{if(run!==speechSeq)return done(false);setTimeout(nx,files.length>1?180:0)};a.onerror=()=>done(n>1);nx()})}
+/* Chuyển ký hiệu phép tính thành lời trước khi đưa cho TTS tiếng Việt.
+   Nhiều giọng đọc bỏ qua ký hiệu +, −, ×, ÷ và = nếu gửi nguyên văn. */
+function mathSpeechText(text){
+ let s=String(text==null?'':text);
+ s=s.replace(/(\d+)\s*([+＋])\s*(\d+)/g,'$1 cộng $3')
+  .replace(/(\d+)\s*([−-])\s*(\d+)/g,'$1 trừ $3')
+  .replace(/(\d+)\s*([×xX*])\s*(\d+)/g,'$1 nhân $3')
+  .replace(/(\d+)\s*([÷:])\s*(\d+)/g,'$1 chia $3')
+  .replace(/(\d+)\s*(?:=|＝)\s*(\d+)/g,'$1 bằng $2');
+ return s.replace(/\s+/g,' ').trim();
+}
 async function speak(text,lang='en'){
+ const spoken=lang==='vi'?mathSpeechText(text):String(text);
  const run=stopSpeech();
- if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(text)];if(f&&await playAud([f],1,run,'audio/vi/'))return}
+ if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(spoken)];if(f&&await playAud([f],1,run,'audio/vi/'))return}
  if(run!==speechSeq)return;
  if(lang==='en'){const f=audParts(text);if(TST&&!f)(__cb.miss=__cb.miss||[]).push(String(text));if(f&&await playAud(f,/\.\.\./.test(text)?.75:1,run))return}
  if(run!==speechSeq)return;
- if(ttsApi&&(typeof ttsApi.stop==='function'||typeof ttsApi.cancel==='function')){try{await ttsApi.speak(text,{language:lang==='vi'?'vi':'en',rate:lang==='vi'?1:.8,voice:'airy'});return}catch(e){if(e&&e.code==='not_granted')ttsApi=null}}
- if(run===speechSeq)return synth(text,lang,run);
+ if(ttsApi&&(typeof ttsApi.stop==='function'||typeof ttsApi.cancel==='function')){try{await ttsApi.speak(spoken,{language:lang==='vi'?'vi':'en',rate:lang==='vi'?.88:.8,voice:'airy'});return}catch(e){if(e&&e.code==='not_granted')ttsApi=null}}
+ if(run===speechSeq)return synth(spoken,lang,run);
 }
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
 function matchSpeech(heard,target){const h=norm(heard).split(' '),t=norm(target).split(' ').filter(Boolean);let hit=t.filter(w=>h.includes(w)).length;return hit/Math.max(1,t.length)>=.6}
