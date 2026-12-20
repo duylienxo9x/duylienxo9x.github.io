@@ -150,6 +150,7 @@ testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiể
   const units=viet.units.filter(x=>x.no>=27&&x.no<=35);
   assert.equal(units.length,9,'phải có đủ 9 tuần từ 27 đến 35');
   assert.ok(index.includes('u.baseSteps?STEPS_V.concat(u.story?[STEP_STORY]:[]):[]'),'chưa ghép bài luyện cơ bản với đọc hiểu');
+  assert.ok(index.includes('function vlv(i){const offset=cur.baseSteps?STEPS_V.length+(cur.story?1:0):0,L=cur.lvls[i-offset],psg='),'chặng đọc hiểu không ánh xạ đúng cấp khi được nối sau bài luyện');
   for(const u of units){
     assert.ok(u.weeks.includes(u.no),u.id+': sai tuần');
     assert.equal(u.baseSteps,true,u.id+': thiếu các bước luyện cơ bản');
