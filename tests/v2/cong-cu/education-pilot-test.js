@@ -340,4 +340,15 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
   assert.ok(index.includes('customDraft.title=importedExamTitle(raw,file.name'),'import một file chưa tự điền tiêu đề');
   assert.ok(index.includes('ĐỀ\\s+(?:KIỂM TRA|THI|ÔN TẬP|ĐÁNH GIÁ)'),'thiếu nhận tiêu đề đầu file');
 });
-console.log('Tổng:',passed+'/34 ca đạt');
+testCase('EDU-34: tự luận có bảng viết tay, lưu nét vẽ cùng nhật ký để phụ huynh xem',()=>{
+  assert.ok(index.includes('id="essayCanvas"')&&index.includes('touch-action:none'),'thiếu canvas viết tay có hỗ trợ cảm ứng');
+  assert.ok(index.includes('R.S.push(stroke)')&&index.includes('saveDraw(e.t+e.u,P.d)'),'nét viết chưa được lưu cùng bài làm');
+  assert.ok(index.includes('data-dr=')&&index.includes('paintDraws($('#modalBox'),D)'),'thiếu luồng hiển thị nét vẽ trong lịch sử phụ huynh');
+});
+testCase('EDU-35: tự luận hỗ trợ nhận dạng tiếng Việt nhưng người học được sửa trước khi nộp',()=>{
+  assert.ok(index.includes('window.SpeechRecognition||window.webkitSpeechRecognition'),'thiếu kiểm tra API nhận dạng giọng nói');
+  assert.ok(index.includes("recognition.lang='vi-VN'")&&index.includes('recognition.interimResults=true'),'thiếu cấu hình nhận dạng tiếng Việt');
+  assert.ok(index.includes('essayVoiceStatus')&&index.includes('Con đọc lại và sửa nếu cần trước khi nộp.'),'thiếu trạng thái và bước xác nhận văn bản');
+  assert.ok(index.includes('e.essay=String(got==null?\'\':got).slice(0,2000)'),'chưa lưu nội dung tự luận để phụ huynh xem');
+});
+console.log('Tổng:',passed+'/36 ca đạt');
