@@ -35,7 +35,7 @@ testCase('EDU-02: Toán pilot có đủ 4 cấp nhận thức theo thứ tự',(
   assert.ok(tp1.lvls.every(x=>x.gen.length && x.n>0));
 });
 testCase('EDU-03: mọi dạng pc trong Toán pilot có generator và nguồn riêng',()=>{
-    const block=index.match(/function assignedSubjectForMode\\(current,mode,chosen,assignedSubject\\)\\{[\\s\\S]*?\n\\}/);
+  const block=index.match(/const PILOT_SRC=\{([\s\S]*?)\};/);
   assert.ok(block,'không tìm thấy PILOT_SRC');
   for(const g of [...new Set(tp1.gen.filter(x=>x.startsWith('pc')))]) {
     assert.ok(block[1].includes("'"+g+"'"),'thiếu nguồn '+g);
@@ -133,7 +133,7 @@ testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không s
   assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
 });
 testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp, không đổi môn khi đã có bài',()=>{
-  const block=index.match(/function assignedSubjectForMode\\(current,mode,chosen,assignedSubject\\)\\{[\s\S]*?\n\}/);
+  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject\)\{[\s\S]*?\n\}/);
   assert.ok(block,'thiếu hàm chọn môn theo nhiệm vụ');
   const sandbox={
     SUBJ:{en:{},toan:{},tv:{}},
