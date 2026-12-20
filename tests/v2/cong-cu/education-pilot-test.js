@@ -132,4 +132,18 @@ testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không s
   assert.ok(!block.includes('q=genQ(cur)'),'trò chơi còn đường sinh câu ngoài bộ đã lọc');
   assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
 });
-console.log('Tổng:',passed+'/16 ca đạt');
+testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp, không đổi môn khi đã có bài',()=>{
+  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen\)\{[\s\S]*?\n\}/);
+  assert.ok(block,'thiếu hàm chọn môn theo nhiệm vụ');
+  const sandbox={
+    SUBJ:{en:{},toan:{},tv:{}},
+    ALL:{en:[{id:'u1',test:false}],toan:[{id:'t13',test:true}],tv:[{id:'v1',test:false}]}
+  };
+  vm.runInNewContext(block[0]+';this.route=assignedSubjectForMode;',sandbox);
+  assert.equal(sandbox.route('en','tests',[]),'toan','chế độ kiểm tra phải mở môn có đề');
+  assert.equal(sandbox.route('en','selected',['v1']),'tv','chế độ bài chọn phải mở môn có bài được giao');
+  assert.equal(sandbox.route('toan','tests',[]),'toan','giữ môn hiện tại nếu đã có đề');
+  assert.equal(sandbox.route('en','all',[]),'en','không tự đổi môn ở chế độ bình thường');
+  assert.equal(sandbox.route('en','selected',[]),'en','không đổi môn khi chưa có bài được chọn');
+});
+console.log('Tổng:',passed+'/17 ca đạt');
