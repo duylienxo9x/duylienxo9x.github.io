@@ -287,4 +287,37 @@ testCase('EDU-26: import Word luôn có trạng thái rõ ràng và phân biệt
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'chưa phân biệt nhập câu hỏi và giao bài');
   assert.ok(index.includes("toast('Import Word chưa thành công. Xem thông báo trong mục Nhập đề.')"),'thiếu thông báo lỗi nổi');
 });
-console.log('Tổng:',passed+'/26 ca đạt');
+
+testCase('EDU-27: parser đề học kỳ nhận diện phần, ba loại câu và điểm số, vẫn giữ định dạng cũ',()=>{
+  const a=index.indexOf('function parseQuizText(raw){'),b=index.indexOf('async function readDocxText',a);
+  assert.ok(a>=0&&b>a,'thiếu parser đề');
+  const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.parse=parseQuizText;',sandbox);
+  const raw=['PHẦN I: TRẮC NGHIỆM','Câu 1: 8 + 7 bằng bao nhiêu?','[[CBIMG:data:image/png;base64,aGVsbG8=]]','Loại: Trắc nghiệm','Điểm: 0.5','A. 14','B. 15','Đáp án: B','Giải thích: Cộng được 15.','PHẦN II: TỰ LUẬN / ĐIỀN ĐÁP ÁN','Câu 2: Điền kết quả 40 + 2 = ?','Loại: Điền đáp án','Điểm: 1','Đáp án: 42','Câu 3: Giải bài toán có lời văn.','Loại: Tự luận','Điểm: 2','Đáp án mẫu: Phép tính 4 + 5 = 9. Trả lời: Có 9 cái.'].join('\n');
+  const qs=sandbox.parse(raw);
+  assert.equal(qs.length,3);assert.equal(qs[0].type,'choice');assert.equal(qs[0].points,0.5);assert.equal(qs[0].images.length,1);assert.equal(qs[0].images[0].area,'question');
+  assert.equal(qs[1].type,'short_answer');assert.equal(qs[1].ans,'42');
+  assert.equal(qs[2].type,'essay');assert.match(qs[2].sampleAnswer,/Có 9 cái/);
+  assert.match(qs[0].section,/Phần I/);assert.match(qs[1].section,/Phần II/);
+});
+testCase('EDU-28: ảnh nhúng DOCX được đọc theo relationship, nén ảnh và render responsive/phóng to',()=>{
+  assert.ok(index.includes("word/_rels/document.xml.rels")&&index.includes("getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')"),'thiếu đọc quan hệ ảnh trong DOCX');
+  assert.ok(index.includes("toDataURL('image/webp',0.82)")&&index.includes('Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight))'),'thiếu nén/resize ảnh về tối đa 800px');
+  assert.ok(index.includes('function examImageHtml(q)')&&index.includes('data-exam-image=')&&index.includes('max-width:min(100%,800px)'),'thiếu hiển thị ảnh co giãn');
+  assert.ok(index.includes('alt="Hình phóng to"')&&index.includes('examImgClose'),'thiếu thao tác phóng to ảnh');
+});
+testCase('EDU-29: trình tạo và màn hình làm bài hỗ trợ trắc nghiệm, điền đáp án, tự luận và điểm câu',()=>{
+  for(const id of ['cqType','cqPoints','cqShortAnswer','cqSampleAnswer'])assert.ok(index.includes('id="'+id+'"'),'thiếu trường '+id);
+  assert.ok(index.includes("q.type==='short_answer'")&&index.includes("q.type==='essay'"),'thiếu renderer câu điền/tự luận');
+  assert.ok(index.includes('essayReviewYes')&&index.includes('essayReviewNo')&&index.includes('essayPaper'),'thiếu luồng phụ huynh chấm hoặc nộp bài làm trên giấy');
+  assert.ok(index.includes('totalPoints')&&index.includes('points+=(+q.points'),'thiếu cộng điểm theo trọng số');
+  assert.ok(index.includes('questions:d.questions.map(q=>Object.assign({},q'),'schema câu hỏi chưa được lưu đầy đủ');
+});
+testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và giới hạn import cũ được giữ',()=>{
+  assert.ok(index.includes("timeLimit:40"),'thời gian mặc định chưa là 40 phút');
+  assert.ok(index.includes('value="40"')&&index.includes('40 phút (đề thi thử)'),'thiếu lựa chọn 40 phút');assert.ok(index.includes('Number.isFinite(+d.timeLimit)?+d.timeLimit:40'),'không giữ lựa chọn không giới hạn khi lưu');
+  assert.ok(index.includes('MẪU ĐỀ THI HỌC KỲ 1 LỚP 2'),'mẫu DOCX chưa theo cấu trúc mới');
+  assert.ok(index.includes('file.size>8*1024*1024')&&index.includes('/\\.docx$/i'),'thiếu giới hạn 8 MB hoặc chặn .doc');
+  assert.ok(index.includes('qs.length>50'),'thiếu giới hạn 50 câu');
+  assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
+});
+console.log('Tổng:',passed+'/31 ca đạt');
