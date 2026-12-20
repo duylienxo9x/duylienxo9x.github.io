@@ -251,6 +251,7 @@ testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 2–4 phư
 });
 testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc lịch sử cũ',()=>{
   assert.ok(index.includes('async function readDocxText(file)'),'thiếu bộ đọc DOCX');
+  assert.ok(index.includes('function zipStored(entries)')&&index.includes("a.download='mau-de-cu-bong.docx'"),'mẫu tải xuống chưa phải DOCX thực');
   assert.ok(index.includes("new DecompressionStream('deflate-raw')"),'thiếu giải nén DOCX');
   assert.ok(index.includes('id="cqWord"')&&index.includes('id="cqSourceUrl"'),'thiếu đầu vào Word hoặc URL');
   assert.ok(index.includes('id="cqFetchSource"')&&index.includes('id="cqImportBtn"'),'thiếu luồng lấy link hoặc nhận diện câu hỏi');
