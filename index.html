@@ -1573,7 +1573,7 @@ function validateCustomQuizDraft(d){
 }
 function parseQuizText(raw){
  const lines=String(raw||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean),out=[];let cur=null,part='q';
- const finish=()=>{if(cur){cur.q=cur.q.trim();cur.why=cur.why.trim();cur.opts=cur.opts.filter(Boolean).map(x=>x.trim());if(cur.q&&cur.opts.length>=3&&cur.opts.length<=4&&cur.opts.every(Boolean)&&new Set(cur.opts).size===cur.opts.length&&cur.ans&&cur.opts.includes(cur.ans)&&cur.why)out.push({q:cur.q,opts:cur.opts,ans:cur.ans,why:cur.why,h1:'Con đọc kỹ câu hỏi và từng lựa chọn nhé.'});cur=null}};
+ const finish=()=>{if(cur){cur.q=cur.q.trim();cur.why=cur.why.trim();cur.opts=Array.from({length:cur.opts.length},(_,i)=>String(cur.opts[i]||'').trim());if(cur.q&&cur.opts.length>=3&&cur.opts.length<=4&&cur.opts.every(Boolean)&&new Set(cur.opts).size===cur.opts.length&&cur.ans&&cur.opts.includes(cur.ans)&&cur.why)out.push({q:cur.q,opts:cur.opts,ans:cur.ans,why:cur.why,h1:'Con đọc kỹ câu hỏi và từng lựa chọn nhé.'});cur=null}};
  for(const line of lines){
   const qm=line.match(/^(?:Câu|Question)\s*\d+\s*[.:)\-]?\s*(.*)$/i),om=line.match(/^([A-D])\s*[).:]\s*(.+)$/i),am=line.match(/^(?:Đáp án|ĐA|Đáp án đúng|Answer)\s*[:：]\s*([A-D])\b/i),wm=line.match(/^(?:Giải thích|Lời giải|Hướng dẫn|Explanation)\s*[:：]\s*(.*)$/i);
   if(qm){finish();cur={q:qm[1]||'',opts:[],ans:'',why:''};part='q';continue}
@@ -2044,7 +2044,7 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  <label style="display:block;margin-top:6px">Đáp án đúng <select id="cqAnswer" style="font:inherit"><option value="0" \${+customDraft.answer===0?'selected':''}>A</option><option value="1" \${+customDraft.answer===1?'selected':''}>B</option><option value="2" \${+customDraft.answer===2?'selected':''}>C</option><option value="3" \${+customDraft.answer===3?'selected':''}>D</option></select></label>
  <label style="display:block;margin-top:6px">Giải thích đáp án<textarea id="cqWhy" maxlength="300" rows="2" placeholder="Giải thích ngắn gọn để con hiểu vì sao..." style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px">\${esc(customDraft.why)}</textarea></label>
  <button class="ghost" id="cqAdd" \${customDraft.questions.length>=50?'disabled':''}>＋ Thêm câu hỏi vào bài</button></div>
- <div id="cqDraftList" style="display:grid;gap:6px;margin-top:8px">\${customDraft.questions.map((q,i)=>'<div style="background:var(--soft);border-radius:10px;padding:8px"><b>Câu '+(i+1)+':</b> '+esc(q.q)+'<br><small class="pvmu">Đáp án: '+esc(q.ans)+'</small> <button class="pvlink" data-cq-del="'+i+'">Xóa</button></div>').join('')}</div>
+ <div id="cqDraftList" style="display:grid;gap:6px;margin-top:8px">\${customDraft.questions.map((q,i)=>'<div style="background:var(--soft);border-radius:10px;padding:8px"><b>Câu '+(i+1)+':</b> '+esc(q.q)+'<br><small class="pvmu">Đáp án: '+esc(q.ans)+'</small> <button class="pvlink" data-cq-edit="'+i+'">Sửa</button> <button class="pvlink" data-cq-del="'+i+'">Xóa</button></div>').join('')}</div>
  <p class="note" id="cqCount" style="margin:6px 0">\${customDraft.questions.length}/50 câu đã thêm · Cần ít nhất 3 câu để lưu · tối đa 50 câu.</p>
  <button class="big" id="cqSave" \${customDraft.questions.length<3?'disabled':''}>💾 Lưu và giao bài cho con</button><p class="note" id="cqMsg" style="margin:6px 0 0"></p>
  </div>
@@ -2135,6 +2135,7 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
   d.questions.push({q,opts,ans,why,h1:'Con đọc kỹ câu hỏi và các lựa chọn nhé.'});
   d.question='';d.a='';d.b='';d.c='';d.d='';d.answer=0;d.why='';parentAll(1);
  };
+ $('#modalBox').querySelectorAll('[data-cq-edit]').forEach(b=>b.onclick=()=>{const q=customDraft.questions[+b.dataset.cqEdit];if(!q)return;customDraft.question=q.q;customDraft.a=q.opts[0]||'';customDraft.b=q.opts[1]||'';customDraft.c=q.opts[2]||'';customDraft.d=q.opts[3]||'';customDraft.answer=Math.max(0,q.opts.indexOf(q.ans));customDraft.why=q.why;customDraft.questions.splice(+b.dataset.cqEdit,1);parentAll(1);setTimeout(()=>$('#cqQuestion')&&$('#cqQuestion').focus(),30)});
  $('#modalBox').querySelectorAll('[data-cq-del]').forEach(b=>b.onclick=()=>{customDraft.questions.splice(+b.dataset.cqDel,1);parentAll(1)});
  if($('#cqSave'))$('#cqSave').onclick=()=>{
   const d=customDraft;d.subject=$('#cqSubject').value;d.title=$('#cqTitle').value.trim();d.difficulty=$('#cqDifficulty').value;d.timeLimit=+$('#cqTime').value;
