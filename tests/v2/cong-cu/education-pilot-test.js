@@ -25,9 +25,9 @@ const tp1=math.units.find(x=>x.id==='tp1');
 const vp1=viet.units.find(x=>x.id==='vp1');
 const vp2=viet.units.find(x=>x.id==='vp2');
 testCase('EDU-25: giọng đọc tiếng Việt chuyển ký hiệu phép tính thành lời và giữ nhịp chậm hơn',()=>{
- const m=index.match(/function mathSpeechText\\(text\\)\\{[\\s\\S]*?\\n\\}/);
+ const m=index.match(/function mathSpeechText\(text\)\{[\s\S]*?\n\}/);
  assert.ok(m,'thiếu hàm chuẩn hóa lời đọc phép tính');
- const fn=vm.runInNewContext('('+m[0].replace(/^function mathSpeechText\\(text\\)/,'function(text)')+')');
+ const fn=vm.runInNewContext('('+m[0].replace(/^function mathSpeechText\(text\)/,'function(text)')+')');
  assert.equal(fn('7+8=15'),'7 cộng 8 bằng 15');
  assert.equal(fn('15 − 6 = 9'),'15 trừ 6 bằng 9');
  assert.equal(fn('4 × 3 = 12'),'4 nhân 3 bằng 12');
