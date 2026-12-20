@@ -125,7 +125,7 @@ async function nhomS1() {
   const i0 = html.indexOf('const CB=(()=>{'), i1 = html.indexOf('return {get,set,remove,keys,hongCo,canhBao,st}})();');
   const ngoai = (html.slice(0, i0) + html.slice(i1)).match(/localStorage/g) || [];
   ghi('TC-DL-02', 'Không còn gọi localStorage trực tiếp ngoài khối CB', i0 > 0 && i1 > i0 && !ngoai.length ? DAT : KHONG, { ngoaiKhoi: ngoai.length });
-  const nhomDe = html.includes("combined=/điền[\\\\s\\\\S]*tự\\\\s*luận|tự\\\\s*luận[\\\\s\\\\S]*điền/i") && html.includes("displaySection:displaySection");
+  const nhomDe = html.includes("combined=/điền[\\s\\S]*tự\\s*luận|tự\\s*luận[\\s\\S]*điền/i") && html.includes("displaySection:displaySection");
   const anhDe = html.includes("getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')") && html.includes('function examImageHtml(q)') && html.includes('images:(v.images||[]).map');
   ghi('TC-DL-22', 'DOCX: tách riêng trắc nghiệm / điền đáp án / tự luận khi Phần II gộp hai dạng', nhomDe ? DAT : KHONG, { nhomDe });
   ghi('TC-DL-23', 'DOCX: dự phòng đọc ảnh nhúng theo namespace và giữ ảnh khi lưu đề', anhDe ? DAT : KHONG, { anhDe });
