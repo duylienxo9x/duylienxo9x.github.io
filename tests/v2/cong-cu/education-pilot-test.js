@@ -201,7 +201,7 @@ testCase('EDU-19: bài hôm nay là mặc định, bài kiểm tra bố mẹ gia
   assert.ok(block.includes('id="askTodayGo"')&&block.includes('id="askTestGo"'),'thiếu hành động riêng cho bài hôm nay hoặc bài kiểm tra');
 });
 testCase('EDU-20: chế độ chỉ kiểm tra chỉ hỏi đúng môn bố mẹ chọn, không hỏi kế hoạch 3 môn',()=>{
-  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
+  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
   assert.ok(block.includes("if(sc.mode==='tests')"),'thiếu nhánh riêng cho chế độ chỉ kiểm tra');
   assert.ok(block.includes("(ALL[sk]||[]).filter(u=>u.test&&!done(u))"),'không lọc đề theo đúng môn được chọn');
   assert.ok(block.includes("const subject=SUBJ[sk]?.name"),'tên môn phải lấy từ môn bố mẹ chọn');
