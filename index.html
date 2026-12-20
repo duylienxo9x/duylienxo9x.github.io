@@ -577,14 +577,16 @@ function applyKidScreenSettings(){
   ['#subj','#map'].forEach(id=>{const el=$(id);if(el)el.classList.remove('hide')});
  }
 }
+function assignedSubjectForMode(current,mode,chosen){
+ if(mode!=='tests'&&mode!=='selected')return current;
+ const hasItems=k=>(ALL[k]||[]).some(u=>mode==='tests'?!!u.test:chosen.includes(u.id));
+ return hasItems(current)?current:(Object.keys(SUBJ).find(hasItems)||current);
+}
 function renderMap(){
  applyKidScreenSettings();
  const screenCfg=(X().screen&&X().screen.v)||{},viewMode=screenCfg.mode||'all',chosen=Array.isArray(screenCfg.items)?screenCfg.items:[];
  // Trong chế độ giới hạn, tự chuyển tới môn có nội dung được giao nếu môn đang mở không có bài phù hợp.
- if(role()!=='parent'&&(viewMode==='tests'||viewMode==='selected')){
-  const hasItems=k=>(ALL[k]||[]).some(u=>viewMode==='tests'?!!u.test:chosen.includes(u.id));
-  if(!hasItems(sub)){const target=Object.keys(SUBJ).find(hasItems);if(target){sub=target;DATA=ALL[sub]||DATA}}
- }
+ if(role()!=='parent'){const target=assignedSubjectForMode(sub,viewMode,chosen);if(target!==sub){sub=target;DATA=ALL[sub]||DATA}}
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  $('#subj').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="${k===sub?'on':''}" data-sub="${k}">${s.ic} ${s.name}</button>`).join('');
  $('#btnBook').classList.toggle('hide',sub!=='tv');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
