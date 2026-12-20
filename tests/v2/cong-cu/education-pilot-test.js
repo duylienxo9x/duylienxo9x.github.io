@@ -234,7 +234,7 @@ assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,as
   assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
 });
 testCase('EDU-21: chế độ chỉ kiểm tra hoặc bài được chọn không hiển thị kế hoạch hôm nay mặc định',()=>{
-  const start=index.indexOf('function renderToday(){'),end=index.indexOf('\\nfunction runPlan()',start),block=start>=0&&end>start?index.slice(start,end):'';
+  const start=index.indexOf('function renderToday(){'),end=index.indexOf('\nfunction runPlan()',start),block=start>=0&&end>start?index.slice(start,end):'';
   assert.ok(block.includes("restricted=sc.mode==='tests'||sc.mode==='selected'"),'màn hình con chưa nhận biết chế độ giới hạn');
   assert.ok(block.includes("P=restricted?{items:[]}:getPlan()"),'chế độ giới hạn vẫn nạp kế hoạch học tự động');
   assert.ok(block.includes("ntHtml+(restricted?'':"),'khối Bài hôm nay vẫn được render trong chế độ giới hạn');
