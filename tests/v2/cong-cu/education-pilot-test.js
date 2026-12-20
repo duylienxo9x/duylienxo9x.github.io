@@ -224,4 +224,36 @@ assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,as
   assert.equal(same.u,3);assert.equal(same.v,4);assert.equal(reset.u,undefined);assert.equal(reset.v,2);
   assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
 });
-console.log('Tổng:',passed+'/20 ca đạt');
+
+testCase('EDU-21: nhập đề từ văn bản nhận diện 3–4 lựa chọn, đáp án và lời giải',()=>{
+  const a=index.indexOf('function parseQuizText(raw){'),b=index.indexOf('\\nasync function readDocxText',a);
+  assert.ok(a>=0&&b>a,'thiếu bộ phân tích nội dung đề');
+  const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.parse=parseQuizText;',sandbox);
+  const parsed=sandbox.parse('Câu 1: 25 + 17 bằng bao nhiêu?\\nA. 32\\nB. 42\\nC. 43\\nD. 52\\nĐáp án: B\\nGiải thích: 25 + 17 = 42.\\nCâu 2: Số nào lớn hơn 36?\\nA. 26\\nB. 35\\nC. 38\\nĐáp án: C\\nGiải thích: 38 lớn hơn 36.');
+  assert.equal(parsed.length,2);
+  assert.equal(parsed[0].opts.length,4);
+  assert.equal(parsed[0].ans,'42');
+  assert.equal(parsed[1].opts.length,3);
+  assert.equal(parsed[1].ans,'38');
+  assert.equal(sandbox.parse('Câu 1: Thiếu đáp án\\nA. Một\\nB. Hai\\nC. Ba').length,0);
+});
+testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 3–4 phương án',()=>{
+  const a=index.indexOf('function validateCustomQuizDraft(d){'),b=index.indexOf('\\nfunction parseQuizText',a);
+  assert.ok(a>=0&&b>a,'thiếu hàm kiểm tra đề tự tạo');
+  const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.validate=validateCustomQuizDraft;',sandbox);
+  const base={title:'Đề thử',difficulty:'Vừa',timeLimit:0,questions:[{q:'Câu hỏi?',opts:['A','B','C','D'],ans:'B',why:'Giải thích.'}]};
+  assert.equal(sandbox.validate(base),'');
+  assert.match(sandbox.validate({...base,questions:Array.from({length:51},()=>base.questions[0])}),/50 câu/);
+  assert.match(sandbox.validate({...base,questions:[{q:'Câu hỏi?',opts:['A','B'],ans:'A',why:'Giải thích.'}]}),/3–4 lựa chọn/);
+});
+testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc lịch sử cũ',()=>{
+  assert.ok(index.includes('async function readDocxText(file)'),'thiếu bộ đọc DOCX');
+  assert.ok(index.includes("new DecompressionStream('deflate-raw')"),'thiếu giải nén DOCX');
+  assert.ok(index.includes('id="cqWord"')&&index.includes('id="cqSourceUrl"'),'thiếu đầu vào Word hoặc URL');
+  assert.ok(index.includes('id="cqFetchSource"')&&index.includes('id="cqImportBtn"'),'thiếu luồng lấy link hoặc nhận diện câu hỏi');
+  assert.ok(index.includes("setX('custom',saved.concat(item))"),'bài kiểm tra không được lưu trong vùng dữ liệu riêng');
+  const start=index.indexOf('function parseQuizText(raw){'),end=index.indexOf('function customUnitsForSubject',start),block=index.slice(start,end);
+  assert.ok(!/setProg\\(|LW\\('shushi_hist'|shushi_scores|prog\\[/.test(block),'bộ nhập đề không được phép ghi tiến độ, sao hoặc lịch sử');
+});
+
+console.log('Tổng:',passed+'/23 ca đạt');
