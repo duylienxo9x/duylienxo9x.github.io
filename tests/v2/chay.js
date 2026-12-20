@@ -125,6 +125,10 @@ async function nhomS1() {
   const i0 = html.indexOf('const CB=(()=>{'), i1 = html.indexOf('return {get,set,remove,keys,hongCo,canhBao,st}})();');
   const ngoai = (html.slice(0, i0) + html.slice(i1)).match(/localStorage/g) || [];
   ghi('TC-DL-02', 'Không còn gọi localStorage trực tiếp ngoài khối CB', i0 > 0 && i1 > i0 && !ngoai.length ? DAT : KHONG, { ngoaiKhoi: ngoai.length });
+  const nhomDe = html.includes("combined=/điền[\\\\s\\\\S]*tự\\\\s*luận|tự\\\\s*luận[\\\\s\\\\S]*điền/i") && html.includes("displaySection:displaySection");
+  const anhDe = html.includes("getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')") && html.includes('function examImageHtml(q)') && html.includes('images:(v.images||[]).map');
+  ghi('TC-DL-22', 'DOCX: tách riêng trắc nghiệm / điền đáp án / tự luận khi Phần II gộp hai dạng', nhomDe ? DAT : KHONG, { nhomDe });
+  ghi('TC-DL-23', 'DOCX: dự phòng đọc ảnh nhúng theo namespace và giữ ảnh khi lưu đề', anhDe ? DAT : KHONG, { anhDe });
   const moApp = async (bo, them) => { const t = await trangMoi(b); await t.p.goto(URL0 + '/do-du-lieu.html'); await nap(t.p, typeof bo === 'string' ? F(bo) : bo); if (them) await t.p.evaluate(them); await t.p.goto(URL0 + '/?test=1'); await t.p.waitForFunction(() => window.__cb && __cb.ALL && Object.keys(__cb.ALL()).length === 3, null, { timeout: 30000 }); return t; };
   // TC-DL-03: dữ liệu F1, F2 đọc đúng, không lỗi JS
   for (const bo of ['F1', 'F2']) { const d = F(bo); const t = await moApp(bo); await t.p.waitForTimeout(1500); const sau = await chup(t.p); const giu = ['shushi_alog', 'shushi_scores', 'shushi_mst', 'shushi_hist'].every(k => sau[k] === d[k]); ghi('TC-DL-03-' + bo, 'Mở app với ' + bo + ': dữ liệu cũ còn nguyên, không lỗi JS', giu && !t.loi.length ? DAT : KHONG, { giu, loiJS: t.loi.slice(0, 3) }); await t.ctx.close(); }
