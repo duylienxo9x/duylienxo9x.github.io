@@ -325,4 +325,18 @@ testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đ
   assert.ok(sw.includes("const VER = 'cubong-v20261220c';"),'chưa bump cache Service Worker cho bản phát hành đề thi');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
-console.log('Tổng:',passed+'/32 ca đạt');
+testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
+  assert.ok(index.includes('id="cqWordMultiple"')&&index.includes('multiple accept=".docx'),'thiếu chọn nhiều file DOCX');
+  assert.ok(index.includes('files.length>10'),'thiếu giới hạn 10 file mỗi lần');
+  assert.ok(index.includes('queue.push({fileName:file.name,title:importedExamTitle'),'mỗi file không tạo thành đề riêng');
+  assert.ok(index.includes('data-bulk-title=')&&index.includes('data-bulk-load=')&&index.includes('data-bulk-remove='),'thiếu sửa tiêu đề, mở sửa câu hỏi hoặc bỏ đề');
+  assert.ok(index.includes('id=\'cqBulkSave\'')&&index.includes("setX('custom',saved.concat(items))"),'thiếu lưu nhiều đề riêng');
+  assert.ok(index.includes('saved.length+queue.length+files.length>50'),'thiếu giới hạn tổng đề');
+});
+testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file',()=>{
+  assert.ok(index.includes('function importedExamTitle(raw,fileName,subject,index)'),'thiếu hàm đặt tên tự động');
+  assert.ok(index.includes('Tên đề|Tiêu đề|Đề thi|Tên bài kiểm tra'),'thiếu nhận metadata tiêu đề');
+  assert.ok(index.includes('customDraft.title=importedExamTitle(raw,file.name'),'import một file chưa tự điền tiêu đề');
+  assert.ok(index.includes('ĐỀ\\s+(?:KIỂM TRA|THI|ÔN TẬP|ĐÁNH GIÁ)'),'thiếu nhận tiêu đề đầu file');
+});
+console.log('Tổng:',passed+'/34 ca đạt');
