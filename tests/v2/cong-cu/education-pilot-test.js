@@ -253,7 +253,7 @@ testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc l
   assert.ok(index.includes('id="cqFetchSource"')&&index.includes('id="cqImportBtn"'),'thiếu luồng lấy link hoặc nhận diện câu hỏi');
   assert.ok(index.includes("setX('custom',saved.concat(item))"),'bài kiểm tra không được lưu trong vùng dữ liệu riêng');
   const start=index.indexOf('function parseQuizText(raw){'),end=index.indexOf('function customUnitsForSubject',start),block=index.slice(start,end);
-  assert.ok(!/setProg\\(|LW\\('shushi_hist'|shushi_scores|prog\\[/.test(block),'bộ nhập đề không được phép ghi tiến độ, sao hoặc lịch sử');
+  assert.ok(!block.includes('setProg(')&&!block.includes("LW('shushi_hist'")&&!block.includes('shushi_scores')&&!block.includes('prog['),'bộ nhập đề không được phép ghi tiến độ, sao hoặc lịch sử');
 });
 
 testCase('EDU-24: ngân hàng câu hỏi tách riêng và có giới hạn dung lượng',()=>{
