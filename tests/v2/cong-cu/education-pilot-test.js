@@ -149,7 +149,7 @@ testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp
 testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiểu và đáp án hợp lệ',()=>{
   const units=viet.units.filter(x=>x.no>=27&&x.no<=35);
   assert.equal(units.length,9,'phải có đủ 9 tuần từ 27 đến 35');
-  assert.match(index,/u\\.baseSteps\\?STEPS_V\\.concat\\(u\\.story\\?\\[STEP_STORY\\]:\\[\\]\\):\\[\\]/,'chưa ghép bài luyện cơ bản với đọc hiểu');
+  assert.ok(index.includes('u.baseSteps?STEPS_V.concat(u.story?[STEP_STORY]:[]):[]'),'chưa ghép bài luyện cơ bản với đọc hiểu');
   for(const u of units){
     assert.ok(u.weeks.includes(u.no),u.id+': sai tuần');
     assert.equal(u.baseSteps,true,u.id+': thiếu các bước luyện cơ bản');
