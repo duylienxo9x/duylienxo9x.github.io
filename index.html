@@ -517,13 +517,12 @@ function playAud(files,rate,run,base='audio/en/'){return new Promise(res=>{let n
    Nhiều giọng đọc bỏ qua ký hiệu +, −, ×, ÷ và = nếu gửi nguyên văn. */
 function mathSpeechText(text){
  let s=String(text==null?'':text);
- const op={' + ':' cộng ','＋':' cộng ',' - ':' trừ ','−':' trừ ',' × ':' nhân ','×':' nhân ','*':' nhân ','÷':' chia ',':':' chia ','=':' bằng ','＝':' bằng '};
- s=s.replace(/(\\d+)\\s*([+＋])\\s*(\\d+)/g,'$1 cộng $3')
-  .replace(/(\\d+)\\s*([−-])\\s*(\\d+)/g,'$1 trừ $3')
-  .replace(/(\\d+)\\s*([×xX*])\\s*(\\d+)/g,'$1 nhân $3')
-  .replace(/(\\d+)\\s*([÷:])\\s*(\\d+)/g,'$1 chia $3')
-  .replace(/(\\d+)\\s*(?:=|＝)\\s*(\\d+)/g,'$1 bằng $2');
- return s.replace(/\\s+/g,' ').trim();
+ s=s.replace(/(\d+)\s*([+＋])\s*(\d+)/g,'$1 cộng $3')
+  .replace(/(\d+)\s*([−-])\s*(\d+)/g,'$1 trừ $3')
+  .replace(/(\d+)\s*([×xX*])\s*(\d+)/g,'$1 nhân $3')
+  .replace(/(\d+)\s*([÷:])\s*(\d+)/g,'$1 chia $3')
+  .replace(/(\d+)\s*(?:=|＝)\s*(\d+)/g,'$1 bằng $2');
+ return s.replace(/\s+/g,' ').trim();
 }
 async function speak(text,lang='en'){
  const spoken=lang==='vi'?mathSpeechText(text):String(text);
