@@ -133,7 +133,7 @@ testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không s
   assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
 });
 testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp, không đổi môn khi đã có bài',()=>{
-  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen\)\{[\s\S]*?\n\}/);
+  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject\)\{[\s\S]*?\n\}/);
   assert.ok(block,'thiếu hàm chọn môn theo nhiệm vụ');
   const sandbox={
     SUBJ:{en:{},toan:{},tv:{}},
@@ -194,8 +194,17 @@ testCase('EDU-17: Tiếng Việt phủ đủ tuần 1–9 và 18, không ghi đ�
     for(const g of u.gaps)assert.ok(g.opts.includes(g.gap)&&g.w.normalize('NFC').toLocaleLowerCase('vi').includes(g.gap.normalize('NFC').toLocaleLowerCase('vi')),u.id+': đáp án điền vần không hợp lệ');
   }
 });
+testCase('EDU-19: bài hôm nay là mặc định, bài kiểm tra bố mẹ giao tách riêng và không hỏi lại khi đã xong',()=>{
+  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
+  assert.ok(block.includes('if(!left.length)return;'),'đã hoàn thành bài hôm nay nhưng vẫn hiện hộp thoại hỏi');
+  assert.ok(block.includes('📅 Bài hôm nay')&&block.includes('📝 Bài kiểm tra bố mẹ giao'),'bài hôm nay và bài kiểm tra bố mẹ giao chưa tách riêng');
+  assert.ok(block.includes('id="askTodayGo"')&&block.includes('id="askTestGo"'),'thiếu hành động riêng cho bài hôm nay hoặc bài kiểm tra');
+});
 testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài chỉ đọc',()=>{
   const start=index.indexOf('function assignmentProgress(total,bits){'),end=index.indexOf('\n}',start),block=start>=0&&end>start?index.slice(start,end+2):'';
+assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,assignedSubject)')&&index.includes("const taskItems=viewMode==='selected'?Object.values(ALL).flat().filter(u=>chosen.includes(u.id)):(ALL[screenCfg.subject||sub]||[]).filter(u=>u.test);"),'chế độ bài kiểm tra chưa giới hạn theo môn được chọn');
+  assert.ok(index.includes("viewMode==='tests'?[sub]:viewMode==='selected'?Object.entries(SUBJ).filter"),'màn hình giới hạn vẫn hiển thị môn không được giao');
+  assert.ok(index.includes("viewMode==='tests'||viewMode==='selected'"),'chế độ giao bài chưa ẩn nút ôn tập phụ');
   assert.ok(block,'thiếu hàm tính tiến độ giao bài');
   const sandbox={};
   vm.runInNewContext(block+';this.progress=assignmentProgress;',sandbox);
