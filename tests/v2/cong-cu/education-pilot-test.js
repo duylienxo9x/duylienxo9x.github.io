@@ -303,7 +303,7 @@ testCase('EDU-28: ảnh nhúng DOCX được đọc theo relationship, nén ản
   assert.ok(index.includes("word/_rels/document.xml.rels")&&index.includes("getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')"),'thiếu đọc quan hệ ảnh trong DOCX');
   assert.ok(index.includes("toDataURL('image/webp',0.82)")&&index.includes('Math.max(im.naturalWidth,im.naturalHeight)<=800'),'thiếu nén/resize ảnh về tối đa 800px');
   assert.ok(index.includes('function examImageHtml(q)')&&index.includes('data-exam-image=')&&index.includes('max-width:min(100%,800px)'),'thiếu hiển thị ảnh co giãn');
-  assert.ok(index.includes("alt=\\\"Hình phóng to\\\"")&&index.includes('examImgClose'),'thiếu thao tác phóng to ảnh');
+  assert.ok(index.includes('alt="Hình phóng to"')&&index.includes('examImgClose'),'thiếu thao tác phóng to ảnh');
 });
 testCase('EDU-29: trình tạo và màn hình làm bài hỗ trợ trắc nghiệm, điền đáp án, tự luận và điểm câu',()=>{
   for(const id of ['cqType','cqPoints','cqShortAnswer','cqSampleAnswer'])assert.ok(index.includes('id="'+id+'"'),'thiếu trường '+id);
@@ -320,4 +320,4 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('qs.length>50'),'thiếu giới hạn 50 câu');
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
-console.log('Tổng:',passed+'/30 ca đạt');
+console.log('Tổng:',passed+'/31 ca đạt');
