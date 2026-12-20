@@ -301,7 +301,7 @@ testCase('EDU-27: parser đề học kỳ nhận diện phần, ba loại câu v
 });
 testCase('EDU-28: ảnh nhúng DOCX được đọc theo relationship, nén ảnh và render responsive/phóng to',()=>{
   assert.ok(index.includes("word/_rels/document.xml.rels")&&index.includes("getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')"),'thiếu đọc quan hệ ảnh trong DOCX');
-  assert.ok(index.includes("toDataURL('image/webp',0.82)")&&index.includes('Math.max(im.naturalWidth,im.naturalHeight)<=800'),'thiếu nén/resize ảnh về tối đa 800px');
+  assert.ok(index.includes("toDataURL('image/webp',0.82)")&&index.includes('Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight))'),'thiếu nén/resize ảnh về tối đa 800px');
   assert.ok(index.includes('function examImageHtml(q)')&&index.includes('data-exam-image=')&&index.includes('max-width:min(100%,800px)'),'thiếu hiển thị ảnh co giãn');
   assert.ok(index.includes('alt="Hình phóng to"')&&index.includes('examImgClose'),'thiếu thao tác phóng to ảnh');
 });
