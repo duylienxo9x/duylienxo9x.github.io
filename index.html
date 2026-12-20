@@ -1431,14 +1431,14 @@ function ttest(i){const EX=cur.exam;let qs=[];
   $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
  next();
 }
-function saveCustomQuizResult(id,ok,total,expired){
- const H=histOf();H.push({i:id,t:Date.now(),s:Math.round(ok/Math.max(1,total)*10),c:ok,q:total,expired:expired?1:0});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
+function saveCustomQuizResult(id,ok,total,expired,points,totalPoints){
+ const H=histOf(),score=Number.isFinite(+points)&&+totalPoints>0?Math.round((+points/+totalPoints)*100)/10:Math.round(ok/Math.max(1,total)*10);H.push({i:id,t:Date.now(),s:score,c:ok,q:total,points:+points||0,totalPoints:+totalPoints||0,expired:expired?1:0});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
 }
 function cquiz(i){
  const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.q,after:q.ans,lang:'vi',show:true}));
- const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total})=>{
+ const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total,points,totalPoints})=>{
   if(assessment.finished||assessment.expired)return;assessment.finished=true;clearTimeout(assessment.timer);
-  saveCustomQuizResult(u.id,ok,total,false);toast('Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng.');
+  saveCustomQuizResult(u.id,ok,total,false,points,totalPoints);toast('Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng.');
  }};
  activeCustomAssessment=assessment;
  if(+u.timeLimit>0)assessment.timer=setTimeout(()=>{
