@@ -1419,12 +1419,22 @@ function ttest(i){const EX=cur.exam;let qs=[];
   $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
  next();
 }
+function saveCustomQuizResult(id,ok,total,expired){
+ const H=histOf();H.push({i:id,t:Date.now(),s:Math.round(ok/Math.max(1,total)*10),c:ok,q:total,expired:expired?1:0});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
+}
 function cquiz(i){
- const qs=(cur.questions||[]).map(q=>Object.assign({},q,{say:q.q,after:q.ans,lang:'vi',show:true}));
- tquiz(i,qs,{onComplete:({ok,total})=>{
-  const H=histOf();H.push({i:cur.id,t:Date.now(),s:Math.round(ok/Math.max(1,total)*10),c:ok,q:total});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
-  toast('Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng.');
- }});
+ const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.q,after:q.ans,lang:'vi',show:true}));
+ const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total})=>{
+  if(assessment.finished||assessment.expired)return;assessment.finished=true;clearTimeout(assessment.timer);
+  saveCustomQuizResult(u.id,ok,total,false);toast('Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng.');
+ }};
+ activeCustomAssessment=assessment;
+ if(+u.timeLimit>0)assessment.timer=setTimeout(()=>{
+  if(assessment.finished||assessment.expired)return;assessment.expired=true;
+  const ok=ACC&&ACC.u===u.id?ACC.ok:0;saveCustomQuizResult(u.id,ok,qs.length,true);
+  toast('Đã hết thời gian. Kết quả: '+ok+'/'+qs.length+' câu đúng.');stepDone(i);
+ },Math.max(1,+u.timeLimit)*60000);
+ tquiz(i,qs,assessment);
 }
 function tquiz(i,qs,pass){const assessment=pass&&typeof pass==='object'?pass:null;let n=0,ok=0,fixed=0,hU=0;const HL=hintMax(qs.length);if(cur&&i>=0)ACC={u:cur.id,i,ok:0,n:0};const mt=(pass||i<0)?LIM.test:LIM.practice,miss=[],isT=q=>!q.show&&subOf(cur||{id:'t'})==='toan';
  /* gợi ý không trừ điểm, tối đa 10% số câu (làm tròn lên); câu đã mở gợi ý xem lại không tốn thêm lượt */
