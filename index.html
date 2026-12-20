@@ -1598,7 +1598,7 @@ async function readDocxText(file){
    if(us>4*1024*1024)throw new Error('Phần nội dung Word sau giải nén vượt quá 4 MB. Vui lòng chia nhỏ tài liệu.');
    const ln=v.getUint16(lo+26,true),le=v.getUint16(lo+28,true),start=lo+30+ln+le,compressed=buf.slice(start,start+cs);
    if(method===0)xml=new TextDecoder().decode(compressed);
-   else if(method===8){if(typeof DecompressionStream==='undefined')throw new Error('Trình duyệt chưa hỗ trợ giải nén DOCX. Hãy dùng Chrome hoặc Edge bản mới.');const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));xml=await new Response(stream).text()}
+   else if(method===8){if(typeof DecompressionStream==='undefined')throw new Error('Trình duyệt chưa hỗ trợ giải nén DOCX. Hãy dùng Chrome hoặc Edge bản mới.');const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw')),reader=stream.getReader(),chunks=[];let total=0;for(;;){const part=await reader.read();if(part.done)break;total+=part.value.byteLength;if(total>4*1024*1024){await reader.cancel();throw new Error('Phần nội dung Word sau giải nén vượt quá 4 MB. Vui lòng chia nhỏ tài liệu.')}chunks.push(part.value)}const merged=new Uint8Array(total);let offset=0;chunks.forEach(x=>{merged.set(x,offset);offset+=x.length});xml=new TextDecoder().decode(merged)}
    else throw new Error('Tệp Word dùng kiểu nén chưa được hỗ trợ.');
    break;
   }
