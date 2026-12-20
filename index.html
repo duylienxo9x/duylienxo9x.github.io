@@ -1541,8 +1541,27 @@ function notifyChildUpdate(k,e,previous){
  const old=current&&current.t||0;
  if(!current||notice.t>=old)LW('shushi_kid_notice',notice);
 }
+function validateCustomQuizDraft(d){
+ if(!d||!String(d.title||'').trim())return 'Bố mẹ nhập tên bài kiểm tra.';
+ const qs=Array.isArray(d.questions)?d.questions:[];
+ if(qs.length<3)return 'Bài kiểm tra cần ít nhất 3 câu.';
+ if(qs.length>20)return 'Mỗi bài kiểm tra tối đa 20 câu.';
+ for(let i=0;i<qs.length;i++){
+  const q=qs[i],opts=(q.opts||[]).map(x=>String(x||'').trim());
+  if(!String(q.q||'').trim()||opts.length!==3||opts.some(x=>!x)||new Set(opts).size!==3||!opts.includes(String(q.ans||''))||!String(q.why||'').trim())return 'Câu '+(i+1)+' cần có câu hỏi, 3 lựa chọn khác nhau, đáp án đúng và giải thích.';
+ }
+ return '';
+}
+function customUnitsForSubject(base,custom,subject){
+ return (base||[]).filter(u=>!u.custom).concat((custom||[]).filter(u=>u.subject===subject).map(u=>Object.assign({},u,{custom:true})));
+}
+function applyCustomUnits(){
+ const custom=(X().custom&&X().custom.v)||[];
+ for(const sk of Object.keys(SUBJ))ALL[sk]=customUnitsForSubject(ALL[sk],custom,sk);
+ if(ALL[sub])DATA=ALL[sub];
+}
 function mergeX(r){const x=X();let ch=0,notice=null;for(const k in r){if(r[k]&&(+r[k].t||0)>((x[k]&&+x[k].t)||0)){const previous=x[k];x[k]=r[k];ch=1;if((k==='plan'||k==='wk'||k==='screen')&&(previous||Date.now()-(+r[k].t||0)<600000)&&(!notice||k==='plan'||k==='screen'))notice={k,e:r[k],previous}}}
- if(ch){LW('shushi_x',x);if(notice)notifyChildUpdate(notice.k,notice.e,notice.previous);if(DATA.length&&!$('#home').classList.contains('hide'))renderMap()}}
+ if(ch){LW('shushi_x',x);if(r.custom)applyCustomUnits();if(notice)notifyChildUpdate(notice.k,notice.e,notice.previous);if(DATA.length&&!$('#home').classList.contains('hide'))renderMap()}}
 const YEAR0=+new Date(2026,8,7);/* ngày khai giảng (thứ Hai) – bố mẹ chỉnh tuần trong Góc bố mẹ */
 function wkNow(){const w=X().wk&&X().wk.v,base=w?[+w.w,monday(+w.at)]:[1,monday(YEAR0)];return Math.max(1,Math.min(35,base[0]+Math.round((monday(Date.now())-base[1])/6048e5)))}
 function firstUndone(u){const p=prog[u.id]||[];for(let k=0;k<nSteps(u);k++)if(!p[k])return k;return -1}
@@ -1712,6 +1731,7 @@ function parentRev(again){clearInterval(watchT);const all=allLog(),days=[...new 
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 const uName=id=>{const u=Object.values(ALL).flat().find(x=>x.id===id);return u?SUBJ[subOf(u)].ic+' '+u.title:id==='on'?'Ôn tập':id};
 let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;
+let customDraft={subject:'toan',title:'',difficulty:'Vừa',question:'',a:'',b:'',c:'',answer:0,why:'',questions:[]};
 /* mã gia đình (từ 19b): mã mới 10 chữ số ngẫu nhiên (crypto) → khó dò hơn mã 6 số cũ; mã cũ vẫn dùng được.
    Apps Script bản cũ chỉ nhận 6 số: thử trước, máy chủ chưa nhận 10 số thì tạm tạo mã 6 số như cũ */
 const famFmt=c=>c.length===10?c.slice(0,5)+' '+c.slice(5):c.slice(0,3)+' '+c.slice(3);
