@@ -314,7 +314,7 @@ testCase('EDU-29: trình tạo và màn hình làm bài hỗ trợ trắc nghi�
 });
 testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và giới hạn import cũ được giữ',()=>{
   assert.ok(index.includes("timeLimit:40"),'thời gian mặc định chưa là 40 phút');
-  assert.ok(index.includes('value="40"')&&index.includes('40 phút (đề thi thử)'),'thiếu lựa chọn 40 phút');
+  assert.ok(index.includes('value="40"')&&index.includes('40 phút (đề thi thử)'),'thiếu lựa chọn 40 phút');assert.ok(index.includes('Number.isFinite(+d.timeLimit)?+d.timeLimit:40'),'không giữ lựa chọn không giới hạn khi lưu');
   assert.ok(index.includes('MẪU ĐỀ THI HỌC KỲ 1 LỚP 2'),'mẫu DOCX chưa theo cấu trúc mới');
   assert.ok(index.includes('file.size>8*1024*1024')&&index.includes('/\\.docx$/i'),'thiếu giới hạn 8 MB hoặc chặn .doc');
   assert.ok(index.includes('qs.length>50'),'thiếu giới hạn 50 câu');
