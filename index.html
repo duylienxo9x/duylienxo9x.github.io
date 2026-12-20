@@ -1754,6 +1754,28 @@ function psAll(){const A=allLog().filter(e=>e.u!=='on'||e.g),by={};A.forEach(e=>
  return {A,S:Object.values(by).map(x=>Object.assign(x,{d:psEval(x.ev,x.u),s:subOf(x.u)})),nd:new Set(A.map(e=>dayStr(e.t))).size}}
 function psTip(x){let k=x.d.top&&PS_ERR[x.d.top[0]]?x.d.top[0]:null;if(!k)x.ev.slice(-10).forEach(e=>{if(!e.ok&&!k){try{const r=errWhy({q:e.q,ans:e.r},e.a);if(r&&PS_ERR[r.k])k=r.k}catch(z){}}});return k?PS_ERR[k][1]:PS_TIP[x.d.st]}
 const psWhyShort=d=>d.top?`sai ${d.top[1]} lần cùng lỗi "${esc((PS_ERR[d.top[0]]||[d.top[0]])[0])}" trong 10 câu gần nhất`:`đúng ngay ${Math.round(d.P*100)}% ở 10 câu gần nhất, làm trong ${d.days} ngày`;
+ 
+function assignmentProgress(total,bits){
+ const n=Math.min(8,Math.max(0,+total||0)),v=(+bits||0);let done=0;
+ for(let i=0;i<n;i++)if(v&(1<<i))done++;
+ return {done,total:n,started:done>0,complete:n>0&&done===n};
+}
+function assignedWorkSummary(S){
+ const sc=(X().screen&&X().screen.v)||{},mode=sc.mode||'all';
+ if(mode!=='selected'&&mode!=='tests')return '';
+ const all=Object.values(ALL).flat(),units=mode==='tests'?all.filter(u=>u.test):all.filter(u=>(sc.items||[]).includes(u.id));
+ if(!units.length)return '<div class="pvc"><h4 style="margin:0 0 6px">🎯 Tiến độ bài bố mẹ giao</h4><p class="pvmu" style="margin:0">Bố mẹ chưa chọn bài nào.</p></div>';
+ const rows=units.map(u=>{
+  const p=assignmentProgress(nSteps(u),remoteProg[u.id]),x=S.find(z=>z.u.id===u.id);
+  const status=!remoteProgReady?'Chưa có dữ liệu đồng bộ':p.complete?'Hoàn thành':p.started?'Đang làm':'Chưa bắt đầu';
+  const result=x?(' · '+x.d.ok+'/'+x.d.n+' câu đúng'):'';
+  return {u,p,status,result};
+ });
+ const done=remoteProgReady?rows.filter(x=>x.p.complete).length:0,started=remoteProgReady?rows.filter(x=>x.p.started&&!x.p.complete).length:0,not=remoteProgReady?rows.filter(x=>!x.p.started).length:0;
+ const summary=remoteProgReady?done+'/'+units.length+' hoàn thành · '+started+' đang làm · '+not+' chưa bắt đầu':'Chưa nhận được tiến độ từ máy con';
+ const list=mode==='selected'?'<div style="max-height:220px;overflow:auto;display:grid;gap:7px;margin-top:8px">'+rows.map(x=>'<div style="padding:7px 9px;background:var(--soft);border-radius:10px"><b>'+esc(x.u.title)+'</b><br><small class="pvmu">'+x.status+' · '+x.p.done+'/'+x.p.total+' chặng'+x.result+'</small> <button class="pvlink" data-pt="learn" data-ls="all" data-lf="all" data-lo="'+esc(x.u.id)+'">Xem kết quả →</button></div>').join('')+'</div>':'<p class="pvmu" style="margin:6px 0 0">Hiện có '+units.length+' đề kiểm tra Toán. Tiến độ trên tính cả đề con đã hoàn thành trước đó. <button class="pvlink" data-pt="ach">Xem lịch sử bài làm →</button></p>';
+ return '<div class="pvc"><h4 style="margin:0 0 6px">🎯 Tiến độ bài bố mẹ giao</h4><b>'+summary+'</b>'+list+(mode==='selected'?'<small class="pvmu" style="display:block;margin-top:7px">Tiến độ hiện tại có tính cả chặng con đã hoàn thành trước khi bố mẹ giao bài.</small>':'')+'</div>';
+}
 /* 🏠 Tổng quan (thay tab 🌟 Tóm tắt + 📊 Hôm nay): hôm nay, theo môn, 4 nhóm kỹ năng, 1–2 gợi ý có căn cứ, bài hôm nay; tự cập nhật 20 giây khi có mã gia đình */
 function parentSum(again){if(!again)clearInterval(watchT);const DAY=864e5,now=Date.now(),{A,S,nd}=psAll(),d0=dayStr();
  const T=A.filter(e=>dayStr(e.t)===d0),W=T.filter(e=>!e.ok),T7=A.filter(e=>e.t>now-7*DAY),m7=Math.round(T7.reduce((a,e)=>a+Math.min(e.ms||0,18e4),0)/6e4),
