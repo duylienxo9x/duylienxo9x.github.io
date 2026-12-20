@@ -1,2673 +1,4401 @@
 {
- "version": 1,
- "book": "Tiếng Việt 2 – Kết nối tri thức (luyện tập tự soạn theo tuần)",
- "units": [
-  {
-   "id": "v1",
-   "no": 1,
-   "chap": "Luyện vần",
-   "title": "Vần ao, au, âu",
-   "vi": "Con cáo, cây cau, con trâu",
-   "color": "#ff7a59",
-   "sticker": "🦊",
-   "intro": "",
-   "words": [
-    {
-     "w": "con cáo",
-     "pic": "🦊",
-     "ex": "Con cáo có cái đuôi dài."
-    },
-    {
-     "w": "cây cau",
-     "pic": "🌴",
-     "ex": "Cây cau cao vút trước nhà."
-    },
-    {
-     "w": "con trâu",
-     "pic": "🐃",
-     "ex": "Con trâu kéo cày ngoài ruộng."
-    },
-    {
-     "w": "quả táo",
-     "pic": "🍎",
-     "ex": "Quả táo đỏ rất ngọt."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "con cáo",
-     "gap": "áo",
-     "opts": [
-      "áo",
-      "áu",
-      "ấu"
-     ],
-     "pic": "🦊"
-    },
-    {
-     "w": "con trâu",
-     "gap": "âu",
-     "opts": [
-      "âu",
-      "au",
-      "ao"
-     ],
-     "pic": "🐃"
-    },
-    {
-     "w": "quả táo",
-     "gap": "áo",
-     "opts": [
-      "áo",
-      "áu",
-      "éo"
-     ],
-     "pic": "🍎"
-    },
-    {
-     "w": "cây cau",
-     "gap": "au",
-     "opts": [
-      "au",
-      "ao",
-      "âu"
-     ],
-     "pic": "🌴"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Con trâu ăn cỏ ngoài đồng.",
-     "pic": "🐃"
-    },
-    {
-     "s": "Mẹ mua quả táo đỏ.",
-     "pic": "🍎"
-    }
-   ]
-  },
-  {
-   "id": "v2",
-   "no": 2,
-   "chap": "Luyện vần",
-   "title": "Vần oa, oe, uy",
-   "vi": "Bông hoa, chú khỉ xòe tay",
-   "color": "#3fb27f",
-   "sticker": "🌸",
-   "intro": "",
-   "words": [
-    {
-     "w": "bông hoa",
-     "pic": "🌸",
-     "ex": "Bông hoa hồng nở thơm ngát."
-    },
-    {
-     "w": "tàu thủy",
-     "pic": "🚢",
-     "ex": "Tàu thủy chạy trên biển."
-    },
-    {
-     "w": "hoa huệ",
-     "pic": "🌼",
-     "ex": "Mẹ cắm hoa huệ trên bàn."
-    },
-    {
-     "w": "khỏe mạnh",
-     "pic": "💪",
-     "ex": "Em ăn ngủ đủ để khỏe mạnh."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "bông hoa",
-     "gap": "oa",
-     "opts": [
-      "oa",
-      "oe",
-      "uy"
-     ],
-     "pic": "🌸"
-    },
-    {
-     "w": "tàu thủy",
-     "gap": "ủy",
-     "opts": [
-      "ủy",
-      "ỏa",
-      "ẻo"
-     ],
-     "pic": "🚢"
-    },
-    {
-     "w": "khỏe mạnh",
-     "gap": "ỏe",
-     "opts": [
-      "ỏe",
-      "ỏa",
-      "ủy"
-     ],
-     "pic": "💪"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Vườn nhà em có nhiều bông hoa.",
-     "pic": "🌸"
-    },
-    {
-     "s": "Em ăn rau để khỏe mạnh.",
-     "pic": "🥦"
-    }
-   ]
-  },
-  {
-   "id": "v3",
-   "no": 3,
-   "chap": "Luyện vần",
-   "title": "Vần ương, ươc",
-   "vi": "Con đường, thước kẻ",
-   "color": "#2d9cdb",
-   "sticker": "📏",
-   "intro": "",
-   "words": [
-    {
-     "w": "thước kẻ",
-     "pic": "📏",
-     "ex": "Em dùng thước kẻ để kẻ lề."
-    },
-    {
-     "w": "con đường",
-     "pic": "🛣️",
-     "ex": "Con đường đến trường có hàng cây."
-    },
-    {
-     "w": "nước biển",
-     "pic": "🌊",
-     "ex": "Nước biển mặn và xanh."
-    },
-    {
-     "w": "giường ngủ",
-     "pic": "🛏️",
-     "ex": "Giường ngủ của em rất gọn gàng."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "thước kẻ",
-     "gap": "ước",
-     "opts": [
-      "ước",
-      "ương",
-      "ướt"
-     ],
-     "pic": "📏"
-    },
-    {
-     "w": "con đường",
-     "gap": "ường",
-     "opts": [
-      "ường",
-      "ước",
-      "ưng"
-     ],
-     "pic": "🛣️"
-    },
-    {
-     "w": "nước biển",
-     "gap": "ước",
-     "opts": [
-      "ước",
-      "ướt",
-      "ương"
-     ],
-     "pic": "🌊"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Em dùng thước kẻ để kẻ vở.",
-     "pic": "📏"
-    },
-    {
-     "s": "Nước biển trong xanh.",
-     "pic": "🌊"
-    }
-   ]
-  },
-  {
-   "id": "v10",
-   "no": 10,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Niềm vui tuổi thơ",
-   "title": "Gọi bạn · Tớ nhớ cậu",
-   "vi": "c/k, iêu/ươu, en/eng · từ chỉ tình cảm bạn bè",
-   "color": "#ff7a59",
-   "sticker": "👫",
-   "intro": "",
-   "weeks": [
-    10
-   ],
-   "sgk": "Bài 17–18",
-   "words": [
-    {
-     "w": "bạn bè",
-     "pic": "👫",
-     "ex": "Bạn bè trong lớp luôn giúp đỡ nhau."
-    },
-    {
-     "w": "kết bạn",
-     "pic": "🤝",
-     "ex": "Em thích kết bạn với mọi người."
-    },
-    {
-     "w": "cái kéo",
-     "pic": "✂️",
-     "ex": "Em dùng cái kéo để cắt giấy."
-    },
-    {
-     "w": "con hươu",
-     "pic": "🦌",
-     "ex": "Con hươu có cái cổ rất dài."
-    },
-    {
-     "w": "cánh diều",
-     "pic": "🪁",
-     "ex": "Cánh diều bay cao trên trời."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "con hươu",
-     "gap": "ươu",
-     "opts": [
-      "ươu",
-      "iêu",
-      "ưu"
-     ],
-     "pic": "🦌"
-    },
-    {
-     "w": "cánh diều",
-     "gap": "iều",
-     "opts": [
-      "iều",
-      "ườu",
-      "ều"
-     ],
-     "pic": "🪁"
-    },
-    {
-     "w": "cái kéo",
-     "gap": "k",
-     "opts": [
-      "k",
-      "c",
-      "q"
-     ],
-     "pic": "✂️"
-    },
-    {
-     "w": "cái kẻng",
-     "gap": "ẻng",
-     "opts": [
-      "ẻng",
-      "ẻn",
-      "ảng"
-     ],
-     "pic": "🔔"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Hai bạn nhỏ cùng nhau đi học.",
-     "pic": "🎒"
-    },
-    {
-     "s": "Tớ rất nhớ cậu bạn thân.",
-     "pic": "🤗"
-    },
-    {
-     "s": "Các bạn chơi kéo co ở sân trường.",
-     "pic": "🏫"
-    }
-   ],
-   "story": {
-    "t": "Cú Bông kết bạn",
-    "f": [
-     {
-      "pic": "🦉",
-      "s": "Cú Bông đến lớp mới, chưa quen ai."
-     },
-     {
-      "pic": "🐿️",
-      "s": "Bạn Sóc mời Cú Bông ăn hạt dẻ."
-     },
-     {
-      "pic": "🪁",
-      "s": "Hai bạn cùng nhau thả diều."
-     },
-     {
-      "pic": "🤗",
-      "s": "Từ đó, Cú Bông và Sóc là bạn thân."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v11",
-   "no": 11,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Niềm vui tuổi thơ",
-   "title": "Chữ A và những người bạn · Nhím nâu kết bạn",
-   "vi": "g/gh, iu/ưu, iên/iêng · từ chỉ đặc điểm, hoạt động",
-   "color": "#3fb27f",
-   "sticker": "🦔",
-   "intro": "",
-   "weeks": [
-    11
-   ],
-   "sgk": "Bài 19–20",
-   "words": [
-    {
-     "w": "con nhím",
-     "pic": "🦔",
-     "ex": "Con nhím có bộ lông nhọn."
-    },
-    {
-     "w": "cái ghế",
-     "pic": "🪑",
-     "ex": "Em ngồi trên cái ghế nhỏ."
-    },
-    {
-     "w": "con gà",
-     "pic": "🐔",
-     "ex": "Con gà trống gáy ò ó o."
-    },
-    {
-     "w": "cái rìu",
-     "pic": "🪓",
-     "ex": "Bác tiều phu cầm cái rìu vào rừng."
-    },
-    {
-     "w": "con kiến",
-     "pic": "🐜",
-     "ex": "Con kiến tha mồi về tổ."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "cái ghế",
-     "gap": "gh",
-     "opts": [
-      "gh",
-      "g",
-      "ng"
-     ],
-     "pic": "🪑"
-    },
-    {
-     "w": "con gà",
-     "gap": "g",
-     "opts": [
-      "g",
-      "gh",
-      "ng"
-     ],
-     "pic": "🐔"
-    },
-    {
-     "w": "cái rìu",
-     "gap": "ìu",
-     "opts": [
-      "ìu",
-      "ừu",
-      "ìa"
-     ],
-     "pic": "🪓"
-    },
-    {
-     "w": "tiếng chim",
-     "gap": "iếng",
-     "opts": [
-      "iếng",
-      "iến",
-      "ướng"
-     ],
-     "pic": "🐦"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Nhím nâu có bộ lông nhọn.",
-     "pic": "🦔"
-    },
-    {
-     "s": "Chữ A đứng đầu bảng chữ cái.",
-     "pic": "🔤"
-    },
-    {
-     "s": "Các bạn vui vẻ chơi cùng nhau.",
-     "pic": "😊"
-    }
-   ],
-   "story": {
-    "t": "Nhím con tìm bạn",
-    "f": [
-     {
-      "pic": "🦔",
-      "s": "Nhím con đi chơi một mình trong rừng."
-     },
-     {
-      "pic": "🌧️",
-      "s": "Trời đổ mưa to, Nhím run lên."
-     },
-     {
-      "pic": "🐰",
-      "s": "Thỏ trắng mời Nhím vào hang trú mưa."
-     },
-     {
-      "pic": "😊",
-      "s": "Mưa tạnh, hai bạn cùng chơi vui vẻ."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v12",
-   "no": 12,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Niềm vui tuổi thơ",
-   "title": "Thả diều · Tớ là Lê-gô",
-   "vi": "ng/ngh, ch/tr, uôn/uông · từ chỉ đồ chơi",
-   "color": "#38b6ff",
-   "sticker": "🪁",
-   "intro": "",
-   "weeks": [
-    12
-   ],
-   "sgk": "Bài 21–22",
-   "words": [
-    {
-     "w": "con diều",
-     "pic": "🪁",
-     "ex": "Em thả con diều ngoài đồng."
-    },
-    {
-     "w": "quả bóng",
-     "pic": "⚽",
-     "ex": "Các bạn đá quả bóng ở sân."
-    },
-    {
-     "w": "gấu bông",
-     "pic": "🧸",
-     "ex": "Em ôm gấu bông đi ngủ."
-    },
-    {
-     "w": "chuông gió",
-     "pic": "🎐",
-     "ex": "Chuông gió kêu leng keng."
-    },
-    {
-     "w": "cuộn len",
-     "pic": "🧶",
-     "ex": "Bà dùng cuộn len để đan áo."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "con nghé",
-     "gap": "ngh",
-     "opts": [
-      "ngh",
-      "ng",
-      "gh"
-     ],
-     "pic": "🐃"
-    },
-    {
-     "w": "chuông gió",
-     "gap": "uông",
-     "opts": [
-      "uông",
-      "uôn",
-      "ương"
-     ],
-     "pic": "🎐"
-    },
-    {
-     "w": "cái trống",
-     "gap": "tr",
-     "opts": [
-      "tr",
-      "ch",
-      "s"
-     ],
-     "pic": "🥁"
-    },
-    {
-     "w": "cuộn len",
-     "gap": "uộn",
-     "opts": [
-      "uộn",
-      "uộng",
-      "ộn"
-     ],
-     "pic": "🧶"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Chiều nay em ra đồng thả diều.",
-     "pic": "🪁"
-    },
-    {
-     "s": "Gấu bông là đồ chơi em thích.",
-     "pic": "🧸"
-    },
-    {
-     "s": "Bé xếp lê-gô thành ngôi nhà.",
-     "pic": "🏠"
-    }
-   ],
-   "story": {
-    "t": "Chiếc diều giấy",
-    "f": [
-     {
-      "pic": "✂️",
-      "s": "Bố và em làm một chiếc diều giấy."
-     },
-     {
-      "pic": "🌬️",
-      "s": "Chiều có gió, em mang diều ra đồng."
-     },
-     {
-      "pic": "🪁",
-      "s": "Chiếc diều bay cao lên trời xanh."
-     },
-     {
-      "pic": "🌇",
-      "s": "Trời tối, em cuộn dây mang diều về."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v13",
-   "no": 13,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Niềm vui tuổi thơ",
-   "title": "Rồng rắn lên mây · Nặn đồ chơi",
-   "vi": "d/gi, s/x, ươn/ương · dấu phẩy",
-   "color": "#9b51e0",
-   "sticker": "🐉",
-   "intro": "",
-   "weeks": [
-    13
-   ],
-   "sgk": "Bài 23–24",
-   "words": [
-    {
-     "w": "con rồng",
-     "pic": "🐉",
-     "ex": "Con rồng trong tranh có vảy vàng."
-    },
-    {
-     "w": "con rắn",
-     "pic": "🐍",
-     "ex": "Con rắn bò trong bụi cỏ."
-    },
-    {
-     "w": "quả xoài",
-     "pic": "🥭",
-     "ex": "Quả xoài chín vàng thơm phức."
-    },
-    {
-     "w": "vườn rau",
-     "pic": "🥬",
-     "ex": "Bà trồng vườn rau xanh tốt."
-    },
-    {
-     "w": "con dê",
-     "pic": "🐐",
-     "ex": "Con dê thích ăn lá cây."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "quả xoài",
-     "gap": "x",
-     "opts": [
-      "x",
-      "s",
-      "ch"
-     ],
-     "pic": "🥭"
-    },
-    {
-     "w": "ngôi sao",
-     "gap": "s",
-     "opts": [
-      "s",
-      "x",
-      "ch"
-     ],
-     "pic": "⭐"
-    },
-    {
-     "w": "vườn rau",
-     "gap": "ườn",
-     "opts": [
-      "ườn",
-      "ường",
-      "ờn"
-     ],
-     "pic": "🥬"
-    },
-    {
-     "w": "cơn gió",
-     "gap": "gi",
-     "opts": [
-      "gi",
-      "d",
-      "r"
-     ],
-     "pic": "🌬️"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Em nặn con mèo, con thỏ và con gà.",
-     "pic": "🐰"
-    },
-    {
-     "s": "Các bạn chơi rồng rắn lên mây.",
-     "pic": "🐉"
-    },
-    {
-     "s": "Vườn rau nhà bà xanh mướt.",
-     "pic": "🥬"
-    }
-   ],
-   "story": {
-    "t": "Bé nặn đồ chơi",
-    "f": [
-     {
-      "pic": "🎨",
-      "s": "Bé lấy đất nặn nhiều màu ra bàn."
-     },
-     {
-      "pic": "🐱",
-      "s": "Bé nặn một con mèo màu vàng."
-     },
-     {
-      "pic": "🐰",
-      "s": "Bé nặn thêm con thỏ và con gà."
-     },
-     {
-      "pic": "👏",
-      "s": "Mẹ khen bé nặn rất khéo."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v14",
-   "no": 14,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Mái ấm gia đình",
-   "title": "Sự tích hoa tỉ muội · Em mang về yêu thương",
-   "vi": "iên/yêu/uyên, r/d/gi, ai/ay · từ chỉ người trong gia đình",
-   "color": "#ff5c8a",
-   "sticker": "🌸",
-   "intro": "",
-   "weeks": [
-    14
-   ],
-   "sgk": "Bài 25–26",
-   "words": [
-    {
-     "w": "ông bà",
-     "pic": "👴",
-     "ex": "Em yêu ông bà nhiều lắm."
-    },
-    {
-     "w": "bố mẹ",
-     "pic": "👪",
-     "ex": "Bố mẹ đưa em đi chơi công viên."
-    },
-    {
-     "w": "em bé",
-     "pic": "👶",
-     "ex": "Em bé đang ngủ ngon."
-    },
-    {
-     "w": "chị gái",
-     "pic": "👧",
-     "ex": "Chị gái dạy em đọc truyện."
-    },
-    {
-     "w": "con thuyền",
-     "pic": "⛵",
-     "ex": "Con thuyền trôi trên sông."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "con thuyền",
-     "gap": "uyền",
-     "opts": [
-      "uyền",
-      "iền",
-      "ườn"
-     ],
-     "pic": "⛵"
-    },
-    {
-     "w": "yêu thương",
-     "gap": "yêu",
-     "opts": [
-      "yêu",
-      "iêu",
-      "ưu"
-     ],
-     "pic": "❤️"
-    },
-    {
-     "w": "bàn tay",
-     "gap": "ay",
-     "opts": [
-      "ay",
-      "ai",
-      "ây"
-     ],
-     "pic": "✋"
-    },
-    {
-     "w": "cá rô",
-     "gap": "r",
-     "opts": [
-      "r",
-      "d",
-      "gi"
-     ],
-     "pic": "🐟"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Hai chị em rất thương nhau.",
-     "pic": "👭"
-    },
-    {
-     "s": "Cả nhà quây quần bên mâm cơm.",
-     "pic": "🍚"
-    },
-    {
-     "s": "Em bé cười rất đáng yêu.",
-     "pic": "👶"
-    }
-   ],
-   "story": {
-    "t": "Bông hoa tặng mẹ",
-    "f": [
-     {
-      "pic": "🌸",
-      "s": "Hai chị em thấy hoa nở trong vườn."
-     },
-     {
-      "pic": "✂️",
-      "s": "Chị cắt một cành hoa thật đẹp."
-     },
-     {
-      "pic": "💐",
-      "s": "Em cắm hoa vào lọ."
-     },
-     {
-      "pic": "👩",
-      "s": "Mẹ về, cười thật tươi khi thấy hoa."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v15",
-   "no": 15,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Mái ấm gia đình",
-   "title": "Mẹ · Trò chơi của bố",
-   "vi": "l/n, ao/au · từ chỉ tình cảm gia đình",
-   "color": "#f2994a",
-   "sticker": "👩",
-   "intro": "",
-   "weeks": [
-    15
-   ],
-   "sgk": "Bài 27–28",
-   "words": [
-    {
-     "w": "mẹ hiền",
-     "pic": "👩",
-     "ex": "Em có một người mẹ hiền."
-    },
-    {
-     "w": "bố",
-     "pic": "👨",
-     "ex": "Bố đưa em đến trường."
-    },
-    {
-     "w": "ngôi sao",
-     "pic": "⭐",
-     "ex": "Ngôi sao lấp lánh trên trời."
-    },
-    {
-     "w": "quả lê",
-     "pic": "🍐",
-     "ex": "Quả lê ăn giòn và mát."
-    },
-    {
-     "w": "nồi cơm",
-     "pic": "🍚",
-     "ex": "Nồi cơm mẹ nấu thơm lừng."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "quả lê",
-     "gap": "l",
-     "opts": [
-      "l",
-      "n",
-      "nh"
-     ],
-     "pic": "🍐"
-    },
-    {
-     "w": "nồi cơm",
-     "gap": "n",
-     "opts": [
-      "n",
-      "l",
-      "nh"
-     ],
-     "pic": "🍚"
-    },
-    {
-     "w": "ngôi sao",
-     "gap": "ao",
-     "opts": [
-      "ao",
-      "au",
-      "âu"
-     ],
-     "pic": "⭐"
-    },
-    {
-     "w": "rau cải",
-     "gap": "au",
-     "opts": [
-      "au",
-      "ao",
-      "âu"
-     ],
-     "pic": "🥬"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Mẹ quạt cho con ngủ ngon.",
-     "pic": "🌙"
-    },
-    {
-     "s": "Bố chơi đố vui với em.",
-     "pic": "🎲"
-    },
-    {
-     "s": "Em yêu bố mẹ nhiều lắm.",
-     "pic": "❤️"
-    }
-   ],
-   "story": {
-    "t": "Bố chơi cùng em",
-    "f": [
-     {
-      "pic": "🏠",
-      "s": "Chủ nhật, bố được nghỉ ở nhà."
-     },
-     {
-      "pic": "🎲",
-      "s": "Bố bày trò chơi đố vui cho em."
-     },
-     {
-      "pic": "🤔",
-      "s": "Em suy nghĩ rồi trả lời đúng."
-     },
-     {
-      "pic": "🤗",
-      "s": "Bố ôm em, khen em giỏi."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v16",
-   "no": 16,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Mái ấm gia đình",
-   "title": "Cánh cửa nhớ bà · Thương ông",
-   "vi": "ch/tr, at/ac · từ chỉ sự vật, hoạt động",
-   "color": "#56ccf2",
-   "sticker": "👵",
-   "intro": "",
-   "weeks": [
-    16
-   ],
-   "sgk": "Bài 29–30",
-   "words": [
-    {
-     "w": "ông nội",
-     "pic": "👴",
-     "ex": "Ông nội kể chuyện cho em nghe."
-    },
-    {
-     "w": "bà ngoại",
-     "pic": "👵",
-     "ex": "Bà ngoại may áo cho em."
-    },
-    {
-     "w": "cánh cửa",
-     "pic": "🚪",
-     "ex": "Em mở cánh cửa đón bố về."
-    },
-    {
-     "w": "bản nhạc",
-     "pic": "🎵",
-     "ex": "Cô giáo chơi một bản nhạc vui."
-    },
-    {
-     "w": "quả chuối",
-     "pic": "🍌",
-     "ex": "Quả chuối chín có vỏ vàng."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "bản nhạc",
-     "gap": "ạc",
-     "opts": [
-      "ạc",
-      "ạt",
-      "ặc"
-     ],
-     "pic": "🎵"
-    },
-    {
-     "w": "bãi cát",
-     "gap": "át",
-     "opts": [
-      "át",
-      "ác",
-      "ất"
-     ],
-     "pic": "🏖️"
-    },
-    {
-     "w": "quả chuối",
-     "gap": "ch",
-     "opts": [
-      "ch",
-      "tr",
-      "gi"
-     ],
-     "pic": "🍌"
-    },
-    {
-     "w": "cây tre",
-     "gap": "tr",
-     "opts": [
-      "tr",
-      "ch",
-      "s"
-     ],
-     "pic": "🎋"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Em bóp vai cho bà.",
-     "pic": "👵"
-    },
-    {
-     "s": "Bà kể chuyện cổ tích cho em nghe.",
-     "pic": "📖"
-    },
-    {
-     "s": "Ông dạy em tưới cây.",
-     "pic": "🌱"
-    }
-   ],
-   "story": {
-    "t": "Về quê thăm ông bà",
-    "f": [
-     {
-      "pic": "🚌",
-      "s": "Cả nhà về quê thăm ông bà."
-     },
-     {
-      "pic": "👵",
-      "s": "Bà ra tận cổng đón em."
-     },
-     {
-      "pic": "🌱",
-      "s": "Em giúp ông tưới cây trong vườn."
-     },
-     {
-      "pic": "👋",
-      "s": "Chiều về, em vẫy tay chào ông bà."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v17",
-   "no": 17,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Mái ấm gia đình",
-   "title": "Ánh sáng của yêu thương · Chơi chong chóng",
-   "vi": "iu/ưu, ăt/ăc, ât/âc · dấu phẩy",
-   "color": "#27ae60",
-   "sticker": "💡",
-   "intro": "",
-   "weeks": [
-    17
-   ],
-   "sgk": "Bài 31–32",
-   "words": [
-    {
-     "w": "mặt trời",
-     "pic": "☀️",
-     "ex": "Mặt trời mọc ở đằng đông."
-    },
-    {
-     "w": "bậc thang",
-     "pic": "🪜",
-     "ex": "Em bước từng bậc thang lên lầu."
-    },
-    {
-     "w": "bật đèn",
-     "pic": "💡",
-     "ex": "Trời tối, mẹ bật đèn lên."
-    },
-    {
-     "w": "con cừu",
-     "pic": "🐑",
-     "ex": "Con cừu có bộ lông trắng xốp."
-    },
-    {
-     "w": "cái đèn pin",
-     "pic": "🔦",
-     "ex": "Bố soi cái đèn pin tìm đồ."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "mặt trời",
-     "gap": "ặt",
-     "opts": [
-      "ặt",
-      "ặc",
-      "ật"
-     ],
-     "pic": "☀️"
-    },
-    {
-     "w": "bậc thang",
-     "gap": "ậc",
-     "opts": [
-      "ậc",
-      "ật",
-      "ặc"
-     ],
-     "pic": "🪜"
-    },
-    {
-     "w": "bật đèn",
-     "gap": "ật",
-     "opts": [
-      "ật",
-      "ậc",
-      "ặt"
-     ],
-     "pic": "💡"
-    },
-    {
-     "w": "con cừu",
-     "gap": "ừu",
-     "opts": [
-      "ừu",
-      "ìu",
-      "ầu"
-     ],
-     "pic": "🐑"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Mẹ bật đèn cho em học bài.",
-     "pic": "💡"
-    },
-    {
-     "s": "Hai anh em chơi chong chóng.",
-     "pic": "🌬️"
-    },
-    {
-     "s": "Ông, bà, bố, mẹ đều yêu em.",
-     "pic": "❤️"
-    }
-   ],
-   "story": {
-    "t": "Chiếc chong chóng",
-    "f": [
-     {
-      "pic": "📄",
-      "s": "Anh lấy giấy màu gấp chong chóng."
-     },
-     {
-      "pic": "📌",
-      "s": "Anh gắn chong chóng vào que tre."
-     },
-     {
-      "pic": "🏃",
-      "s": "Hai anh em chạy cho chong chóng quay."
-     },
-     {
-      "pic": "😄",
-      "s": "Chong chóng quay tít, hai anh em cười vang."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v19",
-   "no": 19,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Vẻ đẹp quanh em",
-   "title": "Chuyện bốn mùa · Mùa nước nổi",
-   "vi": "c/k, ch/tr, ac/at · từ chỉ các mùa",
-   "color": "#ffb400",
-   "sticker": "🍂",
-   "intro": "",
-   "weeks": [
-    19
-   ],
-   "sgk": "Tập 2 · Bài 1–2",
-   "words": [
-    {
-     "w": "mùa xuân",
-     "pic": "🌸",
-     "ex": "Mùa xuân hoa nở khắp nơi."
-    },
-    {
-     "w": "mùa hạ",
-     "pic": "☀️",
-     "ex": "Mùa hạ nắng vàng, ve kêu."
-    },
-    {
-     "w": "mùa thu",
-     "pic": "🍂",
-     "ex": "Mùa thu lá vàng rơi."
-    },
-    {
-     "w": "mùa đông",
-     "pic": "❄️",
-     "ex": "Mùa đông em mặc áo ấm."
-    },
-    {
-     "w": "con cá",
-     "pic": "🐟",
-     "ex": "Con cá bơi trong bể."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "cái kẹo",
-     "gap": "k",
-     "opts": [
-      "k",
-      "c",
-      "q"
-     ],
-     "pic": "🍬"
-    },
-    {
-     "w": "con cá",
-     "gap": "c",
-     "opts": [
-      "c",
-      "k",
-      "q"
-     ],
-     "pic": "🐟"
-    },
-    {
-     "w": "ca hát",
-     "gap": "át",
-     "opts": [
-      "át",
-      "ác",
-      "ạt"
-     ],
-     "pic": "🎤"
-    },
-    {
-     "w": "ông trăng",
-     "gap": "tr",
-     "opts": [
-      "tr",
-      "ch",
-      "gi"
-     ],
-     "pic": "🌕"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Mùa xuân cây cối đâm chồi.",
-     "pic": "🌱"
-    },
-    {
-     "s": "Mùa đông trời lạnh và gió rét.",
-     "pic": "❄️"
-    },
-    {
-     "s": "Đêm trăng rằm sáng tỏ.",
-     "pic": "🌕"
-    }
-   ],
-   "story": {
-    "t": "Bốn mùa trong năm",
-    "f": [
-     {
-      "pic": "🌸",
-      "s": "Mùa xuân, cây cối đâm chồi nảy lộc."
-     },
-     {
-      "pic": "☀️",
-      "s": "Mùa hạ, nắng vàng và ve kêu."
-     },
-     {
-      "pic": "🍂",
-      "s": "Mùa thu, lá vàng rơi, trăng sáng."
-     },
-     {
-      "pic": "❄️",
-      "s": "Mùa đông, trời lạnh, em mặc áo ấm."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v20",
-   "no": 20,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Vẻ đẹp quanh em",
-   "title": "Họa mi hót · Tết đến rồi",
-   "vi": "g/gh, s/x, ut/uc · từ chỉ ngày Tết",
-   "color": "#eb5757",
-   "sticker": "🧧",
-   "intro": "",
-   "weeks": [
-    20
-   ],
-   "sgk": "Tập 2 · Bài 3–4",
-   "words": [
-    {
-     "w": "lì xì",
-     "pic": "🧧",
-     "ex": "Ông bà mừng tuổi em phong bao lì xì."
-    },
-    {
-     "w": "hoa mai",
-     "pic": "🌼",
-     "ex": "Hoa mai nở vàng ngày Tết."
-    },
-    {
-     "w": "pháo hoa",
-     "pic": "🎆",
-     "ex": "Pháo hoa rực rỡ đêm giao thừa."
-    },
-    {
-     "w": "chim họa mi",
-     "pic": "🐦",
-     "ex": "Chim họa mi hót rất hay."
-    },
-    {
-     "w": "cái bút",
-     "pic": "✏️",
-     "ex": "Em viết bài bằng cái bút mới."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "lì xì",
-     "gap": "x",
-     "opts": [
-      "x",
-      "s",
-      "ch"
-     ],
-     "pic": "🧧"
-    },
-    {
-     "w": "hoa sen",
-     "gap": "s",
-     "opts": [
-      "s",
-      "x",
-      "ch"
-     ],
-     "pic": "🪷"
-    },
-    {
-     "w": "cái bút",
-     "gap": "út",
-     "opts": [
-      "út",
-      "úc",
-      "ứt"
-     ],
-     "pic": "✏️"
-    },
-    {
-     "w": "chúc Tết",
-     "gap": "úc",
-     "opts": [
-      "úc",
-      "út",
-      "ức"
-     ],
-     "pic": "🎉"
-    },
-    {
-     "w": "gà con",
-     "gap": "g",
-     "opts": [
-      "g",
-      "gh",
-      "ng"
-     ],
-     "pic": "🐤"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Tết đến, em được mặc áo mới.",
-     "pic": "👕"
-    },
-    {
-     "s": "Chim họa mi hót trên cành.",
-     "pic": "🐦"
-    },
-    {
-     "s": "Em chúc ông bà mạnh khỏe.",
-     "pic": "🧧"
-    }
-   ],
-   "story": {
-    "t": "Nhà em đón Tết",
-    "f": [
-     {
-      "pic": "🧹",
-      "s": "Cả nhà dọn dẹp nhà cửa đón Tết."
-     },
-     {
-      "pic": "🌼",
-      "s": "Bố mua một cành hoa mai vàng."
-     },
-     {
-      "pic": "🎆",
-      "s": "Đêm giao thừa, pháo hoa nở rực rỡ."
-     },
-     {
-      "pic": "🧧",
-      "s": "Sáng mùng một, em chúc Tết ông bà."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v21",
-   "no": 21,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Vẻ đẹp quanh em",
-   "title": "Giọt nước và biển lớn · Mùa vàng",
-   "vi": "ng/ngh, r/d/gi, ưc/ưt · từ chỉ cây cối",
-   "color": "#2d9cdb",
-   "sticker": "🌾",
-   "intro": "",
-   "weeks": [
-    21
-   ],
-   "sgk": "Tập 2 · Bài 5–6",
-   "words": [
-    {
-     "w": "giọt nước",
-     "pic": "💧",
-     "ex": "Giọt nước long lanh trên lá."
-    },
-    {
-     "w": "biển lớn",
-     "pic": "🌊",
-     "ex": "Sông chảy ra biển lớn."
-    },
-    {
-     "w": "cây lúa",
-     "pic": "🌾",
-     "ex": "Cây lúa trổ bông vàng óng."
-    },
-    {
-     "w": "quả cam",
-     "pic": "🍊",
-     "ex": "Quả cam có nhiều nước."
-    },
-    {
-     "w": "cây dừa",
-     "pic": "🌴",
-     "ex": "Cây dừa mọc ven biển."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "giọt nước",
-     "gap": "gi",
-     "opts": [
-      "gi",
-      "d",
-      "r"
-     ],
-     "pic": "💧"
-    },
-    {
-     "w": "cây dừa",
-     "gap": "d",
-     "opts": [
-      "d",
-      "gi",
-      "r"
-     ],
-     "pic": "🌴"
-    },
-    {
-     "w": "mứt Tết",
-     "gap": "ứt",
-     "opts": [
-      "ứt",
-      "ức",
-      "ít"
-     ],
-     "pic": "🍬"
-    },
-    {
-     "w": "thức dậy",
-     "gap": "ức",
-     "opts": [
-      "ức",
-      "ứt",
-      "ước"
-     ],
-     "pic": "⏰"
-    },
-    {
-     "w": "nghỉ ngơi",
-     "gap": "ngh",
-     "opts": [
-      "ngh",
-      "ng",
-      "gh"
-     ],
-     "pic": "😴"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Giọt nước chảy ra biển lớn.",
-     "pic": "💧"
-    },
-    {
-     "s": "Cánh đồng lúa chín vàng ươm.",
-     "pic": "🌾"
-    },
-    {
-     "s": "Mẹ hái cam chín trong vườn.",
-     "pic": "🍊"
-    }
-   ],
-   "story": {
-    "t": "Từ hạt lúa đến bát cơm",
-    "f": [
-     {
-      "pic": "🌱",
-      "s": "Bác nông dân cấy mạ trên ruộng."
-     },
-     {
-      "pic": "🌾",
-      "s": "Cây lúa lớn lên, trổ bông vàng."
-     },
-     {
-      "pic": "🧺",
-      "s": "Mọi người gặt lúa mang về nhà."
-     },
-     {
-      "pic": "🍚",
-      "s": "Hạt gạo nấu thành bát cơm thơm."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v22",
-   "no": 22,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Vẻ đẹp quanh em",
-   "title": "Hạt thóc · Lũy tre",
-   "vi": "uynh/uych, l/n, iêt/iêc · từ chỉ thiên nhiên",
-   "color": "#6fcf97",
-   "sticker": "🎋",
-   "intro": "",
-   "weeks": [
-    22
-   ],
-   "sgk": "Tập 2 · Bài 7–8",
-   "words": [
-    {
-     "w": "hạt thóc",
-     "pic": "🌾",
-     "ex": "Hạt thóc nảy mầm thành cây lúa."
-    },
-    {
-     "w": "lũy tre",
-     "pic": "🎋",
-     "ex": "Lũy tre xanh bao quanh làng."
-    },
-    {
-     "w": "dòng sông",
-     "pic": "🏞️",
-     "ex": "Dòng sông chảy qua làng em."
-    },
-    {
-     "w": "chiếc lá",
-     "pic": "🍃",
-     "ex": "Chiếc lá vàng rơi xuống sân."
-    },
-    {
-     "w": "ông mặt trời",
-     "pic": "☀️",
-     "ex": "Ông mặt trời chiếu nắng ấm."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "chiếc lá",
-     "gap": "iếc",
-     "opts": [
-      "iếc",
-      "iết",
-      "ếch"
-     ],
-     "pic": "🍃"
-    },
-    {
-     "w": "viết bài",
-     "gap": "iết",
-     "opts": [
-      "iết",
-      "iếc",
-      "ết"
-     ],
-     "pic": "✍️"
-    },
-    {
-     "w": "phụ huynh",
-     "gap": "uynh",
-     "opts": [
-      "uynh",
-      "uych",
-      "inh"
-     ],
-     "pic": "👨‍👩‍👦"
-    },
-    {
-     "w": "nồi cơm",
-     "gap": "n",
-     "opts": [
-      "n",
-      "l",
-      "nh"
-     ],
-     "pic": "🍚"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Hàng tre đầu làng xanh mát.",
-     "pic": "🎋"
-    },
-    {
-     "s": "Hạt thóc nảy mầm thành cây lúa.",
-     "pic": "🌱"
-    },
-    {
-     "s": "Dòng sông quê em trong xanh.",
-     "pic": "🏞️"
-    }
-   ],
-   "story": {
-    "t": "Hạt thóc nảy mầm",
-    "f": [
-     {
-      "pic": "🟤",
-      "s": "Một hạt thóc nằm trong đất ẩm."
-     },
-     {
-      "pic": "🌧️",
-      "s": "Mưa xuống, hạt thóc uống no nước."
-     },
-     {
-      "pic": "🌱",
-      "s": "Hạt thóc nảy mầm xanh."
-     },
-     {
-      "pic": "🌾",
-      "s": "Mầm lớn lên thành cây lúa."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v23",
-   "no": 23,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Hành tinh xanh của em",
-   "title": "Vè chim · Khủng long",
-   "vi": "uya/uyu, iêu/ươu, uôt/uôc · từ chỉ muông thú",
-   "color": "#9b51e0",
-   "sticker": "🦖",
-   "intro": "",
-   "weeks": [
-    23
-   ],
-   "sgk": "Tập 2 · Bài 9–10",
-   "words": [
-    {
-     "w": "khủng long",
-     "pic": "🦖",
-     "ex": "Khủng long sống từ rất lâu rồi."
-    },
-    {
-     "w": "con chim",
-     "pic": "🐦",
-     "ex": "Con chim hót trên cành cây."
-    },
-    {
-     "w": "con chuột",
-     "pic": "🐭",
-     "ex": "Con mèo đuổi con chuột."
-    },
-    {
-     "w": "con hươu",
-     "pic": "🦌",
-     "ex": "Con hươu có cái cổ rất dài."
-    },
-    {
-     "w": "con voi",
-     "pic": "🐘",
-     "ex": "Con voi có cái vòi dài."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "con chuột",
-     "gap": "uột",
-     "opts": [
-      "uột",
-      "uộc",
-      "ụt"
-     ],
-     "pic": "🐭"
-    },
-    {
-     "w": "con hươu",
-     "gap": "ươu",
-     "opts": [
-      "ươu",
-      "iêu",
-      "ưu"
-     ],
-     "pic": "🦌"
-    },
-    {
-     "w": "đêm khuya",
-     "gap": "uya",
-     "opts": [
-      "uya",
-      "uyu",
-      "ia"
-     ],
-     "pic": "🌙"
-    },
-    {
-     "w": "buộc dây",
-     "gap": "uộc",
-     "opts": [
-      "uộc",
-      "uột",
-      "ục"
-     ],
-     "pic": "🎀"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Khủng long sống từ rất lâu rồi.",
-     "pic": "🦖"
-    },
-    {
-     "s": "Chim sẻ nhảy nhót trên cành.",
-     "pic": "🐦"
-    },
-    {
-     "s": "Con voi có cái vòi dài.",
-     "pic": "🐘"
-    }
-   ],
-   "story": {
-    "t": "Chú chim non",
-    "f": [
-     {
-      "pic": "🥚",
-      "s": "Trong tổ có một quả trứng nhỏ."
-     },
-     {
-      "pic": "🐣",
-      "s": "Trứng nở ra một chú chim non."
-     },
-     {
-      "pic": "🪱",
-      "s": "Chim mẹ tha mồi về cho chim con."
-     },
-     {
-      "pic": "🐦",
-      "s": "Chim con lớn lên và bay đi."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v24",
-   "no": 24,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Hành tinh xanh của em",
-   "title": "Sự tích cây thì là · Bờ tre đón khách",
-   "vi": "d/gi, iu/ưu, ươc/ươt · từ chỉ vật nuôi",
-   "color": "#f2c94c",
-   "sticker": "🐶",
-   "intro": "",
-   "weeks": [
-    24
-   ],
-   "sgk": "Tập 2 · Bài 11–12",
-   "words": [
-    {
-     "w": "con chó",
-     "pic": "🐶",
-     "ex": "Con chó canh nhà rất giỏi."
-    },
-    {
-     "w": "con mèo",
-     "pic": "🐱",
-     "ex": "Con mèo nằm sưởi nắng."
-    },
-    {
-     "w": "con gà",
-     "pic": "🐔",
-     "ex": "Con gà trống gáy ò ó o."
-    },
-    {
-     "w": "con vịt",
-     "pic": "🦆",
-     "ex": "Con vịt bơi dưới ao."
-    },
-    {
-     "w": "con bò",
-     "pic": "🐄",
-     "ex": "Con bò ăn cỏ trên đồi."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "cái lược",
-     "gap": "ược",
-     "opts": [
-      "ược",
-      "ượt",
-      "ước"
-     ],
-     "pic": "🪮"
-    },
-    {
-     "w": "cầu trượt",
-     "gap": "ượt",
-     "opts": [
-      "ượt",
-      "ược",
-      "ứt"
-     ],
-     "pic": "🛝"
-    },
-    {
-     "w": "con dế",
-     "gap": "d",
-     "opts": [
-      "d",
-      "gi",
-      "r"
-     ],
-     "pic": "🦗"
-    },
-    {
-     "w": "bạn hữu",
-     "gap": "ữu",
-     "opts": [
-      "ữu",
-      "ĩu",
-      "ữa"
-     ],
-     "pic": "🤝"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Con mèo nằm sưởi nắng.",
-     "pic": "🐱"
-    },
-    {
-     "s": "Đàn vịt bơi trên ao.",
-     "pic": "🦆"
-    },
-    {
-     "s": "Em cho gà ăn thóc.",
-     "pic": "🐔"
-    }
-   ],
-   "story": {
-    "t": "Đàn gà con",
-    "f": [
-     {
-      "pic": "🐔",
-      "s": "Gà mẹ ấp trứng trong ổ rơm."
-     },
-     {
-      "pic": "🐣",
-      "s": "Đàn gà con chui ra khỏi vỏ."
-     },
-     {
-      "pic": "🌾",
-      "s": "Gà mẹ dẫn đàn con đi kiếm ăn."
-     },
-     {
-      "pic": "🌙",
-      "s": "Tối đến, gà con rúc vào cánh mẹ."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v25",
-   "no": 25,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Hành tinh xanh của em",
-   "title": "Tiếng chổi tre · Cỏ non cười rồi",
-   "vi": "ng/ngh, tr/ch, êt/êch · từ chỉ bảo vệ môi trường",
-   "color": "#27ae60",
-   "sticker": "🌳",
-   "intro": "",
-   "weeks": [
-    25
-   ],
-   "sgk": "Tập 2 · Bài 13–14",
-   "words": [
-    {
-     "w": "chổi tre",
-     "pic": "🧹",
-     "ex": "Bác lao công quét sân bằng chổi tre."
-    },
-    {
-     "w": "thùng rác",
-     "pic": "🗑️",
-     "ex": "Em bỏ rác vào thùng rác."
-    },
-    {
-     "w": "trồng cây",
-     "pic": "🌳",
-     "ex": "Cả lớp cùng nhau trồng cây."
-    },
-    {
-     "w": "cỏ non",
-     "pic": "🌿",
-     "ex": "Cỏ non xanh mướt trên đồi."
-    },
-    {
-     "w": "con ếch",
-     "pic": "🐸",
-     "ex": "Con ếch kêu ộp ộp."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "con ếch",
-     "gap": "ếch",
-     "opts": [
-      "ếch",
-      "ết",
-      "ích"
-     ],
-     "pic": "🐸"
-    },
-    {
-     "w": "dệt vải",
-     "gap": "ệt",
-     "opts": [
-      "ệt",
-      "ệch",
-      "ặt"
-     ],
-     "pic": "🧵"
-    },
-    {
-     "w": "chổi tre",
-     "gap": "tr",
-     "opts": [
-      "tr",
-      "ch",
-      "gi"
-     ],
-     "pic": "🧹"
-    },
-    {
-     "w": "nghe nhạc",
-     "gap": "ngh",
-     "opts": [
-      "ngh",
-      "ng",
-      "gh"
-     ],
-     "pic": "🎧"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Em bỏ rác vào thùng rác.",
-     "pic": "🗑️"
-    },
-    {
-     "s": "Cả lớp cùng trồng cây xanh.",
-     "pic": "🌳"
-    },
-    {
-     "s": "Cô lao công quét sân sạch sẽ.",
-     "pic": "🧹"
-    }
-   ],
-   "story": {
-    "t": "Em trồng cây",
-    "f": [
-     {
-      "pic": "⛏️",
-      "s": "Em đào một cái hố nhỏ."
-     },
-     {
-      "pic": "🌱",
-      "s": "Em đặt cây con xuống hố, lấp đất."
-     },
-     {
-      "pic": "🚿",
-      "s": "Ngày ngày, em tưới nước cho cây."
-     },
-     {
-      "pic": "🌳",
-      "s": "Cây lớn lên, cho bóng mát."
-     }
-    ]
-   }
-  },
-  {
-   "id": "v26",
-   "no": 26,
-   "lb": "Tuần",
-   "chap": "Chủ điểm: Hành tinh xanh của em",
-   "title": "Những con sao biển · Tạm biệt cánh cam",
-   "vi": "oanh/oach, s/x, hỏi/ngã · từ chỉ loài vật nhỏ",
-   "color": "#ff7a59",
-   "sticker": "🐞",
-   "intro": "",
-   "weeks": [
-    26
-   ],
-   "sgk": "Tập 2 · Bài 15–16",
-   "words": [
-    {
-     "w": "sao biển",
-     "pic": "⭐",
-     "ex": "Sao biển có năm cánh."
-    },
-    {
-     "w": "cánh cam",
-     "pic": "🪲",
-     "ex": "Cánh cam có màu xanh óng ánh."
-    },
-    {
-     "w": "con ong",
-     "pic": "🐝",
-     "ex": "Con ong chăm chỉ hút mật."
-    },
-    {
-     "w": "con kiến",
-     "pic": "🐜",
-     "ex": "Con kiến tha mồi về tổ."
-    },
-    {
-     "w": "con bướm",
-     "pic": "🦋",
-     "ex": "Con bướm bay quanh vườn hoa."
-    }
-   ],
-   "gaps": [
-    {
-     "w": "khoanh tay",
-     "gap": "oanh",
-     "opts": [
-      "oanh",
-      "oach",
-      "anh"
-     ],
-     "pic": "🙇"
-    },
-    {
-     "w": "kế hoạch",
-     "gap": "oạch",
-     "opts": [
-      "oạch",
-      "oạnh",
-      "ạch"
-     ],
-     "pic": "📋"
-    },
-    {
-     "w": "sao biển",
-     "gap": "s",
-     "opts": [
-      "s",
-      "x",
-      "ch"
-     ],
-     "pic": "⭐"
-    },
-    {
-     "w": "xe đạp",
-     "gap": "x",
-     "opts": [
-      "x",
-      "s",
-      "ch"
-     ],
-     "pic": "🚲"
-    }
-   ],
-   "sentences": [
-    {
-     "s": "Bạn nhỏ thả sao biển về biển.",
-     "pic": "⭐"
-    },
-    {
-     "s": "Chú ong chăm chỉ hút mật.",
-     "pic": "🐝"
-    },
-    {
-     "s": "Đàn kiến tha mồi về tổ.",
-     "pic": "🐜"
-    }
-   ],
-   "story": {
-    "t": "Cứu sao biển",
-    "f": [
-     {
-      "pic": "🌊",
-      "s": "Sóng đánh dạt sao biển lên bờ cát."
-     },
-     {
-      "pic": "⭐",
-      "s": "Bạn nhỏ thấy sao biển nằm phơi nắng."
-     },
-     {
-      "pic": "🤲",
-      "s": "Bạn nhẹ nhàng nhặt sao biển lên."
-     },
-     {
-      "pic": "🏝️",
-      "s": "Bạn thả sao biển trở về biển."
-     }
-    ]
-   }
-  },
-  {
-   "id": "vp1",
-   "no": 1,
-   "lb": "Bài thử",
-   "chap": "🧪 Bài thử 2 tuần",
-   "title": "Phân biệt ng / ngh: 4 cấp",
-   "vi": "Chọn chữ, hiểu luật, điền câu, từ mới",
-   "color": "#00a19a",
-   "sticker": "🧪",
-   "pilot": 1,
-   "sgk": "Bài 14 (tập 1)",
-   "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60; Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
-   "st": "da-doi-chieu",
-   "dc": "2026-12-19",
-   "intro": "",
-   "words": [
-    {
-     "w": "con nghé",
-     "pic": "🐃",
-     "ex": "Chú nghé theo mẹ ra đồng."
-    },
-    {
-     "w": "ngõ nhỏ",
-     "pic": "🏘️",
-     "ex": "Nhà em ở trong ngõ nhỏ."
-    },
-    {
-     "w": "củ nghệ",
-     "pic": "🫚",
-     "ex": "Củ nghệ có màu vàng."
-    },
-    {
-     "w": "con ngựa",
-     "pic": "🐎",
-     "ex": "Con ngựa chạy rất nhanh."
-    }
-   ],
-   "lvls": [
-    {
-     "t": "Cấp 1 · Chọn ng hay ngh",
-     "d": "Nhìn hình, chọn chữ đúng",
-     "ic": "1️⃣",
-     "lv": "NB",
-     "qs": [
-      {
-       "q": "con __é",
-       "a": "ngh",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "NB",
-       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau chữ cần điền là é (e) nên viết ngh: nghé.",
-       "after": "nghé",
-       "pic": "🐃",
-       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
-      },
-      {
-       "q": "__õ nhỏ",
-       "a": "ng",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "NB",
-       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là õ (o) (không phải e, ê, i) nên viết ng. ngõ.",
-       "after": "ngõ",
-       "pic": "🏘️",
-       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
-      },
-      {
-       "q": "củ __ệ",
-       "a": "ngh",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "NB",
-       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau chỗ trống là ệ (ê) nên viết ngh: nghệ.",
-       "after": "củ nghệ",
-       "pic": "🫚",
-       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
-      },
-      {
-       "q": "con __ựa",
-       "a": "ng",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "NB",
-       "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là ự (ư) (không phải e, ê, i) nên viết ng. ngựa.",
-       "after": "con ngựa",
-       "pic": "🐎",
-       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
-      },
-      {
-       "q": "__ủ trưa",
-       "a": "ng",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "NB",
-       "src": "VBT Tiếng Việt 2 KNTT tập 1, Bài 14, câu 6a, tr.30 (con ngan, ngăn nắp, nghịch ngợm, ngủ trưa)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là ủ (u) (không phải e, ê, i) nên viết ng. ngủ trưa.",
-       "after": "ngủ trưa",
-       "pic": "😴",
-       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
-      },
-      {
-       "q": "__ịch ngợm",
-       "a": "ngh",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "NB",
-       "src": "VBT Tiếng Việt 2 KNTT tập 1, Bài 14, câu 6a, tr.30 (con ngan, ngăn nắp, nghịch ngợm, ngủ trưa)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau chỗ trống là ị (i) nên viết ngh: nghịch ngợm.",
-       "after": "nghịch ngợm",
-       "pic": "🙃",
-       "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+  "version": 1,
+  "book": "Tiếng Việt 2 – Kết nối tri thức (luyện tập tự soạn theo tuần)",
+  "units": [
+    {
+      "id": "v1",
+      "no": 1,
+      "chap": "Luyện vần",
+      "title": "Vần ao, au, âu",
+      "vi": "Con cáo, cây cau, con trâu",
+      "color": "#ff7a59",
+      "sticker": "🦊",
+      "intro": "",
+      "words": [
+        {
+          "w": "con cáo",
+          "pic": "🦊",
+          "ex": "Con cáo có cái đuôi dài."
+        },
+        {
+          "w": "cây cau",
+          "pic": "🌴",
+          "ex": "Cây cau cao vút trước nhà."
+        },
+        {
+          "w": "con trâu",
+          "pic": "🐃",
+          "ex": "Con trâu kéo cày ngoài ruộng."
+        },
+        {
+          "w": "quả táo",
+          "pic": "🍎",
+          "ex": "Quả táo đỏ rất ngọt."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con cáo",
+          "gap": "áo",
+          "opts": [
+            "áo",
+            "áu",
+            "ấu"
+          ],
+          "pic": "🦊"
+        },
+        {
+          "w": "con trâu",
+          "gap": "âu",
+          "opts": [
+            "âu",
+            "au",
+            "ao"
+          ],
+          "pic": "🐃"
+        },
+        {
+          "w": "quả táo",
+          "gap": "áo",
+          "opts": [
+            "áo",
+            "áu",
+            "éo"
+          ],
+          "pic": "🍎"
+        },
+        {
+          "w": "cây cau",
+          "gap": "au",
+          "opts": [
+            "au",
+            "ao",
+            "âu"
+          ],
+          "pic": "🌴"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Con trâu ăn cỏ ngoài đồng.",
+          "pic": "🐃"
+        },
+        {
+          "s": "Mẹ mua quả táo đỏ.",
+          "pic": "🍎"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "no": 2,
+      "chap": "Luyện vần",
+      "title": "Vần oa, oe, uy",
+      "vi": "Bông hoa, chú khỉ xòe tay",
+      "color": "#3fb27f",
+      "sticker": "🌸",
+      "intro": "",
+      "words": [
+        {
+          "w": "bông hoa",
+          "pic": "🌸",
+          "ex": "Bông hoa hồng nở thơm ngát."
+        },
+        {
+          "w": "tàu thủy",
+          "pic": "🚢",
+          "ex": "Tàu thủy chạy trên biển."
+        },
+        {
+          "w": "hoa huệ",
+          "pic": "🌼",
+          "ex": "Mẹ cắm hoa huệ trên bàn."
+        },
+        {
+          "w": "khỏe mạnh",
+          "pic": "💪",
+          "ex": "Em ăn ngủ đủ để khỏe mạnh."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "bông hoa",
+          "gap": "oa",
+          "opts": [
+            "oa",
+            "oe",
+            "uy"
+          ],
+          "pic": "🌸"
+        },
+        {
+          "w": "tàu thủy",
+          "gap": "ủy",
+          "opts": [
+            "ủy",
+            "ỏa",
+            "ẻo"
+          ],
+          "pic": "🚢"
+        },
+        {
+          "w": "khỏe mạnh",
+          "gap": "ỏe",
+          "opts": [
+            "ỏe",
+            "ỏa",
+            "ủy"
+          ],
+          "pic": "💪"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Vườn nhà em có nhiều bông hoa.",
+          "pic": "🌸"
+        },
+        {
+          "s": "Em ăn rau để khỏe mạnh.",
+          "pic": "🥦"
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "no": 3,
+      "chap": "Luyện vần",
+      "title": "Vần ương, ươc",
+      "vi": "Con đường, thước kẻ",
+      "color": "#2d9cdb",
+      "sticker": "📏",
+      "intro": "",
+      "words": [
+        {
+          "w": "thước kẻ",
+          "pic": "📏",
+          "ex": "Em dùng thước kẻ để kẻ lề."
+        },
+        {
+          "w": "con đường",
+          "pic": "🛣️",
+          "ex": "Con đường đến trường có hàng cây."
+        },
+        {
+          "w": "nước biển",
+          "pic": "🌊",
+          "ex": "Nước biển mặn và xanh."
+        },
+        {
+          "w": "giường ngủ",
+          "pic": "🛏️",
+          "ex": "Giường ngủ của em rất gọn gàng."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "thước kẻ",
+          "gap": "ước",
+          "opts": [
+            "ước",
+            "ương",
+            "ướt"
+          ],
+          "pic": "📏"
+        },
+        {
+          "w": "con đường",
+          "gap": "ường",
+          "opts": [
+            "ường",
+            "ước",
+            "ưng"
+          ],
+          "pic": "🛣️"
+        },
+        {
+          "w": "nước biển",
+          "gap": "ước",
+          "opts": [
+            "ước",
+            "ướt",
+            "ương"
+          ],
+          "pic": "🌊"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em dùng thước kẻ để kẻ vở.",
+          "pic": "📏"
+        },
+        {
+          "s": "Nước biển trong xanh.",
+          "pic": "🌊"
+        }
+      ]
+    },
+    {
+      "id": "v10",
+      "no": 10,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Niềm vui tuổi thơ",
+      "title": "Gọi bạn · Tớ nhớ cậu",
+      "vi": "c/k, iêu/ươu, en/eng · từ chỉ tình cảm bạn bè",
+      "color": "#ff7a59",
+      "sticker": "👫",
+      "intro": "",
+      "weeks": [
+        10
+      ],
+      "sgk": "Bài 17–18",
+      "words": [
+        {
+          "w": "bạn bè",
+          "pic": "👫",
+          "ex": "Bạn bè trong lớp luôn giúp đỡ nhau."
+        },
+        {
+          "w": "kết bạn",
+          "pic": "🤝",
+          "ex": "Em thích kết bạn với mọi người."
+        },
+        {
+          "w": "cái kéo",
+          "pic": "✂️",
+          "ex": "Em dùng cái kéo để cắt giấy."
+        },
+        {
+          "w": "con hươu",
+          "pic": "🦌",
+          "ex": "Con hươu có cái cổ rất dài."
+        },
+        {
+          "w": "cánh diều",
+          "pic": "🪁",
+          "ex": "Cánh diều bay cao trên trời."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con hươu",
+          "gap": "ươu",
+          "opts": [
+            "ươu",
+            "iêu",
+            "ưu"
+          ],
+          "pic": "🦌"
+        },
+        {
+          "w": "cánh diều",
+          "gap": "iều",
+          "opts": [
+            "iều",
+            "ườu",
+            "ều"
+          ],
+          "pic": "🪁"
+        },
+        {
+          "w": "cái kéo",
+          "gap": "k",
+          "opts": [
+            "k",
+            "c",
+            "q"
+          ],
+          "pic": "✂️"
+        },
+        {
+          "w": "cái kẻng",
+          "gap": "ẻng",
+          "opts": [
+            "ẻng",
+            "ẻn",
+            "ảng"
+          ],
+          "pic": "🔔"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Hai bạn nhỏ cùng nhau đi học.",
+          "pic": "🎒"
+        },
+        {
+          "s": "Tớ rất nhớ cậu bạn thân.",
+          "pic": "🤗"
+        },
+        {
+          "s": "Các bạn chơi kéo co ở sân trường.",
+          "pic": "🏫"
+        }
+      ],
+      "story": {
+        "t": "Cú Bông kết bạn",
+        "f": [
+          {
+            "pic": "🦉",
+            "s": "Cú Bông đến lớp mới, chưa quen ai."
+          },
+          {
+            "pic": "🐿️",
+            "s": "Bạn Sóc mời Cú Bông ăn hạt dẻ."
+          },
+          {
+            "pic": "🪁",
+            "s": "Hai bạn cùng nhau thả diều."
+          },
+          {
+            "pic": "🤗",
+            "s": "Từ đó, Cú Bông và Sóc là bạn thân."
+          }
+        ]
       }
-     ]
     },
     {
-     "t": "Cấp 2 · Hiểu luật",
-     "d": "Vì sao viết ngh, chỗ bạn viết sai",
-     "ic": "2️⃣",
-     "lv": "TH",
-     "qs": [
-      {
-       "q": "Chữ ngh đứng trước những chữ nào?",
-       "a": "e, ê, i",
-       "o": [
-        "e, ê, i",
-        "a, o, u",
-        "ô, ơ, ư"
-       ],
-       "lv": "TH",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Ghi nhớ: ngh đi với e, ê, i. Các chữ khác đi với ng."
-      },
-      {
-       "q": "Vì sao từ \"nghe\" viết bằng ngh?",
-       "a": "Vì sau đó là chữ e",
-       "o": [
-        "Vì sau đó là chữ e",
-        "Vì \"nghe\" là từ dài",
-        "Vì \"nghe\" đứng đầu câu"
-       ],
-       "lv": "TH",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ngh là e. Chữ e, ê, i thì viết ngh."
-      },
-      {
-       "q": "Vì sao từ \"ngõ\" viết bằng ng, không viết ngh?",
-       "a": "Vì sau đó là chữ o",
-       "o": [
-        "Vì sau đó là chữ o",
-        "Vì \"ngõ\" là từ ngắn",
-        "Vì \"ngõ\" có dấu ngã"
-       ],
-       "lv": "TH",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là o. Chỉ e, ê, i mới viết ngh."
-      },
-      {
-       "q": "Bạn Bi viết \"ngỉ hè\". Bạn Bi viết sai ở đâu?",
-       "a": "Phải viết \"nghỉ\" vì sau đó là i",
-       "o": [
-        "Phải viết \"nghỉ\" vì sau đó là i",
-        "Bạn Bi viết đúng rồi",
-        "Phải viết \"nghè\" vì có chữ h"
-       ],
-       "lv": "TH",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau chỗ đó là i nên phải viết ngh: nghỉ hè."
+      "id": "v11",
+      "no": 11,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Niềm vui tuổi thơ",
+      "title": "Chữ A và những người bạn · Nhím nâu kết bạn",
+      "vi": "g/gh, iu/ưu, iên/iêng · từ chỉ đặc điểm, hoạt động",
+      "color": "#3fb27f",
+      "sticker": "🦔",
+      "intro": "",
+      "weeks": [
+        11
+      ],
+      "sgk": "Bài 19–20",
+      "words": [
+        {
+          "w": "con nhím",
+          "pic": "🦔",
+          "ex": "Con nhím có bộ lông nhọn."
+        },
+        {
+          "w": "cái ghế",
+          "pic": "🪑",
+          "ex": "Em ngồi trên cái ghế nhỏ."
+        },
+        {
+          "w": "con gà",
+          "pic": "🐔",
+          "ex": "Con gà trống gáy ò ó o."
+        },
+        {
+          "w": "cái rìu",
+          "pic": "🪓",
+          "ex": "Bác tiều phu cầm cái rìu vào rừng."
+        },
+        {
+          "w": "con kiến",
+          "pic": "🐜",
+          "ex": "Con kiến tha mồi về tổ."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "cái ghế",
+          "gap": "gh",
+          "opts": [
+            "gh",
+            "g",
+            "ng"
+          ],
+          "pic": "🪑"
+        },
+        {
+          "w": "con gà",
+          "gap": "g",
+          "opts": [
+            "g",
+            "gh",
+            "ng"
+          ],
+          "pic": "🐔"
+        },
+        {
+          "w": "cái rìu",
+          "gap": "ìu",
+          "opts": [
+            "ìu",
+            "ừu",
+            "ìa"
+          ],
+          "pic": "🪓"
+        },
+        {
+          "w": "tiếng chim",
+          "gap": "iếng",
+          "opts": [
+            "iếng",
+            "iến",
+            "ướng"
+          ],
+          "pic": "🐦"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Nhím nâu có bộ lông nhọn.",
+          "pic": "🦔"
+        },
+        {
+          "s": "Chữ A đứng đầu bảng chữ cái.",
+          "pic": "🔤"
+        },
+        {
+          "s": "Các bạn vui vẻ chơi cùng nhau.",
+          "pic": "😊"
+        }
+      ],
+      "story": {
+        "t": "Nhím con tìm bạn",
+        "f": [
+          {
+            "pic": "🦔",
+            "s": "Nhím con đi chơi một mình trong rừng."
+          },
+          {
+            "pic": "🌧️",
+            "s": "Trời đổ mưa to, Nhím run lên."
+          },
+          {
+            "pic": "🐰",
+            "s": "Thỏ trắng mời Nhím vào hang trú mưa."
+          },
+          {
+            "pic": "😊",
+            "s": "Mưa tạnh, hai bạn cùng chơi vui vẻ."
+          }
+        ]
       }
-     ]
     },
     {
-     "t": "Cấp 3 · Điền vào câu",
-     "d": "Câu tục ngữ trong sách, câu có 2 chỗ trống",
-     "ic": "3️⃣",
-     "lv": "VD",
-     "qs": [
-      {
-       "q": "Điền vào chỗ trống: \"Trăm __e không bằng một thấy.\"",
-       "a": "ngh",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "VD",
-       "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau chỗ trống là e nên viết ngh: Trăm nghe không bằng một thấy.",
-       "after": "Trăm nghe không bằng một thấy."
-      },
-      {
-       "q": "Điền vào chỗ trống: \"Có công mài sắt, có __ày nên kim.\"",
-       "a": "ng",
-       "o": [
-        "ng",
-        "ngh"
-       ],
-       "lv": "VD",
-       "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau chỗ trống là à (a) nên viết ng: có ngày nên kim.",
-       "after": "Có công mài sắt, có ngày nên kim."
-      },
-      {
-       "q": "Điền vào 2 chỗ trống: \"Chú __é __ủ dưới gốc cây.\"",
-       "a": "ngh – ng",
-       "o": [
-        "ngh – ng",
-        "ng – ngh",
-        "ngh – ngh",
-        "ng – ng"
-       ],
-       "lv": "VD",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Nghé: sau là e → ngh. Ngủ: sau là u → ng.",
-       "after": "Chú nghé ngủ dưới gốc cây.",
-       "h1": "Con xét từng chỗ trống: chữ đứng ngay sau là chữ gì?"
-      },
-      {
-       "q": "Điền vào 2 chỗ trống: \"Em __ồi __ĩ cách giải bài toán.\"",
-       "a": "ng – ngh",
-       "o": [
-        "ngh – ng",
-        "ng – ngh",
-        "ngh – ngh",
-        "ng – ng"
-       ],
-       "lv": "VD",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Ngồi: sau là ô → ng. Nghĩ: sau là i → ngh.",
-       "after": "Em ngồi nghĩ cách giải bài toán.",
-       "h1": "Con xét từng chỗ trống: chữ đứng ngay sau là chữ gì?"
+      "id": "v12",
+      "no": 12,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Niềm vui tuổi thơ",
+      "title": "Thả diều · Tớ là Lê-gô",
+      "vi": "ng/ngh, ch/tr, uôn/uông · từ chỉ đồ chơi",
+      "color": "#38b6ff",
+      "sticker": "🪁",
+      "intro": "",
+      "weeks": [
+        12
+      ],
+      "sgk": "Bài 21–22",
+      "words": [
+        {
+          "w": "con diều",
+          "pic": "🪁",
+          "ex": "Em thả con diều ngoài đồng."
+        },
+        {
+          "w": "quả bóng",
+          "pic": "⚽",
+          "ex": "Các bạn đá quả bóng ở sân."
+        },
+        {
+          "w": "gấu bông",
+          "pic": "🧸",
+          "ex": "Em ôm gấu bông đi ngủ."
+        },
+        {
+          "w": "chuông gió",
+          "pic": "🎐",
+          "ex": "Chuông gió kêu leng keng."
+        },
+        {
+          "w": "cuộn len",
+          "pic": "🧶",
+          "ex": "Bà dùng cuộn len để đan áo."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con nghé",
+          "gap": "ngh",
+          "opts": [
+            "ngh",
+            "ng",
+            "gh"
+          ],
+          "pic": "🐃"
+        },
+        {
+          "w": "chuông gió",
+          "gap": "uông",
+          "opts": [
+            "uông",
+            "uôn",
+            "ương"
+          ],
+          "pic": "🎐"
+        },
+        {
+          "w": "cái trống",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "s"
+          ],
+          "pic": "🥁"
+        },
+        {
+          "w": "cuộn len",
+          "gap": "uộn",
+          "opts": [
+            "uộn",
+            "uộng",
+            "ộn"
+          ],
+          "pic": "🧶"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Chiều nay em ra đồng thả diều.",
+          "pic": "🪁"
+        },
+        {
+          "s": "Gấu bông là đồ chơi em thích.",
+          "pic": "🧸"
+        },
+        {
+          "s": "Bé xếp lê-gô thành ngôi nhà.",
+          "pic": "🏠"
+        }
+      ],
+      "story": {
+        "t": "Chiếc diều giấy",
+        "f": [
+          {
+            "pic": "✂️",
+            "s": "Bố và em làm một chiếc diều giấy."
+          },
+          {
+            "pic": "🌬️",
+            "s": "Chiều có gió, em mang diều ra đồng."
+          },
+          {
+            "pic": "🪁",
+            "s": "Chiếc diều bay cao lên trời xanh."
+          },
+          {
+            "pic": "🌇",
+            "s": "Trời tối, em cuộn dây mang diều về."
+          }
+        ]
       }
-     ]
     },
     {
-     "t": "Cấp 4 · Từ mới",
-     "d": "Từ con chưa học, chọn cách viết đúng",
-     "ic": "4️⃣",
-     "lv": "VDM",
-     "qs": [
-      {
-       "q": "Từ nào viết đúng chính tả?",
-       "a": "nghiêng",
-       "o": [
-        "nghiêng",
-        "ngiêng"
-       ],
-       "lv": "VDM",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là iê (bắt đầu bằng i) nên viết ngh: nghiêng.",
-       "after": "nghiêng"
-      },
-      {
-       "q": "Từ nào viết đúng chính tả?",
-       "a": "ngoẹo",
-       "o": [
-        "ngoẹo",
-        "nghoẹo"
-       ],
-       "lv": "VDM",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là o nên viết ng: ngoẹo.",
-       "after": "ngoẹo"
-      },
-      {
-       "q": "Từ nào viết đúng chính tả?",
-       "a": "suy nghĩ",
-       "o": [
-        "suy nghĩ",
-        "suy ngĩ"
-       ],
-       "lv": "VDM",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Sau ng là ĩ (i) nên viết ngh: suy nghĩ.",
-       "after": "suy nghĩ"
-      },
-      {
-       "q": "Từ nào viết đúng chính tả?",
-       "a": "nghênh ngang",
-       "o": [
-        "nghênh ngang",
-        "ngênh nghang"
-       ],
-       "lv": "VDM",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Nghênh: sau là ê → ngh. Ngang: sau là a → ng.",
-       "after": "nghênh ngang"
-      },
-      {
-       "q": "Từ nào viết đúng chính tả?",
-       "a": "ngẫm nghĩ",
-       "o": [
-        "ngẫm nghĩ",
-        "nghẫm ngĩ"
-       ],
-       "lv": "VDM",
-       "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Ngẫm: sau là â → ng. Nghĩ: sau là i → ngh.",
-       "after": "ngẫm nghĩ"
+      "id": "v13",
+      "no": 13,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Niềm vui tuổi thơ",
+      "title": "Rồng rắn lên mây · Nặn đồ chơi",
+      "vi": "d/gi, s/x, ươn/ương · dấu phẩy",
+      "color": "#9b51e0",
+      "sticker": "🐉",
+      "intro": "",
+      "weeks": [
+        13
+      ],
+      "sgk": "Bài 23–24",
+      "words": [
+        {
+          "w": "con rồng",
+          "pic": "🐉",
+          "ex": "Con rồng trong tranh có vảy vàng."
+        },
+        {
+          "w": "con rắn",
+          "pic": "🐍",
+          "ex": "Con rắn bò trong bụi cỏ."
+        },
+        {
+          "w": "quả xoài",
+          "pic": "🥭",
+          "ex": "Quả xoài chín vàng thơm phức."
+        },
+        {
+          "w": "vườn rau",
+          "pic": "🥬",
+          "ex": "Bà trồng vườn rau xanh tốt."
+        },
+        {
+          "w": "con dê",
+          "pic": "🐐",
+          "ex": "Con dê thích ăn lá cây."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "quả xoài",
+          "gap": "x",
+          "opts": [
+            "x",
+            "s",
+            "ch"
+          ],
+          "pic": "🥭"
+        },
+        {
+          "w": "ngôi sao",
+          "gap": "s",
+          "opts": [
+            "s",
+            "x",
+            "ch"
+          ],
+          "pic": "⭐"
+        },
+        {
+          "w": "vườn rau",
+          "gap": "ườn",
+          "opts": [
+            "ườn",
+            "ường",
+            "ờn"
+          ],
+          "pic": "🥬"
+        },
+        {
+          "w": "cơn gió",
+          "gap": "gi",
+          "opts": [
+            "gi",
+            "d",
+            "r"
+          ],
+          "pic": "🌬️"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em nặn con mèo, con thỏ và con gà.",
+          "pic": "🐰"
+        },
+        {
+          "s": "Các bạn chơi rồng rắn lên mây.",
+          "pic": "🐉"
+        },
+        {
+          "s": "Vườn rau nhà bà xanh mướt.",
+          "pic": "🥬"
+        }
+      ],
+      "story": {
+        "t": "Bé nặn đồ chơi",
+        "f": [
+          {
+            "pic": "🎨",
+            "s": "Bé lấy đất nặn nhiều màu ra bàn."
+          },
+          {
+            "pic": "🐱",
+            "s": "Bé nặn một con mèo màu vàng."
+          },
+          {
+            "pic": "🐰",
+            "s": "Bé nặn thêm con thỏ và con gà."
+          },
+          {
+            "pic": "👏",
+            "s": "Mẹ khen bé nặn rất khéo."
+          }
+        ]
       }
-     ]
+    },
+    {
+      "id": "v14",
+      "no": 14,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Mái ấm gia đình",
+      "title": "Sự tích hoa tỉ muội · Em mang về yêu thương",
+      "vi": "iên/yêu/uyên, r/d/gi, ai/ay · từ chỉ người trong gia đình",
+      "color": "#ff5c8a",
+      "sticker": "🌸",
+      "intro": "",
+      "weeks": [
+        14
+      ],
+      "sgk": "Bài 25–26",
+      "words": [
+        {
+          "w": "ông bà",
+          "pic": "👴",
+          "ex": "Em yêu ông bà nhiều lắm."
+        },
+        {
+          "w": "bố mẹ",
+          "pic": "👪",
+          "ex": "Bố mẹ đưa em đi chơi công viên."
+        },
+        {
+          "w": "em bé",
+          "pic": "👶",
+          "ex": "Em bé đang ngủ ngon."
+        },
+        {
+          "w": "chị gái",
+          "pic": "👧",
+          "ex": "Chị gái dạy em đọc truyện."
+        },
+        {
+          "w": "con thuyền",
+          "pic": "⛵",
+          "ex": "Con thuyền trôi trên sông."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con thuyền",
+          "gap": "uyền",
+          "opts": [
+            "uyền",
+            "iền",
+            "ườn"
+          ],
+          "pic": "⛵"
+        },
+        {
+          "w": "yêu thương",
+          "gap": "yêu",
+          "opts": [
+            "yêu",
+            "iêu",
+            "ưu"
+          ],
+          "pic": "❤️"
+        },
+        {
+          "w": "bàn tay",
+          "gap": "ay",
+          "opts": [
+            "ay",
+            "ai",
+            "ây"
+          ],
+          "pic": "✋"
+        },
+        {
+          "w": "cá rô",
+          "gap": "r",
+          "opts": [
+            "r",
+            "d",
+            "gi"
+          ],
+          "pic": "🐟"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Hai chị em rất thương nhau.",
+          "pic": "👭"
+        },
+        {
+          "s": "Cả nhà quây quần bên mâm cơm.",
+          "pic": "🍚"
+        },
+        {
+          "s": "Em bé cười rất đáng yêu.",
+          "pic": "👶"
+        }
+      ],
+      "story": {
+        "t": "Bông hoa tặng mẹ",
+        "f": [
+          {
+            "pic": "🌸",
+            "s": "Hai chị em thấy hoa nở trong vườn."
+          },
+          {
+            "pic": "✂️",
+            "s": "Chị cắt một cành hoa thật đẹp."
+          },
+          {
+            "pic": "💐",
+            "s": "Em cắm hoa vào lọ."
+          },
+          {
+            "pic": "👩",
+            "s": "Mẹ về, cười thật tươi khi thấy hoa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v15",
+      "no": 15,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Mái ấm gia đình",
+      "title": "Mẹ · Trò chơi của bố",
+      "vi": "l/n, ao/au · từ chỉ tình cảm gia đình",
+      "color": "#f2994a",
+      "sticker": "👩",
+      "intro": "",
+      "weeks": [
+        15
+      ],
+      "sgk": "Bài 27–28",
+      "words": [
+        {
+          "w": "mẹ hiền",
+          "pic": "👩",
+          "ex": "Em có một người mẹ hiền."
+        },
+        {
+          "w": "bố",
+          "pic": "👨",
+          "ex": "Bố đưa em đến trường."
+        },
+        {
+          "w": "ngôi sao",
+          "pic": "⭐",
+          "ex": "Ngôi sao lấp lánh trên trời."
+        },
+        {
+          "w": "quả lê",
+          "pic": "🍐",
+          "ex": "Quả lê ăn giòn và mát."
+        },
+        {
+          "w": "nồi cơm",
+          "pic": "🍚",
+          "ex": "Nồi cơm mẹ nấu thơm lừng."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "quả lê",
+          "gap": "l",
+          "opts": [
+            "l",
+            "n",
+            "nh"
+          ],
+          "pic": "🍐"
+        },
+        {
+          "w": "nồi cơm",
+          "gap": "n",
+          "opts": [
+            "n",
+            "l",
+            "nh"
+          ],
+          "pic": "🍚"
+        },
+        {
+          "w": "ngôi sao",
+          "gap": "ao",
+          "opts": [
+            "ao",
+            "au",
+            "âu"
+          ],
+          "pic": "⭐"
+        },
+        {
+          "w": "rau cải",
+          "gap": "au",
+          "opts": [
+            "au",
+            "ao",
+            "âu"
+          ],
+          "pic": "🥬"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Mẹ quạt cho con ngủ ngon.",
+          "pic": "🌙"
+        },
+        {
+          "s": "Bố chơi đố vui với em.",
+          "pic": "🎲"
+        },
+        {
+          "s": "Em yêu bố mẹ nhiều lắm.",
+          "pic": "❤️"
+        }
+      ],
+      "story": {
+        "t": "Bố chơi cùng em",
+        "f": [
+          {
+            "pic": "🏠",
+            "s": "Chủ nhật, bố được nghỉ ở nhà."
+          },
+          {
+            "pic": "🎲",
+            "s": "Bố bày trò chơi đố vui cho em."
+          },
+          {
+            "pic": "🤔",
+            "s": "Em suy nghĩ rồi trả lời đúng."
+          },
+          {
+            "pic": "🤗",
+            "s": "Bố ôm em, khen em giỏi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v16",
+      "no": 16,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Mái ấm gia đình",
+      "title": "Cánh cửa nhớ bà · Thương ông",
+      "vi": "ch/tr, at/ac · từ chỉ sự vật, hoạt động",
+      "color": "#56ccf2",
+      "sticker": "👵",
+      "intro": "",
+      "weeks": [
+        16
+      ],
+      "sgk": "Bài 29–30",
+      "words": [
+        {
+          "w": "ông nội",
+          "pic": "👴",
+          "ex": "Ông nội kể chuyện cho em nghe."
+        },
+        {
+          "w": "bà ngoại",
+          "pic": "👵",
+          "ex": "Bà ngoại may áo cho em."
+        },
+        {
+          "w": "cánh cửa",
+          "pic": "🚪",
+          "ex": "Em mở cánh cửa đón bố về."
+        },
+        {
+          "w": "bản nhạc",
+          "pic": "🎵",
+          "ex": "Cô giáo chơi một bản nhạc vui."
+        },
+        {
+          "w": "quả chuối",
+          "pic": "🍌",
+          "ex": "Quả chuối chín có vỏ vàng."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "bản nhạc",
+          "gap": "ạc",
+          "opts": [
+            "ạc",
+            "ạt",
+            "ặc"
+          ],
+          "pic": "🎵"
+        },
+        {
+          "w": "bãi cát",
+          "gap": "át",
+          "opts": [
+            "át",
+            "ác",
+            "ất"
+          ],
+          "pic": "🏖️"
+        },
+        {
+          "w": "quả chuối",
+          "gap": "ch",
+          "opts": [
+            "ch",
+            "tr",
+            "gi"
+          ],
+          "pic": "🍌"
+        },
+        {
+          "w": "cây tre",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "s"
+          ],
+          "pic": "🎋"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em bóp vai cho bà.",
+          "pic": "👵"
+        },
+        {
+          "s": "Bà kể chuyện cổ tích cho em nghe.",
+          "pic": "📖"
+        },
+        {
+          "s": "Ông dạy em tưới cây.",
+          "pic": "🌱"
+        }
+      ],
+      "story": {
+        "t": "Về quê thăm ông bà",
+        "f": [
+          {
+            "pic": "🚌",
+            "s": "Cả nhà về quê thăm ông bà."
+          },
+          {
+            "pic": "👵",
+            "s": "Bà ra tận cổng đón em."
+          },
+          {
+            "pic": "🌱",
+            "s": "Em giúp ông tưới cây trong vườn."
+          },
+          {
+            "pic": "👋",
+            "s": "Chiều về, em vẫy tay chào ông bà."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v17",
+      "no": 17,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Mái ấm gia đình",
+      "title": "Ánh sáng của yêu thương · Chơi chong chóng",
+      "vi": "iu/ưu, ăt/ăc, ât/âc · dấu phẩy",
+      "color": "#27ae60",
+      "sticker": "💡",
+      "intro": "",
+      "weeks": [
+        17
+      ],
+      "sgk": "Bài 31–32",
+      "words": [
+        {
+          "w": "mặt trời",
+          "pic": "☀️",
+          "ex": "Mặt trời mọc ở đằng đông."
+        },
+        {
+          "w": "bậc thang",
+          "pic": "🪜",
+          "ex": "Em bước từng bậc thang lên lầu."
+        },
+        {
+          "w": "bật đèn",
+          "pic": "💡",
+          "ex": "Trời tối, mẹ bật đèn lên."
+        },
+        {
+          "w": "con cừu",
+          "pic": "🐑",
+          "ex": "Con cừu có bộ lông trắng xốp."
+        },
+        {
+          "w": "cái đèn pin",
+          "pic": "🔦",
+          "ex": "Bố soi cái đèn pin tìm đồ."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "mặt trời",
+          "gap": "ặt",
+          "opts": [
+            "ặt",
+            "ặc",
+            "ật"
+          ],
+          "pic": "☀️"
+        },
+        {
+          "w": "bậc thang",
+          "gap": "ậc",
+          "opts": [
+            "ậc",
+            "ật",
+            "ặc"
+          ],
+          "pic": "🪜"
+        },
+        {
+          "w": "bật đèn",
+          "gap": "ật",
+          "opts": [
+            "ật",
+            "ậc",
+            "ặt"
+          ],
+          "pic": "💡"
+        },
+        {
+          "w": "con cừu",
+          "gap": "ừu",
+          "opts": [
+            "ừu",
+            "ìu",
+            "ầu"
+          ],
+          "pic": "🐑"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Mẹ bật đèn cho em học bài.",
+          "pic": "💡"
+        },
+        {
+          "s": "Hai anh em chơi chong chóng.",
+          "pic": "🌬️"
+        },
+        {
+          "s": "Ông, bà, bố, mẹ đều yêu em.",
+          "pic": "❤️"
+        }
+      ],
+      "story": {
+        "t": "Chiếc chong chóng",
+        "f": [
+          {
+            "pic": "📄",
+            "s": "Anh lấy giấy màu gấp chong chóng."
+          },
+          {
+            "pic": "📌",
+            "s": "Anh gắn chong chóng vào que tre."
+          },
+          {
+            "pic": "🏃",
+            "s": "Hai anh em chạy cho chong chóng quay."
+          },
+          {
+            "pic": "😄",
+            "s": "Chong chóng quay tít, hai anh em cười vang."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v19",
+      "no": 19,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Vẻ đẹp quanh em",
+      "title": "Chuyện bốn mùa · Mùa nước nổi",
+      "vi": "c/k, ch/tr, ac/at · từ chỉ các mùa",
+      "color": "#ffb400",
+      "sticker": "🍂",
+      "intro": "",
+      "weeks": [
+        19
+      ],
+      "sgk": "Tập 2 · Bài 1–2",
+      "words": [
+        {
+          "w": "mùa xuân",
+          "pic": "🌸",
+          "ex": "Mùa xuân hoa nở khắp nơi."
+        },
+        {
+          "w": "mùa hạ",
+          "pic": "☀️",
+          "ex": "Mùa hạ nắng vàng, ve kêu."
+        },
+        {
+          "w": "mùa thu",
+          "pic": "🍂",
+          "ex": "Mùa thu lá vàng rơi."
+        },
+        {
+          "w": "mùa đông",
+          "pic": "❄️",
+          "ex": "Mùa đông em mặc áo ấm."
+        },
+        {
+          "w": "con cá",
+          "pic": "🐟",
+          "ex": "Con cá bơi trong bể."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "cái kẹo",
+          "gap": "k",
+          "opts": [
+            "k",
+            "c",
+            "q"
+          ],
+          "pic": "🍬"
+        },
+        {
+          "w": "con cá",
+          "gap": "c",
+          "opts": [
+            "c",
+            "k",
+            "q"
+          ],
+          "pic": "🐟"
+        },
+        {
+          "w": "ca hát",
+          "gap": "át",
+          "opts": [
+            "át",
+            "ác",
+            "ạt"
+          ],
+          "pic": "🎤"
+        },
+        {
+          "w": "ông trăng",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "gi"
+          ],
+          "pic": "🌕"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Mùa xuân cây cối đâm chồi.",
+          "pic": "🌱"
+        },
+        {
+          "s": "Mùa đông trời lạnh và gió rét.",
+          "pic": "❄️"
+        },
+        {
+          "s": "Đêm trăng rằm sáng tỏ.",
+          "pic": "🌕"
+        }
+      ],
+      "story": {
+        "t": "Bốn mùa trong năm",
+        "f": [
+          {
+            "pic": "🌸",
+            "s": "Mùa xuân, cây cối đâm chồi nảy lộc."
+          },
+          {
+            "pic": "☀️",
+            "s": "Mùa hạ, nắng vàng và ve kêu."
+          },
+          {
+            "pic": "🍂",
+            "s": "Mùa thu, lá vàng rơi, trăng sáng."
+          },
+          {
+            "pic": "❄️",
+            "s": "Mùa đông, trời lạnh, em mặc áo ấm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v20",
+      "no": 20,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Vẻ đẹp quanh em",
+      "title": "Họa mi hót · Tết đến rồi",
+      "vi": "g/gh, s/x, ut/uc · từ chỉ ngày Tết",
+      "color": "#eb5757",
+      "sticker": "🧧",
+      "intro": "",
+      "weeks": [
+        20
+      ],
+      "sgk": "Tập 2 · Bài 3–4",
+      "words": [
+        {
+          "w": "lì xì",
+          "pic": "🧧",
+          "ex": "Ông bà mừng tuổi em phong bao lì xì."
+        },
+        {
+          "w": "hoa mai",
+          "pic": "🌼",
+          "ex": "Hoa mai nở vàng ngày Tết."
+        },
+        {
+          "w": "pháo hoa",
+          "pic": "🎆",
+          "ex": "Pháo hoa rực rỡ đêm giao thừa."
+        },
+        {
+          "w": "chim họa mi",
+          "pic": "🐦",
+          "ex": "Chim họa mi hót rất hay."
+        },
+        {
+          "w": "cái bút",
+          "pic": "✏️",
+          "ex": "Em viết bài bằng cái bút mới."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "lì xì",
+          "gap": "x",
+          "opts": [
+            "x",
+            "s",
+            "ch"
+          ],
+          "pic": "🧧"
+        },
+        {
+          "w": "hoa sen",
+          "gap": "s",
+          "opts": [
+            "s",
+            "x",
+            "ch"
+          ],
+          "pic": "🪷"
+        },
+        {
+          "w": "cái bút",
+          "gap": "út",
+          "opts": [
+            "út",
+            "úc",
+            "ứt"
+          ],
+          "pic": "✏️"
+        },
+        {
+          "w": "chúc Tết",
+          "gap": "úc",
+          "opts": [
+            "úc",
+            "út",
+            "ức"
+          ],
+          "pic": "🎉"
+        },
+        {
+          "w": "gà con",
+          "gap": "g",
+          "opts": [
+            "g",
+            "gh",
+            "ng"
+          ],
+          "pic": "🐤"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Tết đến, em được mặc áo mới.",
+          "pic": "👕"
+        },
+        {
+          "s": "Chim họa mi hót trên cành.",
+          "pic": "🐦"
+        },
+        {
+          "s": "Em chúc ông bà mạnh khỏe.",
+          "pic": "🧧"
+        }
+      ],
+      "story": {
+        "t": "Nhà em đón Tết",
+        "f": [
+          {
+            "pic": "🧹",
+            "s": "Cả nhà dọn dẹp nhà cửa đón Tết."
+          },
+          {
+            "pic": "🌼",
+            "s": "Bố mua một cành hoa mai vàng."
+          },
+          {
+            "pic": "🎆",
+            "s": "Đêm giao thừa, pháo hoa nở rực rỡ."
+          },
+          {
+            "pic": "🧧",
+            "s": "Sáng mùng một, em chúc Tết ông bà."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v21",
+      "no": 21,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Vẻ đẹp quanh em",
+      "title": "Giọt nước và biển lớn · Mùa vàng",
+      "vi": "ng/ngh, r/d/gi, ưc/ưt · từ chỉ cây cối",
+      "color": "#2d9cdb",
+      "sticker": "🌾",
+      "intro": "",
+      "weeks": [
+        21
+      ],
+      "sgk": "Tập 2 · Bài 5–6",
+      "words": [
+        {
+          "w": "giọt nước",
+          "pic": "💧",
+          "ex": "Giọt nước long lanh trên lá."
+        },
+        {
+          "w": "biển lớn",
+          "pic": "🌊",
+          "ex": "Sông chảy ra biển lớn."
+        },
+        {
+          "w": "cây lúa",
+          "pic": "🌾",
+          "ex": "Cây lúa trổ bông vàng óng."
+        },
+        {
+          "w": "quả cam",
+          "pic": "🍊",
+          "ex": "Quả cam có nhiều nước."
+        },
+        {
+          "w": "cây dừa",
+          "pic": "🌴",
+          "ex": "Cây dừa mọc ven biển."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "giọt nước",
+          "gap": "gi",
+          "opts": [
+            "gi",
+            "d",
+            "r"
+          ],
+          "pic": "💧"
+        },
+        {
+          "w": "cây dừa",
+          "gap": "d",
+          "opts": [
+            "d",
+            "gi",
+            "r"
+          ],
+          "pic": "🌴"
+        },
+        {
+          "w": "mứt Tết",
+          "gap": "ứt",
+          "opts": [
+            "ứt",
+            "ức",
+            "ít"
+          ],
+          "pic": "🍬"
+        },
+        {
+          "w": "thức dậy",
+          "gap": "ức",
+          "opts": [
+            "ức",
+            "ứt",
+            "ước"
+          ],
+          "pic": "⏰"
+        },
+        {
+          "w": "nghỉ ngơi",
+          "gap": "ngh",
+          "opts": [
+            "ngh",
+            "ng",
+            "gh"
+          ],
+          "pic": "😴"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Giọt nước chảy ra biển lớn.",
+          "pic": "💧"
+        },
+        {
+          "s": "Cánh đồng lúa chín vàng ươm.",
+          "pic": "🌾"
+        },
+        {
+          "s": "Mẹ hái cam chín trong vườn.",
+          "pic": "🍊"
+        }
+      ],
+      "story": {
+        "t": "Từ hạt lúa đến bát cơm",
+        "f": [
+          {
+            "pic": "🌱",
+            "s": "Bác nông dân cấy mạ trên ruộng."
+          },
+          {
+            "pic": "🌾",
+            "s": "Cây lúa lớn lên, trổ bông vàng."
+          },
+          {
+            "pic": "🧺",
+            "s": "Mọi người gặt lúa mang về nhà."
+          },
+          {
+            "pic": "🍚",
+            "s": "Hạt gạo nấu thành bát cơm thơm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v22",
+      "no": 22,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Vẻ đẹp quanh em",
+      "title": "Hạt thóc · Lũy tre",
+      "vi": "uynh/uych, l/n, iêt/iêc · từ chỉ thiên nhiên",
+      "color": "#6fcf97",
+      "sticker": "🎋",
+      "intro": "",
+      "weeks": [
+        22
+      ],
+      "sgk": "Tập 2 · Bài 7–8",
+      "words": [
+        {
+          "w": "hạt thóc",
+          "pic": "🌾",
+          "ex": "Hạt thóc nảy mầm thành cây lúa."
+        },
+        {
+          "w": "lũy tre",
+          "pic": "🎋",
+          "ex": "Lũy tre xanh bao quanh làng."
+        },
+        {
+          "w": "dòng sông",
+          "pic": "🏞️",
+          "ex": "Dòng sông chảy qua làng em."
+        },
+        {
+          "w": "chiếc lá",
+          "pic": "🍃",
+          "ex": "Chiếc lá vàng rơi xuống sân."
+        },
+        {
+          "w": "ông mặt trời",
+          "pic": "☀️",
+          "ex": "Ông mặt trời chiếu nắng ấm."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "chiếc lá",
+          "gap": "iếc",
+          "opts": [
+            "iếc",
+            "iết",
+            "ếch"
+          ],
+          "pic": "🍃"
+        },
+        {
+          "w": "viết bài",
+          "gap": "iết",
+          "opts": [
+            "iết",
+            "iếc",
+            "ết"
+          ],
+          "pic": "✍️"
+        },
+        {
+          "w": "phụ huynh",
+          "gap": "uynh",
+          "opts": [
+            "uynh",
+            "uych",
+            "inh"
+          ],
+          "pic": "👨‍👩‍👦"
+        },
+        {
+          "w": "nồi cơm",
+          "gap": "n",
+          "opts": [
+            "n",
+            "l",
+            "nh"
+          ],
+          "pic": "🍚"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Hàng tre đầu làng xanh mát.",
+          "pic": "🎋"
+        },
+        {
+          "s": "Hạt thóc nảy mầm thành cây lúa.",
+          "pic": "🌱"
+        },
+        {
+          "s": "Dòng sông quê em trong xanh.",
+          "pic": "🏞️"
+        }
+      ],
+      "story": {
+        "t": "Hạt thóc nảy mầm",
+        "f": [
+          {
+            "pic": "🟤",
+            "s": "Một hạt thóc nằm trong đất ẩm."
+          },
+          {
+            "pic": "🌧️",
+            "s": "Mưa xuống, hạt thóc uống no nước."
+          },
+          {
+            "pic": "🌱",
+            "s": "Hạt thóc nảy mầm xanh."
+          },
+          {
+            "pic": "🌾",
+            "s": "Mầm lớn lên thành cây lúa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v23",
+      "no": 23,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Hành tinh xanh của em",
+      "title": "Vè chim · Khủng long",
+      "vi": "uya/uyu, iêu/ươu, uôt/uôc · từ chỉ muông thú",
+      "color": "#9b51e0",
+      "sticker": "🦖",
+      "intro": "",
+      "weeks": [
+        23
+      ],
+      "sgk": "Tập 2 · Bài 9–10",
+      "words": [
+        {
+          "w": "khủng long",
+          "pic": "🦖",
+          "ex": "Khủng long sống từ rất lâu rồi."
+        },
+        {
+          "w": "con chim",
+          "pic": "🐦",
+          "ex": "Con chim hót trên cành cây."
+        },
+        {
+          "w": "con chuột",
+          "pic": "🐭",
+          "ex": "Con mèo đuổi con chuột."
+        },
+        {
+          "w": "con hươu",
+          "pic": "🦌",
+          "ex": "Con hươu có cái cổ rất dài."
+        },
+        {
+          "w": "con voi",
+          "pic": "🐘",
+          "ex": "Con voi có cái vòi dài."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con chuột",
+          "gap": "uột",
+          "opts": [
+            "uột",
+            "uộc",
+            "ụt"
+          ],
+          "pic": "🐭"
+        },
+        {
+          "w": "con hươu",
+          "gap": "ươu",
+          "opts": [
+            "ươu",
+            "iêu",
+            "ưu"
+          ],
+          "pic": "🦌"
+        },
+        {
+          "w": "đêm khuya",
+          "gap": "uya",
+          "opts": [
+            "uya",
+            "uyu",
+            "ia"
+          ],
+          "pic": "🌙"
+        },
+        {
+          "w": "buộc dây",
+          "gap": "uộc",
+          "opts": [
+            "uộc",
+            "uột",
+            "ục"
+          ],
+          "pic": "🎀"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Khủng long sống từ rất lâu rồi.",
+          "pic": "🦖"
+        },
+        {
+          "s": "Chim sẻ nhảy nhót trên cành.",
+          "pic": "🐦"
+        },
+        {
+          "s": "Con voi có cái vòi dài.",
+          "pic": "🐘"
+        }
+      ],
+      "story": {
+        "t": "Chú chim non",
+        "f": [
+          {
+            "pic": "🥚",
+            "s": "Trong tổ có một quả trứng nhỏ."
+          },
+          {
+            "pic": "🐣",
+            "s": "Trứng nở ra một chú chim non."
+          },
+          {
+            "pic": "🪱",
+            "s": "Chim mẹ tha mồi về cho chim con."
+          },
+          {
+            "pic": "🐦",
+            "s": "Chim con lớn lên và bay đi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v24",
+      "no": 24,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Hành tinh xanh của em",
+      "title": "Sự tích cây thì là · Bờ tre đón khách",
+      "vi": "d/gi, iu/ưu, ươc/ươt · từ chỉ vật nuôi",
+      "color": "#f2c94c",
+      "sticker": "🐶",
+      "intro": "",
+      "weeks": [
+        24
+      ],
+      "sgk": "Tập 2 · Bài 11–12",
+      "words": [
+        {
+          "w": "con chó",
+          "pic": "🐶",
+          "ex": "Con chó canh nhà rất giỏi."
+        },
+        {
+          "w": "con mèo",
+          "pic": "🐱",
+          "ex": "Con mèo nằm sưởi nắng."
+        },
+        {
+          "w": "con gà",
+          "pic": "🐔",
+          "ex": "Con gà trống gáy ò ó o."
+        },
+        {
+          "w": "con vịt",
+          "pic": "🦆",
+          "ex": "Con vịt bơi dưới ao."
+        },
+        {
+          "w": "con bò",
+          "pic": "🐄",
+          "ex": "Con bò ăn cỏ trên đồi."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "cái lược",
+          "gap": "ược",
+          "opts": [
+            "ược",
+            "ượt",
+            "ước"
+          ],
+          "pic": "🪮"
+        },
+        {
+          "w": "cầu trượt",
+          "gap": "ượt",
+          "opts": [
+            "ượt",
+            "ược",
+            "ứt"
+          ],
+          "pic": "🛝"
+        },
+        {
+          "w": "con dế",
+          "gap": "d",
+          "opts": [
+            "d",
+            "gi",
+            "r"
+          ],
+          "pic": "🦗"
+        },
+        {
+          "w": "bạn hữu",
+          "gap": "ữu",
+          "opts": [
+            "ữu",
+            "ĩu",
+            "ữa"
+          ],
+          "pic": "🤝"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Con mèo nằm sưởi nắng.",
+          "pic": "🐱"
+        },
+        {
+          "s": "Đàn vịt bơi trên ao.",
+          "pic": "🦆"
+        },
+        {
+          "s": "Em cho gà ăn thóc.",
+          "pic": "🐔"
+        }
+      ],
+      "story": {
+        "t": "Đàn gà con",
+        "f": [
+          {
+            "pic": "🐔",
+            "s": "Gà mẹ ấp trứng trong ổ rơm."
+          },
+          {
+            "pic": "🐣",
+            "s": "Đàn gà con chui ra khỏi vỏ."
+          },
+          {
+            "pic": "🌾",
+            "s": "Gà mẹ dẫn đàn con đi kiếm ăn."
+          },
+          {
+            "pic": "🌙",
+            "s": "Tối đến, gà con rúc vào cánh mẹ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v25",
+      "no": 25,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Hành tinh xanh của em",
+      "title": "Tiếng chổi tre · Cỏ non cười rồi",
+      "vi": "ng/ngh, tr/ch, êt/êch · từ chỉ bảo vệ môi trường",
+      "color": "#27ae60",
+      "sticker": "🌳",
+      "intro": "",
+      "weeks": [
+        25
+      ],
+      "sgk": "Tập 2 · Bài 13–14",
+      "words": [
+        {
+          "w": "chổi tre",
+          "pic": "🧹",
+          "ex": "Bác lao công quét sân bằng chổi tre."
+        },
+        {
+          "w": "thùng rác",
+          "pic": "🗑️",
+          "ex": "Em bỏ rác vào thùng rác."
+        },
+        {
+          "w": "trồng cây",
+          "pic": "🌳",
+          "ex": "Cả lớp cùng nhau trồng cây."
+        },
+        {
+          "w": "cỏ non",
+          "pic": "🌿",
+          "ex": "Cỏ non xanh mướt trên đồi."
+        },
+        {
+          "w": "con ếch",
+          "pic": "🐸",
+          "ex": "Con ếch kêu ộp ộp."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con ếch",
+          "gap": "ếch",
+          "opts": [
+            "ếch",
+            "ết",
+            "ích"
+          ],
+          "pic": "🐸"
+        },
+        {
+          "w": "dệt vải",
+          "gap": "ệt",
+          "opts": [
+            "ệt",
+            "ệch",
+            "ặt"
+          ],
+          "pic": "🧵"
+        },
+        {
+          "w": "chổi tre",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "gi"
+          ],
+          "pic": "🧹"
+        },
+        {
+          "w": "nghe nhạc",
+          "gap": "ngh",
+          "opts": [
+            "ngh",
+            "ng",
+            "gh"
+          ],
+          "pic": "🎧"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em bỏ rác vào thùng rác.",
+          "pic": "🗑️"
+        },
+        {
+          "s": "Cả lớp cùng trồng cây xanh.",
+          "pic": "🌳"
+        },
+        {
+          "s": "Cô lao công quét sân sạch sẽ.",
+          "pic": "🧹"
+        }
+      ],
+      "story": {
+        "t": "Em trồng cây",
+        "f": [
+          {
+            "pic": "⛏️",
+            "s": "Em đào một cái hố nhỏ."
+          },
+          {
+            "pic": "🌱",
+            "s": "Em đặt cây con xuống hố, lấp đất."
+          },
+          {
+            "pic": "🚿",
+            "s": "Ngày ngày, em tưới nước cho cây."
+          },
+          {
+            "pic": "🌳",
+            "s": "Cây lớn lên, cho bóng mát."
+          }
+        ]
+      }
+    },
+    {
+      "id": "v26",
+      "no": 26,
+      "lb": "Tuần",
+      "chap": "Chủ điểm: Hành tinh xanh của em",
+      "title": "Những con sao biển · Tạm biệt cánh cam",
+      "vi": "oanh/oach, s/x, hỏi/ngã · từ chỉ loài vật nhỏ",
+      "color": "#ff7a59",
+      "sticker": "🐞",
+      "intro": "",
+      "weeks": [
+        26
+      ],
+      "sgk": "Tập 2 · Bài 15–16",
+      "words": [
+        {
+          "w": "sao biển",
+          "pic": "⭐",
+          "ex": "Sao biển có năm cánh."
+        },
+        {
+          "w": "cánh cam",
+          "pic": "🪲",
+          "ex": "Cánh cam có màu xanh óng ánh."
+        },
+        {
+          "w": "con ong",
+          "pic": "🐝",
+          "ex": "Con ong chăm chỉ hút mật."
+        },
+        {
+          "w": "con kiến",
+          "pic": "🐜",
+          "ex": "Con kiến tha mồi về tổ."
+        },
+        {
+          "w": "con bướm",
+          "pic": "🦋",
+          "ex": "Con bướm bay quanh vườn hoa."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "khoanh tay",
+          "gap": "oanh",
+          "opts": [
+            "oanh",
+            "oach",
+            "anh"
+          ],
+          "pic": "🙇"
+        },
+        {
+          "w": "kế hoạch",
+          "gap": "oạch",
+          "opts": [
+            "oạch",
+            "oạnh",
+            "ạch"
+          ],
+          "pic": "📋"
+        },
+        {
+          "w": "sao biển",
+          "gap": "s",
+          "opts": [
+            "s",
+            "x",
+            "ch"
+          ],
+          "pic": "⭐"
+        },
+        {
+          "w": "xe đạp",
+          "gap": "x",
+          "opts": [
+            "x",
+            "s",
+            "ch"
+          ],
+          "pic": "🚲"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Bạn nhỏ thả sao biển về biển.",
+          "pic": "⭐"
+        },
+        {
+          "s": "Chú ong chăm chỉ hút mật.",
+          "pic": "🐝"
+        },
+        {
+          "s": "Đàn kiến tha mồi về tổ.",
+          "pic": "🐜"
+        }
+      ],
+      "story": {
+        "t": "Cứu sao biển",
+        "f": [
+          {
+            "pic": "🌊",
+            "s": "Sóng đánh dạt sao biển lên bờ cát."
+          },
+          {
+            "pic": "⭐",
+            "s": "Bạn nhỏ thấy sao biển nằm phơi nắng."
+          },
+          {
+            "pic": "🤲",
+            "s": "Bạn nhẹ nhàng nhặt sao biển lên."
+          },
+          {
+            "pic": "🏝️",
+            "s": "Bạn thả sao biển trở về biển."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vp1",
+      "no": 1,
+      "lb": "Bài thử",
+      "chap": "🧪 Bài thử 2 tuần",
+      "title": "Phân biệt ng / ngh: 4 cấp",
+      "vi": "Chọn chữ, hiểu luật, điền câu, từ mới",
+      "color": "#00a19a",
+      "sticker": "🧪",
+      "pilot": 1,
+      "sgk": "Bài 14 (tập 1)",
+      "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60; Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+      "st": "da-doi-chieu",
+      "dc": "2026-12-19",
+      "intro": "",
+      "words": [
+        {
+          "w": "con nghé",
+          "pic": "🐃",
+          "ex": "Chú nghé theo mẹ ra đồng."
+        },
+        {
+          "w": "ngõ nhỏ",
+          "pic": "🏘️",
+          "ex": "Nhà em ở trong ngõ nhỏ."
+        },
+        {
+          "w": "củ nghệ",
+          "pic": "🫚",
+          "ex": "Củ nghệ có màu vàng."
+        },
+        {
+          "w": "con ngựa",
+          "pic": "🐎",
+          "ex": "Con ngựa chạy rất nhanh."
+        }
+      ],
+      "lvls": [
+        {
+          "t": "Cấp 1 · Chọn ng hay ngh",
+          "d": "Nhìn hình, chọn chữ đúng",
+          "ic": "1️⃣",
+          "lv": "NB",
+          "qs": [
+            {
+              "q": "con __é",
+              "a": "ngh",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "NB",
+              "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau chữ cần điền là é (e) nên viết ngh: nghé.",
+              "after": "nghé",
+              "pic": "🐃",
+              "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+            },
+            {
+              "q": "__õ nhỏ",
+              "a": "ng",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "NB",
+              "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là õ (o) (không phải e, ê, i) nên viết ng. ngõ.",
+              "after": "ngõ",
+              "pic": "🏘️",
+              "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+            },
+            {
+              "q": "củ __ệ",
+              "a": "ngh",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "NB",
+              "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau chỗ trống là ệ (ê) nên viết ngh: nghệ.",
+              "after": "củ nghệ",
+              "pic": "🫚",
+              "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+            },
+            {
+              "q": "con __ựa",
+              "a": "ng",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "NB",
+              "src": "Tiếng Việt 1 KNTT, Bài 19 \"Ng ng Ngh ngh\" (từ: ngõ, nghé, nghệ, ngủ, ngựa, nghĩ)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là ự (ư) (không phải e, ê, i) nên viết ng. ngựa.",
+              "after": "con ngựa",
+              "pic": "🐎",
+              "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+            },
+            {
+              "q": "__ủ trưa",
+              "a": "ng",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "NB",
+              "src": "VBT Tiếng Việt 2 KNTT tập 1, Bài 14, câu 6a, tr.30 (con ngan, ngăn nắp, nghịch ngợm, ngủ trưa)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là ủ (u) (không phải e, ê, i) nên viết ng. ngủ trưa.",
+              "after": "ngủ trưa",
+              "pic": "😴",
+              "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+            },
+            {
+              "q": "__ịch ngợm",
+              "a": "ngh",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "NB",
+              "src": "VBT Tiếng Việt 2 KNTT tập 1, Bài 14, câu 6a, tr.30 (con ngan, ngăn nắp, nghịch ngợm, ngủ trưa)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau chỗ trống là ị (i) nên viết ngh: nghịch ngợm.",
+              "after": "nghịch ngợm",
+              "pic": "🙃",
+              "h1": "Nhìn chữ đứng ngay sau chỗ trống nhé."
+            }
+          ]
+        },
+        {
+          "t": "Cấp 2 · Hiểu luật",
+          "d": "Vì sao viết ngh, chỗ bạn viết sai",
+          "ic": "2️⃣",
+          "lv": "TH",
+          "qs": [
+            {
+              "q": "Chữ ngh đứng trước những chữ nào?",
+              "a": "e, ê, i",
+              "o": [
+                "e, ê, i",
+                "a, o, u",
+                "ô, ơ, ư"
+              ],
+              "lv": "TH",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Ghi nhớ: ngh đi với e, ê, i. Các chữ khác đi với ng."
+            },
+            {
+              "q": "Vì sao từ \"nghe\" viết bằng ngh?",
+              "a": "Vì sau đó là chữ e",
+              "o": [
+                "Vì sau đó là chữ e",
+                "Vì \"nghe\" là từ dài",
+                "Vì \"nghe\" đứng đầu câu"
+              ],
+              "lv": "TH",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ngh là e. Chữ e, ê, i thì viết ngh."
+            },
+            {
+              "q": "Vì sao từ \"ngõ\" viết bằng ng, không viết ngh?",
+              "a": "Vì sau đó là chữ o",
+              "o": [
+                "Vì sau đó là chữ o",
+                "Vì \"ngõ\" là từ ngắn",
+                "Vì \"ngõ\" có dấu ngã"
+              ],
+              "lv": "TH",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648)",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là o. Chỉ e, ê, i mới viết ngh."
+            },
+            {
+              "q": "Bạn Bi viết \"ngỉ hè\". Bạn Bi viết sai ở đâu?",
+              "a": "Phải viết \"nghỉ\" vì sau đó là i",
+              "o": [
+                "Phải viết \"nghỉ\" vì sau đó là i",
+                "Bạn Bi viết đúng rồi",
+                "Phải viết \"nghè\" vì có chữ h"
+              ],
+              "lv": "TH",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau chỗ đó là i nên phải viết ngh: nghỉ hè."
+            }
+          ]
+        },
+        {
+          "t": "Cấp 3 · Điền vào câu",
+          "d": "Câu tục ngữ trong sách, câu có 2 chỗ trống",
+          "ic": "3️⃣",
+          "lv": "VD",
+          "qs": [
+            {
+              "q": "Điền vào chỗ trống: \"Trăm __e không bằng một thấy.\"",
+              "a": "ngh",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "VD",
+              "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau chỗ trống là e nên viết ngh: Trăm nghe không bằng một thấy.",
+              "after": "Trăm nghe không bằng một thấy."
+            },
+            {
+              "q": "Điền vào chỗ trống: \"Có công mài sắt, có __ày nên kim.\"",
+              "a": "ng",
+              "o": [
+                "ng",
+                "ngh"
+              ],
+              "lv": "VD",
+              "src": "Tiếng Việt 2 KNTT tập 1, Bài 14 \"Em học vẽ\", phần Viết, câu 2, tr.60",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau chỗ trống là à (a) nên viết ng: có ngày nên kim.",
+              "after": "Có công mài sắt, có ngày nên kim."
+            },
+            {
+              "q": "Điền vào 2 chỗ trống: \"Chú __é __ủ dưới gốc cây.\"",
+              "a": "ngh – ng",
+              "o": [
+                "ngh – ng",
+                "ng – ngh",
+                "ngh – ngh",
+                "ng – ng"
+              ],
+              "lv": "VD",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Nghé: sau là e → ngh. Ngủ: sau là u → ng.",
+              "after": "Chú nghé ngủ dưới gốc cây.",
+              "h1": "Con xét từng chỗ trống: chữ đứng ngay sau là chữ gì?"
+            },
+            {
+              "q": "Điền vào 2 chỗ trống: \"Em __ồi __ĩ cách giải bài toán.\"",
+              "a": "ng – ngh",
+              "o": [
+                "ngh – ng",
+                "ng – ngh",
+                "ngh – ngh",
+                "ng – ng"
+              ],
+              "lv": "VD",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Ngồi: sau là ô → ng. Nghĩ: sau là i → ngh.",
+              "after": "Em ngồi nghĩ cách giải bài toán.",
+              "h1": "Con xét từng chỗ trống: chữ đứng ngay sau là chữ gì?"
+            }
+          ]
+        },
+        {
+          "t": "Cấp 4 · Từ mới",
+          "d": "Từ con chưa học, chọn cách viết đúng",
+          "ic": "4️⃣",
+          "lv": "VDM",
+          "qs": [
+            {
+              "q": "Từ nào viết đúng chính tả?",
+              "a": "nghiêng",
+              "o": [
+                "nghiêng",
+                "ngiêng"
+              ],
+              "lv": "VDM",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là iê (bắt đầu bằng i) nên viết ngh: nghiêng.",
+              "after": "nghiêng"
+            },
+            {
+              "q": "Từ nào viết đúng chính tả?",
+              "a": "ngoẹo",
+              "o": [
+                "ngoẹo",
+                "nghoẹo"
+              ],
+              "lv": "VDM",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là o nên viết ng: ngoẹo.",
+              "after": "ngoẹo"
+            },
+            {
+              "q": "Từ nào viết đúng chính tả?",
+              "a": "suy nghĩ",
+              "o": [
+                "suy nghĩ",
+                "suy ngĩ"
+              ],
+              "lv": "VDM",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Sau ng là ĩ (i) nên viết ngh: suy nghĩ.",
+              "after": "suy nghĩ"
+            },
+            {
+              "q": "Từ nào viết đúng chính tả?",
+              "a": "nghênh ngang",
+              "o": [
+                "nghênh ngang",
+                "ngênh nghang"
+              ],
+              "lv": "VDM",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Nghênh: sau là ê → ngh. Ngang: sau là a → ng.",
+              "after": "nghênh ngang"
+            },
+            {
+              "q": "Từ nào viết đúng chính tả?",
+              "a": "ngẫm nghĩ",
+              "o": [
+                "ngẫm nghĩ",
+                "nghẫm ngĩ"
+              ],
+              "lv": "VDM",
+              "src": "Quy tắc chính tả: \"Viết gh, ngh trước các nguyên âm e, ê, i, iê (ia); viết g, ng trước các nguyên âm khác\" (HoaTieu, Quy tắc chính tả, mục 6 https://hoatieu.vn/tai-lieu/quy-tac-chinh-ta-phan-biet-l-n-ch-tr-x-s-gi-d-c-q-k-i-y-163648) · câu tự soạn theo quy tắc",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Ngẫm: sau là â → ng. Nghĩ: sau là i → ngh.",
+              "after": "ngẫm nghĩ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vp2",
+      "no": 2,
+      "lb": "Bài thử",
+      "chap": "🧪 Bài thử 2 tuần",
+      "title": "Đọc hiểu: 2 bài đọc ngắn",
+      "vi": "Đọc bài rồi trả lời 4 câu hỏi",
+      "color": "#00a19a",
+      "sticker": "📖",
+      "pilot": 1,
+      "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+      "st": "da-doi-chieu",
+      "dc": "2026-12-19",
+      "intro": "",
+      "words": [],
+      "lvls": [
+        {
+          "t": "Bài đọc 1 · Chiếc khăn len",
+          "d": "Đọc rồi trả lời 4 câu hỏi",
+          "ic": "🧣",
+          "title": "Chiếc khăn len",
+          "note": "Bài đọc tự soạn cho bài thử, không lấy từ sách.",
+          "text": "Trời trở lạnh. Tối nào bà cũng ngồi bên cửa sổ đan len. Na hỏi: “Bà đan gì thế ạ?” Bà cười: “Bí mật!” Sáng chủ nhật, Na thức dậy, thấy trên gối có một chiếc khăn len màu đỏ. Na quàng khăn vào cổ, thấy ấm áp lạ thường. Na chạy đến ôm bà và nói: “Cháu cảm ơn bà. Cháu yêu bà nhiều lắm!”",
+          "qs": [
+            {
+              "q": "Tối nào bà cũng ngồi ở đâu để đan len?",
+              "a": "Bên cửa sổ",
+              "o": [
+                "Bên cửa sổ",
+                "Trên gối",
+                "Bên giường",
+                "Ngoài sân"
+              ],
+              "lv": "NB",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Bài viết: \"Tối nào bà cũng ngồi bên cửa sổ đan len.\""
+            },
+            {
+              "q": "Việc nào xảy ra TRƯỚC?",
+              "a": "Na hỏi bà đan gì",
+              "o": [
+                "Na hỏi bà đan gì",
+                "Na thấy chiếc khăn trên gối",
+                "Na ôm bà và cảm ơn"
+              ],
+              "lv": "TH",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Thứ tự: Na hỏi bà → sáng chủ nhật Na thấy khăn → Na ôm bà cảm ơn."
+            },
+            {
+              "q": "Vì sao bà trả lời \"Bí mật!\"?",
+              "a": "Vì bà muốn tặng Na món quà bất ngờ",
+              "o": [
+                "Vì bà muốn tặng Na món quà bất ngờ",
+                "Vì bà không biết đan",
+                "Vì bà quên mất",
+                "Vì trời trở lạnh"
+              ],
+              "lv": "TH",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Bà giữ bí mật để sáng chủ nhật Na bất ngờ thấy chiếc khăn bà đan tặng."
+            },
+            {
+              "q": "Tên nào khác cũng hợp với bài?",
+              "a": "Món quà của bà",
+              "o": [
+                "Món quà của bà",
+                "Ngày chủ nhật vui",
+                "Cửa sổ nhà em",
+                "Na đi học"
+              ],
+              "lv": "VD",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Cả bài kể về chiếc khăn bà đan tặng Na, nên \"Món quà của bà\" hợp nhất."
+            }
+          ]
+        },
+        {
+          "t": "Bài đọc 2 · Bố dạy em đá cầu",
+          "d": "Đọc rồi trả lời 4 câu hỏi",
+          "ic": "🏸",
+          "title": "Bố dạy em đá cầu",
+          "note": "Bài đọc tự soạn cho bài thử, không lấy từ sách.",
+          "text": "Chiều nào đi làm về, bố cũng dạy Bin đá cầu ở sân. Lúc đầu, Bin đá mãi mà quả cầu cứ rơi xuống đất. Bin buồn, muốn bỏ cuộc. Bố bảo: “Con nhìn theo quả cầu, đá nhẹ thôi.” Bin làm theo lời bố. Một hôm, Bin đá được năm quả liền. Cả nhà vỗ tay khen. Bin hiểu rằng chăm chỉ tập thì sẽ làm được.",
+          "qs": [
+            {
+              "q": "Bố dạy Bin chơi gì?",
+              "a": "Đá cầu",
+              "o": [
+                "Đá cầu",
+                "Đá bóng",
+                "Nhảy dây",
+                "Thả diều"
+              ],
+              "lv": "NB",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Bài viết: \"bố cũng dạy Bin đá cầu ở sân.\""
+            },
+            {
+              "q": "Sau khi làm theo lời bố, Bin làm được gì?",
+              "a": "Đá được năm quả liền",
+              "o": [
+                "Đá được năm quả liền",
+                "Muốn bỏ cuộc",
+                "Quả cầu cứ rơi xuống đất"
+              ],
+              "lv": "TH",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Bin làm theo lời bố, rồi một hôm đá được năm quả liền."
+            },
+            {
+              "q": "Vì sao lúc đầu Bin buồn, muốn bỏ cuộc?",
+              "a": "Vì quả cầu cứ rơi xuống đất",
+              "o": [
+                "Vì quả cầu cứ rơi xuống đất",
+                "Vì bố đi làm về muộn",
+                "Vì cả nhà vỗ tay"
+              ],
+              "lv": "TH",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Bài viết: \"Bin đá mãi mà quả cầu cứ rơi xuống đất. Bin buồn, muốn bỏ cuộc.\""
+            },
+            {
+              "q": "Câu chuyện muốn nói với em điều gì?",
+              "a": "Chăm chỉ tập thì sẽ làm được",
+              "o": [
+                "Chăm chỉ tập thì sẽ làm được",
+                "Nên chơi một mình",
+                "Không cần nghe lời bố",
+                "Đá cầu rất dễ"
+              ],
+              "lv": "VD",
+              "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
+              "st": "da-doi-chieu",
+              "dc": "2026-12-19",
+              "why": "Cuối bài: \"Bin hiểu rằng chăm chỉ tập thì sẽ làm được.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v27",
+      "no": 27,
+      "lb": "Tuần",
+      "chap": "Ôn tập giữa học kì II",
+      "title": "Ôn tập giữa học kì II",
+      "vi": "Ôn từ ngữ, chính tả, câu và đọc hiểu",
+      "color": "#2d9cdb",
+      "sticker": "🏝️",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        27
+      ],
+      "sgk": "Ôn tập giữa học kì II",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "mùa xuân",
+          "pic": "🌱",
+          "ex": "Mùa xuân có nhiều cây đâm chồi."
+        },
+        {
+          "w": "hạt thóc",
+          "pic": "🌾",
+          "ex": "Hạt thóc được xay thành gạo."
+        },
+        {
+          "w": "lũy tre",
+          "pic": "🎋",
+          "ex": "Lũy tre xanh ở đầu làng."
+        },
+        {
+          "w": "sao biển",
+          "pic": "⭐",
+          "ex": "Sao biển sống dưới biển."
+        },
+        {
+          "w": "chổi tre",
+          "pic": "🧹",
+          "ex": "Bác dùng chổi tre quét sân."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "mùa xuân",
+          "gap": "xuân",
+          "opts": [
+            "xuân",
+            "xuan",
+            "suân"
+          ],
+          "pic": "🌱"
+        },
+        {
+          "w": "hạt thóc",
+          "gap": "th",
+          "opts": [
+            "th",
+            "tr",
+            "ch"
+          ],
+          "pic": "🌾"
+        },
+        {
+          "w": "sao biển",
+          "gap": "s",
+          "opts": [
+            "s",
+            "x",
+            "ch"
+          ],
+          "pic": "⭐"
+        },
+        {
+          "w": "lũy tre",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "gi"
+          ],
+          "pic": "🎋"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Mùa xuân, cây cối đâm chồi nảy lộc.",
+          "pic": "🌱"
+        },
+        {
+          "s": "Em bỏ rác đúng nơi quy định.",
+          "pic": "🗑️"
+        },
+        {
+          "s": "Các bạn cùng chăm sóc vườn trường.",
+          "pic": "🌼"
+        }
+      ],
+      "story": {
+        "t": "Khu vườn xanh",
+        "f": [
+          {
+            "pic": "🌱",
+            "s": "Lớp em nhận chăm sóc một luống cây nhỏ."
+          },
+          {
+            "pic": "🚿",
+            "s": "Bạn Lan tưới nước, bạn Minh nhổ cỏ."
+          },
+          {
+            "pic": "🌼",
+            "s": "Vài tuần sau, luống cây có nhiều hoa."
+          },
+          {
+            "pic": "👏",
+            "s": "Cả lớp vui vì đã cùng chăm sóc cây."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Khu vườn của lớp",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Khu vườn của lớp",
+          "note": "Đoạn đọc tự biên soạn để ôn tập.",
+          "text": "Sáng thứ sáu, lớp 2A ra vườn trường. Cô giáo chia các bạn thành hai nhóm. Nhóm của Minh nhặt lá khô và bỏ vào thùng. Nhóm của Hà tưới nước cho những cây non. Một chú bướm vàng bay đến đậu trên bông hoa. Cô khen cả lớp biết giữ gìn khu vườn sạch đẹp.",
+          "qs": [
+            {
+              "q": "Lớp 2A ra vườn trường vào buổi nào?",
+              "a": "Sáng thứ sáu",
+              "o": [
+                "Sáng thứ sáu",
+                "Chiều chủ nhật",
+                "Trưa thứ hai"
+              ],
+              "lv": "NB",
+              "why": "Ngay câu đầu có chi tiết “Sáng thứ sáu”.",
+              "h1": "Con tìm thời gian ở câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Nhóm của Minh làm việc gì?",
+              "a": "Nhặt lá khô và bỏ vào thùng",
+              "o": [
+                "Tưới nước cho cây",
+                "Nhặt lá khô và bỏ vào thùng",
+                "Bắt bướm vàng"
+              ],
+              "lv": "NB",
+              "why": "Bài đọc nói nhóm Minh nhặt lá khô rồi bỏ vào thùng.",
+              "h1": "Con đọc câu thứ ba.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao cô giáo khen cả lớp?",
+              "a": "Vì các bạn biết giữ gìn khu vườn sạch đẹp",
+              "o": [
+                "Vì các bạn về sớm",
+                "Vì các bạn biết giữ gìn khu vườn sạch đẹp",
+                "Vì các bạn hái nhiều hoa"
+              ],
+              "lv": "TH",
+              "why": "Hai nhóm cùng dọn lá và tưới cây nên khu vườn sạch đẹp.",
+              "h1": "Con xem các nhóm đã làm gì.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Ý chính của đoạn đọc là gì?",
+              "a": "Các bạn cùng chăm sóc vườn trường",
+              "o": [
+                "Các bạn đi xem bướm",
+                "Các bạn cùng chăm sóc vườn trường",
+                "Cô giáo trồng cây một mình"
+              ],
+              "lv": "VD",
+              "why": "Cả đoạn kể việc các bạn cùng làm để khu vườn sạch đẹp.",
+              "h1": "Con chọn ý bao quát cả đoạn.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v28",
+      "no": 28,
+      "lb": "Tuần",
+      "chap": "Giao tiếp và kết nối",
+      "title": "Những cách chào độc đáo · Thư viện biết đi",
+      "vi": "Chào hỏi lịch sự, đọc sách và giới thiệu đồ dùng",
+      "color": "#9b51e0",
+      "sticker": "🌾",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        28
+      ],
+      "sgk": "Tập 2 · Bài 17–18",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "lời chào",
+          "pic": "👋",
+          "ex": "Em gửi lời chào khi gặp thầy cô."
+        },
+        {
+          "w": "giới thiệu",
+          "pic": "🗣️",
+          "ex": "Em giới thiệu tên mình với bạn mới."
+        },
+        {
+          "w": "thư viện",
+          "pic": "📚",
+          "ex": "Thư viện có nhiều sách hay."
+        },
+        {
+          "w": "truyện tranh",
+          "pic": "📖",
+          "ex": "Em đọc truyện tranh cùng bạn."
+        },
+        {
+          "w": "chiếc thẻ",
+          "pic": "🎫",
+          "ex": "Em dùng chiếc thẻ để mượn sách."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "lời chào",
+          "gap": "ch",
+          "opts": [
+            "ch",
+            "tr",
+            "s"
+          ],
+          "pic": "👋"
+        },
+        {
+          "w": "giới thiệu",
+          "gap": "gi",
+          "opts": [
+            "gi",
+            "d",
+            "r"
+          ],
+          "pic": "🗣️"
+        },
+        {
+          "w": "truyện tranh",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "th"
+          ],
+          "pic": "📖"
+        },
+        {
+          "w": "thư viện",
+          "gap": "vi",
+          "opts": [
+            "vi",
+            "di",
+            "ri"
+          ],
+          "pic": "📚"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em khoanh tay chào cô giáo.",
+          "pic": "🙋"
+        },
+        {
+          "s": "Thư viện trường em có nhiều sách.",
+          "pic": "📚"
+        },
+        {
+          "s": "Em giới thiệu cuốn truyện yêu thích với bạn.",
+          "pic": "📖"
+        }
+      ],
+      "story": {
+        "t": "Chiếc thẻ thư viện",
+        "f": [
+          {
+            "pic": "🎫",
+            "s": "An nhận một chiếc thẻ thư viện mới."
+          },
+          {
+            "pic": "📚",
+            "s": "An chọn một cuốn truyện trên giá."
+          },
+          {
+            "pic": "👩‍🏫",
+            "s": "Cô thủ thư ghi tên sách vào thẻ."
+          },
+          {
+            "pic": "😊",
+            "s": "An cảm ơn cô rồi mang sách về đọc."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Buổi đổi sách",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Buổi đổi sách",
+          "note": "Đoạn đọc tự biên soạn; không trích văn bản SGK.",
+          "text": "Thứ tư, lớp Mai tổ chức buổi đổi sách. Mỗi bạn mang đến một cuốn sách đã đọc. Mai chọn một quyển truyện về các loài chim. Bạn Nam chọn sách kể về những phát minh. Trước khi đổi sách, các bạn giới thiệu ngắn gọn cuốn sách của mình. Ai cũng vui vì được đọc thêm nhiều điều mới.",
+          "qs": [
+            {
+              "q": "Lớp Mai tổ chức buổi đổi sách vào ngày nào?",
+              "a": "Thứ tư",
+              "o": [
+                "Thứ hai",
+                "Thứ tư",
+                "Chủ nhật"
+              ],
+              "lv": "NB",
+              "why": "Câu đầu nêu rõ buổi đổi sách diễn ra vào thứ tư.",
+              "h1": "Con đọc câu đầu tiên.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Mai chọn cuốn sách nói về điều gì?",
+              "a": "Các loài chim",
+              "o": [
+                "Các loài chim",
+                "Những phát minh",
+                "Các môn thể thao"
+              ],
+              "lv": "NB",
+              "why": "Mai chọn một quyển truyện về các loài chim.",
+              "h1": "Con tìm tên cuốn sách Mai chọn.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao các bạn giới thiệu sách trước khi đổi?",
+              "a": "Để mọi người biết cuốn sách mình mang đến",
+              "o": [
+                "Để được về sớm",
+                "Để mọi người biết cuốn sách mình mang đến",
+                "Để chọn người thắng cuộc"
+              ],
+              "lv": "TH",
+              "why": "Lời giới thiệu giúp các bạn biết nội dung sách trước khi đổi.",
+              "h1": "Con nghĩ xem lời giới thiệu giúp ích gì.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Điều gì làm buổi đổi sách vui?",
+              "a": "Các bạn được đọc thêm nhiều điều mới",
+              "o": [
+                "Các bạn được đọc thêm nhiều điều mới",
+                "Các bạn không phải học",
+                "Mỗi bạn nhận cùng một cuốn sách"
+              ],
+              "lv": "VD",
+              "why": "Câu cuối cho biết mọi người vui vì được đọc thêm điều mới.",
+              "h1": "Con xem câu cuối nói về kết quả.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v29",
+      "no": 29,
+      "lb": "Tuần",
+      "chap": "Giao tiếp và kết nối",
+      "title": "Cảm ơn anh hà mã · Từ chú bồ câu đến in-tơ-nét",
+      "vi": "Lời cảm ơn, giao tiếp và kết nối",
+      "color": "#ff5c8a",
+      "sticker": "🌊",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        29
+      ],
+      "sgk": "Tập 2 · Bài 19–20",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "con mèo",
+          "pic": "🐱",
+          "ex": "Con mèo nằm sưởi nắng."
+        },
+        {
+          "w": "hoa sen",
+          "pic": "🪷",
+          "ex": "Hoa sen nở trên mặt hồ."
+        },
+        {
+          "w": "lên mạng",
+          "pic": "💻",
+          "ex": "Bố lên mạng để tìm thông tin."
+        },
+        {
+          "w": "kênh liên lạc",
+          "pic": "📞",
+          "ex": "Điện thoại là một kênh liên lạc."
+        },
+        {
+          "w": "cánh én",
+          "pic": "🐦",
+          "ex": "Cánh én chao nghiêng trên trời."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con mèo",
+          "gap": "èo",
+          "opts": [
+            "èo",
+            "eo",
+            "oe"
+          ],
+          "pic": "🐱"
+        },
+        {
+          "w": "hoa sen",
+          "gap": "en",
+          "opts": [
+            "en",
+            "ên",
+            "ênh"
+          ],
+          "pic": "🪷"
+        },
+        {
+          "w": "lên mạng",
+          "gap": "l",
+          "opts": [
+            "l",
+            "n",
+            "r"
+          ],
+          "pic": "💻"
+        },
+        {
+          "w": "kênh liên lạc",
+          "gap": "ênh",
+          "opts": [
+            "ênh",
+            "ên",
+            "en"
+          ],
+          "pic": "📞"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em nói lời cảm ơn khi được giúp đỡ.",
+          "pic": "💛"
+        },
+        {
+          "s": "Bồ câu đưa tin ngày xưa.",
+          "pic": "🕊️"
+        },
+        {
+          "s": "Bố mẹ gọi điện hỏi thăm ông bà.",
+          "pic": "📞"
+        }
+      ],
+      "story": {
+        "t": "Lời cảm ơn",
+        "f": [
+          {
+            "pic": "🧸",
+            "s": "Bình làm rơi hộp bút ở sân trường."
+          },
+          {
+            "pic": "🤝",
+            "s": "Hà nhặt hộp bút và đưa lại cho Bình."
+          },
+          {
+            "pic": "😊",
+            "s": "Bình mỉm cười nói lời cảm ơn."
+          },
+          {
+            "pic": "👫",
+            "s": "Hai bạn cùng đi vào lớp."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Tin nhắn cho bà",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Tin nhắn cho bà",
+          "note": "Đoạn đọc tự biên soạn về giao tiếp an toàn.",
+          "text": "Cuối tuần, bà về quê thăm họ hàng. Minh nhớ bà nên nhờ mẹ gọi điện. Minh kể rằng em vừa đọc xong một cuốn sách hay. Bà vui vẻ hỏi Minh có thể kể lại câu chuyện không. Minh hẹn tối hôm sau sẽ gọi lại để kể cho bà nghe. Trước khi tắt máy, Minh chúc bà đi đường bình an.",
+          "qs": [
+            {
+              "q": "Minh nhờ ai gọi điện cho bà?",
+              "a": "Mẹ",
+              "o": [
+                "Bố",
+                "Mẹ",
+                "Bạn Nam"
+              ],
+              "lv": "NB",
+              "why": "Minh nhờ mẹ gọi điện cho bà.",
+              "h1": "Con tìm người Minh nhờ giúp.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Minh muốn kể cho bà nghe điều gì?",
+              "a": "Một cuốn sách em vừa đọc",
+              "o": [
+                "Một trận bóng",
+                "Một cuốn sách em vừa đọc",
+                "Một chuyến đi biển"
+              ],
+              "lv": "NB",
+              "why": "Minh kể rằng em vừa đọc xong một cuốn sách hay.",
+              "h1": "Con đọc câu thứ ba.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao Minh hẹn tối hôm sau gọi lại?",
+              "a": "Để kể câu chuyện cho bà nghe",
+              "o": [
+                "Để nhờ bà mua quà",
+                "Để kể câu chuyện cho bà nghe",
+                "Vì điện thoại hết pin"
+              ],
+              "lv": "TH",
+              "why": "Bà muốn nghe Minh kể lại câu chuyện nên hai bà cháu hẹn gọi sau.",
+              "h1": "Con xem bà hỏi Minh điều gì.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Minh thể hiện tình cảm với bà như thế nào?",
+              "a": "Quan tâm và lễ phép",
+              "o": [
+                "Quan tâm và lễ phép",
+                "Không muốn nói chuyện",
+                "Chỉ hỏi xin quà"
+              ],
+              "lv": "VD",
+              "why": "Minh nhớ bà, chủ động gọi và chúc bà bình an.",
+              "h1": "Con chọn ý phù hợp với các hành động của Minh.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v30",
+      "no": 30,
+      "lb": "Tuần",
+      "chap": "Con người Việt Nam",
+      "title": "Mai An Tiêm · Thư gửi bố ngoài đảo",
+      "vi": "Kiên trì, tình cảm gia đình và người lính biển",
+      "color": "#ff7a59",
+      "sticker": "📚",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        30
+      ],
+      "sgk": "Tập 2 · Bài 21–22",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "đảo xa",
+          "pic": "🏝️",
+          "ex": "Bố công tác ở một hòn đảo xa."
+        },
+        {
+          "w": "bộ đội",
+          "pic": "🪖",
+          "ex": "Các chú bộ đội bảo vệ biển đảo."
+        },
+        {
+          "w": "dưa hấu",
+          "pic": "🍉",
+          "ex": "Mai An Tiêm trồng được dưa hấu."
+        },
+        {
+          "w": "xanh biếc",
+          "pic": "🌊",
+          "ex": "Biển hôm nay xanh biếc."
+        },
+        {
+          "w": "liên tiếp",
+          "pic": "🔁",
+          "ex": "Mưa rơi liên tiếp trong hai ngày."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "đảo xa",
+          "gap": "đ",
+          "opts": [
+            "đ",
+            "d",
+            "gi"
+          ],
+          "pic": "🏝️"
+        },
+        {
+          "w": "bộ đội",
+          "gap": "đ",
+          "opts": [
+            "đ",
+            "d",
+            "r"
+          ],
+          "pic": "🪖"
+        },
+        {
+          "w": "xanh biếc",
+          "gap": "x",
+          "opts": [
+            "x",
+            "s",
+            "ch"
+          ],
+          "pic": "🌊"
+        },
+        {
+          "w": "liên tiếp",
+          "gap": "iếp",
+          "opts": [
+            "iếp",
+            "iệp",
+            "iếc"
+          ],
+          "pic": "🔁"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Các chú bộ đội canh giữ biển đảo.",
+          "pic": "🪖"
+        },
+        {
+          "s": "Em viết thư hỏi thăm bố.",
+          "pic": "✉️"
+        },
+        {
+          "s": "Những quả dưa hấu lớn lên dưới nắng.",
+          "pic": "🍉"
+        }
+      ],
+      "story": {
+        "t": "Lá thư gửi bố",
+        "f": [
+          {
+            "pic": "✉️",
+            "s": "Lan ngồi bên bàn viết thư cho bố."
+          },
+          {
+            "pic": "🖍️",
+            "s": "Lan vẽ thêm lá cờ đỏ sao vàng."
+          },
+          {
+            "pic": "📮",
+            "s": "Mẹ đưa lá thư ra bưu điện."
+          },
+          {
+            "pic": "❤️",
+            "s": "Lan mong bố nhận được thư và luôn mạnh khỏe."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Vườn dưa trên đảo",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Vườn dưa trên đảo",
+          "note": "Đoạn đọc tự biên soạn, lấy cảm hứng từ chủ điểm biển đảo.",
+          "text": "Trên một hòn đảo nhỏ, các chú bộ đội trồng rau và dưa hấu. Đất ở đảo có nhiều cát nên các chú phải chăm sóc cây cẩn thận. Mỗi sáng, một nhóm tưới nước, nhóm khác nhổ cỏ. Khi dưa chín, các chú chia cho mọi người cùng thưởng thức. Vườn cây xanh tốt làm góc đảo thêm tươi vui.",
+          "qs": [
+            {
+              "q": "Các chú bộ đội trồng gì trên đảo?",
+              "a": "Rau và dưa hấu",
+              "o": [
+                "Rau và dưa hấu",
+                "Lúa và ngô",
+                "Hoa hồng và hoa cúc"
+              ],
+              "lv": "NB",
+              "why": "Câu đầu nói các chú trồng rau và dưa hấu.",
+              "h1": "Con đọc câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao các chú phải chăm sóc cây cẩn thận?",
+              "a": "Vì đất ở đảo có nhiều cát",
+              "o": [
+                "Vì trời luôn mưa",
+                "Vì đất ở đảo có nhiều cát",
+                "Vì cây không cần nước"
+              ],
+              "lv": "TH",
+              "why": "Đoạn đọc nêu đất có nhiều cát nên cây cần được chăm sóc cẩn thận.",
+              "h1": "Con tìm lý do ở câu thứ hai.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Buổi sáng, các nhóm làm những việc gì?",
+              "a": "Tưới nước và nhổ cỏ",
+              "o": [
+                "Tưới nước và nhổ cỏ",
+                "Đi câu cá và đá bóng",
+                "Thu hoạch dưa ngay"
+              ],
+              "lv": "NB",
+              "why": "Một nhóm tưới nước, nhóm khác nhổ cỏ.",
+              "h1": "Con xem câu thứ ba.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Ý chính của đoạn đọc là gì?",
+              "a": "Các chú bộ đội chăm sóc vườn cây trên đảo",
+              "o": [
+                "Các chú bộ đội chăm sóc vườn cây trên đảo",
+                "Một chuyến đi chơi trên biển",
+                "Cách làm món nước ép dưa"
+              ],
+              "lv": "VD",
+              "why": "Các câu đều kể việc trồng và chăm sóc vườn cây của bộ đội.",
+              "h1": "Con chọn ý bao quát toàn bài.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v31",
+      "no": 31,
+      "lb": "Tuần",
+      "chap": "Con người Việt Nam",
+      "title": "Bóp nát quả cam · Chiếc rễ đa tròn",
+      "vi": "Lòng yêu nước, việc tốt và cách kể sự việc",
+      "color": "#3fb27f",
+      "sticker": "🕊️",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        31
+      ],
+      "sgk": "Tập 2 · Bài 23–24",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "mưu trí",
+          "pic": "🧠",
+          "ex": "Bạn nhỏ dùng cách mưu trí để giải quyết vấn đề."
+        },
+        {
+          "w": "chim non",
+          "pic": "🐦",
+          "ex": "Chim non nằm trong tổ."
+        },
+        {
+          "w": "chiêm ngưỡng",
+          "pic": "👀",
+          "ex": "Mọi người chiêm ngưỡng cây cổ thụ."
+        },
+        {
+          "w": "Bác Hồ",
+          "pic": "🌼",
+          "ex": "Các em thiếu nhi kính yêu Bác Hồ."
+        },
+        {
+          "w": "rễ cây",
+          "pic": "🌳",
+          "ex": "Rễ cây hút nước từ đất."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "mưu trí",
+          "gap": "ưu",
+          "opts": [
+            "ưu",
+            "iu",
+            "iêu"
+          ],
+          "pic": "🧠"
+        },
+        {
+          "w": "chim non",
+          "gap": "im",
+          "opts": [
+            "im",
+            "iêm",
+            "iên"
+          ],
+          "pic": "🐦"
+        },
+        {
+          "w": "chiêm ngưỡng",
+          "gap": "iêm",
+          "opts": [
+            "iêm",
+            "im",
+            "iên"
+          ],
+          "pic": "👀"
+        },
+        {
+          "w": "rễ cây",
+          "gap": "r",
+          "opts": [
+            "r",
+            "d",
+            "gi"
+          ],
+          "pic": "🌳"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Bác Hồ luôn quan tâm đến thiếu nhi.",
+          "pic": "🌼"
+        },
+        {
+          "s": "Chúng em chăm sóc cây ở sân trường.",
+          "pic": "🌳"
+        },
+        {
+          "s": "Em kể lại việc tốt mình đã làm.",
+          "pic": "⭐"
+        }
+      ],
+      "story": {
+        "t": "Chăm sóc cây đa",
+        "f": [
+          {
+            "pic": "🌳",
+            "s": "Các bạn thấy một chiếc rễ đa nằm sát mặt đất."
+          },
+          {
+            "pic": "🪴",
+            "s": "Cô giáo hướng dẫn các bạn đặt rễ vào một chiếc chậu."
+          },
+          {
+            "pic": "💧",
+            "s": "Mỗi ngày, các bạn thay nhau tưới nước."
+          },
+          {
+            "pic": "🌿",
+            "s": "Chiếc rễ mọc thành một cây nhỏ khỏe mạnh."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Việc tốt của Nam",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Việc tốt của Nam",
+          "note": "Đoạn đọc tự biên soạn về lòng tốt và trách nhiệm.",
+          "text": "Trên đường đến trường, Nam nhìn thấy một em nhỏ đang loay hoay nhặt sách. Sách trong cặp bị rơi ra vì chiếc khóa đã hỏng. Nam dừng lại, giúp em nhặt sách rồi buộc tạm chiếc cặp bằng một sợi dây. Em nhỏ cảm ơn Nam và vui vẻ đi tiếp. Nam đến lớp muộn hơn một chút nhưng thấy lòng rất vui.",
+          "qs": [
+            {
+              "q": "Nam gặp em nhỏ ở đâu?",
+              "a": "Trên đường đến trường",
+              "o": [
+                "Trong thư viện",
+                "Trên đường đến trường",
+                "Ở sân bóng"
+              ],
+              "lv": "NB",
+              "why": "Câu đầu cho biết Nam gặp em nhỏ trên đường đến trường.",
+              "h1": "Con đọc câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao sách trong cặp bị rơi ra?",
+              "a": "Vì chiếc khóa cặp bị hỏng",
+              "o": [
+                "Vì trời mưa",
+                "Vì chiếc khóa cặp bị hỏng",
+                "Vì em nhỏ làm rơi cặp xuống nước"
+              ],
+              "lv": "TH",
+              "why": "Chiếc khóa đã hỏng nên sách rơi ra khỏi cặp.",
+              "h1": "Con tìm nguyên nhân ở câu thứ hai.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Nam đã giúp em nhỏ như thế nào?",
+              "a": "Nhặt sách và buộc tạm chiếc cặp",
+              "o": [
+                "Mua chiếc cặp mới",
+                "Nhặt sách và buộc tạm chiếc cặp",
+                "Mang sách về nhà"
+              ],
+              "lv": "NB",
+              "why": "Nam nhặt sách rồi dùng sợi dây buộc tạm chiếc cặp.",
+              "h1": "Con đọc câu thứ ba.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao Nam thấy vui dù đến lớp muộn hơn?",
+              "a": "Vì Nam đã giúp được em nhỏ",
+              "o": [
+                "Vì Nam được nghỉ học",
+                "Vì Nam đã giúp được em nhỏ",
+                "Vì Nam mua được sách mới"
+              ],
+              "lv": "VD",
+              "why": "Nam vui vì đã làm một việc tốt giúp người khác.",
+              "h1": "Con nghĩ về việc Nam vừa làm.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v32",
+      "no": 32,
+      "lb": "Tuần",
+      "chap": "Việt Nam quê hương em",
+      "title": "Đất nước chúng mình · Trên các miền đất nước",
+      "vi": "Địa danh, sản phẩm truyền thống và câu giới thiệu",
+      "color": "#2d9cdb",
+      "sticker": "🏝️",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        32
+      ],
+      "sgk": "Tập 2 · Bài 25–26",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "trống đồng",
+          "pic": "🥁",
+          "ex": "Trống đồng là một hiện vật văn hóa."
+        },
+        {
+          "w": "chiếc nón",
+          "pic": "👒",
+          "ex": "Chiếc nón lá che nắng cho bà."
+        },
+        {
+          "w": "chiếu cói",
+          "pic": "🧺",
+          "ex": "Chiếu cói được đan từ sợi cói."
+        },
+        {
+          "w": "miền núi",
+          "pic": "⛰️",
+          "ex": "Miền núi có nhiều dãy núi cao."
+        },
+        {
+          "w": "truyền thống",
+          "pic": "🏺",
+          "ex": "Mỗi vùng quê có nét truyền thống riêng."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "trống đồng",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "th"
+          ],
+          "pic": "🥁"
+        },
+        {
+          "w": "chiếc nón",
+          "gap": "ch",
+          "opts": [
+            "ch",
+            "tr",
+            "s"
+          ],
+          "pic": "👒"
+        },
+        {
+          "w": "chiếu cói",
+          "gap": "iếu",
+          "opts": [
+            "iếu",
+            "iêu",
+            "iu"
+          ],
+          "pic": "🧺"
+        },
+        {
+          "w": "truyền thống",
+          "gap": "tr",
+          "opts": [
+            "tr",
+            "ch",
+            "gi"
+          ],
+          "pic": "🏺"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Việt Nam có nhiều cảnh đẹp.",
+          "pic": "🇻🇳"
+        },
+        {
+          "s": "Chiếc nón lá là một sản phẩm quen thuộc.",
+          "pic": "👒"
+        },
+        {
+          "s": "Em giới thiệu một món đồ truyền thống của quê hương.",
+          "pic": "🏺"
+        }
+      ],
+      "story": {
+        "t": "Món quà quê hương",
+        "f": [
+          {
+            "pic": "🧺",
+            "s": "Bà tặng An một chiếc giỏ đan bằng tre."
+          },
+          {
+            "pic": "👒",
+            "s": "Bà kể người làng còn làm nón lá."
+          },
+          {
+            "pic": "🗺️",
+            "s": "An tìm quê mình trên bản đồ Việt Nam."
+          },
+          {
+            "pic": "❤️",
+            "s": "An muốn giới thiệu sản phẩm quê hương với các bạn."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Phiên chợ quê",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Phiên chợ quê",
+          "note": "Đoạn đọc tự biên soạn về sản phẩm địa phương.",
+          "text": "Sáng chủ nhật, Linh theo mẹ đi chợ quê. Ở một gian hàng, bác thợ giới thiệu những chiếc nón lá do gia đình làm ra. Gian bên cạnh bày giỏ tre và chiếu cói. Mẹ mua một chiếc nón để tặng bà. Linh thích thú ngắm các sản phẩm được làm bằng đôi tay khéo léo của người dân.",
+          "qs": [
+            {
+              "q": "Linh đi chợ quê cùng ai?",
+              "a": "Mẹ",
+              "o": [
+                "Bà",
+                "Mẹ",
+                "Cô giáo"
+              ],
+              "lv": "NB",
+              "why": "Linh theo mẹ đi chợ quê.",
+              "h1": "Con đọc câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Gian hàng đầu tiên giới thiệu sản phẩm gì?",
+              "a": "Những chiếc nón lá",
+              "o": [
+                "Giỏ tre",
+                "Những chiếc nón lá",
+                "Chiếu cói"
+              ],
+              "lv": "NB",
+              "why": "Bác thợ giới thiệu những chiếc nón lá do gia đình làm ra.",
+              "h1": "Con tìm sản phẩm bác thợ giới thiệu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Mẹ mua chiếc nón để làm gì?",
+              "a": "Tặng bà",
+              "o": [
+                "Tặng bà",
+                "Để bán lại",
+                "Để trang trí lớp"
+              ],
+              "lv": "NB",
+              "why": "Câu thứ tư nói mẹ mua nón để tặng bà.",
+              "h1": "Con đọc câu có từ “mẹ mua”.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Đoạn đọc giúp em hiểu điều gì?",
+              "a": "Người dân làm ra nhiều sản phẩm khéo léo từ vật liệu quen thuộc",
+              "o": [
+                "Chợ quê chỉ bán đồ ăn",
+                "Người dân làm ra nhiều sản phẩm khéo léo từ vật liệu quen thuộc",
+                "Mọi người không thích đồ thủ công"
+              ],
+              "lv": "VD",
+              "why": "Các sản phẩm như nón lá, giỏ tre, chiếu cói đều do người dân làm ra.",
+              "h1": "Con nhìn các sản phẩm được nhắc đến.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v33",
+      "no": 33,
+      "lb": "Tuần",
+      "chap": "Việt Nam quê hương em",
+      "title": "Chuyện quả bầu · Khám phá đáy biển ở Trường Sa",
+      "vi": "Sinh vật biển, thiên nhiên và kể lại điều đã thấy",
+      "color": "#9b51e0",
+      "sticker": "🌾",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        33
+      ],
+      "sgk": "Tập 2 · Bài 27–28",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "con hươu",
+          "pic": "🦌",
+          "ex": "Con hươu có đôi chân thon."
+        },
+        {
+          "w": "cánh diều",
+          "pic": "🪁",
+          "ex": "Cánh diều bay cao trong gió."
+        },
+        {
+          "w": "sao biển",
+          "pic": "⭐",
+          "ex": "Sao biển có hình như ngôi sao."
+        },
+        {
+          "w": "cá ngựa",
+          "pic": "🐴",
+          "ex": "Cá ngựa là một loài vật sống dưới biển."
+        },
+        {
+          "w": "huýt sáo",
+          "pic": "🎵",
+          "ex": "Bạn nhỏ huýt sáo khi đi dạo."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "con hươu",
+          "gap": "ươu",
+          "opts": [
+            "ươu",
+            "iêu",
+            "ưu"
+          ],
+          "pic": "🦌"
+        },
+        {
+          "w": "cánh diều",
+          "gap": "iều",
+          "opts": [
+            "iều",
+            "iêu",
+            "iu"
+          ],
+          "pic": "🪁"
+        },
+        {
+          "w": "huýt sáo",
+          "gap": "uyt",
+          "opts": [
+            "uyt",
+            "uýt",
+            "uýp"
+          ],
+          "pic": "🎵"
+        },
+        {
+          "w": "sao biển",
+          "gap": "inh",
+          "opts": [
+            "inh",
+            "in",
+            "im"
+          ],
+          "pic": "⭐"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Dưới biển có nhiều loài vật đẹp.",
+          "pic": "🐠"
+        },
+        {
+          "s": "Bạn nhỏ ngắm cá bơi qua rạn san hô.",
+          "pic": "🐟"
+        },
+        {
+          "s": "Chúng em không vứt rác xuống biển.",
+          "pic": "🌊"
+        }
+      ],
+      "story": {
+        "t": "Giữ biển xanh",
+        "f": [
+          {
+            "pic": "🏖️",
+            "s": "Các bạn đi dạo trên bãi biển."
+          },
+          {
+            "pic": "🧴",
+            "s": "Một bạn nhìn thấy chai nhựa trên cát."
+          },
+          {
+            "pic": "🗑️",
+            "s": "Các bạn nhặt chai và bỏ vào thùng rác."
+          },
+          {
+            "pic": "🌊",
+            "s": "Bãi biển sạch hơn, sóng vẫn xanh trong."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Chuyến thăm rạn san hô",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Chuyến thăm rạn san hô",
+          "note": "Đoạn đọc tự biên soạn; kiến thức được diễn đạt đơn giản cho học sinh lớp 2.",
+          "text": "Trong chuyến tham quan, An được nhìn rạn san hô qua lớp kính của tàu đáy kính. Dưới làn nước trong, nhiều chú cá nhỏ bơi quanh những nhánh san hô đủ màu. Hướng dẫn viên nhắc mọi người không chạm tay vào san hô. An hiểu rằng san hô là nơi ở của nhiều sinh vật biển và cần được bảo vệ.",
+          "qs": [
+            {
+              "q": "An nhìn rạn san hô bằng cách nào?",
+              "a": "Qua lớp kính của tàu đáy kính",
+              "o": [
+                "Qua lớp kính của tàu đáy kính",
+                "Từ trên ngọn núi",
+                "Qua cửa sổ lớp học"
+              ],
+              "lv": "NB",
+              "why": "Câu đầu nêu An nhìn rạn san hô qua lớp kính tàu đáy kính.",
+              "h1": "Con đọc câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Những chú cá nhỏ bơi ở đâu?",
+              "a": "Quanh những nhánh san hô",
+              "o": [
+                "Trên bãi cát",
+                "Quanh những nhánh san hô",
+                "Trong bể cá ở nhà"
+              ],
+              "lv": "NB",
+              "why": "Câu thứ hai nói cá bơi quanh các nhánh san hô.",
+              "h1": "Con tìm câu miêu tả cá.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Vì sao mọi người không nên chạm tay vào san hô?",
+              "a": "Vì cần giữ gìn và bảo vệ san hô",
+              "o": [
+                "Vì san hô là đồ chơi",
+                "Vì cần giữ gìn và bảo vệ san hô",
+                "Vì cá không thích nước"
+              ],
+              "lv": "TH",
+              "why": "San hô là nơi ở của nhiều sinh vật biển nên cần được bảo vệ.",
+              "h1": "Con đọc câu cuối.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Bài đọc nhắc em điều gì?",
+              "a": "Cần bảo vệ môi trường biển và sinh vật biển",
+              "o": [
+                "Cần bảo vệ môi trường biển và sinh vật biển",
+                "Nên mang san hô về nhà",
+                "Không nên ngắm cá"
+              ],
+              "lv": "VD",
+              "why": "Ý chính là ngắm vẻ đẹp biển nhưng phải giữ gìn nơi sống của sinh vật.",
+              "h1": "Con chọn lời nhắc phù hợp nhất.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v34",
+      "no": 34,
+      "lb": "Tuần",
+      "chap": "Việt Nam quê hương em",
+      "title": "Hồ Gươm · Cánh đồng quê em",
+      "vi": "Địa danh, nghề nghiệp và công việc của người thân",
+      "color": "#ff5c8a",
+      "sticker": "🌊",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        34
+      ],
+      "sgk": "Tập 2 · Bài 29–30",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "Hồ Gươm",
+          "pic": "🏞️",
+          "ex": "Hồ Gươm nằm ở thủ đô Hà Nội."
+        },
+        {
+          "w": "Tháp Rùa",
+          "pic": "🏛️",
+          "ex": "Tháp Rùa nằm giữa hồ."
+        },
+        {
+          "w": "dòng sông",
+          "pic": "🌊",
+          "ex": "Dòng sông chảy qua cánh đồng."
+        },
+        {
+          "w": "người nông dân",
+          "pic": "👩‍🌾",
+          "ex": "Người nông dân chăm sóc ruộng lúa."
+        },
+        {
+          "w": "gặt lúa",
+          "pic": "🌾",
+          "ex": "Bác nông dân gặt lúa khi lúa chín."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "Hồ Gươm",
+          "gap": "G",
+          "opts": [
+            "G",
+            "D",
+            "R"
+          ],
+          "pic": "🏞️"
+        },
+        {
+          "w": "Tháp Rùa",
+          "gap": "R",
+          "opts": [
+            "R",
+            "D",
+            "Gi"
+          ],
+          "pic": "🏛️"
+        },
+        {
+          "w": "dòng sông",
+          "gap": "d",
+          "opts": [
+            "d",
+            "r",
+            "gi"
+          ],
+          "pic": "🌊"
+        },
+        {
+          "w": "giữ gìn",
+          "gap": "gi",
+          "opts": [
+            "gi",
+            "d",
+            "r"
+          ],
+          "pic": "🧹"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Hồ Gươm là một cảnh đẹp của Hà Nội.",
+          "pic": "🏞️"
+        },
+        {
+          "s": "Người nông dân chăm sóc cánh đồng.",
+          "pic": "👩‍🌾"
+        },
+        {
+          "s": "Em kể cho bạn nghe công việc của mẹ.",
+          "pic": "👩"
+        }
+      ],
+      "story": {
+        "t": "Một ngày trên cánh đồng",
+        "f": [
+          {
+            "pic": "🌅",
+            "s": "Buổi sáng, bác nông dân ra thăm ruộng."
+          },
+          {
+            "pic": "🌾",
+            "s": "Bác kiểm tra những bông lúa đã chín."
+          },
+          {
+            "pic": "🚜",
+            "s": "Mọi người cùng thu hoạch lúa."
+          },
+          {
+            "pic": "😊",
+            "s": "Những bao thóc được đưa về nhà."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Buổi sáng ở Hồ Gươm",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Buổi sáng ở Hồ Gươm",
+          "note": "Đoạn đọc tự biên soạn về địa danh Hà Nội.",
+          "text": "Sáng sớm, gia đình Hà đi dạo quanh Hồ Gươm. Mặt hồ phẳng lặng, hàng cây soi bóng xuống làn nước. Từ xa, Hà nhìn thấy Tháp Rùa nằm giữa hồ. Bố kể đây là một địa danh nổi tiếng của thủ đô Hà Nội. Hà nhắc mình không vứt rác và luôn giữ gìn cảnh đẹp nơi công cộng.",
+          "qs": [
+            {
+              "q": "Gia đình Hà đi đâu vào sáng sớm?",
+              "a": "Đi dạo quanh Hồ Gươm",
+              "o": [
+                "Đi dạo quanh Hồ Gươm",
+                "Đến sân vận động",
+                "Ra bãi biển"
+              ],
+              "lv": "NB",
+              "why": "Câu đầu nói gia đình Hà đi dạo quanh Hồ Gươm.",
+              "h1": "Con đọc câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Hà nhìn thấy công trình nào nằm giữa hồ?",
+              "a": "Tháp Rùa",
+              "o": [
+                "Cầu Long Biên",
+                "Tháp Rùa",
+                "Nhà hát lớn"
+              ],
+              "lv": "NB",
+              "why": "Câu thứ ba nhắc Hà nhìn thấy Tháp Rùa.",
+              "h1": "Con tìm tên công trình ở câu thứ ba.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Bố nói Hồ Gươm là gì?",
+              "a": "Một địa danh nổi tiếng của Hà Nội",
+              "o": [
+                "Một cánh đồng lúa",
+                "Một địa danh nổi tiếng của Hà Nội",
+                "Một khu rừng"
+              ],
+              "lv": "TH",
+              "why": "Bố kể Hồ Gươm là địa danh nổi tiếng của thủ đô.",
+              "h1": "Con đọc lời kể của bố.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Hà tự nhắc mình điều gì?",
+              "a": "Không vứt rác và giữ gìn cảnh đẹp",
+              "o": [
+                "Không vứt rác và giữ gìn cảnh đẹp",
+                "Hái hoa mang về",
+                "Cho cá ăn bánh"
+              ],
+              "lv": "VD",
+              "why": "Hà muốn giữ gìn nơi công cộng sạch đẹp.",
+              "h1": "Con đọc câu cuối.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v35",
+      "no": 35,
+      "lb": "Tuần",
+      "chap": "Ôn tập và đánh giá cuối học kì II",
+      "title": "Ôn tập và đánh giá cuối học kì II",
+      "vi": "Ôn đọc hiểu, chính tả, từ ngữ và đặt câu",
+      "color": "#ff7a59",
+      "sticker": "📚",
+      "intro": "Con luyện nghe, đọc, nhận biết từ ngữ và dùng câu trong tình huống gần gũi. Các ví dụ và đoạn đọc trong bài được biên soạn mới.",
+      "weeks": [
+        35
+      ],
+      "sgk": "Ôn tập và đánh giá cuối học kì II",
+      "baseSteps": true,
+      "words": [
+        {
+          "w": "quê hương",
+          "pic": "🏡",
+          "ex": "Em yêu quê hương của mình."
+        },
+        {
+          "w": "nghề nghiệp",
+          "pic": "🧑‍🍳",
+          "ex": "Mỗi người có một nghề nghiệp."
+        },
+        {
+          "w": "biển đảo",
+          "pic": "🏝️",
+          "ex": "Biển đảo là một phần của quê hương."
+        },
+        {
+          "w": "giữ gìn",
+          "pic": "🧹",
+          "ex": "Chúng ta cùng giữ gìn môi trường."
+        },
+        {
+          "w": "cánh đồng",
+          "pic": "🌾",
+          "ex": "Cánh đồng lúa xanh trải dài."
+        }
+      ],
+      "gaps": [
+        {
+          "w": "nghề nghiệp",
+          "gap": "ngh",
+          "opts": [
+            "ngh",
+            "ng",
+            "gh"
+          ],
+          "pic": "🧑‍🍳"
+        },
+        {
+          "w": "biển đảo",
+          "gap": "đ",
+          "opts": [
+            "đ",
+            "d",
+            "gi"
+          ],
+          "pic": "🏝️"
+        },
+        {
+          "w": "cánh đồng",
+          "gap": "đ",
+          "opts": [
+            "đ",
+            "d",
+            "r"
+          ],
+          "pic": "🌾"
+        },
+        {
+          "w": "giữ gìn",
+          "gap": "gi",
+          "opts": [
+            "gi",
+            "d",
+            "r"
+          ],
+          "pic": "🧹"
+        }
+      ],
+      "sentences": [
+        {
+          "s": "Em yêu cảnh đẹp của quê hương.",
+          "pic": "🏡"
+        },
+        {
+          "s": "Chúng em cùng nhau bảo vệ môi trường.",
+          "pic": "🌳"
+        },
+        {
+          "s": "Bố em làm nghề sửa chữa xe đạp.",
+          "pic": "🚲"
+        }
+      ],
+      "story": {
+        "t": "Ngày hội quê em",
+        "f": [
+          {
+            "pic": "🎉",
+            "s": "Trường em tổ chức ngày hội quê hương."
+          },
+          {
+            "pic": "🏺",
+            "s": "Các lớp trưng bày sản phẩm thủ công."
+          },
+          {
+            "pic": "🎤",
+            "s": "Bạn Mai giới thiệu một món đồ của làng mình."
+          },
+          {
+            "pic": "👏",
+            "s": "Mọi người vỗ tay và cùng dọn dẹp sân trường."
+          }
+        ]
+      },
+      "lvls": [
+        {
+          "t": "Đọc hiểu · Ngày hội quê em",
+          "d": "Đọc đoạn văn rồi trả lời câu hỏi",
+          "ic": "📖",
+          "title": "Ngày hội quê em",
+          "note": "Đoạn đọc tự biên soạn dùng để ôn tập cuối học kì.",
+          "text": "Trường của Phúc tổ chức ngày hội quê em vào sáng thứ bảy. Mỗi lớp chuẩn bị một góc trưng bày sản phẩm địa phương. Lớp Phúc mang đến chiếc nón lá, chiếc giỏ tre và vài bức tranh về cánh đồng. Phúc giới thiệu các món đồ với khách tham quan. Cuối buổi, cả lớp cùng thu dọn bàn ghế và bỏ rác đúng nơi quy định.",
+          "qs": [
+            {
+              "q": "Ngày hội được tổ chức vào lúc nào?",
+              "a": "Sáng thứ bảy",
+              "o": [
+                "Sáng thứ bảy",
+                "Chiều chủ nhật",
+                "Tối thứ hai"
+              ],
+              "lv": "NB",
+              "why": "Câu đầu nêu thời gian là sáng thứ bảy.",
+              "h1": "Con đọc câu đầu.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Lớp Phúc trưng bày những gì?",
+              "a": "Nón lá, giỏ tre và tranh về cánh đồng",
+              "o": [
+                "Đồ chơi điện tử",
+                "Nón lá, giỏ tre và tranh về cánh đồng",
+                "Chỉ có sách vở"
+              ],
+              "lv": "NB",
+              "why": "Câu thứ ba liệt kê các sản phẩm của lớp Phúc.",
+              "h1": "Con đọc câu thứ ba.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Phúc làm gì trong ngày hội?",
+              "a": "Giới thiệu các món đồ với khách tham quan",
+              "o": [
+                "Giới thiệu các món đồ với khách tham quan",
+                "Đi đá bóng",
+                "Bán vé vào cửa"
+              ],
+              "lv": "TH",
+              "why": "Câu thứ tư nói Phúc giới thiệu các món đồ.",
+              "h1": "Con tìm hành động của Phúc.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            },
+            {
+              "q": "Việc làm nào thể hiện ý thức giữ gìn môi trường?",
+              "a": "Thu dọn bàn ghế và bỏ rác đúng nơi",
+              "o": [
+                "Bỏ rác dưới gốc cây",
+                "Thu dọn bàn ghế và bỏ rác đúng nơi",
+                "Để nguyên đồ sau ngày hội"
+              ],
+              "lv": "VD",
+              "why": "Cả lớp thu dọn và bỏ rác đúng nơi quy định.",
+              "h1": "Con xem các bạn làm gì cuối buổi.",
+              "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+              "st": "tu-bien-soan",
+              "dc": "2026-12-20"
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "vp2",
-   "no": 2,
-   "lb": "Bài thử",
-   "chap": "🧪 Bài thử 2 tuần",
-   "title": "Đọc hiểu: 2 bài đọc ngắn",
-   "vi": "Đọc bài rồi trả lời 4 câu hỏi",
-   "color": "#00a19a",
-   "sticker": "📖",
-   "pilot": 1,
-   "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-   "st": "da-doi-chieu",
-   "dc": "2026-12-19",
-   "intro": "",
-   "words": [],
-   "lvls": [
-    {
-     "t": "Bài đọc 1 · Chiếc khăn len",
-     "d": "Đọc rồi trả lời 4 câu hỏi",
-     "ic": "🧣",
-     "title": "Chiếc khăn len",
-     "note": "Bài đọc tự soạn cho bài thử, không lấy từ sách.",
-     "text": "Trời trở lạnh. Tối nào bà cũng ngồi bên cửa sổ đan len. Na hỏi: “Bà đan gì thế ạ?” Bà cười: “Bí mật!” Sáng chủ nhật, Na thức dậy, thấy trên gối có một chiếc khăn len màu đỏ. Na quàng khăn vào cổ, thấy ấm áp lạ thường. Na chạy đến ôm bà và nói: “Cháu cảm ơn bà. Cháu yêu bà nhiều lắm!”",
-     "qs": [
-      {
-       "q": "Tối nào bà cũng ngồi ở đâu để đan len?",
-       "a": "Bên cửa sổ",
-       "o": [
-        "Bên cửa sổ",
-        "Trên gối",
-        "Bên giường",
-        "Ngoài sân"
-       ],
-       "lv": "NB",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Bài viết: \"Tối nào bà cũng ngồi bên cửa sổ đan len.\""
-      },
-      {
-       "q": "Việc nào xảy ra TRƯỚC?",
-       "a": "Na hỏi bà đan gì",
-       "o": [
-        "Na hỏi bà đan gì",
-        "Na thấy chiếc khăn trên gối",
-        "Na ôm bà và cảm ơn"
-       ],
-       "lv": "TH",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Thứ tự: Na hỏi bà → sáng chủ nhật Na thấy khăn → Na ôm bà cảm ơn."
-      },
-      {
-       "q": "Vì sao bà trả lời \"Bí mật!\"?",
-       "a": "Vì bà muốn tặng Na món quà bất ngờ",
-       "o": [
-        "Vì bà muốn tặng Na món quà bất ngờ",
-        "Vì bà không biết đan",
-        "Vì bà quên mất",
-        "Vì trời trở lạnh"
-       ],
-       "lv": "TH",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Bà giữ bí mật để sáng chủ nhật Na bất ngờ thấy chiếc khăn bà đan tặng."
-      },
-      {
-       "q": "Tên nào khác cũng hợp với bài?",
-       "a": "Món quà của bà",
-       "o": [
-        "Món quà của bà",
-        "Ngày chủ nhật vui",
-        "Cửa sổ nhà em",
-        "Na đi học"
-       ],
-       "lv": "VD",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Cả bài kể về chiếc khăn bà đan tặng Na, nên \"Món quà của bà\" hợp nhất."
-      }
-     ]
-    },
-    {
-     "t": "Bài đọc 2 · Bố dạy em đá cầu",
-     "d": "Đọc rồi trả lời 4 câu hỏi",
-     "ic": "🏸",
-     "title": "Bố dạy em đá cầu",
-     "note": "Bài đọc tự soạn cho bài thử, không lấy từ sách.",
-     "text": "Chiều nào đi làm về, bố cũng dạy Bin đá cầu ở sân. Lúc đầu, Bin đá mãi mà quả cầu cứ rơi xuống đất. Bin buồn, muốn bỏ cuộc. Bố bảo: “Con nhìn theo quả cầu, đá nhẹ thôi.” Bin làm theo lời bố. Một hôm, Bin đá được năm quả liền. Cả nhà vỗ tay khen. Bin hiểu rằng chăm chỉ tập thì sẽ làm được.",
-     "qs": [
-      {
-       "q": "Bố dạy Bin chơi gì?",
-       "a": "Đá cầu",
-       "o": [
-        "Đá cầu",
-        "Đá bóng",
-        "Nhảy dây",
-        "Thả diều"
-       ],
-       "lv": "NB",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Bài viết: \"bố cũng dạy Bin đá cầu ở sân.\""
-      },
-      {
-       "q": "Sau khi làm theo lời bố, Bin làm được gì?",
-       "a": "Đá được năm quả liền",
-       "o": [
-        "Đá được năm quả liền",
-        "Muốn bỏ cuộc",
-        "Quả cầu cứ rơi xuống đất"
-       ],
-       "lv": "TH",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Bin làm theo lời bố, rồi một hôm đá được năm quả liền."
-      },
-      {
-       "q": "Vì sao lúc đầu Bin buồn, muốn bỏ cuộc?",
-       "a": "Vì quả cầu cứ rơi xuống đất",
-       "o": [
-        "Vì quả cầu cứ rơi xuống đất",
-        "Vì bố đi làm về muộn",
-        "Vì cả nhà vỗ tay"
-       ],
-       "lv": "TH",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Bài viết: \"Bin đá mãi mà quả cầu cứ rơi xuống đất. Bin buồn, muốn bỏ cuộc.\""
-      },
-      {
-       "q": "Câu chuyện muốn nói với em điều gì?",
-       "a": "Chăm chỉ tập thì sẽ làm được",
-       "o": [
-        "Chăm chỉ tập thì sẽ làm được",
-        "Nên chơi một mình",
-        "Không cần nghe lời bố",
-        "Đá cầu rất dễ"
-       ],
-       "lv": "VD",
-       "src": "Đoạn văn TỰ SOẠN (không chép sách), theo chủ điểm gia đình của Tiếng Việt 2 KNTT tập 1, tuần 15–16 (Bài 27–30: Mẹ; Trò chơi của bố; Cánh cửa nhớ bà; Thương ông). Câu hỏi theo khung đọc hiểu: chi tiết, trình tự, vì sao, ý chính",
-       "st": "da-doi-chieu",
-       "dc": "2026-12-19",
-       "why": "Cuối bài: \"Bin hiểu rằng chăm chỉ tập thì sẽ làm được.\""
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
