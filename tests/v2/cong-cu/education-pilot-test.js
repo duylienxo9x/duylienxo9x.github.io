@@ -229,12 +229,13 @@ testCase('EDU-21: nhập đề từ văn bản nhận diện 3–4 lựa chọn,
   const a=index.indexOf('function parseQuizText(raw){'),b=index.indexOf('\nasync function readDocxText',a);
   assert.ok(a>=0&&b>a,'thiếu bộ phân tích nội dung đề');
   const sandbox={};vm.runInNewContext(index.slice(a,b)+';this.parse=parseQuizText;',sandbox);
-  const parsed=sandbox.parse('Câu 1: 25 + 17 bằng bao nhiêu?\nA. 32\nB. 42\nC. 43\nD. 52\nĐáp án: B\nGiải thích: 25 + 17 = 42.\nCâu 2: Số nào lớn hơn 36?\nA. 26\nB. 35\nC. 38\nĐáp án: C\nGiải thích: 38 lớn hơn 36.');
-  assert.equal(parsed.length,2);
+  const parsed=sandbox.parse('Câu 1: 25 + 17 bằng bao nhiêu?\nA. 32\nB. 42\nC. 43\nD. 52\nĐáp án: B\nGiải thích: 25 + 17 = 42.\nCâu 2: Số nào lớn hơn 36?\nA. 26\nB. 35\nC. 38\nĐáp án: C\nGiải thích: 38 lớn hơn 36.\nCâu 3: 2 + 2 = 4?\nA. Đúng\nB. Sai\nĐáp án: A\nGiải thích: 2 + 2 bằng 4.');
+  assert.equal(parsed.length,3);
   assert.equal(parsed[0].opts.length,4);
   assert.equal(parsed[0].ans,'42');
   assert.equal(parsed[1].opts.length,3);
   assert.equal(parsed[1].ans,'38');
+  assert.equal(parsed[2].opts.length,2);
   assert.equal(sandbox.parse('Câu 1: Thiếu đáp án\nA. Một\nB. Hai\nC. Ba').length,0);
   assert.equal(sandbox.parse('Câu 1: Thiếu phương án B\nA. Một\nC. Ba\nD. Bốn\nĐáp án: C\nGiải thích: Kiểm tra.').length,0);
 });
@@ -246,7 +247,7 @@ testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 3–4 phư
   const base={title:'Đề thử',difficulty:'Vừa',timeLimit:0,questions:[sample,{...sample,q:'Câu hỏi 2?'},{...sample,q:'Câu hỏi 3?'}]};
   assert.equal(sandbox.validate(base),'');
   assert.match(sandbox.validate({...base,questions:Array.from({length:51},()=>base.questions[0])}),/50 câu/);
-  assert.match(sandbox.validate({...base,questions:[{q:'Câu hỏi?',opts:['A','B'],ans:'A',why:'Giải thích.'},base.questions[1],base.questions[2]]}),/3–4 lựa chọn/);
+  assert.match(sandbox.validate({...base,questions:[{q:'Câu hỏi?',opts:['A'],ans:'A',why:'Giải thích.'},base.questions[1],base.questions[2]]}),/2–4 lựa chọn/);
 });
 testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc lịch sử cũ',()=>{
   assert.ok(index.includes('async function readDocxText(file)'),'thiếu bộ đọc DOCX');
