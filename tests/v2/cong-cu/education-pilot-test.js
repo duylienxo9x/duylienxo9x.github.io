@@ -246,7 +246,7 @@ testCase('EDU-22: trình tạo đề hỗ trợ tối đa 50 câu và 3–4 phư
   const base={title:'Đề thử',difficulty:'Vừa',timeLimit:0,questions:[sample,{...sample,q:'Câu hỏi 2?'},{...sample,q:'Câu hỏi 3?'}]};
   assert.equal(sandbox.validate(base),'');
   assert.match(sandbox.validate({...base,questions:Array.from({length:51},()=>base.questions[0])}),/50 câu/);
-  assert.match(sandbox.validate({...base,questions:[{q:'Câu hỏi?',opts:['A','B'],ans:'A',why:'Giải thích.'}]}),/3–4 lựa chọn/);
+  assert.match(sandbox.validate({...base,questions:[{q:'Câu hỏi?',opts:['A','B'],ans:'A',why:'Giải thích.'},base.questions[1],base.questions[2]]}),/3–4 lựa chọn/);
 });
 testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc lịch sử cũ',()=>{
   assert.ok(index.includes('async function readDocxText(file)'),'thiếu bộ đọc DOCX');
