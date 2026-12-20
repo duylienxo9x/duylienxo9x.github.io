@@ -256,4 +256,11 @@ testCase('EDU-23: nhập Word và URL không ghi vào tiến độ, sao hoặc l
   assert.ok(!/setProg\\(|LW\\('shushi_hist'|shushi_scores|prog\\[/.test(block),'bộ nhập đề không được phép ghi tiến độ, sao hoặc lịch sử');
 });
 
-console.log('Tổng:',passed+'/23 ca đạt');
+testCase('EDU-24: ngân hàng câu hỏi tách riêng và có giới hạn dung lượng',()=>{
+  assert.ok(index.includes("X().qbank&&X().qbank.v"),'thiếu vùng dữ liệu ngân hàng câu hỏi riêng');
+  assert.ok(index.includes("setX('qbank',next)"),'không lưu ngân hàng bằng khóa riêng');
+  assert.ok(index.includes('data-cq-bank=')&&index.includes('id="cqBankAdd"')&&index.includes('id="cqBankSave"'),'thiếu chức năng chọn/lưu câu hỏi tái sử dụng');
+  assert.ok(index.includes('next.length<100'),'ngân hàng chưa có giới hạn dung lượng');
+  assert.ok(index.includes('sourceUrl:d.sourceUrl||\'\''),'thiếu lưu nguồn đề');
+});
+console.log('Tổng:',passed+'/24 ca đạt');
