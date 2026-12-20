@@ -308,7 +308,7 @@ testCase('EDU-28: ảnh nhúng DOCX được đọc theo relationship, nén ản
 testCase('EDU-29: trình tạo và màn hình làm bài hỗ trợ trắc nghiệm, điền đáp án, tự luận và điểm câu',()=>{
   for(const id of ['cqType','cqPoints','cqShortAnswer','cqSampleAnswer'])assert.ok(index.includes('id="'+id+'"'),'thiếu trường '+id);
   assert.ok(index.includes("q.type==='short_answer'")&&index.includes("q.type==='essay'"),'thiếu renderer câu điền/tự luận');
-  assert.ok(index.includes('essayReviewYes')&&index.includes('essayReviewNo'),'thiếu phụ huynh chấm tự luận');
+  assert.ok(index.includes('essayReviewYes')&&index.includes('essayReviewNo')&&index.includes('essayPaper'),'thiếu luồng phụ huynh chấm hoặc nộp bài làm trên giấy');
   assert.ok(index.includes('totalPoints')&&index.includes('points+=(+q.points'),'thiếu cộng điểm theo trọng số');
   assert.ok(index.includes('questions:d.questions.map(q=>Object.assign({},q'),'schema câu hỏi chưa được lưu đầy đủ');
 });
