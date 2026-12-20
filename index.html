@@ -1711,13 +1711,13 @@ function parentRev(again){clearInterval(watchT);const all=allLog(),days=[...new 
  if(!again&&SYNC_URL&&fam)pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#rvD'))parentRev(1)})}
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 const uName=id=>{const u=Object.values(ALL).flat().find(x=>x.id===id);return u?SUBJ[subOf(u)].ic+' '+u.title:id==='on'?'Ôn tập':id};
-let remLog=[],remLive=null,remT=0;
+let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false;
 /* mã gia đình (từ 19b): mã mới 10 chữ số ngẫu nhiên (crypto) → khó dò hơn mã 6 số cũ; mã cũ vẫn dùng được.
    Apps Script bản cũ chỉ nhận 6 số: thử trước, máy chủ chưa nhận 10 số thì tạm tạo mã 6 số như cũ */
 const famFmt=c=>c.length===10?c.slice(0,5)+' '+c.slice(5):c.slice(0,3)+' '+c.slice(3);
 function famRnd(n){const a=new Uint32Array(n);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*1e9);return [...a].map((x,i)=>i?x%10:1+x%9).join('')}
 function famNew(){const c=famRnd(10);return fetch(SYNC_URL+'?c='+c).then(r=>r.json()).then(j=>j&&j.ok?c:famRnd(6)).catch(()=>famRnd(6))}
-function pull(){if(!SYNC_URL||!fam)return Promise.resolve();return fetch(SYNC_URL+'?c='+fam+'&since='+remT+'&ms='+syMs()).then(r=>r.json()).then(j=>{syV4(j);if(j.data){if(j.data.x)mergeX(j.data.x);if(role()!=='parent')applyRemote(j.data);else{const H=histOf(),s=new Set(H.map(x=>x.i+'|'+x.t));(j.data.h||[]).forEach(x=>{if(!s.has(x.i+'|'+x.t))H.push(x)});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200))}}
+function pull(){if(!SYNC_URL||!fam)return Promise.resolve();return fetch(SYNC_URL+'?c='+fam+'&since='+remT+'&ms='+syMs()).then(r=>r.json()).then(j=>{syV4(j);if(j.data){if(j.data.x)mergeX(j.data.x);if(role()!=='parent')applyRemote(j.data);else{if(j.data.p&&typeof j.data.p==='object'){remoteProg=j.data.p;remoteProgReady=true}const H=histOf(),s=new Set(H.map(x=>x.i+'|'+x.t));(j.data.h||[]).forEach(x=>{if(!s.has(x.i+'|'+x.t))H.push(x)});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200))}}
  if(Array.isArray(j.log)){const s=new Set(remLog.map(e=>e.t+e.u));j.log.forEach(e=>{if(!s.has(e.t+e.u))remLog.push(e)});remLog=remLog.slice(-400);if(remLog.length)remT=Math.max(remT,remLog[remLog.length-1].t)}
  if('live' in j)remLive=j.live;pull.v2='log' in j}).catch(()=>{})}
 /* ---------- 🌟 Tóm tắt cho bố mẹ (từ 2026-12-19g): CHỈ ĐỌC nhật ký shushi_alog, không ghi khoá nào.
