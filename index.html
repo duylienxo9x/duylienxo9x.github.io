@@ -646,9 +646,9 @@ function openUnit(id){
 function setProg(n,of){stopSpeech();$('#progBar').style.width=Math.round(n/of*100)+'%';LIVE={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),n,of};qT0=Date.now()}
 /* bấm "← Quay lại" giữa bài (đã trả lời ít nhất 1 câu, chưa nhận sao) thì hỏi trước để không mất bài (từ 19b) */
 let QZ=0;
-function askLeave(go){if(!QZ)return go();modal('<div class="confetti">🤔</div><h3>Con dừng bài đang làm?</h3><p>Bài đang làm dở sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');speak('Con muốn dừng bài đang làm à?','vi');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();QZ=0;PLAN=null;go()}}
+function askLeave(go){if(!QZ){stopCustomAssessment();return go()}modal('<div class="confetti">🤔</div><h3>Con dừng bài đang làm?</h3><p>Bài đang làm dở sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');speak('Con muốn dừng bài đang làm à?','vi');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();QZ=0;PLAN=null;stopCustomAssessment();go()}}
 let nxT=null;
-function stepDone(i){QZ=0;micStop();clearInterval(nxT);
+function stepDone(i){QZ=0;micStop();clearInterval(nxT);stopCustomAssessment();
  if(cur&&i>=0){prog[cur.id]=prog[cur.id]||[];if(!prog[cur.id][i])starToday();prog[cur.id][i]=true;save()}
  const BR=cur&&i>=0&&ACC&&ACC.u===cur.id&&ACC.i===i&&(ACC.ten!=null||ACC.n>=3)?bRecord(cur.id+':'+i,ACC.ten!=null?ACC.ten:Math.round(ACC.ok/ACC.n*20)/2):null;ACC=null;
  const all=cur&&done(cur),lg=cur?subOf(cur):sub,inPlan=PLAN&&planMark(i);
@@ -1741,6 +1741,7 @@ const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).
 const uName=id=>{const u=Object.values(ALL).flat().find(x=>x.id===id);return u?SUBJ[subOf(u)].ic+' '+u.title:id==='on'?'Ôn tập':id};
 let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false,remoteProgGen=-1;
 let customDraft={subject:'toan',title:'',difficulty:'Vừa',timeLimit:0,question:'',a:'',b:'',c:'',answer:0,why:'',questions:[]};
+let activeCustomAssessment=null;function stopCustomAssessment(){if(activeCustomAssessment){activeCustomAssessment.expired=true;clearTimeout(activeCustomAssessment.timer);activeCustomAssessment=null}}
 /* mã gia đình (từ 19b): mã mới 10 chữ số ngẫu nhiên (crypto) → khó dò hơn mã 6 số cũ; mã cũ vẫn dùng được.
    Apps Script bản cũ chỉ nhận 6 số: thử trước, máy chủ chưa nhận 10 số thì tạm tạo mã 6 số như cũ */
 const famFmt=c=>c.length===10?c.slice(0,5)+' '+c.slice(5):c.slice(0,3)+' '+c.slice(3);
