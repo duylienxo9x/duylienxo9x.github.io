@@ -1794,6 +1794,7 @@ function parentSum(again){if(!again)clearInterval(watchT);const DAY=864e5,now=Da
  <div class="pvc"><small class="pvmu">✏️ Câu con làm hôm nay</small><div class="pvm">${T.length}</div><small class="pvmu">${T.length?`Đúng ngay lần đầu ${T.length-W.length} (${Math.round((T.length-W.length)/T.length*100)}%), sai ${W.length}`:'Hôm nay con chưa làm câu nào.'}</small></div>
  <div class="pvc"><small class="pvmu">🧩 Bài có ghi nhận</small><div class="pvm">${S.length}</div><small class="pvmu">${!S.length?'Chưa đủ dữ liệu':nEv?nEv+' bài đủ dữ liệu để máy nhận định':'Chưa đủ dữ liệu để nhận định bài nào'}</small></div></div>
  <h4 class="pvh">Tình hình theo môn</h4><div class="pvg">${PV_SUB.filter(s=>SUBJ[s]).map(sCard).join('')}</div>
+ ${assignedWorkSummary(S)}
  <h4 class="pvh">Kỹ năng của con <small class="pvmu">· 🤖 máy nhận định theo bằng chứng, có thể sai</small></h4>
  <div class="pvc pvlist">${Object.keys(PV_GN).map(k=>{const L=G[k],n=PV_GN[k];return `<button class="pvrow" data-pt="learn" data-ls="all" data-lf="${k}"><span class="pvpill ${n[2]}">${n[0]} ${n[1]}</span><b>${L.length}</b><small class="pvmu">${L.length?L.slice(0,3).map(x=>esc(x.u.title)).join(' · ')+(L.length>3?' …':''):'Không có'}</small><span aria-hidden="true">›</span></button>`}).join('')}</div>
  ${tips?`<h4 class="pvh">Bố mẹ có thể giúp con</h4>${tips}`:''}
