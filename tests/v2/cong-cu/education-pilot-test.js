@@ -194,4 +194,18 @@ testCase('EDU-17: Tiếng Việt phủ đủ tuần 1–9 và 18, không ghi đ�
     for(const g of u.gaps)assert.ok(g.opts.includes(g.gap)&&g.w.normalize('NFC').toLocaleLowerCase('vi').includes(g.gap.normalize('NFC').toLocaleLowerCase('vi')),u.id+': đáp án điền vần không hợp lệ');
   }
 });
-console.log('Tổng:',passed+'/19 ca đạt');
+testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài chỉ đọc',()=>{
+  const block=index.match(/function assignmentProgress\\(total,bits\\)\\{[\\s\\S]*?\\n\\}/);
+  assert.ok(block,'thiếu hàm tính tiến độ giao bài');
+  const sandbox={};
+  vm.runInNewContext(block[0]+';this.progress=assignmentProgress;',sandbox);
+  const none=sandbox.progress(5,0),partial=sandbox.progress(5,9),complete=sandbox.progress(5,31),testDone=sandbox.progress(1,1);
+  assert.equal(none.done,0);assert.equal(none.started,false);assert.equal(none.complete,false);
+  assert.equal(partial.done,2);assert.equal(partial.started,true);assert.equal(partial.complete,false);
+  assert.equal(complete.done,5);assert.equal(complete.complete,true);
+  assert.equal(testDone.complete,true,'đề kiểm tra một chặng phải hoàn thành khi bit đầu tiên đã ghi nhận');
+  assert.ok(index.includes("remoteProg=j.data.p;remoteProgReady=true"),'máy bố mẹ chưa nhận tiến độ chỉ đọc từ máy con');
+  assert.ok(index.includes('${assignedWorkSummary(S)}'),'chưa hiển thị thẻ tiến độ giao bài ở Tổng quan');
+  assert.ok(index.includes('let remLog=[],remLive=null,remT=0,remoteProg={},remoteProgReady=false;'),'thiếu vùng đệm tiến độ riêng, không ghi đè tiến độ cục bộ');
+});
+console.log('Tổng:',passed+'/20 ca đạt');
