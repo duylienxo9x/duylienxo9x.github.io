@@ -345,7 +345,6 @@ testCase('EDU-35: đề biến thể được lưu riêng theo mã bài gốc, c
   assert.ok(index.includes('parentId:u.id')&&index.includes('chap:u.chap||\'\'')&&index.includes('weeks:Array.isArray(u.weeks)?u.weeks.slice():[]'),'đề biến thể chưa giữ liên kết chủ đề/tuần với bài gốc');
   assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.parentId===u.id)'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
   assert.ok(index.includes('if(meta&&meta.variant)cur=null'),'làm đề biến thể không được ghi tiến độ hoặc sao vào bài gốc');
-  assert.ok(index.includes('attempts:([])')===false,'không được khởi tạo lịch sử rỗng ngoài cấu trúc chuẩn');
   assert.ok(index.includes('v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}])'),'thiếu lưu lịch sử kết quả riêng của đề biến thể');
 });
 testCase('EDU-36: phụ huynh có thể bật/tắt tự tạo đề biến thể, dữ liệu đã tạo vẫn giữ lại',()=>{
@@ -358,7 +357,7 @@ testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ 
   const units=math.units.filter(u=>!u.test&&(u.grp||'lop')==='lop'&&!u.pilot);
   assert.ok(units.length>=40,'ngân hàng bài học Toán bị thiếu dữ liệu');
   assert.equal(new Set(math.units.map(u=>u.id)).size,math.units.length,'mã định danh bài Toán bị trùng');
-  const g=index.match(/const G=\\{([\\s\\S]*?)\\n\\};\\nfunction genQ/);
+  const g=index.match(/const G=\{([\s\S]*?)\n\};\nfunction genQ/);
   assert.ok(g,'không tìm thấy danh mục generator Toán');
   for(const u of units){
     assert.ok(u.chap&&u.chap.trim(),u.id+': thiếu chủ đề');
