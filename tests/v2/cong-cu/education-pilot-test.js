@@ -395,4 +395,10 @@ testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tu�
   assert.ok(index.includes("const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop')"),'đề kiểm tra và bài nâng cao chưa tách riêng');
   assert.ok(index.includes("qs=genUniqueQs(cur,n)"),'làm lại đề sinh tự động chưa tạo câu hỏi mới không trùng');
 });
-console.log('Tổng:',passed+'/42 ca đạt');
+testCase('EDU-43: Góc bố mẹ có lối vào Giao bài riêng và cuộn đúng khu vực cấu hình',()=>{
+  assert.ok(index.includes("b('assign','🎯 Giao bài',t==='assign','pvAssign')"),'thiếu tab Giao bài riêng');
+  assert.ok(index.includes('assign:()=>parentAll()'),'tab Giao bài chưa mở khu vực thiết lập');
+  assert.ok(index.includes('id="pvAssign"'),'thiếu điểm đến Giao bài');
+  assert.ok(index.includes('Bắt đầu tại đây: chọn chế độ hiển thị cho con'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
+});
+console.log('Tổng:',passed+'/43 ca đạt');
