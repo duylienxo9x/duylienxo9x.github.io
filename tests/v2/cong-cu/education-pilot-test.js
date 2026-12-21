@@ -145,7 +145,7 @@ testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không s
   assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
 });
 testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp, không đổi môn khi đã có bài',()=>{
-  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject\)\{[\s\S]*?\n\}/);
+  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject(?:,variantIds)?\)\{[\s\S]*?\n\}/);
   assert.ok(block,'thiếu hàm chọn môn theo nhiệm vụ');
   const sandbox={
     SUBJ:{en:{},toan:{},tv:{}},
@@ -157,6 +157,7 @@ testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp
   assert.equal(sandbox.route('toan','tests',[]),'toan','giữ môn hiện tại nếu đã có đề');
   assert.equal(sandbox.route('en','all',[]),'en','không tự đổi môn ở chế độ bình thường');
   assert.equal(sandbox.route('en','selected',[]),'en','không đổi môn khi chưa có bài được chọn');
+  assert.equal(sandbox.route('en','selected',[],null,['mv-1']),'toan','phải mở môn Toán khi chỉ được giao đề biến thể');
 });
 testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiểu và đáp án hợp lệ',()=>{
   const units=viet.units.filter(x=>x.no>=27&&x.no<=35);
