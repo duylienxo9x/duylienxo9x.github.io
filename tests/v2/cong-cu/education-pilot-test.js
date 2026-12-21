@@ -145,7 +145,7 @@ testCase('EDU-14: trò chơi qua suối chỉ dùng câu hợp lệ và không s
   assert.ok(block.includes('const N=qs.length'),'số câu phải khớp bộ câu hỏi thực tế');
 });
 testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp, không đổi môn khi đã có bài',()=>{
-  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject\)\{[\s\S]*?\n\}/);
+  const block=index.match(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject(?:,variantIds)?\)\{[\s\S]*?\n\}/);
   assert.ok(block,'thiếu hàm chọn môn theo nhiệm vụ');
   const sandbox={
     SUBJ:{en:{},toan:{},tv:{}},
@@ -157,6 +157,7 @@ testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp
   assert.equal(sandbox.route('toan','tests',[]),'toan','giữ môn hiện tại nếu đã có đề');
   assert.equal(sandbox.route('en','all',[]),'en','không tự đổi môn ở chế độ bình thường');
   assert.equal(sandbox.route('en','selected',[]),'en','không đổi môn khi chưa có bài được chọn');
+  assert.equal(sandbox.route('en','selected',[],null,['mv-1']),'toan','phải mở môn Toán khi chỉ được giao đề biến thể');
 });
 testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiểu và đáp án hợp lệ',()=>{
   const units=viet.units.filter(x=>x.no>=27&&x.no<=35);
@@ -214,7 +215,7 @@ testCase('EDU-19: bài hôm nay là mặc định, bài kiểm tra bố mẹ gia
 });
 testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài chỉ đọc',()=>{
   const start=index.indexOf('function assignmentProgress(total,bits){'),end=index.indexOf('\n}',start),block=start>=0&&end>start?index.slice(start,end+2):'';
-assert.ok(index.includes('function assignedSubjectForMode(current,mode,chosen,assignedSubject)')&&index.includes("const taskItems=viewMode==='selected'?Object.values(ALL).flat().filter(u=>chosen.includes(u.id)):(ALL[screenCfg.subject||sub]||[]).filter(u=>u.test);"),'chế độ bài kiểm tra chưa giới hạn theo môn được chọn');
+assert.ok(/function assignedSubjectForMode\(current,mode,chosen,assignedSubject(?:,variantIds)?\)/.test(index)&&index.includes("const taskItems=viewMode==='selected'?Object.values(ALL).flat().filter(u=>chosen.includes(u.id)):(ALL[screenCfg.subject||sub]||[]).filter(u=>u.test);"),'chế độ bài kiểm tra chưa giới hạn theo môn được chọn');
   assert.ok(index.includes("viewMode==='tests'?[sub]:viewMode==='selected'?Object.entries(SUBJ).filter"),'màn hình giới hạn vẫn hiển thị môn không được giao');
   assert.ok(index.includes("viewMode==='tests'||viewMode==='selected'"),'chế độ giao bài chưa ẩn nút ôn tập phụ');
   assert.ok(block,'thiếu hàm tính tiến độ giao bài');
@@ -323,7 +324,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261221b';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
+  assert.ok(sw.includes("const VER = 'cubong-v20261221c';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -343,7 +344,7 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
 testCase('EDU-35: đề biến thể được lưu riêng theo mã bài gốc, chủ đề và tuần',()=>{
   assert.ok(index.includes("function mathVariantData()")&&index.includes("setX('mathVariants',all)"),'thiếu kho đề biến thể riêng');
   assert.ok(index.includes('parentId:u.id')&&index.includes('chap:u.chap||\'\'')&&index.includes('weeks:Array.isArray(u.weeks)?u.weeks.slice():[]'),'đề biến thể chưa giữ liên kết chủ đề/tuần với bài gốc');
-  assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.parentId===u.id)'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
+  assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.parentId===u.id'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
   assert.ok(index.includes('if(meta&&meta.variant)cur=null'),'làm đề biến thể không được ghi tiến độ hoặc sao vào bài gốc');
   assert.ok(index.includes('v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}])'),'thiếu lưu lịch sử kết quả riêng của đề biến thể');
 });
@@ -366,6 +367,25 @@ testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ 
     for(const key of new Set(u.gen||[]))assert.ok(g[1].includes("'"+key+"':")||index.includes("G['"+key+"']"),u.id+': thiếu generator '+key);
   }
 });
+testCase('EDU-38: bố mẹ xem và giao từng đề biến thể từ giao diện Góc bố mẹ',()=>{
+  assert.ok(index.includes('function mathVariantAssignmentPanel(screen)'),'thiếu khu vực quản lý đề biến thể trong Góc bố mẹ');
+  assert.ok(index.includes('data-assigned-variant=')&&index.includes("v.mathVariantIds=[...ids]"),'thiếu lưu danh sách đề biến thể được giao');
+  assert.ok(index.includes('Đã giao ${ids.size} / ${all.length} đề.'),'thiếu số lượng đề đã giao');
+  assert.ok(index.includes('mathVariantAssignmentPanel(screen)'),'chưa gắn danh sách đề vào giao diện bố mẹ');
+});
+testCase('EDU-39: đề biến thể được giao xuất hiện trên giao diện con cả ở chế độ chỉ bài đã chọn',()=>{
+  assert.ok(index.includes('chosenVariantIds=Array.isArray(screenCfg.mathVariantIds)?screenCfg.mathVariantIds:[]'),'thiếu đọc cấu hình đề biến thể được giao');
+  assert.ok(index.includes('assignedSubjectForMode(sub,viewMode,chosen,screenCfg.subject,chosenVariantIds)'),'không tự chuyển sang môn Toán khi chỉ giao đề biến thể');
+  assert.ok(index.includes('variantParentIds.has(u.id)'),'không đưa bài gốc vào làm nhóm cho đề biến thể được giao');
+  assert.ok(index.includes("role()==='parent'||chosenVariantIds.includes(v.id)"),'đề biến thể của con chưa được lọc theo danh sách bố mẹ giao');
+  assert.ok(index.includes("k==='toan'&&assignedVariants.length>0"),'môn Toán chưa xuất hiện trong danh sách môn khi chỉ giao đề biến thể');
+});
+testCase('EDU-40: điện thoại bố mẹ tự làm mới danh sách sau khi đồng bộ dữ liệu biến thể',()=>{
+  assert.ok(index.includes('x0=JSON.stringify(X())'),'thiếu chụp trạng thái cấu hình trước đồng bộ');
+  assert.ok(index.includes('JSON.stringify(X())!==x0))parentAll(1)'),'không làm mới Góc bố mẹ khi dữ liệu đề biến thể vừa đồng bộ');
+  assert.ok(index.includes("const APPV='2026-12-21a'"),'chưa cập nhật mã phiên bản giao diện');
+  assert.ok(index.includes('mathVariantAssignCount'),'thiếu trạng thái số lượng đề được giao');
+});
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
   assert.ok(index.includes("bankViewMode='topic',bankViewWeek=0"),'mặc định chưa xem theo chủ đề');
   assert.ok(index.includes('data-bank-view="topic"')&&index.includes('data-bank-view="week"'),'thiếu nút chuyển chế độ xem');
@@ -375,4 +395,4 @@ testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tu�
   assert.ok(index.includes("const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop')"),'đề kiểm tra và bài nâng cao chưa tách riêng');
   assert.ok(index.includes("qs=genUniqueQs(cur,n)"),'làm lại đề sinh tự động chưa tạo câu hỏi mới không trùng');
 });
-console.log('Tổng:',passed+'/38 ca đạt');
+console.log('Tổng:',passed+'/42 ca đạt');
