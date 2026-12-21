@@ -357,7 +357,7 @@ testCase('EDU-35: đề biến thể được lưu riêng theo mã bài gốc, c
 testCase('EDU-36: phụ huynh có thể bật/tắt tự tạo đề biến thể, dữ liệu đã tạo vẫn giữ lại',()=>{
   assert.ok(index.includes("function mathVariantsEnabled(){const e=X().mathVariantsEnabled;return !(e&&e.v===false)}"),'thiếu cấu hình bật/tắt');
   assert.ok(index.includes('data-math-variants-toggle')&&index.includes("setX('mathVariantsEnabled',!!x.checked)"),'thiếu điều khiển bật/tắt trong ngân hàng Toán');
-  assert.ok(index.includes('if(mathVariantsEnabled()&&cur){const v=saveMathVariant(cur,qs);'),'tắt chức năng chưa ngăn tạo đề mới');
+  assert.ok(index.includes("if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs)"),'tắt chức năng chưa ngăn tự tạo đề kiểm tra Toán');
   assert.ok(index.includes('if(all.length>20)all.splice(0,all.length-20)'),'thiếu giới hạn dung lượng kho đề biến thể');
 });
 testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ đề/tuần và có generator hợp lệ',()=>{
