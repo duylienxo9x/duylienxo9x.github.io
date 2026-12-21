@@ -324,7 +324,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261221f';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
+  assert.ok(sw.includes("const VER = 'cubong-v20261221g';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -344,14 +344,14 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
 testCase('EDU-35: đề biến thể được lưu riêng theo mã bài gốc, chủ đề và tuần',()=>{
   assert.ok(index.includes("function mathVariantData()")&&index.includes("setX('mathVariants',all)"),'thiếu kho đề biến thể riêng');
   assert.ok(index.includes('parentId:u.id')&&index.includes('chap:u.chap||\'\'')&&index.includes('weeks:Array.isArray(u.weeks)?u.weeks.slice():[]'),'đề biến thể chưa giữ liên kết chủ đề/tuần với bài gốc');
-  assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.parentId===u.id'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
+  assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.sourceKind==='exam'&&v.parentId===u.id'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
   assert.ok(index.includes('if(meta&&meta.variant)cur=null'),'làm đề biến thể không được ghi tiến độ hoặc sao vào bài gốc');
   assert.ok(index.includes('v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}])'),'thiếu lưu lịch sử kết quả riêng của đề biến thể');
 });
 testCase('EDU-36: phụ huynh có thể bật/tắt tự tạo đề biến thể, dữ liệu đã tạo vẫn giữ lại',()=>{
   assert.ok(index.includes("function mathVariantsEnabled(){const e=X().mathVariantsEnabled;return !(e&&e.v===false)}"),'thiếu cấu hình bật/tắt');
   assert.ok(index.includes('data-math-variants-toggle')&&index.includes("setX('mathVariantsEnabled',!!x.checked)"),'thiếu điều khiển bật/tắt trong ngân hàng Toán');
-  assert.ok(index.includes('if(mathVariantsEnabled()&&cur){const v=saveMathVariant(cur,qs);'),'tắt chức năng chưa ngăn tạo đề mới');
+  assert.ok(index.includes("if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs)"),'tắt chức năng chưa ngăn tự tạo đề kiểm tra Toán');
   assert.ok(index.includes('if(all.length>20)all.splice(0,all.length-20)'),'thiếu giới hạn dung lượng kho đề biến thể');
 });
 testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ đề/tuần và có generator hợp lệ',()=>{
@@ -383,7 +383,7 @@ testCase('EDU-39: đề biến thể được giao xuất hiện trên giao di�
 testCase('EDU-40: điện thoại bố mẹ tự làm mới danh sách sau khi đồng bộ dữ liệu biến thể',()=>{
   assert.ok(index.includes('x0=JSON.stringify(X())'),'thiếu chụp trạng thái cấu hình trước đồng bộ');
   assert.ok(index.includes('JSON.stringify(X())!==x0))parentAll(1)'),'không làm mới Góc bố mẹ khi dữ liệu đề biến thể vừa đồng bộ');
-  assert.ok(index.includes("const APPV='2026-12-21d'"),'chưa cập nhật mã phiên bản giao diện');
+  assert.ok(index.includes("const APPV='2026-12-21e'"),'chưa cập nhật mã phiên bản giao diện');
   assert.ok(index.includes('mathVariantAssignCount'),'thiếu trạng thái số lượng đề được giao');
 });
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
