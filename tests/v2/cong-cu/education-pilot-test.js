@@ -350,7 +350,7 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
 testCase('EDU-35: đề biến thể được lưu riêng theo mã bài gốc, chủ đề và tuần',()=>{
   assert.ok(index.includes("function mathVariantData()")&&index.includes("setX('mathVariants',all)"),'thiếu kho đề biến thể riêng');
   assert.ok(index.includes('parentId:u.id')&&index.includes('chap:u.chap||\'\'')&&index.includes('weeks:Array.isArray(u.weeks)?u.weeks.slice():[]'),'đề biến thể chưa giữ liên kết chủ đề/tuần với bài gốc');
-  assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.parentId===u.id'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
+  assert.ok(index.includes('data-math-variant=')&&index.includes("mathVariantData().filter(v=>v.sourceKind==='exam'&&v.parentId===u.id"),'đề kiểm tra biến thể chưa hiển thị dưới đúng bài gốc');
   assert.ok(index.includes('if(meta&&meta.variant)cur=null'),'làm đề biến thể không được ghi tiến độ hoặc sao vào bài gốc');
   assert.ok(index.includes('v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}])'),'thiếu lưu lịch sử kết quả riêng của đề biến thể');
 });
