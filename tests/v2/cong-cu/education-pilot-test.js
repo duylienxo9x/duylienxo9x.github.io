@@ -331,7 +331,7 @@ testCase('EDU-33: đề biến thể Toán lấy nguồn từ đề kiểm tra �
   assert.ok(index.includes('function makeMathExamVariant(u,sourceQs)')&&index.includes("saveMathVariant(u,generated,'exam')"),'thiếu bộ sinh đề biến thể từ đề kiểm tra');
   assert.ok(index.includes("if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs)"),'chưa gọi sinh biến thể khi hoàn thành đề kiểm tra Toán');
   assert.ok(index.includes("v.sourceKind==='exam'")&&index.includes('Tự động tạo đề biến thể sau mỗi đề kiểm tra Toán'),'danh sách giao chưa lọc đúng đề biến thể từ đề kiểm tra');
-  assert.ok(/function tpractice\\(i\\)\\{const qs=genUniqueQs\\(cur,8\\);tquiz\\(i,qs\\)\\}/.test(index),'vẫn tự sinh biến thể từ bài luyện tập');
+  assert.ok(/function tpractice\(i\)\{const qs=genUniqueQs\(cur,8\);tquiz\(i,qs\)\}/.test(index),'vẫn tự sinh biến thể từ bài luyện tập');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
   assert.ok(index.includes('id="cqWordMultiple"')&&index.includes('multiple accept=".docx'),'thiếu chọn nhiều file DOCX');
