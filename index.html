@@ -612,7 +612,7 @@ function renderMap(){
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   const base=`<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`;
-  if(sub!=='toan'||u.test)return base;
+  if(sub!=='toan')return base;
   const variants=mathVariantData().filter(v=>v.sourceKind==='exam'&&v.parentId===u.id&&(role()==='parent'||chosenVariantIds.includes(v.id)));
   const links=variants.map(v=>`<button type="button" data-math-variant="${esc(v.id)}">🔁 Đề biến thể ${v.number||1} <small>${(v.attempts||[]).length?'· '+v.attempts.length+' lượt':'· Chưa làm'}</small></button>`).join('');
   return `<div class="math-card-wrap">${base}${links?`<div class="math-variants" aria-label="Đề biến thể của ${esc(u.title)}">${links}</div>`:''}</div>`;
