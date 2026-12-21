@@ -408,7 +408,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-21d';
+const APPV='2026-12-21e';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -605,16 +605,16 @@ function renderMap(){
  const screenCfg=(X().screen&&X().screen.v)||{},viewMode=screenCfg.mode||'all',chosen=Array.isArray(screenCfg.items)?screenCfg.items:[],chosenVariantIds=Array.isArray(screenCfg.mathVariantIds)?screenCfg.mathVariantIds:[];
  // Trong chế độ giới hạn, tự chuyển tới môn có nội dung được giao nếu môn đang mở không có bài phù hợp.
  if(role()!=='parent'){const target=assignedSubjectForMode(sub,viewMode,chosen,screenCfg.subject,chosenVariantIds);if(target!==sub){sub=target;DATA=ALL[sub]||DATA}}
- const assignedVariants=sub==='toan'?mathVariantData().filter(v=>chosenVariantIds.includes(v.id)):[];
+ const assignedVariants=sub==='toan'?mathVariantData().filter(v=>v.sourceKind==='exam'&&chosenVariantIds.includes(v.id)):[];
  $('#starTotal').textContent='⭐ '+(Object.values(ALL).flat().reduce((s,u)=>s+unitStars(u),0)+bBonus());$('#btnBadge').textContent=bLevel().ic+' Huy hiệu';if(overLimit())setTimeout(tickTime,50);
  const visibleSubjects=viewMode==='tests'?[sub]:viewMode==='selected'?Object.entries(SUBJ).filter(([k])=>(ALL[k]||[]).some(u=>chosen.includes(u.id))||(k==='toan'&&assignedVariants.length>0)).map(([k])=>k):Object.keys(SUBJ);$('#subj').innerHTML=visibleSubjects.map(k=>`<button class="${k===sub?'on':''}" data-sub="${k}">${SUBJ[k].ic} ${SUBJ[k].name}</button>`).join('');$('#subj').classList.toggle('hide',viewMode==='tests'||(viewMode==='selected'&&visibleSubjects.length<=1));
  $('#btnBook').classList.toggle('hide',sub!=='tv'||viewMode==='tests'||viewMode==='selected');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   const base=`<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`;
-  if(sub!=='toan'||u.test)return base;
-  const variants=mathVariantData().filter(v=>v.parentId===u.id&&(role()==='parent'||chosenVariantIds.includes(v.id)));
-  const links=variants.map(v=>`<button type="button" data-math-variant="${esc(v.id)}">🔁 Đề luyện ${v.number||1} <small>${(v.attempts||[]).length?'· '+v.attempts.length+' lượt':'· Chưa làm'}</small></button>`).join('');
+  if(sub!=='toan')return base;
+  const variants=mathVariantData().filter(v=>v.sourceKind==='exam'&&v.parentId===u.id&&(role()==='parent'||chosenVariantIds.includes(v.id)));if(!variants.length)return base;
+  const links=variants.map(v=>`<button type="button" data-math-variant="${esc(v.id)}">🔁 Đề biến thể ${v.number||1} <small>${(v.attempts||[]).length?'· '+v.attempts.length+' lượt':'· Chưa làm'}</small></button>`).join('');
   return `<div class="math-card-wrap">${base}${links?`<div class="math-variants" aria-label="Đề biến thể của ${esc(u.title)}">${links}</div>`:''}</div>`;
  };
  const variantParentIds=new Set(assignedVariants.map(v=>v.parentId));
@@ -632,7 +632,7 @@ function renderMap(){
  const isl=groups.length>1?`<div class="islands" id="islands">${groups.map((G,k)=>`${k?'<span class="sea"></span>':''}<button class="iland${G.g===pickG?' on':''}${G.u.every(done)?' ok':''}" data-isl="${k}" aria-label="${esc(G.g)}">${G.g===curG?'<span class="owlm">'+OWL+'</span>':''}<span class="ib"><i>${G.u[0].sticker||'🏝️'}</i></span><small>${esc(G.g.replace(/^Chủ đề (\d+):\s*/,'$1. '))}</small><small>⭐ ${sum(G.u)}</small></button>`).join('')}</div>`:'';
  ISL=groups.map(G=>G.g);aboutDraw(groups,main,tests,extra,L);
  groups.sort((a,b)=>(b.g===pickG)-(a.g===pickG));
- const bankNav=topicView?`<div class="bank-nav"><b>📚 Ngân hàng Toán</b><button class="ghost ${bankViewMode==='topic'?'on':''}" data-bank-view="topic">Theo chủ đề</button><button class="ghost ${bankViewMode==='week'?'on':''}" data-bank-view="week">Theo tuần</button>${bankViewMode==='week'?`<label for="bankWeek">Tuần học</label><select id="bankWeek" data-bank-week>${weekOptions.map(n=>`<option value="${n}" ${n===bankViewWeek?'selected':''}>Tuần ${n}</option>`).join('')}</select>`:''}${role()==='parent'?`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-math-variants-toggle ${mathVariantsEnabled()?'checked':''}> Cho phép tự tạo đề khi con luyện</label>`:''}</div>`:'';
+ const bankNav=topicView?`<div class="bank-nav"><b>📚 Ngân hàng Toán</b><button class="ghost ${bankViewMode==='topic'?'on':''}" data-bank-view="topic">Theo chủ đề</button><button class="ghost ${bankViewMode==='week'?'on':''}" data-bank-view="week">Theo tuần</button>${bankViewMode==='week'?`<label for="bankWeek">Tuần học</label><select id="bankWeek" data-bank-week>${weekOptions.map(n=>`<option value="${n}" ${n===bankViewWeek?'selected':''}>Tuần ${n}</option>`).join('')}</select>`:''}${role()==='parent'?``:''}</div>`:'';
  let html=bankNav+isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
  if(topicView&&bankViewMode==='week'&&!main.length)html+='<div class="pcard"><h3>📭 Tuần này chưa có bài học</h3><p>Bố mẹ có thể chọn tuần khác hoặc chuyển về xem theo chủ đề.</p></div>';
  if(tests.length){/* đề Toán gom theo cấp (trường lv trong toan.json), cấp xếp theo số */
@@ -1440,7 +1440,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
   if(EX)ten=Math.round(res.reduce((t,x)=>t+cr(x)*x.q.w,0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
   const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
   const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si).reduce((t,x)=>t+cr(x)*x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
-  let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}sync();
+  let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs);sync();
   setProg(1,1);
   $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${String(ten).replace('.',',')} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}${nh?' · dùng gợi ý '+nh+' lần':''}</p><div class="hintbox" id="rmk">${esc(remark(sc,qs.length,res))}</div>${tbl}
   <div id="fixFlow"></div><div class="fix${wr.length?' hide':''}" id="fixAll"><h3 style="text-align:left;margin:14px 0 4px">📝 Cả bài</h3>${res.map((x,j)=>{const s=solve(x.q),st=x.ok?(x.q.hinted?'💡':'✅'):'❌';return `<details ${x.ok?'':'open'}><summary>${st} ${EX?'Bài '+(x.q.sec+1)+x.q.lab+')':'Câu '+(j+1)+'.'} ${esc(x.q.q)}</summary>${x.q.pic&&!x.q.col?'<div class="mpic">'+x.q.pic+'</div>':''}<p style="margin:6px 0">Con trả lời: <b style="color:${x.ok?'var(--green)':'var(--pink)'}">${esc(x.got||'—')}</b> · Đáp án đúng: <b style="color:var(--green)">${esc(x.q.ans)}</b></p><div class="hintbox">Cách làm: ${esc(s.hint)}</div><ol class="steps">${s.sol.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><button class="ghost" data-fx="${j}">🔊 Nghe cách làm</button></details>`}).join('')}</div>
@@ -1519,10 +1519,21 @@ function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(g
 }
 function mathVariantData(){const e=X().mathVariants;return e&&Array.isArray(e.v)?e.v:[]}
 function mathVariantsEnabled(){const e=X().mathVariantsEnabled;return !(e&&e.v===false)}
-function saveMathVariant(u,qs){
- const all=mathVariantData().slice(),number=all.filter(v=>v.parentId===u.id).length+1;
- const record={id:'mv-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),parentId:u.id,title:u.title,chap:u.chap||'',weeks:Array.isArray(u.weeks)?u.weeks.slice():[],number,createdAt:Date.now(),qs:JSON.parse(JSON.stringify(qs)),attempts:[]};
+function saveMathVariant(u,qs,sourceKind='practice'){
+ const all=mathVariantData().slice(),number=all.filter(v=>v.parentId===u.id&&v.sourceKind===sourceKind).length+1;
+ const record={id:'mv-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),parentId:u.id,title:u.title,chap:u.chap||'',weeks:Array.isArray(u.weeks)?u.weeks.slice():[],number,sourceKind,createdAt:Date.now(),qs:JSON.parse(JSON.stringify(qs)),attempts:[]};
  all.push(record);if(all.length>20)all.splice(0,all.length-20);setX('mathVariants',all);return record;
+}
+function makeMathExamVariant(u,sourceQs){
+ if(!u||!Array.isArray(sourceQs)||!sourceQs.length||!sourceQs.every(q=>q&&q.g&&typeof G[q.g]==='function'))return null;
+ let generated=null;
+ for(let attempt=0;attempt<6;attempt++){
+  const next=sourceQs.map(old=>{const q=G[old.g]();q.g=old.g;q.sec=old.sec;q.lab=old.lab;q.w=old.w;q.say=q.say||sayM(q.q);q.lang='vi';return q;});
+  const signature=a=>a.map(q=>String(q.q)+'|'+String(q.ans)).join('||');
+  if(signature(next)!==signature(sourceQs)){generated=next;break}
+ }
+ if(!generated)return null;
+ return saveMathVariant(u,generated,'exam');
 }
 function updateMathVariantAttempt(id,result){const all=mathVariantData().slice(),v=all.find(x=>x.id===id);if(!v)return;v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}]).slice(-10);setX('mathVariants',all)}
 function openMathVariant(id){
@@ -1531,7 +1542,7 @@ function openMathVariant(id){
  sub='toan';DATA=ALL.toan||DATA;cur=parent;$('#playTitle').textContent='🔁 '+parent.title+' · Đề luyện '+(v.number||1);show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>show('home'));
  tquiz(-1,qs,null,{variant:true,onComplete:r=>updateMathVariantAttempt(id,r)});
 }
-function tpractice(i){const qs=genUniqueQs(cur,8);if(mathVariantsEnabled()&&qs.length<3)return toast('Chưa đủ câu hỏi mới đạt yêu cầu để tạo đề luyện. Con hãy thử lại sau.');if(mathVariantsEnabled()&&cur){const v=saveMathVariant(cur,qs);tquiz(i,qs,null,{onComplete:r=>updateMathVariantAttempt(v.id,r)})}else tquiz(i,qs)}
+function tpractice(i){const qs=genUniqueQs(cur,8);tquiz(i,qs)}
 function tchallenge(i){tquiz(i,genUniqueQs(cur,6),4)}
 function treview(){const T=DATA.filter(u=>u.gen&&u.gen.length&&!u.test),d=T.filter(u=>unitStars(u)>0),pool=d.length?d:T.slice(0,1),K=mSet(pool.flatMap(u=>u.gen).map(g=>'t:'+g).concat(mWeak('t',g=>!!G[g])),8);cur=null;$('#playTitle').textContent='🔁 Ôn tập Toán';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>show('home'));
  tquiz(-1,([...Array(8)].map((_,j)=>{const g=K[j%K.length].slice(2),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q})))}
@@ -2120,9 +2131,9 @@ function slCard(){return `<div class="pcard"><b>💾 Sao lưu dữ liệu học 
 if(TST)Object.assign(window.__cb,{slTao,saoLuu,khoiPhuc,rsDo,sync,syG,prog:()=>prog});
 function slOn(){const f=$('#slFull'),g=$('#slGon'),i=$('#slFile'),run=d=>saoLuu(d).catch(e=>slLoi($('#slMsg'),'Không tạo được tệp sao lưu: '+(e.message||'lỗi không xác định')));if(f)f.onclick=()=>run(true);if(g)g.onclick=()=>run(false);if(i)i.onchange=e=>{const x=e.target.files&&e.target.files[0];if(x)khoiPhuc(x);e.target.value=''}}
 function mathVariantAssignmentPanel(screen){
- const all=mathVariantData().slice().sort((a,b)=>(+b.createdAt||0)-(+a.createdAt||0)),ids=new Set(Array.isArray(screen.mathVariantIds)?screen.mathVariantIds:[]),enabled=mathVariantsEnabled();
- const rows=all.map(v=>{const parent=(ALL.toan||[]).find(u=>u.id===v.parentId),topic=v.chap||parent?.chap||'Chưa phân loại',weeks=v.weeks||parent?.weeks||[];return `<label class="math-assign-item"><input type="checkbox" data-assigned-variant="${esc(v.id)}" ${ids.has(v.id)?'checked':''}><span><b>🔁 ${esc(parent?.title||v.title||'Đề Toán')} · Đề luyện ${v.number||1}</b><small>${esc(topic)} · ${weeks.length?'Tuần '+weeks.join(', '):'Chưa gắn tuần'} · ${(v.attempts||[]).length} lượt làm</small></span></label>`}).join('');
- return `<div class="pcard" id="mathVariantAssignment"><h4>🔁 Đề luyện Toán biến thể</h4><p class="note" style="margin:0 0 8px">Đây là các đề mới được tạo từ bài luyện tập. Tích từng đề để giao cho con. Đề được đồng bộ sang điện thoại của con và xuất hiện dưới bài gốc trong môn Toán. Bỏ tích chỉ ẩn đề khỏi nhiệm vụ, không xóa đề hoặc lịch sử.</p><label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-math-variants-toggle ${enabled?'checked':''}><span><b>Cho phép tự tạo đề mới khi con luyện Toán</b><small style="display:block;color:var(--mute)">Tắt tùy chọn này không xóa các đề đã tạo.</small></span></label><p class="note" id="mathVariantAssignCount" style="margin:4px 0 8px">Đã giao ${ids.size} / ${all.length} đề.</p>${all.length?`<div class="math-assign-list">${rows}</div>`:'<div class="math-assign-empty">Chưa có đề biến thể nào. Khi bật tự tạo đề và con làm bài luyện Toán, các đề đạt yêu cầu sẽ được lưu tại đây.</div>'}</div>`;
+ const all=mathVariantData().filter(v=>v.sourceKind==='exam').slice().sort((a,b)=>(+b.createdAt||0)-(+a.createdAt||0)),ids=new Set(Array.isArray(screen.mathVariantIds)?screen.mathVariantIds:[]),enabled=mathVariantsEnabled();
+ const rows=all.map(v=>{const parent=(ALL.toan||[]).find(u=>u.id===v.parentId),topic=v.chap||parent?.chap||'Chưa phân loại',weeks=v.weeks||parent?.weeks||[];return `<label class="math-assign-item"><input type="checkbox" data-assigned-variant="${esc(v.id)}" ${ids.has(v.id)?'checked':''}><span><b>🔁 ${esc(parent?.title||v.title||'Đề Toán')} · Đề biến thể ${v.number||1}</b><small>${esc(topic)} · ${weeks.length?'Tuần '+weeks.join(', '):'Chưa gắn tuần'} · ${(v.attempts||[]).length} lượt làm</small></span></label>`}).join('');
+ return `<div class="pcard" id="mathVariantAssignment"><h4>🔁 Đề kiểm tra Toán biến thể</h4><p class="note" style="margin:0 0 8px">Đề biến thể được tạo tự động sau khi con hoàn thành một đề kiểm tra Toán có ngân hàng câu hỏi hỗ trợ sinh đề. Cấu trúc và mức điểm được giữ tương đương, dữ kiện được sinh lại. Tích từng đề để giao cho con; đề xuất hiện dưới đề kiểm tra gốc. Bỏ tích chỉ ẩn đề khỏi nhiệm vụ, không xóa đề hoặc lịch sử.</p><label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-math-variants-toggle ${enabled?'checked':''}><span><b>Tự động tạo đề biến thể sau mỗi đề kiểm tra Toán</b><small style="display:block;color:var(--mute)">Tắt tùy chọn này không xóa các đề đã tạo.</small></span></label><p class="note" id="mathVariantAssignCount" style="margin:4px 0 8px">Đã giao ${ids.size} / ${all.length} đề.</p>${all.length?`<div class="math-assign-list">${rows}</div>`:'<div class="math-assign-empty">Chưa có đề kiểm tra biến thể nào. Bật tự động tạo, sau đó cho con hoàn thành một đề kiểm tra Toán có hỗ trợ sinh câu hỏi.</div>'}</div>`;
 }
 function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#modalBox').querySelector('[data-v="all"]')?$('#modalBox').scrollTop:0;
  setTimeout(()=>$('#modalBox').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>role()==='parent'?toast('Máy bố mẹ chỉ để xem. Bố mẹ mở Cú Bông trên máy của con để con làm nhé.'):placeIntro(b.dataset.place)),0);
