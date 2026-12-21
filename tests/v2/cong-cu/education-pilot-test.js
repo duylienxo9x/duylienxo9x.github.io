@@ -324,7 +324,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261221g';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
+  assert.ok(sw.includes("const VER = 'cubong-v20261221h';"),'chưa bump cache Service Worker cho bản cập nhật hiện tại');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -413,4 +413,10 @@ testCase('EDU-45: tự luận hỗ trợ nhận dạng tiếng Việt và lưu n
   assert.ok(index.includes("if(q.type==='essay')e.essay=String(got==null?'':got).slice(0,2000)"),'chưa lưu nội dung tự luận vào lịch sử');
   assert.ok(index.includes('Bài trả lời của con:'),'phụ huynh chưa xem được nội dung tự luận');
 });
-console.log('Tổng:',passed+'/45 ca đạt');
+testCase('EDU-46: Tiếng Anh báo đọc đúng, phát lời khen xong mới chuyển từ',()=>{
+  assert.ok(index.includes("h.textContent='Tuyệt vời! Con nói đúng rồi 🎉'"),'thiếu thông báo khi con đọc đúng');
+  assert.ok(index.includes("przP=null;praise('dung-roi')"),'thiếu lời khen tiếng Việt khi đọc đúng');
+  assert.ok(index.includes('const praiseDone=przP||Promise.resolve()')&&index.includes('setTimeout(r,650)'),'không chờ lời khen kết thúc và khoảng nghỉ trước khi chuyển từ');
+  assert.ok(index.includes('if(b.isConnected&&onDone)onDone(true)'),'không kiểm tra màn luyện phát âm còn hiển thị trước khi chuyển tiếp');
+});
+console.log('Tổng:',passed+'/46 ca đạt');
