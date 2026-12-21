@@ -561,7 +561,7 @@ function micBlock(target,onDone){
    const stop=()=>{if(done)return false;done=true;clearTimeout(tm);try{offP&&offP();offF&&offF();offE&&offE()}catch(e){}b.classList.remove('on');if(micCur===stop)micCur=null;try{dict&&dict.stop()}catch(e){}return true};
    micCur=stop;
    async function finish(){if(!stop()||!b.isConnected||fired)return;const t=text.trim();
-    if(matchSpeech(text,target)){fired=true;micStop();h.textContent='Tuyệt vời! Con nói đúng rồi 🎉';praise('dung-roi');const praiseDone=przP||Promise.resolve();Promise.resolve(praiseDone).then(()=>new Promise(r=>setTimeout(r,650))).then(()=>{if(b.isConnected&&onDone)onDone(true)});return}
+    if(matchSpeech(text,target)){fired=true;micStop();h.textContent='Tuyệt vời! Con nói đúng rồi 🎉';przP=null;praise('dung-roi');const praiseDone=przP||Promise.resolve();Promise.resolve(praiseDone).then(()=>new Promise(r=>setTimeout(r,650))).then(()=>{if(b.isConnected&&onDone)onDone(true)});return}
     if(micErr){h.textContent='Không mở được micro. Con nói to theo rồi bấm nút bên cạnh nhé.';return k.classList.remove('hide')}
     if(auto&&!round){const m=t?'Gần đúng rồi! Con đọc lại nhé.':'Cú Bông chưa nghe thấy. Con đọc to lên nhé!';h.textContent=t?'Cú Bông nghe được: “'+t+'”. Con đọc lại nhé!':m;
      await speak(m,'vi');if(!b.isConnected||fired||lockOn)return;await speak(target);if(!b.isConnected||fired)return;return setTimeout(()=>listen(1,true),300)}
