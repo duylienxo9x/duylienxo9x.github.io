@@ -323,7 +323,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261220d';"),'chưa bump cache Service Worker cho bản phát hành đề thi');
+  assert.ok(sw.includes("const VER = 'cubong-v20261221a';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -340,4 +340,13 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
   assert.ok(index.includes('customDraft.title=importedExamTitle(raw,file.name'),'import một file chưa tự điền tiêu đề');
   assert.ok(index.includes('ĐỀ\\s+(?:KIỂM TRA|THI|ÔN TẬP|ĐÁNH GIÁ)'),'thiếu nhận tiêu đề đầu file');
 });
-console.log('Tổng:',passed+'/34 ca đạt');
+testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
+  assert.ok(index.includes("bankViewMode='topic',bankViewWeek=0"),'mặc định chưa xem theo chủ đề');
+  assert.ok(index.includes('data-bank-view="topic"')&&index.includes('data-bank-view="week"'),'thiếu nút chuyển chế độ xem');
+  assert.ok(index.includes('data-bank-week'),'thiếu bộ chọn tuần học');
+  assert.ok(index.includes("const topicView=sub==='toan'&&viewMode==='all'"),'chế độ ngân hàng chỉ áp dụng khi xem toàn bộ môn Toán');
+  assert.ok(index.includes("main=main.filter(u=>(u.weeks||[]).includes(bankViewWeek))"),'chế độ tuần chưa lọc theo tuần');
+  assert.ok(index.includes("const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop')"),'đề kiểm tra và bài nâng cao chưa tách riêng');
+  assert.ok(index.includes("qs=genUniqueQs(cur,n)"),'làm lại đề sinh tự động chưa tạo câu hỏi mới không trùng');
+});
+console.log('Tổng:',passed+'/35 ca đạt');
