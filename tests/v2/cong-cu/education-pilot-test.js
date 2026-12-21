@@ -122,7 +122,7 @@ testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt
   vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',limited);
   const short=limited.makeUnique({},3);
   assert.deepEqual([...short].map(q=>q.q),[A.q,B.q],'không được thêm lại câu trùng khi hết câu mới');
-  assert.match(index,/function tpractice\(i\)\{tquiz\(i,genUniqueQs\(cur,8\)\)\}/);
+  assert.match(index,/function tpractice\(i\)\{const qs=genUniqueQs\(cur,8\);/);
   assert.match(index,/function tchallenge\(i\)\{tquiz\(i,genUniqueQs\(cur,6\),4\)\}/);
 });
 testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời giải từng bước',()=>{
@@ -323,7 +323,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261221a';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
+  assert.ok(sw.includes("const VER = 'cubong-v20261221b';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -340,6 +340,32 @@ testCase('EDU-33: tự nhận tiêu đề cho cả import đơn và nhiều file
   assert.ok(index.includes('customDraft.title=importedExamTitle(raw,file.name'),'import một file chưa tự điền tiêu đề');
   assert.ok(index.includes('ĐỀ\\s+(?:KIỂM TRA|THI|ÔN TẬP|ĐÁNH GIÁ)'),'thiếu nhận tiêu đề đầu file');
 });
+testCase('EDU-35: đề biến thể được lưu riêng theo mã bài gốc, chủ đề và tuần',()=>{
+  assert.ok(index.includes("function mathVariantData()")&&index.includes("setX('mathVariants',all)"),'thiếu kho đề biến thể riêng');
+  assert.ok(index.includes('parentId:u.id')&&index.includes('chap:u.chap||\'\'')&&index.includes('weeks:Array.isArray(u.weeks)?u.weeks.slice():[]'),'đề biến thể chưa giữ liên kết chủ đề/tuần với bài gốc');
+  assert.ok(index.includes('data-math-variant=')&&index.includes('mathVariantData().filter(v=>v.parentId===u.id)'),'đề biến thể chưa hiển thị dưới đúng bài gốc');
+  assert.ok(index.includes('if(meta&&meta.variant)cur=null'),'làm đề biến thể không được ghi tiến độ hoặc sao vào bài gốc');
+  assert.ok(index.includes('v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}])'),'thiếu lưu lịch sử kết quả riêng của đề biến thể');
+});
+testCase('EDU-36: phụ huynh có thể bật/tắt tự tạo đề biến thể, dữ liệu đã tạo vẫn giữ lại',()=>{
+  assert.ok(index.includes("function mathVariantsEnabled(){const e=X().mathVariantsEnabled;return !(e&&e.v===false)}"),'thiếu cấu hình bật/tắt');
+  assert.ok(index.includes('data-math-variants-toggle')&&index.includes("setX('mathVariantsEnabled',!!x.checked)"),'thiếu điều khiển bật/tắt trong ngân hàng Toán');
+  assert.ok(index.includes('if(mathVariantsEnabled()&&cur){const v=saveMathVariant(cur,qs);'),'tắt chức năng chưa ngăn tạo đề mới');
+  assert.ok(index.includes('if(all.length>20)all.splice(0,all.length-20)'),'thiếu giới hạn dung lượng kho đề biến thể');
+});
+testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ đề/tuần và có generator hợp lệ',()=>{
+  const units=math.units.filter(u=>!u.test&&(u.grp||'lop')==='lop'&&!u.pilot);
+  assert.ok(units.length>=40,'ngân hàng bài học Toán bị thiếu dữ liệu');
+  assert.equal(new Set(math.units.map(u=>u.id)).size,math.units.length,'mã định danh bài Toán bị trùng');
+  const g=index.match(/const G=\{([\s\S]*?)\n\};\nfunction genQ/);
+  assert.ok(g,'không tìm thấy danh mục generator Toán');
+  for(const u of units){
+    assert.ok(u.chap&&u.chap.trim(),u.id+': thiếu chủ đề');
+    assert.ok(Array.isArray(u.weeks)&&u.weeks.length,u.id+': thiếu tuần học');
+    assert.ok(u.weeks.every(w=>Number.isInteger(w)&&w>=1&&w<=35),u.id+': tuần học ngoài phạm vi');
+    for(const key of new Set(u.gen||[]))assert.ok(g[1].includes("'"+key+"':")||index.includes("G['"+key+"']"),u.id+': thiếu generator '+key);
+  }
+});
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
   assert.ok(index.includes("bankViewMode='topic',bankViewWeek=0"),'mặc định chưa xem theo chủ đề');
   assert.ok(index.includes('data-bank-view="topic"')&&index.includes('data-bank-view="week"'),'thiếu nút chuyển chế độ xem');
@@ -349,4 +375,4 @@ testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tu�
   assert.ok(index.includes("const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop')"),'đề kiểm tra và bài nâng cao chưa tách riêng');
   assert.ok(index.includes("qs=genUniqueQs(cur,n)"),'làm lại đề sinh tự động chưa tạo câu hỏi mới không trùng');
 });
-console.log('Tổng:',passed+'/35 ca đạt');
+console.log('Tổng:',passed+'/38 ca đạt');
