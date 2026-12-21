@@ -399,7 +399,7 @@ testCase('EDU-43: Góc bố mẹ có lối vào Giao bài riêng và cuộn đú
   assert.ok(index.includes("b('assign','🎯 Giao bài',t==='assign','pvAssign')"),'thiếu tab Giao bài riêng');
   assert.ok(index.includes('assign:()=>parentAll()'),'tab Giao bài chưa mở khu vực thiết lập');
   assert.ok(index.includes('id="pvAssign"'),'thiếu điểm đến Giao bài');
-  assert.ok(index.includes('Bắt đầu tại đây: chọn chế độ hiển thị cho con'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
+  assert.ok(index.includes('Thực hiện theo 3 bước')&&index.includes('Chọn chế độ')&&index.includes('Chọn bài/đề')&&index.includes('Tạo đề riêng'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
 });
 testCase('EDU-44: bài tự luận hỗ trợ viết tay cảm ứng và lưu nét viết',()=>{
   assert.ok(index.includes('id="essayCanvas"')&&index.includes('touch-action:none'),'thiếu vùng viết tay hỗ trợ cảm ứng');
