@@ -363,7 +363,7 @@ testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ 
     assert.ok(u.chap&&u.chap.trim(),u.id+': thiếu chủ đề');
     assert.ok(Array.isArray(u.weeks)&&u.weeks.length,u.id+': thiếu tuần học');
     assert.ok(u.weeks.every(w=>Number.isInteger(w)&&w>=1&&w<=35),u.id+': tuần học ngoài phạm vi');
-    for(const key of new Set(u.gen||[]))assert.ok(g[1].includes("'"+key+"':"),u.id+': thiếu generator '+key);
+    for(const key of new Set(u.gen||[]))assert.ok(g[1].includes("'"+key+"':")||index.includes("G['"+key+"']"),u.id+': thiếu generator '+key);
   }
 });
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
