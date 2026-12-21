@@ -324,7 +324,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261221c';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
+  assert.ok(sw.includes("const VER = 'cubong-v20261221d';"),'chưa bump cache Service Worker cho bản cập nhật ngân hàng Toán');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -383,7 +383,7 @@ testCase('EDU-39: đề biến thể được giao xuất hiện trên giao di�
 testCase('EDU-40: điện thoại bố mẹ tự làm mới danh sách sau khi đồng bộ dữ liệu biến thể',()=>{
   assert.ok(index.includes('x0=JSON.stringify(X())'),'thiếu chụp trạng thái cấu hình trước đồng bộ');
   assert.ok(index.includes('JSON.stringify(X())!==x0))parentAll(1)'),'không làm mới Góc bố mẹ khi dữ liệu đề biến thể vừa đồng bộ');
-  assert.ok(index.includes("const APPV='2026-12-21a'"),'chưa cập nhật mã phiên bản giao diện');
+  assert.ok(index.includes("const APPV='2026-12-21b'"),'chưa cập nhật mã phiên bản giao diện');
   assert.ok(index.includes('mathVariantAssignCount'),'thiếu trạng thái số lượng đề được giao');
 });
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
@@ -395,4 +395,22 @@ testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tu�
   assert.ok(index.includes("const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop')"),'đề kiểm tra và bài nâng cao chưa tách riêng');
   assert.ok(index.includes("qs=genUniqueQs(cur,n)"),'làm lại đề sinh tự động chưa tạo câu hỏi mới không trùng');
 });
-console.log('Tổng:',passed+'/42 ca đạt');
+testCase('EDU-43: Góc bố mẹ có lối vào Giao bài riêng và cuộn đúng khu vực cấu hình',()=>{
+  assert.ok(index.includes("b('assign','🎯 Giao bài',t==='assign','pvAssign')"),'thiếu tab Giao bài riêng');
+  assert.ok(index.includes('assign:()=>parentAll()'),'tab Giao bài chưa mở khu vực thiết lập');
+  assert.ok(index.includes('id="pvAssign"'),'thiếu điểm đến Giao bài');
+  assert.ok(index.includes('Bắt đầu tại đây: chọn chế độ hiển thị cho con'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
+});
+testCase('EDU-44: bài tự luận hỗ trợ viết tay cảm ứng và lưu nét viết',()=>{
+  assert.ok(index.includes('id="essayCanvas"')&&index.includes('touch-action:none'),'thiếu vùng viết tay hỗ trợ cảm ứng');
+  assert.ok(index.includes('R.S.push(stroke)')&&index.includes('saveDraw(e.t+e.u,P.d)'),'nét viết chưa được lưu');
+  assert.ok(index.includes('data-dr=')&&index.includes("paintDraws($('#modalBox'),D)"),'thiếu hiển thị nét viết trong lịch sử');
+});
+testCase('EDU-45: tự luận hỗ trợ nhận dạng tiếng Việt và lưu nội dung để phụ huynh xem',()=>{
+  assert.ok(index.includes('window.SpeechRecognition||window.webkitSpeechRecognition'),'thiếu kiểm tra API giọng nói');
+  assert.ok(index.includes("recognition.lang='vi-VN'")&&index.includes('recognition.interimResults=true'),'thiếu cấu hình nhận dạng tiếng Việt');
+  assert.ok(index.includes('essayVoiceStatus')&&index.includes('Con đọc lại và sửa nếu cần trước khi nộp.'),'thiếu trạng thái xác nhận nội dung nhận dạng');
+  assert.ok(index.includes("if(q.type==='essay')e.essay=String(got==null?'':got).slice(0,2000)"),'chưa lưu nội dung tự luận vào lịch sử');
+  assert.ok(index.includes('Bài trả lời của con:'),'phụ huynh chưa xem được nội dung tự luận');
+});
+console.log('Tổng:',passed+'/45 ca đạt');
