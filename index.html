@@ -1170,6 +1170,8 @@ G['loi-van-chia']=()=>{const d=pk([2,5]),c=RN(2,9),n=d*c,[it,e,ct]=pk(OBJ);
  return{q:`Có ${n} ${it}, xếp vào mỗi ${ct} ${d} ${it}. Hỏi được mấy ${ct}?`,ans:String(c),opts:posO(c,[n-d,c+1,c-1]),hint0:`Mỗi ${ct} ${d} ${it}: xem ${n} có mấy lần ${d} → làm phép chia.`,sol0:[`Phép tính: ${n} : ${d} = ${c}`,`Đáp số: ${c} ${ct}`]}};
 G['so-sanh-nhan']=()=>{const a=pk([2,5]),b=RN(1,10),x=pk([2,5]),y=RN(1,10),L=a*b,R=Math.random()<.2?L:x*y,ans=L>R?'>':L<R?'<':'=',rq=R===L&&Math.random()<.5?`${L/(L%5?2:5)} × ${L%5?2:5}`:String(R);
  return{q:`${a} × ${b} ⬜ ${rq}`,say:`So sánh ${a} nhân ${b} với ${sayM(rq)}`,ans,opts:['>','<','='],hint0:'Tính kết quả phép nhân trước, rồi so sánh.',sol0:[`${a} × ${b} = ${L}`,`So sánh ${L} và ${R}: ${L} ${ans} ${R}`,`Vậy ${a} × ${b} ${ans} ${rq}`]}};
+// Các mã dạng nâng cao chưa có bộ sinh riêng: dùng bộ sinh cùng kiến thức đã kiểm tra, tránh gọi generator không tồn tại.
+G['hon-kem-go']=G['hon-kem'];G['gap-khuc-go']=G['gap-khuc'];G['kg-lit-go']=G['kg-lit'];G['bang-nhan-2-go']=G['bang-nhan-2'];G['loi-van-chia-go']=G['loi-van-chia'];
 ['nhan-y-nghia','thua-so-tich','bang-nhan-2','bang-nhan-5','chia-y-nghia','thanh-phan-chia','bang-chia-2','bang-chia-5','loi-van-nhan','loi-van-chia','so-sanh-nhan'].forEach(k=>{const f=G[k];G[k]=()=>{const q=f();if(!q.say&&/\?$/.test(q.q)&&!/= \?$/.test(q.q))q.say=sayM(q.q.replace(/\?$/,''));return q}});
 /* ---------- Toán tư duy: quy luật hình, dãy số, hình thay số, điền dấu ---------- */
 const qlhSVG=(F,sq)=>{const P=sq?[[30,30],[160,30],[160,160],[30,160]]:[[95,22],[22,165],[168,165]],C=sq?[95,95]:[95,112];
