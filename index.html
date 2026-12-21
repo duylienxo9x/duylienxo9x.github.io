@@ -111,6 +111,7 @@ details.chap{grid-column:1/-1;background:var(--card);border-radius:20px;padding:
 details.chap>summary{font-weight:800;font-size:19px;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px}
 details.chap>.map{margin:8px 0 4px}
 .bank-nav{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);padding:10px;border-radius:18px;box-shadow:0 3px 0 var(--soft);margin:4px 0 8px}.bank-nav button{min-height:40px;padding:6px 14px;font-size:16px}.bank-nav button.on{background:var(--sun);color:#1d2a4d;font-weight:800}.bank-nav select{font:inherit;font-size:16px;min-height:40px;padding:5px 10px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}
+.math-card-wrap{display:grid;gap:6px}.math-variants{display:flex;gap:6px;flex-wrap:wrap;padding:0 4px 8px}.math-variants button{min-height:38px;padding:5px 10px;font-size:14px;background:var(--soft);border-radius:12px;box-shadow:0 2px 0 var(--soft)}.math-variants button small{font-size:12px;color:var(--mute)}
 .tools2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}.tools2 button{font-size:19px;box-shadow:0 4px 0 var(--soft)}
 details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48px;display:flex;align-items:center;text-decoration:none}details.about summary{color:var(--mute);font-size:15px;cursor:pointer;min-height:48px;display:flex;align-items:center}
 /* Ô Về chương trình kiểu nổi 2.5D nhẹ (19n): chỉ bóng đổ + gradient */
@@ -582,6 +583,7 @@ let mapG={},ISL=[],bankViewMode='topic',bankViewWeek=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bank-view]');if(!b)return;bankViewMode=b.dataset.bankView==='week'?'week':'topic';renderMap()});
 document.addEventListener('change',e=>{const x=e.target.closest('[data-bank-week]');if(!x)return;bankViewWeek=+x.value||1;renderMap()});
+document.addEventListener('change',e=>{const x=e.target.closest('[data-math-variants-toggle]');if(!x)return;setX('mathVariantsEnabled',!!x.checked);renderMap()});
 function applyKidScreenSettings(){
  if(role()==='parent')return;
  const v=(X().screen&&X().screen.v)||{},mode=v.mode||'all';
@@ -607,7 +609,12 @@ function renderMap(){
  $('#btnBook').classList.toggle('hide',sub!=='tv'||viewMode==='tests'||viewMode==='selected');$('#btnReview').textContent='🔁 Ôn tập '+SUBJ[sub].name;
  const L=SUBJ[sub].label,wk=sub==='toan'||sub==='tv'?wkNow():0;
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
-  return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
+  const base=`<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`;
+  if(sub!=='toan'||u.test)return base;
+  const variants=mathVariantData().filter(v=>v.parentId===u.id);
+  const links=variants.map(v=>`<button type="button" data-math-variant="${esc(v.id)}">🔁 Đề luyện ${v.number||1} <small>${(v.attempts||[]).length?'· '+v.attempts.length+' lượt':'· Chưa làm'}</small></button>`).join('');
+  return `<div class="math-card-wrap">${base}${links?`<div class="math-variants" aria-label="Đề biến thể của ${esc(u.title)}">${links}</div>`:''}</div>`;
+ };
  const viewData=viewMode==='tests'?DATA.filter(u=>u.test):viewMode==='selected'?DATA.filter(u=>chosen.includes(u.id)):DATA;
  let main=viewData.filter(u=>!u.test&&(u.grp||'lop')==='lop');const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
  const topicView=sub==='toan'&&viewMode==='all',weekOptions=topicView?[...new Set(DATA.filter(u=>!u.test&&(u.grp||'lop')==='lop').flatMap(u=>u.weeks||[]))].sort((a,b)=>a-b):[];
@@ -622,7 +629,7 @@ function renderMap(){
  const isl=groups.length>1?`<div class="islands" id="islands">${groups.map((G,k)=>`${k?'<span class="sea"></span>':''}<button class="iland${G.g===pickG?' on':''}${G.u.every(done)?' ok':''}" data-isl="${k}" aria-label="${esc(G.g)}">${G.g===curG?'<span class="owlm">'+OWL+'</span>':''}<span class="ib"><i>${G.u[0].sticker||'🏝️'}</i></span><small>${esc(G.g.replace(/^Chủ đề (\d+):\s*/,'$1. '))}</small><small>⭐ ${sum(G.u)}</small></button>`).join('')}</div>`:'';
  ISL=groups.map(G=>G.g);aboutDraw(groups,main,tests,extra,L);
  groups.sort((a,b)=>(b.g===pickG)-(a.g===pickG));
- const bankNav=topicView?`<div class="bank-nav"><b>📚 Ngân hàng Toán</b><button class="ghost ${bankViewMode==='topic'?'on':''}" data-bank-view="topic">Theo chủ đề</button><button class="ghost ${bankViewMode==='week'?'on':''}" data-bank-view="week">Theo tuần</button>${bankViewMode==='week'?`<label for="bankWeek">Tuần học</label><select id="bankWeek" data-bank-week>${weekOptions.map(n=>`<option value="${n}" ${n===bankViewWeek?'selected':''}>Tuần ${n}</option>`).join('')}</select>`:''}</div>`:'';
+ const bankNav=topicView?`<div class="bank-nav"><b>📚 Ngân hàng Toán</b><button class="ghost ${bankViewMode==='topic'?'on':''}" data-bank-view="topic">Theo chủ đề</button><button class="ghost ${bankViewMode==='week'?'on':''}" data-bank-view="week">Theo tuần</button>${bankViewMode==='week'?`<label for="bankWeek">Tuần học</label><select id="bankWeek" data-bank-week>${weekOptions.map(n=>`<option value="${n}" ${n===bankViewWeek?'selected':''}>Tuần ${n}</option>`).join('')}</select>`:''}${role()==='parent'?`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-math-variants-toggle ${mathVariantsEnabled()?'checked':''}> Tự tạo đề biến thể</label>`:''}</div>`:'';
  let html=bankNav+isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
  if(topicView&&bankViewMode==='week'&&!main.length)html+='<div class="pcard"><h3>📭 Tuần này chưa có bài học</h3><p>Bố mẹ có thể chọn tuần khác hoặc chuyển về xem theo chủ đề.</p></div>';
  if(tests.length){/* đề Toán gom theo cấp (trường lv trong toan.json), cấp xếp theo số */
@@ -1455,7 +1462,7 @@ function cquiz(i){
  },Math.max(1,+u.timeLimit)*60000);
  tquiz(i,qs,assessment);
 }
-function tquiz(i,qs,pass){const assessment=pass&&typeof pass==='object'?pass:null;let n=0,ok=0,points=0,fixed=0,hU=0;const totalPoints=qs.reduce((a,q)=>a+(+q.points||0),0)||10,HL=hintMax(qs.length);if(cur&&i>=0)ACC={u:cur.id,i,ok:0,n:0};const mt=(pass||i<0)?LIM.test:LIM.practice,miss=[],isT=q=>!q.show&&subOf(cur||{id:'t'})==='toan';
+function tquiz(i,qs,pass,meta){const assessment=pass&&typeof pass==='object'?pass:null;let n=0,ok=0,points=0,fixed=0,hU=0;const totalPoints=qs.reduce((a,q)=>a+(+q.points||0),0)||10,HL=hintMax(qs.length);if(cur&&i>=0)ACC={u:cur.id,i,ok:0,n:0};const mt=(pass||i<0)?LIM.test:LIM.practice,miss=[],isT=q=>!q.show&&subOf(cur||{id:'t'})==='toan';
  /* gợi ý không trừ điểm, tối đa 10% số câu (làm tròn lên); câu đã mở gợi ý xem lại không tốn thêm lượt */
  const useHint=()=>{if(assessment&&assessment.expired)return false;const q=qs[n];if(q._h)return true;if(hU>=HL){$('#fb').textContent='Con đã dùng hết '+HL+' lần gợi ý của bài này. Con tự suy nghĩ hoặc dùng giấy nháp nhé!';speak('Con đã dùng hết lượt gợi ý. Con tự suy nghĩ nhé.','vi');return false}hU++;q._h=1;const b=$('#hintBtn');if(b)b.textContent='💡 Gợi ý (còn '+(HL-hU)+')';return true};
  const reveal=(q,got)=>{if(assessment&&assessment.expired)return;if(!(assessment&&q.type))miss.push({q,got});const s=isT(q)?solve(q):null;$('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts&&q.opts[+x.dataset.k]===q.ans)x.classList.add('right')});
@@ -1463,7 +1470,7 @@ function tquiz(i,qs,pass){const assessment=pass&&typeof pass==='object'?pass:nul
   $('#fb').innerHTML='Con chọn <b style="color:#c93b66">'+esc(got)+'</b>, chưa đúng. Đáp án đúng là <b style="color:#1a7f4b">'+esc(q.ans)+'</b>';$('#hintBox').innerHTML=s?`<div class="hintbox">👣 Vì sao: <b>${esc(s.hint)}</b><ol class="steps">${s.sol.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol></div>`:(q.why?'<div class="hintbox">👣 Vì sao: <b>'+esc(q.why)+'</b></div>':'');
   $('#scrBox').insertAdjacentHTML('afterend','<div class="row"><button class="ghost" id="qWhy">🔊 Nghe giải thích</button><button class="big" id="qNext">Câu tiếp →</button></div>');$('#qNext').onclick=()=>{n++;next()};$('#qWhy').onclick=say;say()};
  const next=()=>{if(assessment&&assessment.expired)return;if(n>=qs.length&&miss.length&&!fixed){fixed=1;setProg(1,1);$('#stage').innerHTML=`<div class="tq">📝 Chữa bài</div><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu.</p><div class="hintbox">${esc(remark(ok,qs.length,miss))}</div><div id="fixFlow"></div><div class="row hide" id="finRow"><button class="big" id="fxOk">Tiếp tục</button></div>`;$('#fxOk').onclick=next;speak(remark(ok,qs.length,miss)+' Mình cùng chữa các câu sai nhé.','vi');fixFlow($('#fixFlow'),miss.map(x=>Object.assign({t:isT(x.q)},x)),()=>{$('#fixFlow').innerHTML='<div class="hintbox">✅ Con đã chữa xong. Lần sau con nhớ cẩn thận nhé!</div>';$('#finRow').classList.remove('hide')});return}
-  if(n>=qs.length){if(assessment&&typeof assessment.onComplete==='function')assessment.onComplete({ok,total:qs.length,points,totalPoints});if(pass&&typeof pass!=='object'&&ok<pass){modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu. Cần ${pass} câu để nhận sao. Thử lại nhé!</p><button class="big" id="mOk">Làm lại</button>`);$('#mOk').onclick=()=>{closeModal();tchallenge(i)};return}return stepDone(i)}
+  if(n>=qs.length){const result={ok,total:qs.length,points,totalPoints};if(assessment&&typeof assessment.onComplete==='function')assessment.onComplete(result);if(meta&&typeof meta.onComplete==='function')meta.onComplete(result);if(meta&&meta.variant)cur=null;if(pass&&typeof pass!=='object'&&ok<pass){modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu. Cần ${pass} câu để nhận sao. Thử lại nhé!</p><button class="big" id="mOk">Làm lại</button>`);$('#mOk').onclick=()=>{closeModal();tchallenge(i)};return}return stepDone(i)}
   setProg(n,qs.length);const q=qs[n];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,num:!!q.num};if(n>0)setTimeout(()=>speak(q.say,q.lang),250);
   $('#stage').innerHTML=`<div class="ask">${esc(q.section||"Câu hỏi")} · Câu ${n+1}/${qs.length}${q.points?" · "+q.points+" điểm":""}</div>${examImageHtml(q)}${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button>${!q.col&&!q.show&&subOf(cur||{id:'t'})==='toan'?'<button class="ghost" id="scrBtn">✏️ Nháp</button><button class="ghost" id="hintBtn">💡 Gợi ý (còn '+Math.max(0,HL-hU)+')</button>':''}</div><div id="hintBox"></div><div id="scrBox"></div>${q.col||q.typ?'<div id="ansArea"></div>':q.type==='short_answer'?'<div id="ansArea"><input id="typedAnswer" type="text" autocomplete="off" placeholder="Con điền đáp án" style="width:100%;font:inherit;font-size:22px;padding:12px;border:2px solid var(--line);border-radius:12px"><button class="big" id="submitTyped" style="margin-top:8px">Trả lời</button></div>':q.type==='essay'?'<div id="ansArea"><textarea id="essayAnswer" rows="5" placeholder="Con trình bày lời giải hoặc phép tính ở đây..." style="width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:12px"></textarea><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="big" id="submitEssay" style="margin-top:8px">Nộp bài để bố mẹ chấm</button><button class="ghost" id="essayPaper" style="margin-top:8px">Con làm trên giấy</button></div></div>':q.num?numPad():`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
   if(q.col||q.typ){if(q.col)$('#stage').querySelector('.mpic')?.remove();let tr=false,cw=0;$('#ansArea').hintGate=()=>useHint();colUI(q,$('#ansArea'),(okk,got)=>{if(!got||q._done)return;if(!tr&&!q._lg){q._lg=1;logAns(q,got,okk,0)}else if(q._lg===1){q._lg=2;logAgain(q,got,okk)}if(okk){if(tquiz.lk===q)return;tquiz.lk=q;yes();if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.col?'Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans:'Đúng rồi! Đáp án là '+q.ans+(q.unit?' '+q.unit:''),'vi');n++;setTimeout(next,1800)}else{tr=true;beep(false);if(++cw>=mt){q._done=1;reveal(q,got)}else $('#fb').textContent=(q.typ?'Chưa đúng, con sửa lại số nhé':'Chưa đúng, ô đỏ cần sửa')+(mt-cw===1?' (còn 1 lần)':'')+'. Bấm 💡 Gợi ý nếu cần nhé!'}});$('#again').onclick=()=>speak(q.say,q.lang);if(!q.typ)return;$('#ansArea').querySelector('#hint')?.remove()}
@@ -1504,7 +1511,21 @@ function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(g
    n++;n<2?show1():stepDone(i)}};
  intro();
 }
-function tpractice(i){tquiz(i,genUniqueQs(cur,8))}
+function mathVariantData(){const e=X().mathVariants;return e&&Array.isArray(e.v)?e.v:[]}
+function mathVariantsEnabled(){const e=X().mathVariantsEnabled;return !(e&&e.v===false)}
+function saveMathVariant(u,qs){
+ const all=mathVariantData().slice(),number=all.filter(v=>v.parentId===u.id).length+1;
+ const record={id:'mv-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),parentId:u.id,title:u.title,chap:u.chap||'',weeks:Array.isArray(u.weeks)?u.weeks.slice():[],number,createdAt:Date.now(),qs:JSON.parse(JSON.stringify(qs)),attempts:[]};
+ all.push(record);if(all.length>20)all.splice(0,all.length-20);setX('mathVariants',all);return record;
+}
+function updateMathVariantAttempt(id,result){const all=mathVariantData().slice(),v=all.find(x=>x.id===id);if(!v)return;v.attempts=(v.attempts||[]).concat([{at:Date.now(),ok:+result.ok||0,total:+result.total||0,points:+result.points||0,totalPoints:+result.totalPoints||0}]).slice(-10);setX('mathVariants',all)}
+function openMathVariant(id){
+ const v=mathVariantData().find(x=>x.id===id),parent=v&&(ALL.toan||[]).find(u=>u.id===v.parentId);if(!v||!parent)return toast('Không tìm thấy đề luyện này.');
+ const qs=JSON.parse(JSON.stringify(v.qs||[]));if(!qs.length)return toast('Đề luyện chưa có câu hỏi.');
+ sub='toan';DATA=ALL.toan||DATA;cur=parent;$('#playTitle').textContent='🔁 '+parent.title+' · Đề luyện '+(v.number||1);show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>show('home'));
+ tquiz(-1,qs,null,{variant:true,onComplete:r=>updateMathVariantAttempt(id,r)});
+}
+function tpractice(i){const qs=genUniqueQs(cur,8);if(!qs.length)return toast('Chưa đủ câu hỏi phù hợp để tạo đề luyện.');if(mathVariantsEnabled()&&cur){const v=saveMathVariant(cur,qs);tquiz(i,qs,null,{onComplete:r=>updateMathVariantAttempt(v.id,r)})}else tquiz(i,qs)}
 function tchallenge(i){tquiz(i,genUniqueQs(cur,6),4)}
 function treview(){const T=DATA.filter(u=>u.gen&&u.gen.length&&!u.test),d=T.filter(u=>unitStars(u)>0),pool=d.length?d:T.slice(0,1),K=mSet(pool.flatMap(u=>u.gen).map(g=>'t:'+g).concat(mWeak('t',g=>!!G[g])),8);cur=null;$('#playTitle').textContent='🔁 Ôn tập Toán';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>show('home'));
  tquiz(-1,([...Array(8)].map((_,j)=>{const g=K[j%K.length].slice(2),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q})))}
@@ -2360,8 +2381,8 @@ function badges(){const L=bLevel(),c=bCount(bAll()),E=bEarned(),t='Con đang ở
  $('#mOk').onclick=closeModal;$('#mSay').onclick=()=>speak(t,'vi')}
 
 /* ---------- khởi động ---------- */
-document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{CB.set('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{CB.set('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
- if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
+document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if(gp){engrp=gp.dataset.grp;try{CB.set('shushi_engrp',engrp)}catch(x){}renderMap();return}const sb=e.target.closest('[data-sub]');if(sb){sub=sb.dataset.sub;try{CB.set('shushi_sub',sub)}catch(x){}DATA=ALL[sub]||[];renderMap();return}const mv=e.target.closest('[data-math-variant]'),u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),g=e.target.closest('[data-go]');
+ if(mv)openMathVariant(mv.dataset.mathVariant);else if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
 $('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnGames').onclick=games;$('#btnParent').onclick=()=>adultGate(parentSum);$('#btnStickers').onclick=stickers;$('#btnBadge').onclick=badges;$('#btnBook').onclick=notebook;
 tickTime();
 /* ---------- ngón tay chỉ nút cần bấm tiếp ---------- */
