@@ -122,7 +122,7 @@ testCase('EDU-12: câu hỏi sinh ngẫu nhiên không lặp trong cùng lượt
   vm.runInNewContext(block[0]+';this.makeUnique=genUniqueQs;',limited);
   const short=limited.makeUnique({},3);
   assert.deepEqual([...short].map(q=>q.q),[A.q,B.q],'không được thêm lại câu trùng khi hết câu mới');
-  assert.match(index,/function tpractice\(i\)\{tquiz\(i,genUniqueQs\(cur,8\)\)\}/);
+  assert.match(index,/function tpractice\(i\)\{const qs=genUniqueQs\(cur,8\);/);
   assert.match(index,/function tchallenge\(i\)\{tquiz\(i,genUniqueQs\(cur,6\),4\)\}/);
 });
 testCase('EDU-13: dạng ngày–giờ có ít nhất 8 biến thể và lời giải từng bước',()=>{
