@@ -110,6 +110,7 @@ main{max-width:1100px;margin:auto;padding:20px 16px 60px}
 details.chap{grid-column:1/-1;background:var(--card);border-radius:20px;padding:10px 14px;box-shadow:0 4px 0 var(--soft)}
 details.chap>summary{font-weight:800;font-size:19px;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px}
 details.chap>.map{margin:8px 0 4px}
+.bank-nav{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);padding:10px;border-radius:18px;box-shadow:0 3px 0 var(--soft);margin:4px 0 8px}.bank-nav button{min-height:40px;padding:6px 14px;font-size:16px}.bank-nav button.on{background:var(--sun);color:#1d2a4d;font-weight:800}.bank-nav select{font:inherit;font-size:16px;min-height:40px;padding:5px 10px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}
 .tools2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}.tools2 button{font-size:19px;box-shadow:0 4px 0 var(--soft)}
 details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48px;display:flex;align-items:center;text-decoration:none}details.about summary{color:var(--mute);font-size:15px;cursor:pointer;min-height:48px;display:flex;align-items:center}
 /* Ô Về chương trình kiểu nổi 2.5D nhẹ (19n): chỉ bóng đổ + gradient */
@@ -577,8 +578,10 @@ function autoMic(p){if(!dict||(TST&&!__cb.amic)||micErr||LS('shushi_amic',1)===0
 
 /* ---------- điều hướng ---------- */
 function show(v){micStop();clearInterval(nxT);{const t=document.getElementById('trip');if(t)t.innerHTML=''}if(v!=='playView')QZ=0;['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){if(window._upd&&!window._rl){window._rl=1;return location.reload()}renderMap()}}
-let mapG={},ISL=[];
+let mapG={},ISL=[],bankViewMode='topic',bankViewWeek=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bank-view]');if(!b)return;bankViewMode=b.dataset.bankView==='week'?'week':'topic';renderMap()});
+document.addEventListener('change',e=>{const x=e.target.closest('[data-bank-week]');if(!x)return;bankViewWeek=+x.value||1;renderMap()});
 function applyKidScreenSettings(){
  if(role()==='parent')return;
  const v=(X().screen&&X().screen.v)||{},mode=v.mode||'all';
@@ -606,8 +609,10 @@ function renderMap(){
  const card=(u,nx)=>{const s=unitStars(u),n=nSteps(u),cw=wk&&(u.weeks||[]).includes(wk);
   return `<button class="isle${nx?' next':''}" data-u="${u.id}" style="border-color:${s>=n?'var(--green)':'transparent'}"><span class="ball" style="background:${u.color}">${u.sticker}</span><span><b>${u.lb||L} ${u.no}${u.sgk?' · SGK '+esc(u.sgk):''}${cw?' · 📍 tuần này':''}</b><strong>${esc(u.title)}</strong><small>${esc(u.vi||'')}</small><span class="st">${'⭐'.repeat(Math.min(s,n))}${'☆'.repeat(Math.max(0,n-s))}</span>${nx?'<span class="go">▶ Học tiếp</span>':''}</span></button>`};
  const viewData=viewMode==='tests'?DATA.filter(u=>u.test):viewMode==='selected'?DATA.filter(u=>chosen.includes(u.id)):DATA;
- const main=viewData.filter(u=>!u.test&&(u.grp||'lop')==='lop'),tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
- const gOf=u=>u.chap||(sub==='en'?(u.no<=8?'Học kì 1':'Học kì 2'):'Bài học');
+ let main=viewData.filter(u=>!u.test&&(u.grp||'lop')==='lop');const tests=viewData.filter(u=>u.test),extra=viewData.filter(u=>!u.test&&(u.grp||'lop')!=='lop');
+ const topicView=sub==='toan'&&viewMode==='all',weekOptions=topicView?[...new Set(DATA.filter(u=>!u.test&&(u.grp||'lop')==='lop').flatMap(u=>u.weeks||[]))].sort((a,b)=>a-b):[];
+ if(topicView&&bankViewMode==='week'){if(!weekOptions.includes(bankViewWeek))bankViewWeek=weekOptions.includes(wk)?wk:(weekOptions[0]||1);main=main.filter(u=>(u.weeks||[]).includes(bankViewWeek))}
+ const gOf=u=>topicView&&bankViewMode==='week'?`Tuần ${bankViewWeek}`:(u.chap||(sub==='en'?(u.no<=8?'Học kì 1':'Học kì 2'):'Bài học'));
  let nx=null;if(wk){const T=main.filter(u=>(u.weeks||[]).includes(wk));nx=T.find(u=>!done(u))||null}
  if(!nx)nx=main.find(u=>!done(u))||null;
  const curG=nx?gOf(nx):gOf(main[main.length-1]||{});
@@ -617,7 +622,9 @@ function renderMap(){
  const isl=groups.length>1?`<div class="islands" id="islands">${groups.map((G,k)=>`${k?'<span class="sea"></span>':''}<button class="iland${G.g===pickG?' on':''}${G.u.every(done)?' ok':''}" data-isl="${k}" aria-label="${esc(G.g)}">${G.g===curG?'<span class="owlm">'+OWL+'</span>':''}<span class="ib"><i>${G.u[0].sticker||'🏝️'}</i></span><small>${esc(G.g.replace(/^Chủ đề (\d+):\s*/,'$1. '))}</small><small>⭐ ${sum(G.u)}</small></button>`).join('')}</div>`:'';
  ISL=groups.map(G=>G.g);aboutDraw(groups,main,tests,extra,L);
  groups.sort((a,b)=>(b.g===pickG)-(a.g===pickG));
- let html=isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
+ const bankNav=topicView?`<div class="bank-nav"><b>📚 Ngân hàng Toán</b><button class="ghost ${bankViewMode==='topic'?'on':''}" data-bank-view="topic">Theo chủ đề</button><button class="ghost ${bankViewMode==='week'?'on':''}" data-bank-view="week">Theo tuần</button>${bankViewMode==='week'?`<label for="bankWeek">Tuần học</label><select id="bankWeek" data-bank-week>${weekOptions.map(n=>`<option value="${n}" ${n===bankViewWeek?'selected':''}>Tuần ${n}</option>`).join('')}</select>`:''}</div>`:'';
+ let html=bankNav+isl+groups.map(G=>G.g===pickG?`<h3 class="hk">${G.g===curG?'📍':'🏝️'} ${esc(G.g)}</h3>`+G.u.map(u=>card(u,u===nx)).join(''):`<details class="chap"><summary>${G.u.every(done)?'✅':'📘'} ${esc(G.g)} <small>⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join('');
+ if(topicView&&bankViewMode==='week'&&!main.length)html+='<div class="pcard"><h3>📭 Tuần này chưa có bài học</h3><p>Bố mẹ có thể chọn tuần khác hoặc chuyển về xem theo chủ đề.</p></div>';
  if(tests.length){/* đề Toán gom theo cấp (trường lv trong toan.json), cấp xếp theo số */
   const LV=[];tests.forEach(u=>{const g=u.lv||'';let G=LV.find(x=>x.g===g);if(!G)LV.push(G={g,u:[]});G.u.push(u)});LV.sort((a,b)=>(parseInt(a.g.replace(/\D+/,''))||99)-(parseInt(b.g.replace(/\D+/,''))||99));
   const inner=LV.length>1||LV[0].g?LV.map(G=>`<details class="chap"><summary>${G.u.every(done)?'✅':'📂'} ${esc(G.g||'Đề khác')} <small>(${G.u.length} đề) ⭐ ${sum(G.u)}</small></summary><div class="map">${G.u.map(u=>card(u,false)).join('')}</div></details>`).join(''):tests.map(u=>card(u,false)).join('');
@@ -1401,7 +1408,7 @@ function fixFlow(box,items,done){let j=0,k=0;
  show(0)}
 function ttest(i){const EX=cur.exam;let qs=[];
  if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.g=g;q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
- else{const n=cur.n||10,pool=cur.gen.slice();for(let k=0;k<n;k++){const g=pool[k%pool.length],q=G[g]();q.g=g;qs.push(q)}qs=shuf(qs)}
+ else{const n=cur.n||10;qs=genUniqueQs(cur,n);if(!qs.length){toast('Chưa thể tạo đủ câu hỏi mới cho đề này. Con thử lại sau nhé.');return}}
  qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
  let k=0,tm=null,hU=0;const res=[],HL=hintMax(qs.length);$('#btnBack').onclick=()=>{if(k>0&&k<qs.length){modal('<div class="confetti">🤔</div><h3>Con dừng bài kiểm tra?</h3><p>Bài đang làm sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();clearInterval(tm);PLAN=null;openUnit(cur.id)};return}askLeave(()=>{clearInterval(tm);openUnit(cur.id)})};
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ};
