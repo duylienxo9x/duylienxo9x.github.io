@@ -31,7 +31,7 @@ await P.evaluate(()=>{const e=document.querySelector('#cqTitle');e.value='Ôn c�
 const de=(await x(P)).custom?.v?.[0];ok('Lưu đề xong về trang Giao bài, không lỗi',!!de&&de.id.length<=8&&await P.isVisible('#gvGiven'),[de&&de.id,errs]);
 await sy(P);await sy(P);await sy(K);await sy(K);h=await home(K);const co=h.today.some(t=>/Ôn cộng trừ/.test(t));
 if(V4){ok('(v4) Đề riêng chưa sang được nhưng con không mất bài',!co&&h.plan&&h.games&&h.n===h0.n,h);ok('(v4) Máy bố mẹ báo rõ chưa sang được',/chưa cập nhật/.test(await P.innerText('#gvGiven')),await P.innerText('#gvGiven'))}
-else{ok('Đề riêng sang máy con, vào Bài hôm nay',co,h);await K.reload();await K.waitForSelector('#map button');await sl(500);
+else{ok('Đề riêng sang máy con, vào Bài hôm nay',co,h);await K.reload();await K.waitForSelector('#map button',{state:'attached'});await sl(500);
  // con lam de
  await K.evaluate(()=>{localStorage.setItem('shushi_anx','0')});await K.evaluate(()=>__cb.run(__cb.ALL().toan.find(u=>u.custom).id,0));await sl(200);
  await K.click('.opt:has-text("42")');await sl(1600);await K.fill('#typedAnswer','24+15=39');await K.click('#submitTyped');await sl(1500);
@@ -52,6 +52,6 @@ else{ok('Đề riêng sang máy con, vào Bài hôm nay',co,h);await K.reload();
  let max=0,tot=0;S.props.forEach(v=>{const n=Buffer.byteLength(v);max=Math.max(max,n);tot+=n});console.log('Máy chủ: mục lớn nhất',max,'tổng',tot);
 }
 // che do tap trung cu voi id la: khong duoc trong man
-await K.evaluate(()=>{const X=JSON.parse(localStorage.shushi_x);X.screen={v:{mode:'selected',items:['tcustom_khong_co']},t:Date.now()+1000};localStorage.shushi_x=JSON.stringify(X)});await K.reload();await K.waitForSelector('#map button');await sl(500);h=await home(K);ok('Chế độ "chỉ bài được chọn" với đề lạ: con vẫn đủ bài',h.plan&&h.games&&h.n===h0.n,h);
+await K.evaluate(()=>{const X=JSON.parse(localStorage.shushi_x);X.screen={v:{mode:'selected',items:['tcustom_khong_co']},t:Date.now()+1000};localStorage.shushi_x=JSON.stringify(X)});await K.reload();await K.waitForSelector('#map button',{state:'attached'});await sl(500);h=await home(K);ok('Chế độ "chỉ bài được chọn" với đề lạ: con vẫn đủ bài',h.plan&&h.games&&h.n===h0.n,h);
 await P.evaluate(()=>__cb.parentSum());await P.click('[data-pt="all"]');await sl(400);await anh(P,'thiet-lap');ok('Trang Thiết lập vẫn đủ mục',await P.isVisible('#pvKn')&&await P.isVisible('#syncCard')&&await P.isVisible('#pvSl'),0);
 ok('Không có lỗi JS',!errs.length,errs);console.log((n-fail)+'/'+n+' ca đạt');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.error(e,errs);process.exit(2)});

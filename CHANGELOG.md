@@ -21,7 +21,7 @@
 - **Ôn tập cách quãng (từ 19b):** mỗi dạng/từ có hộp `b` + ngày hẹn `d` trong `shushi_mst`; đúng ngay lên 1 hộp, có gợi ý giữ hộp, sai về hộp 0; hẹn ôn 0/1/2/4/7/14/30 ngày (`M_IV`). Bài Ôn tập (Toán, Anh, Việt) chọn qua `mSet`: dạng hay sai hỏi 2 lần (tối đa 1/4 bài, không liền nhau), dạng đã thạo chưa đến hẹn không hiện.
 - **Vừa màn hình (từ 19d):** màn làm bài (`#playView`) dài hơn màn hình thì `fitPlay()` (ResizeObserver trên `#stage`) thêm lần lượt `.fit1`→`.fit3` để co chữ, ô đặt tính, khoảng trống; nút vẫn ≥ 48px. Mở giấy nháp mà còn dài thì `fitScr()` cuộn cho giấy nháp + đáp án (4 ô một hàng) nằm gọn. Không có ở màn đủ chỗ (máy tính, máy tính bảng).
 - **Micro tự bật (từ 19c):** phần đọc to Tiếng Anh (học từ, âm chữ cái, nói theo câu), Cú Bông đọc mẫu xong tự bật micro (`autoMic`); im lặng/chưa đúng thì nhắc bằng giọng Việt ghi sẵn, đọc mẫu, nghe lại 1 lần; vẫn chưa được mới hiện "Con nói rồi". Đọc đúng hoặc bấm "Con nói rồi" thì tự sang từ/phần tiếp. Rời màn thì `micStop()`. Bố mẹ tắt được (`shushi_amic`). Bot test không tự bật (chỉ khi `__cb.amic=1`).
-- **Tự sang chặng (từ 19c):** màn "Giỏi lắm" của `stepDone` đếm ngược 5 giây rồi bấm `#mOk` (chỉ khi còn chặng tiếp / việc tiếp trong Bài hôm nay); bấm dòng đếm ngược để dừng; dừng khi khoá giờ học, đóng modal, đổi màn. Không tự bấm các modal khác (Gần được rồi, askLeave, chữa bài). Bố mẹ tắt được (`shushi_anx`).
+- **Tự sang chặng (từ 19c):** màn "Giỏi lắm" của `stepDone` đếm ngược 5 giây rồi bấm `#mOk` (chỉ khi còn chặng tiếp / việc tiếp trong Bài hôm nay); bấm dòng đếm ngược để dừng; dừng khi khoá giờ học, đóng modal, đổi màn. Không tự bấm các modal khác (Gần được rồi, askLeave) và các nút xác nhận chữa bài (`#fxGot`, `#fxOk`, `#fin`, `#qNext`); từ 22f chỉ `#fxStep` được tự chạy. Bố mẹ tắt được (`shushi_anx`).
 - **Quay lại giữa bài (từ 19b):** đã trả lời ít nhất 1 câu mà chưa nhận sao thì hỏi "Con dừng bài đang làm?" (`askLeave`, cờ `QZ`).
 - **Nút bấm ≥ 48px** (từ 19b); ô nhớ và quả cân giữ kích thước nhìn, nới vùng chạm bằng `::after`.
 - **Mã gia đình (từ 19b):** mã mới 10 chữ số ngẫu nhiên (crypto), mã 6 số cũ vẫn dùng; Apps Script cần bản v3 (nhận 10 số), app tự lùi về mã 6 số nếu máy chủ chưa nhận.
@@ -40,7 +40,16 @@
 - **Bài hôm nay (từ 22d):** chặng Cùng học Toán luôn đi kèm chặng Luyện tập của bài đó trong cùng buổi.
 - **Tổng quan bố mẹ (từ 22d):** khoảng một màn hình điện thoại (hôm nay, bài chờ chấm, MỘT gợi ý có nút Giao), phần còn lại trong "Xem thêm" (`#pvSumMore`). Máy bố mẹ mở app là vào thẳng đây, phần học của con ẩn sau nút `#tdAll`.
 
+- **Trang chủ của con (từ 22f):** danh sách bài gập lại, bấm môn mới mở (`mapOpen`, `mapShut`, lớp `mshut`, chỉ ẩn bằng CSS). Không gập trên máy bố mẹ, ở chế độ "chỉ hiện", khi bố mẹ ẩn Bài hôm nay/môn học, hoặc khi kế hoạch trống.
+- **Học tiếp (từ 22f):** xong Bài hôm nay thì `nextMore`/`goMore` mở chặng mới kế tiếp, KHÔNG ghi vào `shushi_plan` (nếu ghi thì "đã xong" bị mất và báo sai sang máy bố mẹ). Không hiện khi hết giờ học.
+
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22f – giảm thao tác đợt 2
+- **Chữa bài:** các bước Toán tự hiện theo giọng đọc (`lnAuto`), con chỉ bấm "Con hiểu rồi" mỗi câu; vẫn bắt buộc, vẫn bấm tay hoặc "Dừng lại" được. Bài chỉ 1 câu (câu "Đến lượt con"): lời giải vừa hiện chính là phần chữa bài, không chữa lại lần hai.
+- **Xong Bài hôm nay:** nút "Học tiếp" vào thẳng chặng mới, "Ôn lại" là nút phụ; cửa sổ việc cuối cũng có "Học tiếp".
+- **Trang chủ của con:** từ khoảng 3,8 màn hình (môn Toán, máy 390x844) còn khoảng 1,4.
+- Kiểm thử: `giao-bai-hai-may.js` chờ `#map button` có mặt thay vì nhìn thấy.
 
 ### 2026-12-22 · Bản 2026-12-22e – Tiếng Việt: sai nhiều thì chưa nhận sao (bố mẹ yêu cầu 22/12)
 - Nghe chọn từ, Điền vần, Đọc hiểu (và các cấp ng/ngh dùng chung `vlv`), Từ và câu: phải đúng ngay lần đầu khoảng 2/3 số câu mới nhận sao (`need23`: 3→2, 4→3, 5→3, 6→4, 8→5), cùng mức Thử thách Toán. Trước đây làm hết là có sao.
