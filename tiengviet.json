@@ -251,9 +251,9 @@
    "baseSteps": true,
    "words": [
     {
-     "w": "con cò",
-     "pic": "🕊️",
-     "ex": "Con cò bay trên cánh đồng."
+     "w": "con cua",
+     "pic": "🦀",
+     "ex": "Con cua bò ngang trên bãi cát."
     },
     {
      "w": "cái kéo",
@@ -278,14 +278,14 @@
    ],
    "gaps": [
     {
-     "w": "con cò",
+     "w": "con cua",
      "gap": "c",
      "opts": [
       "c",
       "k",
       "q"
      ],
-     "pic": "🕊️"
+     "pic": "🦀"
     },
     {
      "w": "cái kéo",
@@ -422,7 +422,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu giới thiệu?",
+      "a": "Em là học sinh lớp Hai.",
+      "o": [
+       "Em là học sinh lớp Hai.",
+       "Em đi học cùng mẹ.",
+       "Em rất vui vẻ."
+      ],
+      "why": "Câu giới thiệu thường có từ “là”."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Bạn Lan ___ lớp trưởng lớp em.”",
+      "a": "là",
+      "o": [
+       "là",
+       "cao",
+       "chạy"
+      ],
+      "why": "Câu giới thiệu thường có từ “là”."
+     },
+     {
+      "q": "Dòng nào chỉ gồm các từ chỉ sự vật?",
+      "a": "bàn, ghế, bảng",
+      "o": [
+       "cao, thấp, tròn",
+       "bàn, ghế, bảng",
+       "đọc, viết, hát"
+      ],
+      "why": "Bàn, ghế, bảng đều là đồ vật."
+     },
+     {
+      "q": "Trong câu “Mẹ đưa em đến trường.”, từ nào chỉ hoạt động?",
+      "a": "đưa",
+      "o": [
+       "đưa",
+       "mẹ",
+       "trường"
+      ],
+      "why": "“Đưa” là việc mẹ làm."
+     },
+     {
+      "q": "Câu nào giới thiệu về một người bạn?",
+      "a": "Đây là Minh, bạn thân của em.",
+      "o": [
+       "Minh đang đá cầu ở sân.",
+       "Mái tóc của Minh rất ngắn.",
+       "Đây là Minh, bạn thân của em."
+      ],
+      "why": "Câu giới thiệu thường có từ “là”."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb02",
@@ -612,7 +673,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu nêu hoạt động?",
+      "a": "Bống quét nhà.",
+      "o": [
+       "Bống rất ngoan.",
+       "Bống là em của Bi.",
+       "Bống quét nhà."
+      ],
+      "why": "Câu nêu hoạt động cho biết ai làm việc gì."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Bi đang ___ cây.”",
+      "a": "tưới",
+      "o": [
+       "tưới",
+       "xanh",
+       "vườn"
+      ],
+      "why": "Cần một từ chỉ việc Bi làm."
+     },
+     {
+      "q": "Dòng nào chỉ gồm các từ chỉ hoạt động?",
+      "a": "quét, rửa, gấp",
+      "o": [
+       "quét, rửa, gấp",
+       "sạch, đẹp, gọn",
+       "chổi, bát, áo"
+      ],
+      "why": "Quét, rửa, gấp đều là việc làm."
+     },
+     {
+      "q": "Trong câu “Em rửa bát giúp mẹ.”, từ nào chỉ đồ vật?",
+      "a": "bát",
+      "o": [
+       "bát",
+       "rửa",
+       "giúp"
+      ],
+      "why": "“Bát” là đồ vật, “rửa” và “giúp” là hoạt động."
+     },
+     {
+      "q": "“Cái chổi” dùng để làm gì?",
+      "a": "quét nhà",
+      "o": [
+       "tưới cây",
+       "gấp áo",
+       "quét nhà"
+      ],
+      "why": "Chổi là đồ dùng để quét."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb03",
@@ -802,7 +924,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Mái tóc của Hà đen mượt.",
+      "o": [
+       "Hà chải tóc trước gương.",
+       "Hà là bạn cùng bàn của em.",
+       "Mái tóc của Hà đen mượt."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Đôi mắt em bé ___.”",
+      "a": "tròn xoe",
+      "o": [
+       "nhìn",
+       "cái mũi",
+       "tròn xoe"
+      ],
+      "why": "Cần một từ tả đôi mắt."
+     },
+     {
+      "q": "Dòng nào chỉ gồm các từ chỉ đặc điểm?",
+      "a": "cao, gầy, trắng",
+      "o": [
+       "đi, đứng, chạy",
+       "cao, gầy, trắng",
+       "tay, chân, mũi"
+      ],
+      "why": "Cao, gầy, trắng cho biết người trông thế nào."
+     },
+     {
+      "q": "Trong câu “Bạn Nam nhanh nhẹn chạy tới.”, từ nào chỉ đặc điểm?",
+      "a": "nhanh nhẹn",
+      "o": [
+       "bạn Nam",
+       "nhanh nhẹn",
+       "chạy"
+      ],
+      "why": "“Nhanh nhẹn” cho biết Nam như thế nào."
+     },
+     {
+      "q": "Từ nào tả giọng nói?",
+      "a": "nhỏ nhẹ",
+      "o": [
+       "nhỏ nhẹ",
+       "đen mượt",
+       "cao lớn"
+      ],
+      "why": "Giọng nói có thể nhỏ nhẹ, còn cao lớn tả người, đen mượt tả tóc."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb04",
@@ -992,7 +1174,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Từ nào chỉ một môn thể thao?",
+      "a": "bơi lội",
+      "o": [
+       "nấu cơm",
+       "đọc sách",
+       "bơi lội"
+      ],
+      "why": "Bơi lội là một môn thể thao."
+     },
+     {
+      "q": "Câu nào là câu nêu hoạt động?",
+      "a": "Các bạn đá bóng trên sân.",
+      "o": [
+       "Quả bóng tròn và nhẹ.",
+       "Các bạn đá bóng trên sân.",
+       "Tuấn là cầu thủ dự bị."
+      ],
+      "why": "Câu nêu hoạt động cho biết ai làm việc gì."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Hai đội đang ___ kéo co.”",
+      "a": "chơi",
+      "o": [
+       "chơi",
+       "khoẻ",
+       "sân"
+      ],
+      "why": "Cần một từ chỉ hoạt động."
+     },
+     {
+      "q": "Vật nào dùng để chơi thể thao?",
+      "a": "quả cầu lông",
+      "o": [
+       "quả cầu lông",
+       "quyển vở",
+       "cái bát"
+      ],
+      "why": "Quả cầu lông dùng để chơi cầu lông."
+     },
+     {
+      "q": "Dòng nào chỉ gồm các trò chơi?",
+      "a": "trốn tìm, kéo co, ô ăn quan",
+      "o": [
+       "quét nhà, rửa bát, gấp áo",
+       "bàn học, bút chì, thước kẻ",
+       "trốn tìm, kéo co, ô ăn quan"
+      ],
+      "why": "Trốn tìm, kéo co, ô ăn quan đều là trò chơi."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb05",
@@ -1182,7 +1424,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu nêu hoạt động?",
+      "a": "Cô giáo giảng bài.",
+      "o": [
+       "Cô Mai là cô giáo em.",
+       "Cô giáo giảng bài.",
+       "Cô giáo rất hiền."
+      ],
+      "why": "Câu nêu hoạt động cho biết ai làm việc gì."
+     },
+     {
+      "q": "Từ nào chỉ người?",
+      "a": "thầy giáo",
+      "o": [
+       "thầy giáo",
+       "viên phấn",
+       "giảng bài"
+      ],
+      "why": "Thầy giáo là người."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Cả lớp ___ thời khóa biểu vào vở.”",
+      "a": "chép",
+      "o": [
+       "dài",
+       "vở",
+       "chép"
+      ],
+      "why": "Cần một từ chỉ việc cả lớp làm."
+     },
+     {
+      "q": "Trong câu “Học sinh xếp hàng vào lớp.”, từ ngữ nào chỉ hoạt động?",
+      "a": "xếp hàng",
+      "o": [
+       "lớp",
+       "xếp hàng",
+       "học sinh"
+      ],
+      "why": "“Xếp hàng” là việc học sinh làm."
+     },
+     {
+      "q": "Dòng nào chỉ gồm các từ chỉ đồ vật ở lớp?",
+      "a": "bảng, phấn, bàn",
+      "o": [
+       "nghe, nói, đọc",
+       "bảng, phấn, bàn",
+       "cô, bạn, thầy"
+      ],
+      "why": "Bảng, phấn, bàn đều là đồ vật."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb06",
@@ -1266,6 +1569,26 @@
       "th"
      ],
      "pic": "🔔"
+    },
+    {
+     "w": "cái ghế",
+     "gap": "gh",
+     "opts": [
+      "gh",
+      "g",
+      "ng"
+     ],
+     "pic": "🪑"
+    },
+    {
+     "w": "vỗ tay",
+     "gap": "ỗ",
+     "opts": [
+      "ỗ",
+      "ổ",
+      "ộ"
+     ],
+     "pic": "👏"
     }
    ],
    "sentences": [
@@ -1372,7 +1695,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Sân trường rất rộng.",
+      "o": [
+       "Chúng em chơi ở sân trường.",
+       "Đây là sân trường em.",
+       "Sân trường rất rộng."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Tiếng trống trường ___.”",
+      "a": "rộn rã",
+      "o": [
+       "cái dùi",
+       "đánh",
+       "rộn rã"
+      ],
+      "why": "Cần một từ tả tiếng trống."
+     },
+     {
+      "q": "Trong câu “Cái trống to nằm trên giá.”, từ nào chỉ đặc điểm?",
+      "a": "to",
+      "o": [
+       "nằm",
+       "trống",
+       "to"
+      ],
+      "why": "“To” cho biết cái trống như thế nào."
+     },
+     {
+      "q": "Từ nào chỉ sự vật ở trường?",
+      "a": "thư viện",
+      "o": [
+       "sạch đẹp",
+       "học bài",
+       "thư viện"
+      ],
+      "why": "Thư viện là một nơi ở trường."
+     },
+     {
+      "q": "Chọn từ trái nghĩa với “cũ”.",
+      "a": "mới",
+      "o": [
+       "xấu",
+       "to",
+       "mới"
+      ],
+      "why": "“Cũ” trái nghĩa với “mới”."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb07",
@@ -1456,6 +1840,26 @@
       "ăn"
      ],
      "pic": "☀️"
+    },
+    {
+     "w": "con dao",
+     "gap": "d",
+     "opts": [
+      "d",
+      "gi",
+      "r"
+     ],
+     "pic": "🔪"
+    },
+    {
+     "w": "cái thang",
+     "gap": "ang",
+     "opts": [
+      "ang",
+      "an",
+      "ăng"
+     ],
+     "pic": "🪜"
     }
    ],
    "sentences": [
@@ -1562,7 +1966,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Dòng nào chỉ gồm đồ dùng học tập?",
+      "a": "bút chì, thước kẻ, tẩy",
+      "o": [
+       "bút chì, thước kẻ, tẩy",
+       "búp bê, quả bóng, diều",
+       "cái chổi, cái xô, giẻ lau"
+      ],
+      "why": "Bút chì, thước kẻ, tẩy dùng để học."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Bạn có thích vẽ không ___”",
+      "a": "dấu chấm hỏi",
+      "o": [
+       "dấu chấm hỏi",
+       "dấu phẩy",
+       "dấu chấm"
+      ],
+      "why": "Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Em tô màu bức tranh ___”",
+      "a": "dấu chấm",
+      "o": [
+       "dấu phẩy",
+       "dấu chấm hỏi",
+       "dấu chấm"
+      ],
+      "why": "Câu kể thì cuối câu đặt dấu chấm."
+     },
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Hộp màu của em rất đẹp.",
+      "o": [
+       "Đây là hộp màu của em.",
+       "Em mở hộp màu ra vẽ.",
+       "Hộp màu của em rất đẹp."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Đồ dùng nào để kẻ đường thẳng?",
+      "a": "thước kẻ",
+      "o": [
+       "hộp bút",
+       "thước kẻ",
+       "cục tẩy"
+      ],
+      "why": "Thước kẻ giúp kẻ đường thẳng."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb08",
@@ -1629,11 +2093,11 @@
     },
     {
      "w": "bạn Nam",
-     "gap": "n",
+     "gap": "N",
      "opts": [
-      "n",
-      "l",
-      "r"
+      "N",
+      "L",
+      "R"
      ],
      "pic": "👦"
     },
@@ -1646,6 +2110,16 @@
       "ăng"
      ],
      "pic": "📖"
+    },
+    {
+     "w": "mặt trăng",
+     "gap": "ăng",
+     "opts": [
+      "ăng",
+      "ăn",
+      "âng"
+     ],
+     "pic": "🌙"
     }
    ],
    "sentences": [
@@ -1752,7 +2226,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào dùng đúng dấu chấm hỏi?",
+      "a": "Quyển sách này của ai?",
+      "o": [
+       "Sách để trên giá?",
+       "Em đọc sách mỗi tối?",
+       "Quyển sách này của ai?"
+      ],
+      "why": "Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Bìa sách có màu xanh ___”",
+      "a": "dấu chấm",
+      "o": [
+       "dấu phẩy",
+       "dấu chấm hỏi",
+       "dấu chấm"
+      ],
+      "why": "Câu kể thì cuối câu đặt dấu chấm."
+     },
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Cái bút của em nhỏ xinh.",
+      "o": [
+       "Cái bút của em nhỏ xinh.",
+       "Em viết bài bằng bút.",
+       "Đây là cái bút của em."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Tên người nào viết đúng?",
+      "a": "Nguyễn Hải Nam",
+      "o": [
+       "Nguyễn hải nam",
+       "Nguyễn Hải Nam",
+       "nguyễn Hải Nam"
+      ],
+      "why": "Tên người viết hoa chữ cái đầu của mỗi tiếng."
+     },
+     {
+      "q": "Từ nào tả quyển sách?",
+      "a": "dày",
+      "o": [
+       "đọc",
+       "dày",
+       "thư viện"
+      ],
+      "why": "Quyển sách có thể dày hoặc mỏng."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb09",
@@ -1942,7 +2476,69 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "hd",
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu giới thiệu?",
+      "a": "Bố em là bác sĩ.",
+      "o": [
+       "Bố em là bác sĩ.",
+       "Bố em rất cao.",
+       "Bố em khám bệnh."
+      ],
+      "why": "Câu giới thiệu thường có từ “là”."
+     },
+     {
+      "q": "Câu nào là câu nêu hoạt động?",
+      "a": "Hà đang tập viết.",
+      "o": [
+       "Hà rất chăm chỉ.",
+       "Hà là em gái tôi.",
+       "Hà đang tập viết."
+      ],
+      "why": "Câu nêu hoạt động cho biết ai làm việc gì."
+     },
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Cây bàng cao lớn.",
+      "o": [
+       "Cây bàng ở sân trường em.",
+       "Các bạn trồng cây bàng.",
+       "Cây bàng cao lớn."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Hôm nay bạn học môn gì ___”",
+      "a": "dấu chấm hỏi",
+      "o": [
+       "dấu chấm hỏi",
+       "dấu phẩy",
+       "dấu chấm"
+      ],
+      "why": "Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi."
+     },
+     {
+      "q": "Trong câu “Chú mèo trắng bắt chuột.”, từ nào chỉ đặc điểm?",
+      "a": "trắng",
+      "o": [
+       "trắng",
+       "bắt",
+       "chuột"
+      ],
+      "why": "“Trắng” là màu của chú mèo."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v10",
@@ -2132,7 +2728,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Từ nào chỉ tình cảm bạn bè?",
+      "a": "thân thiết",
+      "o": [
+       "cao lớn",
+       "học bài",
+       "thân thiết"
+      ],
+      "why": "“Thân thiết” nói về tình cảm gần gũi."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “A, bạn Mai đến rồi ___”",
+      "a": "dấu chấm than",
+      "o": [
+       "dấu phẩy",
+       "dấu chấm than",
+       "dấu chấm hỏi"
+      ],
+      "why": "Câu bộc lộ cảm xúc thì cuối câu đặt dấu chấm than."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Bạn đi đâu đấy ___”",
+      "a": "dấu chấm hỏi",
+      "o": [
+       "dấu chấm than",
+       "dấu chấm hỏi",
+       "dấu chấm"
+      ],
+      "why": "Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Xa nhau, hai bạn rất ___ nhau.”",
+      "a": "nhớ",
+      "o": [
+       "đi",
+       "thư",
+       "nhớ"
+      ],
+      "why": "Xa bạn thì thấy nhớ bạn."
+     },
+     {
+      "q": "Dòng nào chỉ gồm từ chỉ tình cảm bạn bè?",
+      "a": "quý mến, gắn bó, thân thương",
+      "o": [
+       "quý mến, gắn bó, thân thương",
+       "chạy nhảy, nô đùa, đuổi bắt",
+       "bảng đen, bàn ghế, sân trường"
+      ],
+      "why": "Quý mến, gắn bó, thân thương đều nói về tình cảm."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v11",
@@ -2322,7 +2978,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "hd",
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu nêu hoạt động?",
+      "a": "Nhím nâu nhặt quả chín.",
+      "o": [
+       "Nhím nâu nhặt quả chín.",
+       "Nhím nâu là bạn của thỏ.",
+       "Nhím nâu rất nhút nhát."
+      ],
+      "why": "Câu nêu hoạt động cho biết ai làm việc gì."
+     },
+     {
+      "q": "Từ nào chỉ đặc điểm của một người bạn tốt?",
+      "a": "tốt bụng",
+      "o": [
+       "kết bạn",
+       "ngôi nhà",
+       "tốt bụng"
+      ],
+      "why": "“Tốt bụng” cho biết bạn như thế nào."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Giờ ra chơi, các bạn ___ dây.”",
+      "a": "nhảy",
+      "o": [
+       "sân",
+       "nhảy",
+       "dài"
+      ],
+      "why": "Cần một từ chỉ hoạt động."
+     },
+     {
+      "q": "Từ nào trái nghĩa với “nhút nhát”?",
+      "a": "mạnh dạn",
+      "o": [
+       "mạnh dạn",
+       "hiền lành",
+       "nhỏ bé"
+      ],
+      "why": "Người mạnh dạn thì không nhút nhát."
+     },
+     {
+      "q": "Trong câu “Hai bạn cùng chia nhau quả táo.”, từ nào chỉ hoạt động?",
+      "a": "chia",
+      "o": [
+       "chia",
+       "quả táo",
+       "bạn"
+      ],
+      "why": "“Chia” là việc hai bạn làm."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v12",
@@ -2512,7 +3229,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Dòng nào chỉ gồm các đồ chơi?",
+      "a": "búp bê, con quay, lê-gô",
+      "o": [
+       "nồi, bát, đũa",
+       "búp bê, con quay, lê-gô",
+       "bàn học, bút chì, vở"
+      ],
+      "why": "Búp bê, con quay, lê-gô dùng để chơi."
+     },
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Con diều có màu sắc sặc sỡ.",
+      "o": [
+       "Nam thả diều trên đê.",
+       "Con diều có màu sắc sặc sỡ.",
+       "Con diều là quà của ông."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Chú gấu bông rất ___.”",
+      "a": "mềm mại",
+      "o": [
+       "ôm",
+       "mềm mại",
+       "cái giường"
+      ],
+      "why": "Cần một từ tả chú gấu bông."
+     },
+     {
+      "q": "Từ nào tả quả bóng?",
+      "a": "tròn",
+      "o": [
+       "sân cỏ",
+       "đá",
+       "tròn"
+      ],
+      "why": "Quả bóng có hình tròn."
+     },
+     {
+      "q": "Từ nào chỉ một bộ phận của con diều?",
+      "a": "đuôi diều",
+      "o": [
+       "thả diều",
+       "đuôi diều",
+       "bay cao"
+      ],
+      "why": "Đuôi diều là một phần của con diều."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v13",
@@ -2702,7 +3480,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào đặt dấu phẩy đúng?",
+      "a": "Em có búp bê, gấu bông và con quay.",
+      "o": [
+       "Em có búp bê gấu, bông và con quay.",
+       "Em có búp bê, gấu bông và con quay.",
+       "Em có, búp bê gấu bông và con quay."
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau."
+     },
+     {
+      "q": "Cần đặt dấu phẩy sau từ nào? “Bé nặn con gà con vịt và con thỏ.”",
+      "a": "gà",
+      "o": [
+       "gà",
+       "nặn",
+       "thỏ"
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau. Viết đúng: con gà, con vịt và con thỏ."
+     },
+     {
+      "q": "Cần đặt dấu phẩy sau từ nào? “Nam Hà và Tú chơi ô ăn quan.”",
+      "a": "Nam",
+      "o": [
+       "Nam",
+       "Tú",
+       "chơi"
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau. Viết đúng: Nam, Hà và Tú."
+     },
+     {
+      "q": "Từ nào chỉ đồ chơi?",
+      "a": "chong chóng",
+      "o": [
+       "hộp cơm",
+       "chong chóng",
+       "cái bảng"
+      ],
+      "why": "Chong chóng dùng để chơi."
+     },
+     {
+      "q": "Câu nào đặt dấu phẩy đúng?",
+      "a": "Đồ chơi có màu xanh, đỏ, vàng.",
+      "o": [
+       "Đồ chơi có màu xanh, đỏ, vàng.",
+       "Đồ chơi, có màu xanh đỏ vàng.",
+       "Đồ chơi có, màu xanh đỏ vàng."
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v14",
@@ -2892,7 +3730,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "dd"
+    ],
+    "qs": [
+     {
+      "q": "Dòng nào chỉ gồm người trong gia đình?",
+      "a": "ông, bà, bố, mẹ",
+      "o": [
+       "ông, bà, bố, mẹ",
+       "thầy, cô, bạn, lớp trưởng",
+       "bác sĩ, thợ xây, ca sĩ"
+      ],
+      "why": "Ông, bà, bố, mẹ là người trong gia đình."
+     },
+     {
+      "q": "Câu nào là câu nêu đặc điểm?",
+      "a": "Tóc bà bạc trắng.",
+      "o": [
+       "Bà là người em yêu nhất.",
+       "Bà kể chuyện cho cháu.",
+       "Tóc bà bạc trắng."
+      ],
+      "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào."
+     },
+     {
+      "q": "Em trai của bố gọi là gì?",
+      "a": "chú",
+      "o": [
+       "dì",
+       "ông nội",
+       "chú"
+      ],
+      "why": "Em trai của bố gọi là chú."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Chị em phải ___ nhau.”",
+      "a": "nhường nhịn",
+      "o": [
+       "nhường nhịn",
+       "ngôi nhà",
+       "to lớn"
+      ],
+      "why": "Chị em nên nhường nhịn, yêu thương nhau."
+     },
+     {
+      "q": "Từ nào tả tính tình của mẹ?",
+      "a": "dịu dàng",
+      "o": [
+       "cái áo",
+       "nấu ăn",
+       "dịu dàng"
+      ],
+      "why": "“Dịu dàng” cho biết mẹ như thế nào."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v15",
@@ -3082,7 +3980,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Từ nào chỉ tình cảm gia đình?",
+      "a": "yêu thương",
+      "o": [
+       "chăm chỉ",
+       "yêu thương",
+       "sạch sẽ"
+      ],
+      "why": "“Yêu thương” là tình cảm."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Ôi, bông hoa đẹp quá ___”",
+      "a": "dấu chấm than",
+      "o": [
+       "dấu chấm than",
+       "dấu chấm hỏi",
+       "dấu phẩy"
+      ],
+      "why": "Câu bộc lộ cảm xúc thì cuối câu đặt dấu chấm than."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Mẹ ơi, bao giờ bố về ạ ___”",
+      "a": "dấu chấm hỏi",
+      "o": [
+       "dấu phẩy",
+       "dấu chấm",
+       "dấu chấm hỏi"
+      ],
+      "why": "Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi."
+     },
+     {
+      "q": "Chọn dấu câu đúng: “Tối nào mẹ cũng ru em ngủ ___”",
+      "a": "dấu chấm",
+      "o": [
+       "dấu chấm hỏi",
+       "dấu chấm",
+       "dấu phẩy"
+      ],
+      "why": "Câu kể thì cuối câu đặt dấu chấm."
+     },
+     {
+      "q": "Tên địa danh nào viết đúng?",
+      "a": "Đà Nẵng",
+      "o": [
+       "đà Nẵng",
+       "Đà Nẵng",
+       "Đà nẵng"
+      ],
+      "why": "Tên riêng địa lí viết hoa chữ cái đầu của mỗi tiếng."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v16",
@@ -3272,7 +4230,68 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "sv",
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào là câu nêu hoạt động?",
+      "a": "Cháu đấm lưng cho ông.",
+      "o": [
+       "Cháu đấm lưng cho ông.",
+       "Ông có chòm râu bạc.",
+       "Ông là người dạy em cờ."
+      ],
+      "why": "Câu nêu hoạt động cho biết ai làm việc gì."
+     },
+     {
+      "q": "Trong câu “Việt đỡ ông lên thềm.”, từ nào chỉ hoạt động?",
+      "a": "đỡ",
+      "o": [
+       "thềm",
+       "đỡ",
+       "ông"
+      ],
+      "why": "“Đỡ” là việc Việt làm."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Bà ___ kim cho cháu xem.”",
+      "a": "xâu",
+      "o": [
+       "sợi chỉ",
+       "nhỏ",
+       "xâu"
+      ],
+      "why": "Cần một từ chỉ việc bà làm."
+     },
+     {
+      "q": "Trong câu “Bà mở cánh cửa gỗ.”, từ ngữ nào chỉ sự vật?",
+      "a": "cánh cửa",
+      "o": [
+       "cánh cửa",
+       "bà mở",
+       "mở"
+      ],
+      "why": "“Cánh cửa” là đồ vật."
+     },
+     {
+      "q": "Dòng nào chỉ gồm việc em có thể làm giúp ông bà?",
+      "a": "rót nước, lấy kính, nhổ tóc sâu",
+      "o": [
+       "già yếu, hiền hậu, bạc phơ",
+       "rót nước, lấy kính, nhổ tóc sâu",
+       "cái kính, cái gậy, cái quạt"
+      ],
+      "why": "Rót nước, lấy kính, nhổ tóc sâu đều là việc làm."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "v17",
@@ -3462,7 +4481,67 @@
       }
      ]
     }
-   ]
+   ],
+   "tvc": {
+    "g": [
+     "hd"
+    ],
+    "qs": [
+     {
+      "q": "Câu nào đặt dấu phẩy đúng?",
+      "a": "Bố mẹ yêu thương, chăm sóc em.",
+      "o": [
+       "Bố mẹ, yêu thương chăm sóc em.",
+       "Bố mẹ yêu thương, chăm sóc em.",
+       "Bố mẹ yêu, thương chăm sóc em."
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau."
+     },
+     {
+      "q": "Cần đặt dấu phẩy sau từ nào? “Chị quét nhà rửa bát và nấu cơm.”",
+      "a": "nhà",
+      "o": [
+       "chị",
+       "nhà",
+       "cơm"
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau. Viết đúng: quét nhà, rửa bát và nấu cơm."
+     },
+     {
+      "q": "Từ nào chỉ tình cảm anh chị em?",
+      "a": "nhường nhịn",
+      "o": [
+       "cao ráo",
+       "đá bóng",
+       "nhường nhịn"
+      ],
+      "why": "Anh chị em biết nhường nhịn nhau."
+     },
+     {
+      "q": "Chọn từ điền vào chỗ trống: “Anh em như thể tay ___.”",
+      "a": "chân",
+      "o": [
+       "chân",
+       "bút",
+       "áo"
+      ],
+      "why": "Đây là câu ca dao: Anh em như thể tay chân."
+     },
+     {
+      "q": "Câu nào đặt dấu phẩy đúng?",
+      "a": "Ông, bà và bố mẹ cùng ăn cơm.",
+      "o": [
+       "Ông bà và bố mẹ, cùng ăn cơm.",
+       "Ông, bà và bố mẹ cùng ăn cơm.",
+       "Ông bà và, bố mẹ cùng ăn cơm."
+      ],
+      "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau."
+     }
+    ],
+    "src": "Mạch từ và câu theo tuần: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Câu hỏi tự biên soạn.",
+    "st": "tu-bien-soan",
+    "dc": "2026-12-22"
+   }
   },
   {
    "id": "vb18",
@@ -3542,8 +4621,8 @@
      "gap": "ph",
      "opts": [
       "ph",
-      "f",
-      "v"
+      "p",
+      "kh"
      ],
      "pic": "🙋"
     }
@@ -3653,6 +4732,343 @@
      ]
     }
    ]
+  },
+  {
+   "id": "vk1",
+   "no": 1,
+   "lb": "Đề",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Đề cuối học kì 1",
+   "chap": "Ôn thi cuối học kì 1",
+   "lv": "Đề cuối học kì 1",
+   "title": "Đề Tiếng Việt cuối kì 1 – số 1",
+   "vi": "Đọc hiểu, từ và câu, nghe viết, viết đoạn",
+   "color": "#2f80ed",
+   "sticker": "📝",
+   "weeks": [
+    17,
+    18
+   ],
+   "words": [],
+   "psg": {
+    "t": "Cây khế của ông",
+    "x": "Sau nhà ông nội có một cây khế già. Mùa hè, hoa khế nở tím từng chùm, ong bay đến rất đông. Đến mùa quả chín, khế vàng lấp ló trong lá xanh. Chiều nào đi học về, Bình cũng ra gốc khế ngồi đọc sách với ông.\nMột đêm, trời nổi bão lớn. Sáng ra, Bình thấy cây khế bị nghiêng hẳn sang một bên. Bình lo lắng chạy đi gọi ông. Hai ông cháu tìm mấy cây tre chống cho thân cây đứng thẳng, rồi vun thêm đất vào gốc. Ngày nào Bình cũng ra thăm cây. Ít lâu sau, cây khế lại xanh tốt. Mùa quả năm ấy, Bình hái những quả ngọt nhất mang biếu bà cụ hàng xóm."
+   },
+   "questions": [
+    {
+     "section": "Đọc hiểu",
+     "q": "Cây khế ở đâu?",
+     "opts": [
+      "Sau nhà ông nội",
+      "Trước cổng trường",
+      "Trong vườn bà cụ hàng xóm"
+     ],
+     "ans": "Sau nhà ông nội",
+     "why": "Câu đầu tiên: Sau nhà ông nội có một cây khế già.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Hoa khế có màu gì?",
+     "opts": [
+      "Màu trắng",
+      "Màu tím",
+      "Màu vàng"
+     ],
+     "ans": "Màu tím",
+     "why": "Hoa khế nở tím từng chùm.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Chiều nào đi học về, Bình cũng làm gì?",
+     "opts": [
+      "Ngồi đọc sách với ông",
+      "Tưới nước cho cây khế",
+      "Trèo lên cây hái quả"
+     ],
+     "ans": "Ngồi đọc sách với ông",
+     "why": "Chiều nào Bình cũng ra gốc khế ngồi đọc sách với ông.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Vì sao cây khế bị nghiêng?",
+     "opts": [
+      "Vì cây có quá nhiều quả chín",
+      "Vì Bình trèo lên cành cây",
+      "Vì đêm hôm trước có bão lớn"
+     ],
+     "ans": "Vì đêm hôm trước có bão lớn",
+     "why": "Một đêm, trời nổi bão lớn, sáng ra cây bị nghiêng.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Hai ông cháu làm gì để cứu cây?",
+     "opts": [
+      "Chống tre và vun thêm đất",
+      "Đào cây lên trồng chỗ khác",
+      "Chặt bớt cành và bón phân"
+     ],
+     "ans": "Chống tre và vun thêm đất",
+     "why": "Hai ông cháu chống tre cho cây đứng thẳng rồi vun đất vào gốc.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Việc Bình mang quả biếu bà cụ cho thấy điều gì?",
+     "opts": [
+      "Bình muốn khoe cây khế nhà mình",
+      "Bình biết quan tâm đến người khác",
+      "Bình không thích ăn khế ngọt"
+     ],
+     "ans": "Bình biết quan tâm đến người khác",
+     "why": "Bình chọn quả ngọt nhất để biếu bà cụ.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Dòng nào chỉ gồm các từ chỉ hoạt động?",
+     "opts": [
+      "già, xanh, ngọt",
+      "ông, cháu, cây",
+      "chạy, gọi, hái"
+     ],
+     "ans": "chạy, gọi, hái",
+     "why": "Chạy, gọi, hái đều là việc làm.",
+     "points": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Câu nào là câu nêu đặc điểm?",
+     "opts": [
+      "Bình hái khế.",
+      "Đây là cây khế.",
+      "Quả khế rất ngọt."
+     ],
+     "ans": "Quả khế rất ngọt.",
+     "why": "Câu nêu đặc điểm cho biết ai hoặc cái gì trông như thế nào.",
+     "points": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Chọn dấu câu đúng: “Cây khế có bị đổ không ông ___”",
+     "opts": [
+      "dấu chấm",
+      "dấu phẩy",
+      "dấu chấm hỏi"
+     ],
+     "ans": "dấu chấm hỏi",
+     "why": "Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi.",
+     "points": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Câu nào đặt dấu phẩy đúng?",
+     "opts": [
+      "Ông trồng khế, ổi và bưởi.",
+      "Ông trồng, khế ổi và bưởi.",
+      "Ông, trồng khế ổi và bưởi."
+     ],
+     "ans": "Ông trồng khế, ổi và bưởi.",
+     "why": "Dấu phẩy đặt giữa các từ ngữ cùng loại đứng liền nhau.",
+     "points": 1
+    },
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Buổi sáng, sân trường thật nhộn nhịp. Các bạn nhỏ chạy nhảy dưới hàng cây xanh. Tiếng cười nói vang khắp sân. Khi trống báo vào lớp, các bạn nhanh chóng xếp hàng. Sân trường lại yên tĩnh, chỉ còn tiếng chim hót trong vòm lá.",
+     "sampleAnswer": "Đoạn cần viết: Buổi sáng, sân trường thật nhộn nhịp. Các bạn nhỏ chạy nhảy dưới hàng cây xanh. Tiếng cười nói vang khắp sân. Khi trống báo vào lớp, các bạn nhanh chóng xếp hàng. Sân trường lại yên tĩnh, chỉ còn tiếng chim hót trong vòm lá. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể một việc con đã làm cùng người thân. Gợi ý: Con làm việc gì, cùng ai? Hai người làm thế nào? Con cảm thấy ra sao?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Chủ nhật, em cùng mẹ gói bánh. Mẹ trải lá, em xúc đỗ. Em gói còn méo nên mẹ sửa giúp. Bánh chín thơm khắp nhà. Em rất vui vì được làm cùng mẹ."
+    }
+   ],
+   "src": "Cấu trúc tham khảo: hoatieu.vn/ma-tran-de-thi-hoc-ki-1-tieng-viet-lop-2-242573. Bài đọc và câu hỏi tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-22"
+  },
+  {
+   "id": "vk2",
+   "no": 2,
+   "lb": "Đề",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Đề cuối học kì 1",
+   "chap": "Ôn thi cuối học kì 1",
+   "lv": "Đề cuối học kì 1",
+   "title": "Đề Tiếng Việt cuối kì 1 – số 2",
+   "vi": "Đọc hiểu, từ và câu, nghe viết, viết đoạn",
+   "color": "#27ae60",
+   "sticker": "📋",
+   "weeks": [
+    18
+   ],
+   "words": [],
+   "psg": {
+    "t": "Chiếc cặp mới của Chi",
+    "x": "Sắp đến sinh nhật Chi, mẹ hứa mua cho Chi một chiếc cặp mới. Chi thích lắm, ngày nào cũng nghĩ đến chiếc cặp màu hồng có hình con thỏ.\nHôm ấy, Chi thấy bạn Lam ngồi cùng bàn đựng sách trong một chiếc túi vải cũ. Quai túi bị đứt, Lam phải ôm túi trước ngực. Lam bảo: “Cặp của tớ bị ướt hỏng trong trận lũ rồi”.\nTối về, Chi kể cho mẹ nghe. Chi nói nhỏ: “Cặp của con vẫn còn tốt. Mẹ mua chiếc cặp mới tặng bạn Lam được không ạ?”. Mẹ ôm Chi vào lòng. Hôm sau, Lam khoác chiếc cặp mới đến lớp, mắt sáng long lanh. Còn Chi vẫn đeo chiếc cặp cũ, trong lòng vui như ngày hội."
+   },
+   "questions": [
+    {
+     "section": "Đọc hiểu",
+     "q": "Mẹ hứa mua gì cho Chi?",
+     "opts": [
+      "Một chiếc túi vải",
+      "Một chiếc cặp mới",
+      "Một con thỏ bông"
+     ],
+     "ans": "Một chiếc cặp mới",
+     "why": "Mẹ hứa mua cho Chi một chiếc cặp mới.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Mẹ định tặng quà cho Chi vào dịp nào?",
+     "opts": [
+      "Ngày khai trường",
+      "Tết Trung thu",
+      "Sinh nhật của Chi"
+     ],
+     "ans": "Sinh nhật của Chi",
+     "why": "Sắp đến sinh nhật Chi, mẹ hứa mua cặp.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Lam đựng sách bằng gì?",
+     "opts": [
+      "Một chiếc hộp giấy to",
+      "Một chiếc túi vải cũ",
+      "Một chiếc cặp màu hồng"
+     ],
+     "ans": "Một chiếc túi vải cũ",
+     "why": "Lam đựng sách trong một chiếc túi vải cũ.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Vì sao Lam không có cặp?",
+     "opts": [
+      "Vì Lam để quên cặp ở nhà",
+      "Vì cặp bị hỏng trong trận lũ",
+      "Vì Lam cho bạn khác mượn cặp"
+     ],
+     "ans": "Vì cặp bị hỏng trong trận lũ",
+     "why": "Lam nói cặp bị ướt hỏng trong trận lũ.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Chi xin mẹ điều gì?",
+     "opts": [
+      "Khâu lại quai túi cho Lam",
+      "Mua chiếc cặp mới tặng Lam",
+      "Mua hai chiếc cặp giống nhau"
+     ],
+     "ans": "Mua chiếc cặp mới tặng Lam",
+     "why": "Chi xin mẹ mua chiếc cặp mới để tặng bạn Lam.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Đọc hiểu",
+     "q": "Vì sao Chi vui dù vẫn đeo cặp cũ?",
+     "opts": [
+      "Vì mẹ sẽ mua cặp khác cho Chi",
+      "Vì Chi đã giúp được bạn",
+      "Vì cặp cũ đẹp hơn cặp mới"
+     ],
+     "ans": "Vì Chi đã giúp được bạn",
+     "why": "Chi vui vì bạn Lam có cặp mới để đi học.",
+     "points": 1,
+     "psg": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Từ nào chỉ đặc điểm?",
+     "opts": [
+      "chiếc cặp",
+      "long lanh",
+      "đến lớp"
+     ],
+     "ans": "long lanh",
+     "why": "“Long lanh” tả đôi mắt của Lam.",
+     "points": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Câu nào là câu giới thiệu?",
+     "opts": [
+      "Mắt Lam sáng long lanh.",
+      "Lam ôm túi trước ngực.",
+      "Lam là bạn cùng bàn của Chi."
+     ],
+     "ans": "Lam là bạn cùng bàn của Chi.",
+     "why": "Câu giới thiệu thường có từ “là”.",
+     "points": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Chọn dấu câu đúng: “Ôi, chiếc cặp đẹp quá ___”",
+     "opts": [
+      "dấu chấm than",
+      "dấu phẩy",
+      "dấu chấm hỏi"
+     ],
+     "ans": "dấu chấm than",
+     "why": "Câu bộc lộ cảm xúc thì cuối câu đặt dấu chấm than.",
+     "points": 1
+    },
+    {
+     "section": "Từ và câu",
+     "q": "Từ nào chỉ tình cảm bạn bè?",
+     "opts": [
+      "quý mến",
+      "đeo cặp",
+      "màu hồng"
+     ],
+     "ans": "quý mến",
+     "why": "“Quý mến” là tình cảm.",
+     "points": 1
+    },
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Bà ngoại em năm nay đã già. Tóc bà bạc trắng như cước. Tối tối, bà kể chuyện cổ tích cho em nghe. Giọng bà ấm áp, chậm rãi. Em nằm bên bà, ngủ lúc nào không biết. Em mong bà luôn mạnh khỏe để sống mãi bên em.",
+     "sampleAnswer": "Đoạn cần viết: Bà ngoại em năm nay đã già. Tóc bà bạc trắng như cước. Tối tối, bà kể chuyện cổ tích cho em nghe. Giọng bà ấm áp, chậm rãi. Em nằm bên bà, ngủ lúc nào không biết. Em mong bà luôn mạnh khỏe để sống mãi bên em. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: giới thiệu một đồ chơi con thích. Gợi ý: Đồ chơi đó là gì, ai tặng? Nó trông thế nào? Con chơi ra sao? Con giữ gìn nó thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em có một chú gấu bông. Bố tặng em hôm sinh nhật. Gấu có bộ lông nâu rất mềm. Tối nào em cũng ôm gấu ngủ. Chơi xong, em đặt gấu ngay ngắn trên giường."
+    }
+   ],
+   "src": "Cấu trúc tham khảo: hoatieu.vn/ma-tran-de-thi-hoc-ki-1-tieng-viet-lop-2-242573. Bài đọc và câu hỏi tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-22"
   },
   {
    "id": "v19",
@@ -5085,6 +6501,26 @@
       "ch"
      ],
      "pic": "🚲"
+    },
+    {
+     "w": "con thỏ",
+     "gap": "ỏ",
+     "opts": [
+      "ỏ",
+      "õ",
+      "ọ"
+     ],
+     "pic": "🐰"
+    },
+    {
+     "w": "cái mũ",
+     "gap": "ũ",
+     "opts": [
+      "ũ",
+      "ủ",
+      "ụ"
+     ],
+     "pic": "🧢"
     }
    ],
    "sentences": [
@@ -5750,11 +7186,11 @@
    "gaps": [
     {
      "w": "mùa xuân",
-     "gap": "xuân",
+     "gap": "uân",
      "opts": [
-      "xuân",
-      "xuan",
-      "suân"
+      "uân",
+      "uâng",
+      "ươn"
      ],
      "pic": "🌱"
     },
@@ -5971,14 +7407,24 @@
      "pic": "📖"
     },
     {
-     "w": "thư viện",
-     "gap": "vi",
+     "w": "vẽ tranh",
+     "gap": "ẽ",
      "opts": [
-      "vi",
-      "di",
-      "ri"
+      "ẽ",
+      "ẻ",
+      "ẹ"
      ],
-     "pic": "📚"
+     "pic": "🎨"
+    },
+    {
+     "w": "quyển vở",
+     "gap": "ở",
+     "opts": [
+      "ở",
+      "ỡ",
+      "ợ"
+     ],
+     "pic": "📒"
     }
    ],
    "sentences": [
@@ -6359,10 +7805,20 @@
      "gap": "iếp",
      "opts": [
       "iếp",
-      "iệp",
+      "íp",
       "iếc"
      ],
      "pic": "🔁"
+    },
+    {
+     "w": "kịp giờ",
+     "gap": "ịp",
+     "opts": [
+      "ịp",
+      "iệp",
+      "ịt"
+     ],
+     "pic": "⏰"
     }
    ],
    "sentences": [
@@ -6889,9 +8345,9 @@
      "ex": "Sao biển có hình như ngôi sao."
     },
     {
-     "w": "cá ngựa",
-     "pic": "🐴",
-     "ex": "Cá ngựa là một loài vật sống dưới biển."
+     "w": "con mực",
+     "pic": "🦑",
+     "ex": "Con mực bơi dưới biển."
     },
     {
      "w": "huýt sáo",
@@ -6930,7 +8386,7 @@
      "gap": "uýt",
      "opts": [
       "uýt",
-      "uýp",
+      "ít",
       "uất"
      ],
      "pic": "🎵"
@@ -6944,6 +8400,16 @@
       "im"
      ],
      "pic": "🌸"
+    },
+    {
+     "w": "xe buýt",
+     "gap": "uýt",
+     "opts": [
+      "uýt",
+      "ít",
+      "uýp"
+     ],
+     "pic": "🚌"
     }
    ],
    "sentences": [
@@ -7136,6 +8602,26 @@
       "r"
      ],
      "pic": "🧹"
+    },
+    {
+     "w": "cái chổi",
+     "gap": "ổi",
+     "opts": [
+      "ổi",
+      "ỗi",
+      "ội"
+     ],
+     "pic": "🧹"
+    },
+    {
+     "w": "bãi cỏ",
+     "gap": "ãi",
+     "opts": [
+      "ãi",
+      "ải",
+      "ại"
+     ],
+     "pic": "🌿"
     }
    ],
    "sentences": [

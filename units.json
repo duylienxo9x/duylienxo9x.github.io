@@ -90,14 +90,14 @@
      "pic": "🪁"
     },
     {
-     "en": "He is riding a bike.",
-     "vi": "Bạn ấy đang đạp xe.",
-     "pic": "🚲"
+     "en": "Is he playing with a kitten? Yes, he is.",
+     "vi": "Bạn ấy đang chơi với mèo con phải không? Đúng vậy.",
+     "pic": "🐱"
     },
     {
-     "en": "Is he playing with a kitten?",
-     "vi": "Bạn ấy đang chơi với mèo con phải không?",
-     "pic": "🐱"
+     "en": "Is she riding a bike? No, she isn't.",
+     "vi": "Bạn ấy đang đạp xe phải không? Không phải.",
+     "pic": "🪁"
     }
    ]
   },
@@ -173,21 +173,162 @@
    "extra": [],
    "sentences": [
     {
-     "en": "I can see a rainbow.",
-     "vi": "Tớ nhìn thấy cầu vồng.",
+     "en": "What can you see? I can see a rainbow.",
+     "vi": "Bạn nhìn thấy gì? Tớ nhìn thấy cầu vồng.",
      "pic": "🌈"
     },
     {
-     "en": "I can see a river.",
-     "vi": "Tớ nhìn thấy dòng sông.",
+     "en": "What can you see? I can see a river.",
+     "vi": "Bạn nhìn thấy gì? Tớ nhìn thấy dòng sông.",
      "pic": "🏞️"
     },
     {
-     "en": "I can see a road.",
-     "vi": "Tớ nhìn thấy con đường.",
+     "en": "What can you see? I can see a road.",
+     "vi": "Bạn nhìn thấy gì? Tớ nhìn thấy con đường.",
      "pic": "🛣️"
     }
    ]
+  },
+  {
+   "id": "er1",
+   "no": 1,
+   "lb": "Ôn tập",
+   "kind": "enr",
+   "chap": "Học kì 1",
+   "title": "Review: Unit 1 – 4",
+   "vi": "Ôn từ, hỏi đáp và nghe đoạn ngắn",
+   "color": "#7b61ff",
+   "sticker": "🎯",
+   "from": [
+    "u1",
+    "u2",
+    "u3",
+    "u4"
+   ],
+   "qa": [
+    {
+     "pic": "🪁",
+     "q": "Is she flying a kite?",
+     "a": "Yes, she is.",
+     "o": [
+      "Yes, she is.",
+      "I can see a kite.",
+      "The kite is yummy."
+     ],
+     "h1": "Câu hỏi bắt đầu bằng Is she thì trả lời Yes, she is hoặc No, she isn't."
+    },
+    {
+     "pic": "🚲",
+     "q": "Is he flying a kite?",
+     "a": "No, he isn't.",
+     "o": [
+      "No, he isn't.",
+      "Yes, he is.",
+      "No, she isn't."
+     ],
+     "h1": "Con nhìn hình: bạn trai đang đạp xe, không thả diều."
+    },
+    {
+     "pic": "🌈",
+     "q": "What can you see?",
+     "a": "I can see a rainbow.",
+     "o": [
+      "I can see a rainbow.",
+      "I can see a river.",
+      "Yes, she is."
+     ],
+     "h1": "What can you see là Bạn nhìn thấy gì."
+    },
+    {
+     "pic": "🏞️",
+     "q": "What can you see?",
+     "a": "I can see a river.",
+     "o": [
+      "I can see a river.",
+      "I can see a road.",
+      "I like pizza."
+     ],
+     "h1": "Con nhìn hình: dòng sông."
+    },
+    {
+     "pic": "🐱",
+     "q": "Is he playing with a kitten?",
+     "a": "Yes, he is.",
+     "o": [
+      "Yes, he is.",
+      "Yes, I can.",
+      "I can see the sea."
+     ],
+     "h1": "Kitten là mèo con."
+    },
+    {
+     "pic": "🍿",
+     "q": "Which sentence is right?",
+     "a": "The popcorn is yummy.",
+     "o": [
+      "The popcorn is yummy.",
+      "The pasta is yummy.",
+      "The pizza is yummy."
+     ],
+     "h1": "Con nhìn hình: bỏng ngô."
+    }
+   ],
+   "stories": [
+    {
+     "t": "At the seaside",
+     "x": "Look! I can see the sea. I can see a sail, too. Let's look at the sand!",
+     "qs": [
+      {
+       "q": "Bạn nhỏ đang ở đâu?",
+       "a": "Bờ biển",
+       "o": [
+        "Bờ biển",
+        "Nông thôn",
+        "Bữa tiệc"
+       ],
+       "why": "Bạn nhỏ nói nhìn thấy biển."
+      },
+      {
+       "q": "Bạn nhỏ rủ nhìn cái gì ở cuối?",
+       "a": "Bãi cát",
+       "o": [
+        "Bãi cát",
+        "Cầu vồng",
+        "Con diều"
+       ],
+       "why": "Câu cuối rủ nhìn bãi cát."
+      }
+     ]
+    },
+    {
+     "t": "My birthday party",
+     "x": "It's my birthday party. The pizza is yummy. The popcorn is yummy, too.",
+     "qs": [
+      {
+       "q": "Đây là dịp gì?",
+       "a": "Tiệc sinh nhật",
+       "o": [
+        "Tiệc sinh nhật",
+        "Đi cắm trại",
+        "Đi sở thú"
+       ],
+       "why": "Bạn nhỏ nói đây là tiệc sinh nhật."
+      },
+      {
+       "q": "Bữa tiệc có những món gì?",
+       "a": "Pizza và bỏng ngô",
+       "o": [
+        "Pizza và bỏng ngô",
+        "Mì Ý và nước ép",
+        "Bánh và quả nho"
+       ],
+       "why": "Bạn nhỏ khen pizza và bỏng ngô ngon."
+      }
+     ]
+    }
+   ],
+   "src": "Từ và mẫu câu: Tiếng Anh 2 Global Success, đối chiếu vietjack.com/tieng-anh-2-kn. Đoạn nghe tự biên soạn.",
+   "dc": "2026-12-22"
   },
   {
    "id": "u5",
@@ -217,18 +358,18 @@
    "extra": [],
    "sentences": [
     {
-     "en": "He is doing a quiz.",
-     "vi": "Bạn ấy đang làm câu đố.",
+     "en": "What's he doing? He's doing a quiz.",
+     "vi": "Bạn ấy đang làm gì? Bạn ấy đang làm câu đố.",
      "pic": "📝"
     },
     {
-     "en": "It is a question.",
-     "vi": "Đó là một câu hỏi.",
+     "en": "What's she doing? She's answering a question.",
+     "vi": "Bạn ấy đang làm gì? Bạn ấy đang trả lời câu hỏi.",
      "pic": "❓"
     },
     {
-     "en": "I can colour a square.",
-     "vi": "Tớ có thể tô màu hình vuông.",
+     "en": "What's she doing? She's colouring a square.",
+     "vi": "Bạn ấy đang làm gì? Bạn ấy đang tô màu hình vuông.",
      "pic": "🟥"
     }
    ]
@@ -266,9 +407,9 @@
      "pic": "📦"
     },
     {
-     "en": "Is there a fox? Yes, there is.",
-     "vi": "Có con cáo không? Có.",
-     "pic": "🦊"
+     "en": "Is there a fox? No, there isn't.",
+     "vi": "Có con cáo không? Không có.",
+     "pic": "🐂"
     },
     {
      "en": "Is there an ox? Yes, there is.",
@@ -305,18 +446,18 @@
    "extra": [],
    "sentences": [
     {
-     "en": "Pass me the jam, please.",
-     "vi": "Đưa giúp tớ lọ mứt nhé.",
+     "en": "Pass me the jam, please. Here you are.",
+     "vi": "Đưa giúp tớ lọ mứt nhé. Của bạn đây.",
      "pic": "🫙"
     },
     {
-     "en": "Pass me the jelly, please.",
-     "vi": "Đưa giúp tớ thạch nhé.",
+     "en": "Pass me the jelly, please. Here you are.",
+     "vi": "Đưa giúp tớ thạch nhé. Của bạn đây.",
      "pic": "🍮"
     },
     {
-     "en": "I like juice.",
-     "vi": "Tớ thích nước ép.",
+     "en": "Pass me the juice, please. Here you are.",
+     "vi": "Đưa giúp tớ nước ép nhé. Của bạn đây.",
      "pic": "🧃"
     }
    ]
@@ -349,21 +490,162 @@
    "extra": [],
    "sentences": [
     {
-     "en": "There is a van.",
-     "vi": "Có một chiếc xe tải nhỏ.",
+     "en": "Can you draw a van? Yes, I can.",
+     "vi": "Bạn vẽ được xe tải nhỏ không? Tớ vẽ được.",
      "pic": "🚐"
     },
     {
-     "en": "Let's look at the village!",
-     "vi": "Hãy nhìn ngôi làng kìa!",
-     "pic": "🏘️"
+     "en": "Can you draw a volleyball? Yes, I can.",
+     "vi": "Bạn vẽ được quả bóng chuyền không? Tớ vẽ được.",
+     "pic": "🏐"
     },
     {
-     "en": "There is a volleyball.",
-     "vi": "Có một quả bóng chuyền.",
-     "pic": "🏐"
+     "en": "Can you draw a village? No, I can't.",
+     "vi": "Bạn vẽ được ngôi làng không? Tớ không vẽ được.",
+     "pic": "🏘️"
     }
    ]
+  },
+  {
+   "id": "er2",
+   "no": 2,
+   "lb": "Ôn tập",
+   "kind": "enr",
+   "chap": "Học kì 1",
+   "title": "Review: Unit 5 – 8",
+   "vi": "Ôn từ, hỏi đáp và nghe đoạn ngắn",
+   "color": "#ff5c8a",
+   "sticker": "🏅",
+   "from": [
+    "u5",
+    "u6",
+    "u7",
+    "u8"
+   ],
+   "qa": [
+    {
+     "pic": "📝",
+     "q": "What's he doing?",
+     "a": "He's doing a quiz.",
+     "o": [
+      "He's doing a quiz.",
+      "He's a fox.",
+      "Yes, there is."
+     ],
+     "h1": "What's he doing là Bạn ấy đang làm gì."
+    },
+    {
+     "pic": "🟥",
+     "q": "What's she doing?",
+     "a": "She's colouring a square.",
+     "o": [
+      "She's colouring a square.",
+      "She's doing a quiz.",
+      "Here you are."
+     ],
+     "h1": "Con nhìn hình: hình vuông."
+    },
+    {
+     "pic": "🦊",
+     "q": "Is there a fox?",
+     "a": "Yes, there is.",
+     "o": [
+      "Yes, there is.",
+      "No, there isn't.",
+      "Yes, I can."
+     ],
+     "h1": "Con nhìn hình: có con cáo."
+    },
+    {
+     "pic": "📦",
+     "q": "Is there an ox?",
+     "a": "No, there isn't.",
+     "o": [
+      "No, there isn't.",
+      "Yes, there is.",
+      "He's doing a quiz."
+     ],
+     "h1": "Con nhìn hình: chỉ có cái hộp."
+    },
+    {
+     "pic": "🧃",
+     "q": "Pass me the juice, please.",
+     "a": "Here you are.",
+     "o": [
+      "Here you are.",
+      "Yes, there is.",
+      "No, I can't."
+     ],
+     "h1": "Khi đưa đồ cho bạn, mình nói Here you are."
+    },
+    {
+     "pic": "🚐",
+     "q": "Can you draw a van?",
+     "a": "Yes, I can.",
+     "o": [
+      "Yes, I can.",
+      "Yes, she is.",
+      "Here you are."
+     ],
+     "h1": "Câu hỏi bắt đầu bằng Can you thì trả lời Yes, I can hoặc No, I can't."
+    }
+   ],
+   "stories": [
+    {
+     "t": "On the farm",
+     "x": "We are on the farm. Is there an ox? Yes, there is. Is there a fox? No, there isn't.",
+     "qs": [
+      {
+       "q": "Trang trại có con gì?",
+       "a": "Con bò đực",
+       "o": [
+        "Con bò đực",
+        "Con cáo",
+        "Con ngựa vằn"
+       ],
+       "why": "Có bò đực, không có cáo."
+      },
+      {
+       "q": "Con vật nào không có ở trang trại?",
+       "a": "Con cáo",
+       "o": [
+        "Con cáo",
+        "Con bò đực",
+        "Cả hai con"
+       ],
+       "why": "Bạn nhỏ trả lời là không có cáo."
+      }
+     ]
+    },
+    {
+     "t": "In the kitchen",
+     "x": "I am in the kitchen. Pass me the jelly, please. Here you are. Thank you!",
+     "qs": [
+      {
+       "q": "Bạn nhỏ đang ở đâu?",
+       "a": "Nhà bếp",
+       "o": [
+        "Nhà bếp",
+        "Lớp học",
+        "Ngôi làng"
+       ],
+       "why": "Bạn nhỏ nói đang ở trong bếp."
+      },
+      {
+       "q": "Bạn nhỏ xin món gì?",
+       "a": "Thạch",
+       "o": [
+        "Thạch",
+        "Mứt",
+        "Nước ép"
+       ],
+       "why": "Bạn nhỏ nhờ đưa món thạch."
+      }
+     ]
+    }
+   ],
+   "src": "Từ và mẫu câu: Tiếng Anh 2 Global Success, đối chiếu vietjack.com/tieng-anh-2-kn. Đoạn nghe tự biên soạn.",
+   "dc": "2026-12-22"
   },
   {
    "id": "u9",
@@ -621,17 +903,43 @@
      "pic": "👵"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "en": "sixteen",
+     "vi": "số 16",
+     "pic": "16"
+    },
+    {
+     "en": "seventeen",
+     "vi": "số 17",
+     "pic": "17"
+    },
+    {
+     "en": "eighteen",
+     "vi": "số 18",
+     "pic": "18"
+    },
+    {
+     "en": "nineteen",
+     "vi": "số 19",
+     "pic": "19"
+    }
+   ],
    "sentences": [
     {
      "en": "How old is your brother? He's nineteen.",
-     "vi": "Anh/em trai con mấy tuổi? 19 tuổi.",
+     "vi": "Anh trai bạn mấy tuổi? Anh ấy 19 tuổi.",
      "pic": "👦"
     },
     {
-     "en": "How old is your sister? She's fourteen.",
-     "vi": "Chị/em gái con mấy tuổi? 14 tuổi.",
+     "en": "How old is your sister? She's sixteen.",
+     "vi": "Chị gái bạn mấy tuổi? Chị ấy 16 tuổi.",
      "pic": "👧"
+    },
+    {
+     "en": "How old is your brother? He's eighteen.",
+     "vi": "Anh trai bạn mấy tuổi? Anh ấy 18 tuổi.",
+     "pic": "👦"
     }
    ]
   },
@@ -663,19 +971,19 @@
    "extra": [],
    "sentences": [
     {
-     "en": "Do you like the shirt? Yes, I do.",
-     "vi": "Con có thích cái áo không? Có ạ.",
-     "pic": "👕"
-    },
-    {
-     "en": "Do you like the shoes? No, I don't.",
-     "vi": "Con có thích đôi giày không? Không ạ.",
+     "en": "Where are the shoes? Over there.",
+     "vi": "Đôi giày ở đâu? Ở đằng kia.",
      "pic": "👟"
     },
     {
-     "en": "Do you like the shorts? Yes, I do.",
-     "vi": "Con có thích quần đùi không? Có ạ.",
+     "en": "Where are the shorts? Over there.",
+     "vi": "Quần đùi ở đâu? Ở đằng kia.",
      "pic": "🩳"
+    },
+    {
+     "en": "Where are the shirts? Over there.",
+     "vi": "Áo sơ mi ở đâu? Ở đằng kia.",
+     "pic": "👕"
     }
    ]
   },
@@ -707,19 +1015,19 @@
    "extra": [],
    "sentences": [
     {
-     "en": "The tent is red.",
-     "vi": "Cái lều màu đỏ.",
-     "pic": "⛺"
-    },
-    {
-     "en": "The teapot is blue.",
-     "vi": "Ấm trà màu xanh dương.",
+     "en": "The teapot is on the table.",
+     "vi": "Ấm trà ở trên bàn.",
      "pic": "🫖"
     },
     {
-     "en": "The blanket is green.",
-     "vi": "Cái chăn màu xanh lá.",
-     "pic": "🛏️"
+     "en": "The blanket is in the tent.",
+     "vi": "Cái chăn ở trong lều.",
+     "pic": "⛺"
+    },
+    {
+     "en": "Is the blanket near the tent? No, it isn't. It's in the tent.",
+     "vi": "Cái chăn ở gần lều phải không? Không. Nó ở trong lều.",
+     "pic": "⛺"
     }
    ]
   },

@@ -38,6 +38,15 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22c – Tiếng Anh, Tiếng Việt: sửa lỗi và ôn thi cuối kì 1 (bố mẹ chọn 22/12)
+- Tiếng Việt: sửa 6 từ sai hoặc không hợp phần chính tả; thêm câu cho các cặp chính tả còn thiếu (hỏi/ngã, g/gh, ip/iêp, it/uyt...). Tuần 1–17 thêm chặng "🏷️ Từ và câu" (`tvc`, `vtc`). Hai đề cuối học kì 1 `vk1`, `vk2` (đọc hiểu, từ và câu, nghe viết, viết đoạn; bố mẹ chấm phần viết).
+- Tiếng Anh: mẫu câu theo sách cho Unit 2, 4–8, 14–16; Unit 14 thêm sixteen–nineteen. Hai bài ôn `er1` (Unit 1–4), `er2` (Unit 5–8): `rpick`, `rans`, `rsto`.
+- Sửa: Điền vần che nhầm chữ ("bạ__ Nam") dùng `gapQ`; Nghe chọn từ không còn hiện hình lộ đáp án khi đọc được từ; nút chữ cái ghi đúng là "Nghe chữ và từ"; tiêu đề bài ghi "Tuần n"; dải hành trình 6 chặng trở lên không bị cắt (`.trip.lots`).
+- Ghi âm sẵn thêm 330 tệp tiếng Việt, 50 tệp tiếng Anh.
+- Quy tắc: tiến độ lưu theo vị trí chặng, nên **chặng mới luôn đứng CUỐI bài, không chèn vào giữa, tối đa 8 chặng**. Bài đã đủ các chặng cũ vẫn giữ sticker dù chưa làm "Từ và câu" (`done`).
+- Quy tắc: bài ôn (`kind:'enr'`) và đề (`cquiz`) không có hoặc để trống `words`; code dùng `u.words` phải có `||[]`. Câu trắc nghiệm trong đề không đặt `type`; `type:'essay'` là câu bố mẹ chấm.
+- Quy tắc: thêm từ/câu mới thì ghi âm luôn vào `audio/en` hoặc `audio/vi` và thêm vào `index.json` theo `akey`.
+
 ### 2026-12-22 · Bản 2026-12-22b – Toán theo chủ đề ở trang Giao bài (bố mẹ chọn cách xếp 22/12)
 - Trang Giao bài: thêm thẻ "📘 Toán theo chủ đề" (`mtMap`, `mtNext`, `mtHtml`, `mtOn`). Chủ đề đang học mở sẵn, các chủ đề khác gập theo học kì, phần nâng cao để riêng. Đề kiểm tra nằm dưới chủ đề cuối cùng nó kiểm tra, mở ra xem đề gồm bài nào và bài nào con còn yếu.
 - Ô "Sắp tới": kì kiểm tra gần nhất theo tuần học, một nút giao tối đa 5 bài con còn yếu (vẫn giữ giới hạn 12 bài của `giveIt`).
