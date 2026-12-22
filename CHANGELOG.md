@@ -51,8 +51,16 @@
 - **Bài hôm nay ở lớp (từ 22q):** ba ô Toán, Tiếng Việt, Tiếng Anh (`clOpts`, `data-cl`) chỉ có bài học (`clOk`), không có đề kiểm tra, đề thi, nâng cao. Bài bố mẹ chọn luôn có trong Bài hôm nay: ngày có đề thì đứng sau đề; hôm trước ngày thi vẫn hiện.
 - **Số bài bố mẹ giao (từ 22r, bố mẹ chốt 22/12):** KHÔNG giới hạn ở mức cố định, chỉ khuyến cáo (`gvLoad`, `gvWarn`, `gvSaid`). Chỉ dừng khi danh sách dài quá mức máy chủ đồng bộ nhận (1500 ký tự).
 - **Trò chơi đổi câu mỗi ván (từ 22s):** mọi trò thưởng chọn câu qua `frPick`/`frNew`/`frWords`, tránh câu vừa hỏi (`shushi_frc`, tối đa 60 câu mỗi trò, chỉ lưu trên máy). Chỉ trộn bài con đã học, không lấy bài Toán nâng cao; luôn có câu của bài đang chọn.
+- **Lỗi con hay mắc (từ 22u):** khối `loi*` chỉ đọc nhật ký, không ghi khoá mới. Từ 2 lần trong 10 câu có thể gặp lỗi mới tính ("mới thấy, chưa chắc"), từ 3 lần mới gọi "hay mắc"; đã đỡ = đúng liền ≥ 5 câu ở ≥ 2 ngày. Bài hôm nay có tối đa MỘT việc 🔧 (`{rev:1,lk}`) mỗi ngày, không hai ngày liền, thay việc ôn Toán chứ không làm danh sách dài thêm; không vào ngày có đề, nhường đề bố mẹ giao.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22u – Tự ra bài đúng lỗi con hay mắc
+- Nhận lỗi lặp lại từ câu con đã làm: Toán (quên nhớ, nhớ thừa, quên mượn, quên trả 1, nhầm dấu, toán lời văn chọn nhầm cộng/trừ, lệch 1...), Tiếng Việt (ng/ngh, c/k, g/gh, ch/tr, s/x, l/n, d/gi/r), Tiếng Anh (hai từ hay nhầm nhau).
+- Bài hôm nay: việc "🔧 Gỡ chỗ khó" nhắc lại câu con từng sai, nêu cách làm rồi luyện 6 câu, chọn 1 lần như bài Ôn tập, sai thì chữa bài. Mùa ôn thi: chỉ ngày không ra đề, đứng sau bài yếu nhất.
+- Dạng mới `lm-tru` (từng bước trừ có nhớ, lời theo SGK Toán 2 KNTT tập 1, Bài 22).
+- Góc bố mẹ: một dòng ở Tổng quan, thẻ "🔧 Lỗi con hay mắc" ở Học tập (bằng chứng, cách giúp, lỗi đã đỡ).
+- Kiểm thử: `node tests/v2/cong-cu/loi-hay-mac.js [thư mục ảnh]`.
 
 ### 2026-12-22 · Bản 2026-12-22t – Tách code thành từng phần (bố mẹ yêu cầu 22/12)
 - App không đổi gì với con và bố mẹ: vẫn một file `index.html`, cùng dữ liệu, cùng màn hình. Không tách thành nhiều file lúc chạy để tránh máy con tải lệch bản và để học được khi mất mạng.

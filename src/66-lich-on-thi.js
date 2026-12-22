@@ -35,7 +35,7 @@ function examPlan(noEx){const H=exHist(),mk=(u,i,o)=>Object.assign({s:subOf(u),u
  const out=[],add=L=>{L=L.filter(Boolean);if(L.length&&left>=5*L.length){out.push(...L);left-=5*L.length}},e=noEx?null:exPick(H,Date.now()),cl=B.filter(x=>x.cl),of=s=>B.filter(x=>x.s===s&&!x.rev&&!x.cl),rev=B.filter(x=>x.rev);
  if(e&&exFit(e)){out.push(mk(e,0,{ex:1}));left=cap-5-exMin(e)-5*cl.length;out.push(...cl);/* bài ở lớp bố mẹ chọn luôn có mặt, đứng sau đề */PV_SUB.filter(s=>s!==subOf(e)).forEach(s=>add(of(s)));return out}
  const near=PV_SUB.filter(s=>exLeft(s)>=0).sort((a,b)=>exLeft(a)-exLeft(b)),light=near.length&&exLeft(near[0])<=1,W=exWeak().filter(r=>(light?exLeft(subOf(r.u))===exLeft(near[0]):exLeft(subOf(r.u))>=0)&&!B.some(x=>x.u===r.u.id)),a=W[0],b=a&&(W.find(r=>subOf(r.u)!==subOf(a.u))||W[1]),it=r=>[r&&mk(r.u,r.i)];
- out.push(...cl);left-=5*cl.length;add(it(a));if(!light){add(of('toan'));add(of('tv'));add(of('en'))}add(it(b));if(![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
+ out.push(...cl);left-=5*cl.length;const lk=loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add(of('toan'));add(of('tv'));add(of('en'))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
 /* lịch dự kiến cho bố mẹ xem */
 const exToday=()=>{const t=X().tp&&X().tp.v;if(role()==='parent'&&t&&t.d===dayStr()&&t.s){const x=t.s.split(',').map(z=>z.split(':')).find(z=>z[0]==='x'&&(uById(z[1])||{}).test);return x?uById(x[1]):null}const x=getPlan().items.find(x=>x.ex);return x?uById(x.u):null};
 const exGiven=()=>gvList().filter(x=>!x.ok&&(x.v||x.u&&(x.u.test||x.u.custom)));
@@ -59,3 +59,65 @@ function exCardOn(){const c=()=>{const v=exCfg();return Object.assign({},v,{s:Ob
  bind('exD',(v,x)=>{v.d=x});PV_SUB.forEach(s=>bind('exD_'+s,(v,x)=>{v.d=v.d||EX_D;if(x===v.d)delete v.s[s];else v.s[s]=x}));
  if($('#exAll'))$('#exAll').ontoggle=e=>{exOpen=e.target.open};if($('#exSub'))$('#exSub').ontoggle=e=>{exSub=e.target.open};
  if($('#exOff'))$('#exOff').onclick=()=>{const v=c();if(v.off)delete v.off;else v.off=1;put(v)}}
+/* ---------- Lỗi con hay mắc: nhận ra và tự ra bài luyện đúng lỗi (từ 2026-12-22u) ----------
+ CHỈ ĐỌC nhật ký allLog(), không ghi khoá nào. Một lỗi (khoá k) chỉ xét trên các câu CÓ THỂ gặp lỗi đó (cơ hội): nho = câu cộng có nhớ, v-ng = câu điền ng/ngh…
+ Đang mắc: ≥ 2 lần trong 10 cơ hội tính đến lần sai cuối, lần cuối trong 21 ngày. Từ 3 lần mới gọi là "hay mắc". Đã đỡ: sau đó đúng ≥ 5 câu, ở ≥ 2 ngày, không sai lại.
+ Bài hôm nay: tối đa một việc 🔧 mỗi ngày (item {s,rev:1,lk:k}), không hai ngày liền, đứng thay việc ôn Toán; mùa ôn thi chỉ có ở ngày không ra đề. Khoá k không chứa dấu : và dấu phẩy (gửi trong tp). */
+const LOI_K='🔧 Gỡ chỗ khó',LOI_T={/* khoá: [tên cho con, dạng bài luyện (trống = lấy dạng con đã sai)] */
+ nho:['nhớ 1 khi cộng',['pc2-nho','dat-tinh-cong','cong-nho'],['dt-cong-nho3']],nhothua:['khi nào mới nhớ 1',['cong-kn','cong-nho']],muon:['trừ có nhớ, lấy thêm 1 chục',['lm-tru','dat-tinh-tru','tru-nho'],['dt-tru-nho3']],tra:['nhớ trả 1 ở hàng chục',['lm-tru','dat-tinh-tru','tru-nho'],['dt-tru-nho3']],
+ dau:['nhìn đúng dấu cộng, dấu trừ',['cong-qua10','tru-qua10','cong-kn','tru-kn']],lv:['bài toán: cộng hay trừ?',['loi-van-nhieu','loi-van-it','loi-van-them','loi-van-bot']],lech:['tính cẩn thận, không lệch 1',['cong-qua10','tru-qua10']],
+ nguoc:['tìm số còn thiếu'],nhancong:['phép nhân'],bang:['bảng nhân'],xep:['xếp thứ tự số'],pheptinh:['chọn đúng phép tính'],tinh:['tính đúng kết quả'],doicho:['viết đúng thứ tự hai số'],laysai:['lấy đúng số trong đề']};
+/* cặp chữ dễ lẫn: từ quen thuộc lớp 2, phần lớn đã có trong tiengviet.json; "_" là chỗ điền. Luật k/gh/ngh trước e, ê, i: SGK Tiếng Việt KNTT */
+const LOI_V={ng:{ngh:'con _é,củ _ệ,_e nhạc,_ỉ hè,suy _ĩ,_ệ thuật',ng:'con _ựa,_ôi sao,_õ nhỏ,_ủ trưa,_ôi trường,bắp _ô,_ày mai'},c:{k:'cái _éo,cái _ẹo,_ể chuyện,thước _ẻ,_iên trì,_ính mắt',c:'con _á,cái _ốc,quả _am,_ây xanh,_ổng trường,_ô giáo'},g:{gh:'cái _ế,_i bài,_ép hình,_é thăm',g:'con _à,_ấu bông,_ấp áo,nhà _ỗ,_ặt lúa'},
+ ch:{tr:'cây _e,cái _ống,con _âu,mặt _ăng,bức _anh,_ường học',ch:'quả _uối,con _im,_iếc lá,con _ó,_uông gió,cái _ổi'},s:{s:'quyển _ách,ngôi _ao,hoa _en,dòng _ông,_ân trường,buổi _áng',x:'_e đạp,quả _oài,mùa _uân,_inh đẹp,màu _anh,lì _ì'},l:{l:'quả _ê,chiếc _á,_ắng nghe,cái _ược,cây _úa,con _ợn',n:'ánh _ắng,_ồi cơm,_úi cao,_ước uống,chim _on,cái _ơ'},
+ d:{d:'con _ê,cây _ừa,quả _ưa,con _ao,_òng sông',gi:'cơn _ó,cô _áo,_a đình,_úp đỡ,tờ _ấy',r:'_au cải,con _ắn,_ễ cây,con _ùa,cá _ô'}};
+const loiEI=f=>({ng:'ngh',c:'k',g:'gh'})[f],loiRule=f=>{const x=loiEI(f);return x?`Trước e, ê, i thì viết ${x}. Trước các chữ còn lại thì viết ${f}.`:'Hai cách viết này dễ lẫn. Con đọc to cả từ, nhìn kĩ và nhớ mặt chữ nhé.'};
+/* bước tính của phép trừ có nhớ, lời theo SGK Toán 2 KNTT tập 1, Bài 22 */
+G['lm-tru']=()=>{let a,b;do{a=RN(31,95);b=RN(11,a-10)}while(a%10>=b%10);const x=a%10,y=b%10,ta=Math.floor(a/10),tb=Math.floor(b/10),h=Math.random()<.5,r=h?x+10:ta-tb-1;
+ return{q:`Tính ${a} - ${b}: `+(h?`${x} không trừ được ${y}, lấy ⬜ trừ ${y}. Số trong ô trống là mấy?`:`hàng đơn vị nhớ 1; ${tb} thêm 1 bằng ${tb+1}, ${ta} trừ ${tb+1} bằng ⬜. Số trong ô trống là mấy?`),num:1,ans:String(r),opts:nopt(r,0,19,2),hint0:h?`${x} bé hơn ${y} nên lấy thêm 1 chục: ${x} thành ${x+10}.`:`Đã lấy thêm 1 chục nên nhớ 1: thêm 1 vào ${tb} chục rồi mới trừ.`,sol0:colSteps(a,b,'-').concat(`Vậy ${a} - ${b} = ${a-b}`)}};
+/* một câu trong nhật ký: can = các lỗi có thể gặp ở câu này, err = lỗi con đã mắc, g = dạng, big = số có ba chữ số */
+function loiOf(e){const q=String(e.q||''),A=String(e.a||'').trim().toLowerCase(),R=String(e.r||'').trim().toLowerCase(),N=x=>{const m=x.match(/^(\d+)(?!.*\d)/);return m?+m[1]:null},no={can:[],err:null};let m;
+ if(q.includes('__')){const f=Object.keys(LOI_V).find(f=>LOI_V[f][R]);return f?{can:['v-'+f],err:!e.ok&&LOI_V[f][A]?'v-'+f:null}:no}
+ if(/^Nghe và chọn đúng hình: /.test(q))return{en:R,can:[],err:!e.ok&&A&&A!==R?'e-'+[A,R].sort().join('|'):null};
+ const r=N(R),a=N(A);
+ if((m=q.match(/(\d+) ([+\-−]) (\d+)(?! [+\-−×:] \d)/))&&r!=null&&r===(m[2]==='+'?+m[1]+ +m[3]:m[1]-m[3])){const x=+m[1],y=+m[3],op=m[2]==='+'?'+':'-',s=String(x).padStart(4,'0'),t=String(y).padStart(4,'0'),nh=Math.min(x,y)>0&&Math.max(x,y)>9&&[...s].some((d,i)=>op==='+'?+d+ +t[i]>9:+d<+t[i]);
+  const can=(op==='+'?(nh?['nho']:['nhothua']):nh?['muon','tra']:[]).concat('dau','lech');let k=null;if(!e.ok&&a!=null){const w=errWhy({q:`${x} ${op} ${y} = ?`,ans:String(r)},String(a));k=w&&can.includes(w.k)?w.k:null}return{can,err:k,g:e.g,big:Math.max(x,y)>99}}
+ /* toán lời văn: chọn nhầm cộng với trừ thì (đúng + sai) : 2 chính là số thứ nhất trong đề */
+ if(/^loi-van-(them|bot|nhieu|it)$/.test(e.g||'')){const n=NUMS(q)[0];return{can:['lv'],err:!e.ok&&a!=null&&r!=null&&a!==r&&a+r===2*n?'lv':null,g:e.g}}
+ if(e.ok||!e.g)return{can:[],err:null,g:e.g};let w=null;try{w=errWhy({q,ans:e.r},e.a)}catch(z){}return{can:[],err:w&&w.k!=='lech'&&LOI_T[w.k]?w.k:null,g:e.g}}
+function loiAll(){const now=Date.now(),DAY=864e5,L=allLog().filter(e=>e.t>now-30*DAY&&e.t<=now+6e4).map(e=>({e,o:loiOf(e)})),K={};
+ L.forEach(x=>{if(x.o.err)(K[x.o.err]=K[x.o.err]||[]).push(x)});
+ return Object.keys(K).map(k=>{const E=K[k],W=k.startsWith('e-')?k.slice(2).split('|'):null,gs=new Set(E.map(x=>x.o.g).filter(Boolean)),op=L.filter(x=>x.o.err===k||(W?W.includes(x.o.en):x.o.can.includes(k)||!x.o.can.length&&!x.o.en&&LOI_T[k]&&!LOI_T[k][1]&&gs.has(x.o.g))),
+   last=op.map(x=>x.o.err===k).lastIndexOf(true),w=op.slice(Math.max(0,last-9),last+1),n=w.filter(x=>x.o.err===k).length,af=op.slice(last+1),good=af.filter(x=>x.e.ok),x=op[last].e,pd=[...new Set(op.filter(z=>z.e.k===LOI_K).map(z=>dayStr(z.e.t)))].sort(),
+   fix=good.length===af.length&&good.length>=5&&new Set(good.map(z=>dayStr(z.e.t))).size>=2;
+  return{k,s:W?'en':k.startsWith('v-')?'tv':'toan',n,of:w.length,t:x.t,e:x,gs:[...gs],big:op[last].o.big,good:good.length,pd,st:n<2||x.t<now-21*DAY?'':fix?'do':n>=3?'hay':'moi',kho:pd.length>=2&&dayStr(x.t)>pd[0]}}).filter(x=>x.st).sort((a,b)=>(a.st==='do')-(b.st==='do')||b.n-a.n||b.t-a.t)}
+const loiEn=k=>k.slice(2).split('|'),loiVk=k=>Object.keys(LOI_V[k.slice(2)]||{}).join(' / ');
+/* tên ngắn cho con */
+const loiName=k=>k.startsWith('v-')?'viết đúng '+loiVk(k):k.startsWith('e-')?'phân biệt '+loiEn(k).join(' và '):(LOI_T[k]||['bài con hay sai'])[0];
+const loiWhy=k=>LOI_K+': '+loiName(k)+' (6 câu)';
+/* tên lỗi và cách giúp, cho bố mẹ */
+const loiPa=k=>k.startsWith('v-')?['Nhầm '+loiVk(k)+' khi viết',loiEI(k.slice(2))?'Nhắc con luật: '+loiRule(k.slice(2)):'Đọc cho con viết 3–4 từ có các chữ này, rồi cùng con sửa.']:k.startsWith('e-')?['Nhầm hai từ '+loiEn(k).join(' và '),'Chỉ vào hình, đọc to hai từ cùng con vài lần.']:k==='lv'?['Toán lời văn: chọn nhầm cộng với trừ','Cho con kể lại đề bằng lời của mình, hỏi "số cần tìm nhiều hơn hay ít hơn?" rồi mới tính.']:PS_ERR[k]||[k,''];
+/* câu luyện */
+function loiQs(x){const k=x.k,n=6;
+ if(x.s==='tv'){const f=k.slice(2),F=LOI_V[f],O=Object.keys(F),P={},R=loiRule(f);O.forEach(o=>P[o]=shuf(F[o].split(',')));
+  return shuf([...Array(n)].map((_,j)=>{const g=O[j%O.length],m=P[g].pop(),w=m.replace("_",g);return{q:m.replace('_','__'),say:w,lang:'vi',show:1,ans:g,after:w,opts:shuf(O.slice()),h1:R,why:`Từ đúng là “${w}”. ${R}`}}))}
+ const c=LOI_T[k]||[],gs=((x.big&&c[2])||c[1]||[]).filter(g=>G[g]),ev=x.gs.map(g=>G[g]?g:Object.keys(G).find(z=>z.slice(0,14)===g)).filter(Boolean),D=gs.length?gs:ev,out=[],seen=new Set(),chk=['nho','muon','tra'].includes(k);if(!D.length)return out;
+ for(let t=0;out.length<n&&t<300;t++){const g=D[out.length%D.length],q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';const id=(q.lq||q.q)+'|'+q.ans;if(seen.has(id)||chk&&!/^(pc2-nho|lm-tru)$/.test(g)&&!loiOf({q:q.q,r:q.ans,ok:1,g}).can.includes(k))continue;seen.add(id);out.push(q)}return out}
+const loiWords=k=>loiEn(k).map(w=>(ALL.en||[]).flatMap(u=>u.words||[]).find(a=>a.en.toLowerCase()===w));
+const loiCo=x=>x.s==='en'?loiWords(x.k).every(Boolean):x.s==='tv'||loiQs(x).length>=4;
+/* việc luyện lỗi hôm nay (hoặc null). ok(s): môn được phép; lỗi lâu chưa luyện đứng trước để các lỗi thay phiên nhau */
+const loiPlan=()=>{const P=LS('shushi_plan',null);return P&&P.d===dayStr()?P.items||[]:[]},loiDone=()=>loiPlan().some(x=>x.lk&&x.ok);
+function loiPick(ok){try{const T=loiPlan(),y=dayStr(Date.now()-864e5);if(T.some(x=>x.ok&&x.rev||x.ex)||allLog().filter(e=>e.k===LOI_K&&dayStr(e.t)===y).length>=3)return null;
+ const x=loiAll().filter(x=>x.st!=='do'&&(!ok||ok(x.s))).sort((a,b)=>(a.pd[a.pd.length-1]||'').localeCompare(b.pd[b.pd.length-1]||'')||b.n-a.n).find(loiCo);return x?{s:x.s,rev:1,lk:x.k,why:loiWhy(x.k)}:null}catch(e){return null}}
+/* màn luyện: nhắc lại câu con từng sai, rồi làm 6 câu; cách chấm, chữa bài như bài Ôn tập */
+function loiGo(t){const x=loiAll().find(x=>x.k===t.lk)||{k:t.lk,s:t.s,gs:[]},T=x.s==='toan',f=x.k.slice(2);sub=x.s;DATA=ALL[sub];cur=null;const Q=x.s==='en'?[]:loiQs(x);
+ $('#playTitle').textContent=LOI_K;$('#trip').innerHTML='';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>{PLAN=null;show('home')});
+ if(x.s==='en'?!loiCo(x):!Q.length)return stepDone(-1);
+ const e=x.e,w=e&&T?(errWhy({q:e.q,ans:e.r},e.a)||{}).t:'',tip=T?(w||(x.k==='lv'?'Con đọc kĩ: “nhiều hơn, thêm” hay “ít hơn, bớt đi”, rồi mới chọn cộng hay trừ.':solve(Q[0]).hint)):x.s==='tv'?loiRule(f):'Con nghe kĩ rồi nhìn hình nhé.',cau=e?(x.s==='en'?'':e.q.length>=70?e.q.replace(/\s\S*$/,' …'):e.q):'';
+ setProg(0,1);$('#stage').innerHTML=`<div class="tq">🔧 ${esc(loiName(x.k)[0].toUpperCase()+loiName(x.k).slice(1))}</div>${x.s==='en'?'<div class="row" style="font-size:56px">'+loiWords(x.k).map(a=>`<span>${a.pic}<br><b style="font-size:24px">${esc(a.en)}</b></span>`).join('')+'</div>':e?`<p style="margin:6px 0">Lần trước: <b>${esc(cau)}</b><br>Con trả lời <b style="color:#c93b66">${esc(e.a||'—')}</b> · Đáp án đúng <b style="color:#1a7f4b">${esc(e.r)}</b></p>`:''}<div class="hintbox">💡 <b>${esc(tip)}</b></div><div class="row"><button class="ghost" id="hear">🔊 Nghe lại</button><button class="big" id="go">Luyện 6 câu →</button></div>`;
+ const hear=()=>speak('Mình cùng luyện: '+loiName(x.k).replace(/ \/ /g,', ')+'. '+tip,'vi');$('#hear').onclick=hear;hear();
+ $('#go').onclick=()=>{stopSpeech();if(x.s!=='en')return tquiz(-1,Q);const W=loiWords(x.k),o=shuf((ALL.en||[]).flatMap(u=>u.words||[]).filter(a=>!W.some(b=>b.en===a.en||b.pic===a.pic)))[0];quiz(-1,shuf([0,1,0,1,0,1]).map(j=>({ask:'Nghe và chọn đúng hình',say:W[j].en,ans:W[j],opts:shuf(W.concat(o))})))}}
+/* Góc bố mẹ: thẻ ở Học tập, một dòng dẫn tới thẻ ở Tổng quan */
+function loiCard(){const L=loiAll(),A=L.filter(x=>x.st!=='do'),F=L.filter(x=>x.st==='do').slice(0,3),row=x=>{const p=loiPa(x.k);return `<div class="wrong"><b>${SUBJ[x.s].ic} ${esc(p[0])}</b> <span class="pvpill ${x.st==='hay'?'warn':'neu'}">${x.st==='hay'?'Hay mắc':'Mới thấy, chưa chắc'}</span><br><small class="pvmu">👁 ${x.n} lần trong ${x.of} câu gần nhất có thể gặp lỗi này. Gần nhất: ${esc(x.e.q)} → con trả lời ${esc(x.e.a)}, đúng là ${esc(x.e.r)}.</small><br>💡 ${esc(p[1])}${x.pd.length?`<br><small class="pvmu">🔧 App đã cho con luyện ${x.pd.length} ngày.${x.kho?' Con vẫn còn sai, bố mẹ nên ngồi làm cùng con một lần.':''}</small>`:''}</div>`};
+ return `<div class="pvc" id="pvLoi"><h4 style="margin:0 0 6px">🔧 Lỗi con hay mắc</h4>${A.length?A.slice(0,4).map(row).join('')+'<p class="pvmu" style="margin:6px 0 0">App tự thêm 6 câu luyện đúng lỗi vào Bài hôm nay, nhiều nhất một lần mỗi ngày, không vào ngày làm đề. Bố mẹ không cần giao.</p>':'<p class="pvmu" style="margin:0">Chưa thấy lỗi nào lặp lại từ 2 lần.</p>'}${F.map(x=>`<p style="margin:6px 0 0">✅ Đã đỡ: ${esc(loiPa(x.k)[0])} <small class="pvmu">(${x.good} câu đúng liền sau đó)</small></p>`).join('')}</div>`}
+const loiLine=()=>{const x=loiAll().filter(x=>x.st!=='do');return x.length?`<p class="pvmu" id="psLoi" style="margin:0">🔧 ${x[0].st==='hay'?'Lỗi hay mắc':'Lỗi mới thấy lặp lại'}: <b>${esc(loiPa(x[0].k)[0])}</b>. <button class="pvlink" data-pt="learn" data-ls="all" data-lf="all">Xem ${x.length>1?'cả '+x.length+' lỗi':'chi tiết'} →</button></p>`:''};

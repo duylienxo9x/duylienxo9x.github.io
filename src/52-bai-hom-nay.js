@@ -44,7 +44,7 @@ function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test|
  if(tu){const k=firstUndone(tu);it.push({s:'toan',u:tu.id,i:k,why:whyOf(tu,k)});
   /* học bài mới xong thì luyện tập luôn trong buổi (22d) */
   const S2=stepsOf(tu);if(S2[k].k==='tlearn'&&S2[k+1]&&S2[k+1].k==='tpractice'&&!(prog[tu.id]||[])[k+1])it.push({s:'toan',u:tu.id,i:k+1,why:whyOf(tu,k+1)})}
- const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);if(old.length)it.push({s:'toan',rev:1,why:WHY_REV});
+ const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);const lk=nt||more?null:loiPick();if(lk)it.push(lk);else if(old.length&&!loiDone())it.push({s:'toan',rev:1,why:WHY_REV});
  if(C.tv.length)it.push(...C.tv);else{const V=(ALL.tv||[]).filter(u=>u.weeks&&!(nt&&u.test)),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:whyOf(v,firstUndone(v))})}
  if(C.en.length)it.push(...C.en);else{const E=(ALL.en||[]).filter(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0),e=!nt&&E.find(u=>u.test&&(u.weeks||[]).includes(w))||E.find(u=>!u.test);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))})}
  return it}
@@ -53,11 +53,11 @@ function getPlan(){const d=dayStr(),cl=PV_SUB.map(s=>(clPick(s)||{id:''}).id),sr
  if(P.items.some(x=>x.ex&&!x.ok)){const H=histOf();P.items.forEach(x=>{if(x.ex&&H.some(e=>e.i===x.u&&dayStr(e.t)===d))x.ok=1})}
  /* bài bố mẹ giao thêm đứng đầu kế hoạch, không thay bài app tự giao; làm lần lượt các chặng tới khi xong */
  const G=gvList().filter(x=>x.u||x.v).map(x=>{const n=x.u?nSteps(x.u):1,i=x.u?(firstUndone(x.u)>=0?firstUndone(x.u):n-1):-1;return x.v?{s:'toan',as:x.id,mv:1,i:-1,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+gvName(x)}:{s:subOf(x.u),as:x.id,u:x.id,i,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+x.u.title+(n>1&&!x.ok?' · '+stepsOf(x.u)[i].t:'')}}).filter(x=>!x.ok||(gvList().find(y=>y.id===x.as)||{}).at>=secNow()-86400);
- const gT=G.some(g=>!g.ok&&(g.mv||(uById(g.u)||{}).test||(uById(g.u)||{}).custom)),base=P.items.filter(x=>!x.as&&(x.ok||!(x.ex&&gT)&&!G.some(g=>g.u&&g.u===x.u)));/* bố mẹ đang giao đề thì đề tự động nhường */
+ const gT=G.some(g=>!g.ok&&(g.mv||(uById(g.u)||{}).test||(uById(g.u)||{}).custom)),base=P.items.filter(x=>!x.as&&(x.ok||!((x.ex||x.lk)&&gT)&&!G.some(g=>g.u&&g.u===x.u)));/* bố mẹ đang giao đề thì đề tự động nhường */
  P=Object.assign({},P,{items:G.concat(base)});
- if(role()!=='parent'&&fam&&P.items.length){/* máy chủ nhận tối đa 300 ký tự: dài quá thì gộp bớt bài bố mẹ giao thành n:<số bài>, giữ đủ bài app giao */const z=x=>[x.mv?'v':x.as?'a':x.rev?'r':/^(📝|💪)/u.test(x.why)?'x':'u',x.as||x.u||'',x.i==null?'':x.i,x.ok?1:0].join(':'),a=P.items.filter(x=>x.as).map(z),b=P.items.filter(x=>!x.as).map(z);let k=a.length,sg;do sg=a.slice(0,k).concat(k<a.length?['n:'+(a.length-k)]:[],b).join(',');while(sg.length>250&&k-->0);const o=X().tp&&X().tp.v;if(!o||o.d!==d||o.s!==sg)setX('tp',{d,s:sg})}
+ if(role()!=='parent'&&fam&&P.items.length){/* máy chủ nhận tối đa 300 ký tự: dài quá thì gộp bớt bài bố mẹ giao thành n:<số bài>, giữ đủ bài app giao */const z=x=>[x.mv?'v':x.as?'a':x.lk?'l':x.rev?'r':/^(📝|💪)/u.test(x.why)?'x':'u',x.as||x.lk||x.u||'',x.i==null?'':x.i,x.ok?1:0].join(':'),a=P.items.filter(x=>x.as).map(z),b=P.items.filter(x=>!x.as).map(z);let k=a.length,sg;do sg=a.slice(0,k).concat(k<a.length?['n:'+(a.length-k)]:[],b).join(',');while(sg.length>250&&k-->0);const o=X().tp&&X().tp.v;if(!o||o.d!==d||o.s!==sg)setX('tp',{d,s:sg})}
  return P}
-const planKey=t=>t.as?'a'+t.as:t.rev?'rev':(t.re?'re':'')+t.u+':'+t.i;
+const planKey=t=>t.as?'a'+t.as:t.lk?'lk'+t.lk:t.rev?'rev':(t.re?'re':'')+t.u+':'+t.i;
 function planMark(i){const P=getPlan(),t=P.items.find(x=>planKey(x)===PLAN.key);if(!t)return false;if(t.as)return t.mv?i<0:!!(cur&&t.u===cur.id);if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;planSave(P);return true}return false}
 function planSave(P){LW('shushi_plan',Object.assign({},P,{items:P.items.filter(x=>!x.as)}))}
 /* danh sách của con: có bài bố mẹ giao thì chia hai nhóm; chỉ đổi cách hiện, thứ tự làm vẫn theo getPlan (22r) */
@@ -87,6 +87,7 @@ function runPlan(){if(exOn()&&!exReady){toast('Đang tải đề, con chờ mộ
  if(t.ex&&uById(t.u)&&!exFit(uById(t.u))){/* không đủ giờ làm trọn đề: để hôm khác, hôm nay ôn bài */toast('Hôm nay không đủ giờ làm trọn đề. Con ôn bài trước, đề để hôm khác nhé.');const Q=LS('shushi_plan',P),ok=Q.items.filter(x=>x.ok);Q.items=planKeep(ok,examPlan(1));LW('shushi_plan',Q);return runPlan()}
  PLAN={k,key:planKey(t)};
  if(t.mv){openMathVariant(t.as);const b=$('#btnBack').onclick;$('#btnBack').onclick=e=>{if(!QZ)PLAN=null;b&&b(e)};return}
+ if(t.lk)return loiGo(t);
  if(t.rev){const w=wkNow(),T=(ALL.toan||[]).filter(u=>!u.test&&u.gen&&(u.weeks||[]).some(x=>x<w&&x>=w-4)),g=mPick(T.flatMap(u=>u.gen).map(x=>'t:'+x),6).map(x=>x.slice(2));
   sub='toan';DATA=ALL.toan;cur=null;$('#playTitle').textContent='🔁 Ôn tuần trước';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>{PLAN=null;show('home')});
   return tquiz(-1,g.map(x=>{const q=G[x]();q.g=x;q.say=q.say||sayM(q.q);q.lang='vi';return q}))}

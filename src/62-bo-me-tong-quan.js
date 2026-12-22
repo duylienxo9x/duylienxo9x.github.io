@@ -76,6 +76,7 @@ function parentSum(again){const keepY=again&&$('#psSum')?$('#modalBox').scrollTo
  ${W.length||la&&ms>=la-10?`<div class="pvact">${W.length?`<button class="ghost" id="psWr">❌ Xem ${W.length} câu sai</button>`:''}${la&&ms>=la-10?'<button class="ghost" id="ps15">⏰ Cho học thêm 15 phút</button>':''}</div>`:''}</div>
  ${gvWarn()}${esCard()}
  ${TP.length?'<h4 class="pvh">Nên giúp con</h4>'+tip(TP[0]):'<p class="pvmu" style="margin:0">💡 '+(nEv?'Hiện chưa thấy bài nào cần bố mẹ giúp thêm.':'Chưa đủ dữ liệu để gợi ý. Con làm thêm vài buổi thì gợi ý sẽ hiện ở đây.')+'</p>'}
+ ${loiLine()}
  <details id="pvSumMore" ${sumMore?'open':''}><summary>Xem thêm: từng môn, kỹ năng, bài hôm nay ▾</summary>
  <div class="pvc"><h4 style="margin:0 0 6px">📅 Bài hôm nay của con</h4>${tdHtml()}<small class="pvmu">Lớp đang học tuần ${wkNow()}. <button class="pvlink" data-pt="assign" data-go="pvWk">Đổi tuần học, giao thêm bài →</button></small></div>
  ${nd<14?`<p class="pvnote">App mới ghi được <b>${nd}</b> ngày học. Cần khoảng 14 ngày thì nhận định mới đáng tin; trước đó nhiều bài sẽ là "Chưa đủ dữ liệu".</p>`:''}
@@ -109,6 +110,7 @@ function parentLearn(){const {S}=psAll(),D=LS('shushi_scr',{}),now=Date.now(),DA
   wkH=ws?[wk-2,wk-1,wk,wk+1].filter(w=>w>=1).map(w=>{const L=U.filter(u=>u.weeks.includes(w));return `<div class="pvwk ${w===wk?'now':''}"><b>Tuần ${w}${w===wk?' · lớp đang học':''}</b>${L.length?L.map(u=>{const s=unitStars(u),n=nSteps(u);return `<div>${s>=n?'✅':s?'◐':'○'} ${esc(u.title)} <small class="pvmu">⭐ ${s}/${n}</small></div>`}).join(''):'<div class="pvmu">Không có bài</div>'}</div>`}).join(''):'';
  modal(`<div class="pv2" data-v="learn"><h3>Góc bố mẹ</h3>${ptabs('learn')}
  <div class="pvfil"><label>Môn <select id="lnS">${opt('all','Tất cả môn',lnS)}${PV_SUB.filter(s=>SUBJ[s]).map(s=>opt(s,SUBJ[s].ic+' '+SUBJ[s].name,lnS)).join('')}</select></label><label>Mức <select id="lnF">${opt('all','Tất cả mức',lnF)}${Object.keys(PV_GN).map(k=>opt(k,PV_GN[k][0]+' '+PV_GN[k][1],lnF)).join('')}</select></label></div>
+ ${lnS==='all'&&lnF==='all'?loiCard():''}
  <p class="pvmu" style="margin:0">Mỗi bài là một kỹ năng. Mức là 🤖 nhận định tạm thời của máy. Bấm vào bài để xem căn cứ và câu con đã làm. Bài con chưa làm câu nào không hiện ở đây.</p>
  ${X.length?X.map(card).join(''):`<div class="pvc"><p style="margin:0">${S.length?'Không có bài nào ở mức này.':'❔ Chưa đủ dữ liệu: con chưa làm câu nào được ghi lại.'}</p></div>`}
  <h4 class="pvh">📅 Tiến độ theo tuần học${ws?' · '+esc(SUBJ[ws].name):''}</h4>${ws?`<div class="pvg">${wkH}</div><p class="pvmu" style="margin:0">⭐ là số sao con đã nhận trên số chặng của bài (máy ghi lại). Đổi tuần học ở Thiết lập.</p>`:`<p class="pvmu" style="margin:0">Chọn môn Toán hoặc Tiếng Việt để xem tiến độ theo tuần học. Tiếng Anh học theo Unit, không chia tuần.</p>`}
