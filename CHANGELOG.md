@@ -49,6 +49,14 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22j – Đưa lại 20 đề Toán thi học kì 1 của bố mẹ
+- Lỗi: từ 22a, mục "Đề của bố mẹ" ở trang Giao bài chỉ hiện 4 đề mới nhất, 16 đề còn lại phải gõ tên mới thấy. Kho đồng bộ (tối đa 300.000 ký tự) chỉ chứa được khoảng 8 trong 20 đề có hình, nên máy con thiếu đề.
+- Thêm `de-hk1.json`: 20 đề Word bố mẹ soạn (300 câu, 72 hình), có sẵn trên mọi máy, id `tx01`–`tx20`, cờ `pk`. Không chiếm kho đồng bộ, không tính vào giới hạn 50 đề, không có nút xoá.
+- Đề bố mẹ đã nhập mà trùng hệt câu hỏi với bộ thì gộp vào bộ (`pkMap`): giữ bài đã giao, sao, điểm; bản cũ thành dấu xoá có `to`. Đề khác hoặc đã sửa thì giữ nguyên.
+- Trang Giao bài: "Đề của bố mẹ" đứng trước Toán theo chủ đề, có tổng số đề; đề cũ hơn nằm trong mục bấm để mở.
+- Đồng bộ: dấu xoá gửi trước để kho có chỗ; kho đầy thì báo đúng là đầy.
+- **Quy tắc:** danh sách đề của bố mẹ không được cắt bớt mà không có nút mở hết. Sửa phần này thì chạy `node tests/v2/cong-cu/de-hk1.js`.
+
 ### 2026-12-22 · Bản 2026-12-22i – Toán học kì 2: thêm dạng tự gõ đáp án (kế hoạch bố mẹ duyệt 22/12)
 - Chủ đề 8 (phép nhân, phép chia, tuần 19–24) trước đây toàn câu chọn đáp án, nay phần lớn con tự gõ: `nhan-y-nghia-go`, `thua-so-tich-go`, `chia-y-nghia-go`, `thanh-phan-chia-go`, `bang-chia-2-go`, `bang-chia-5-go`, cùng `bang-nhan-2-go`, `bang-nhan-5-go` đã có.
 - Bài toán lời văn con tự viết cả phép tính: `loi-van-nhan2/5`, `loi-van-chia2/5`, `loi-van-cong3v/tru3v`, `loi-van-cong3k/tru3k` (không nhớ, cho Bài 59, 61). Sắp thứ tự số: `xep-so-tron`, `xep-so-3`.
