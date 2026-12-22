@@ -81,7 +81,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 16px 26p
   <p>Khi mở app, Cú Bông hỏi con muốn làm môn nào trước. Làm xong một phần, app tự sang phần tiếp sau 5 giây. Xong hết thì con được <span class="k">🎮 Chơi 1 trò thưởng</span>.</p>
   <h3>🏝️ Bản đồ đảo</h3>
   <p>Dưới Bài hôm nay là các đảo. Toán và Tiếng Việt mỗi đảo là một chủ đề; Tiếng Anh mỗi đảo là một học kì (Học kì 1: Unit 1–8, Học kì 2: Unit 9–16). Trên máy tính bản đồ trải hết bề ngang, nhiều đảo thì vuốt ngang để xem. Hình cú đứng ở đảo con đang học. Bài có nhãn <b>📍 tuần này</b> là bài đúng tuần trên lớp, bài kế tiếp có chữ <b>▶ Học tiếp</b>. Con có thể tự chọn bài bất kỳ để học thêm hoặc học trước.</p>
-  <div class="tip">💡 Nếu lớp học nhanh hoặc chậm hơn, bố mẹ chỉnh tuần trong Góc bố mẹ → <b>⚙️ Thiết lập</b> → <b>📅 Tuần học và bài hôm nay</b> (nút − / +). Có thể chọn cả bài cụ thể hôm nay trên lớp học.</div>
+  <div class="tip">💡 Nếu lớp học nhanh hoặc chậm hơn, bố mẹ chỉnh tuần trong Góc bố mẹ → <b>🎯 Giao bài</b>, thẻ <b>🤖 App tự giao bài mỗi ngày</b> (nút − / +). Có thể chọn cả bài cụ thể hôm nay trên lớp học.</div>
 </div>
 
 <div class="card" id="bai">
@@ -142,7 +142,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 16px 26p
   <h3>⚙️ Thiết lập – điều chỉnh và quản lý dữ liệu</h3>
   <p>Có 5 mục. Bấm nút tên mục ở đầu khu Thiết lập để cuộn tới phần tương ứng:</p>
   <ol>
-    <li><b>📚 Thiết lập học tập:</b> chỉnh tuần học bằng nút − / +; chọn bài hôm nay trên lớp hoặc để app tự chọn theo tuần; cài giờ học mỗi ngày; làm kiểm tra đầu vào Toán/Tiếng Anh; đặt biệt danh cho bé.</li>
+    <li><b>📚 Thiết lập học tập:</b> cài giờ học mỗi ngày; làm kiểm tra đầu vào Toán/Tiếng Anh; đặt biệt danh cho bé.</li>
     <li><b>🎧 Tùy chọn trải nghiệm:</b> chọn giọng đọc tiếng Anh/tiếng Việt và nghe thử; bật/tắt ngón tay chỉ dẫn, lời khen bằng giọng nói, tự bật micro khi con đọc, tự chuyển chặng sau 5 giây và giọng ghi âm sẵn cho tiếng Anh; cài app lên máy.</li>
     <li><b>📲 Kết nối thiết bị:</b> tạo hoặc nhập mã gia đình để đồng bộ; đánh dấu <b>Đây là máy của bố mẹ (chỉ xem, không tính sao cho bé)</b> trên điện thoại bố mẹ. Có thêm cách chuyển bằng mã số dài khi không có mạng.</li>
     <li><b>💾 Sao lưu và khôi phục:</b> tải tệp sao lưu Đầy đủ hoặc Gọn; chọn tệp JSON để xem thông tin trước khi khôi phục.</li>
@@ -206,40 +206,22 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 16px 26p
 
 
 <div class="card" id="giaobai">
-  <h2>9. 🎯 Giao bài và giới hạn nội dung con nhìn thấy</h2>
-  <p>Tính năng này nằm trong <b>Góc bố mẹ → ⚙️ Thiết lập → 📚 Học tập → 🎯 Giao bài và giới hạn nội dung con nhìn thấy</b>. Bố mẹ có thể giao bài theo từng môn (Toán, Tiếng Việt, Tiếng Anh), kể cả chọn một số bài kiểm tra cụ thể.</p>
-  <h3>Chọn một trong ba chế độ</h3>
-  <div class="quick-grid">
-    <div class="quick"><span class="ico">📚</span><b>Hiện tất cả bài học</b><small>Trở về cách hiển thị bình thường, con có thể duyệt các bài theo môn.</small></div>
-    <div class="quick"><span class="ico">📝</span><b>Chỉ hiện bài kiểm tra</b><small>Ẩn bài học thường, trò chơi và ôn tập. Nếu môn đang mở chưa có đề, app tự chuyển sang môn có đề; hiện kho đề chỉ có Toán.</small></div>
-    <div class="quick"><span class="ico">🎯</span><b>Chỉ hiện bài bố mẹ chọn</b><small>Con chỉ thấy những bài được tích trong danh sách giao bài. Nếu môn đang mở không có bài được giao, app tự chuyển đến môn có bài.</small></div>
-  </div>
-  <h3>Cách giao một nhóm bài cụ thể</h3>
+  <h2>9. 🎯 Giao bài cho con</h2>
+  <p>Vào <b>Góc bố mẹ → 🎯 Giao bài</b>. Bình thường bố mẹ <b>không cần làm gì</b>: app tự giao bài mỗi ngày theo tuần học ở lớp.</p>
+  <h3>Muốn giao thêm một bài</h3>
   <ol class="step-list">
-    <li><div>Mở <b>Góc bố mẹ</b>, xác nhận người lớn và nhập mật khẩu.</div></li>
-    <li><div>Vào <b>Thiết lập → Học tập</b>, tìm thẻ <b>Giao bài và giới hạn nội dung con nhìn thấy</b>.</div></li>
-    <li><div>Chọn <b>Chỉ hiện các bài bố mẹ chọn</b>. Danh sách bài sẽ mở ra bên dưới.</div></li>
-    <li><div>Tích các bài cần con hoàn thành. Danh sách được chia theo Toán, Tiếng Việt và Tiếng Anh; có thể tích nhiều bài ở nhiều môn, bao gồm bài kiểm tra nếu có.</div></li>
-    <li><div>Giữ thiết bị có Internet để cấu hình đồng bộ sang máy con qua mã gia đình. Trên máy con, thông báo nhiệm vụ mới xuất hiện ở khu vực đầu trang/Bài hôm nay; con bấm <b>Xem nhiệm vụ</b> để mở phần được giao.</div></li>
+    <li><div>Ở thẻ <b>➕ Giao thêm một bài</b>, app gợi ý sẵn bài của tuần này và bài con còn yếu. Muốn bài khác thì gõ vào ô tìm, ví dụ “tuần 16”, “đồng hồ”, “đề kiểm tra”.</div></li>
+    <li><div>Bấm <b>＋ Giao</b>. Bài tự đứng đầu <b>Bài hôm nay</b> của con. Các bài khác, trò chơi, ôn tập vẫn còn.</div></li>
+    <li><div>Xem mục <b>📋 Đã giao</b>: con chưa làm, đang làm hay đã xong, được mấy điểm. Dòng <b>📲 Máy con đã nhận</b> nghĩa là bài đã sang máy con. Bấm <b>Bỏ</b> để rút bài, <b>Giao lại</b> để con làm lại.</div></li>
   </ol>
-  <h3>Con làm và bố mẹ biết khi nào hoàn thành</h3>
+  <h3>Đề của bố mẹ và bài tự luận</h3>
   <ul>
-    <li>Ở chế độ bài được chọn, màn hình con hiển thị số bài đã hoàn thành trên tổng số bài được giao. Khi hoàn tất toàn bộ danh sách, Cú Bông hiện lời chúc mừng để con báo bố mẹ và nghỉ ngơi.</li>
-    <li>Trên máy bố mẹ, mở <b>Góc bố mẹ → Tổng quan</b>. Thẻ <b>Tiến độ bài bố mẹ giao</b> hiển thị số bài hoàn thành, đang làm, chưa bắt đầu và số chặng đã xong của từng bài. Nếu có nhật ký câu hỏi, bố mẹ có thể bấm <b>Xem kết quả</b> để xem bằng chứng học tập.</li>
-    <li>Với chế độ chỉ làm bài kiểm tra, thẻ này hiển thị số đề đã hoàn thành trong kho đề hiện có (hiện chỉ có Toán).</li>
-    <li>Tiến độ hiển thị là trạng thái hiện tại của bài, có tính cả chặng con đã hoàn thành trước khi bố mẹ giao. Cần hai thiết bị dùng cùng mã gia đình và đồng bộ thành công để xem dữ liệu từ máy con.</li>
-    <li>Bố mẹ có thể đổi danh sách hoặc chuyển lại chế độ <b>Hiện tất cả bài học</b> bất cứ lúc nào; thay đổi sẽ được gửi sang máy con khi đồng bộ.</li>
+    <li>Bấm <b>Tạo đề riêng</b> để nhập từ Word, dán chữ hoặc tự soạn. Lưu xong là đề tự được giao.</li>
+    <li>Con làm câu tự luận xong thì bấm nộp. Bố mẹ thấy thẻ <b>✍️ Bài chờ bố mẹ chấm</b> trên máy mình, xem bài và nét viết của con, rồi bấm <b>Đạt</b> hoặc <b>Cần sửa</b>. Con không tự chấm được; kết quả hiện lại ở trang chủ của con.</li>
   </ul>
-  <h3>Tạo bài kiểm tra riêng từ Word hoặc đường link</h3>
-  <ol>
-    <li>Trong Góc bố mẹ → Thiết lập học tập, mở mục <b>Tạo bài kiểm tra riêng cho con</b>.</li>
-    <li>Chọn môn học, mức độ, thời gian và tên bài kiểm tra.</li>
-    <li><b>Nhập từ Word:</b> bấm <b>Tải mẫu Word</b>, mở tệp .docx bằng Microsoft Word, điền câu hỏi rồi lưu lại dưới định dạng Word (.docx). Mỗi câu cần có dòng “Câu 1: …”, các lựa chọn “A. …”, “B. …” (đúng/sai) hoặc thêm “C. …”, “D. …” (trắc nghiệm), dòng “Đáp án: B” và “Giải thích: …”. Tải file DOCX lên app. Giới hạn file 8 MB và tối đa 50 câu mỗi bài.</li>
-    <li><b>Nhập từ link:</b> dán URL website hoặc Google Docs công khai. Bấm <b>Thử lấy nội dung từ link</b> nếu nguồn cho phép đọc; nếu không, mở link, sao chép phần đề và dán vào ô nội dung. Bấm <b>Nhận diện câu hỏi từ nội dung</b>.</li>
-    <li>Kiểm tra danh sách câu hỏi đã nhận diện, đáp án và giải thích; bổ sung hoặc xóa câu nếu cần. Có thể bấm <b>Lưu các câu đang soạn vào ngân hàng</b> để dùng lại sau (tối đa 100 câu); lần sau tích chọn câu cùng môn rồi bấm <b>Thêm câu đã chọn vào đề</b>.</li>
-    <li>Chỉ khi đủ ít nhất 3 câu, nhập tên đề rồi bấm <b>Lưu và giao bài cho con</b>.</li>
-  </ol>
-  <div class="warn">Việc tự lấy nội dung chỉ hoạt động với tài liệu Google Docs công khai hoặc trang cùng nguồn/cho phép trình duyệt đọc. Nhiều website chặn truy cập tự động (CORS), yêu cầu đăng nhập hoặc có nội dung bản quyền; khi đó bố mẹ cần tự sao chép phần được phép sử dụng. Cú Bông không vượt đăng nhập, paywall hoặc cơ chế bảo vệ của website. Bố mẹ cần kiểm tra tính chính xác và quyền sử dụng đề trước khi giao.</div>
+  <h3>Muốn con chỉ thấy bài được chọn</h3>
+  <p>Mở <b>⚙️ Tuỳ chọn thêm</b> ở cuối trang Giao bài, chọn “Chỉ hiện các bài bố mẹ chọn” rồi tích bài. Hết ngày hoặc khi con làm xong, app tự trở về bình thường.</p>
+</div>
   <h3>Lưu ý về kho bài kiểm tra</h3>
   <div class="warn">Theo dữ liệu của phiên bản này, hiện có 31 bài kiểm tra Toán; chưa có bài kiểm tra riêng trong ngân hàng Tiếng Anh và Tiếng Việt. Vì vậy, chế độ <b>Chỉ hiện bài kiểm tra</b> ở hai môn này có thể không có nội dung để hiển thị. Đây là giới hạn dữ liệu hiện tại, không phải lỗi đồng bộ.</div>
   <h3>Nếu máy con chưa nhận nhiệm vụ</h3>
@@ -265,7 +247,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 16px 26p
     <li>Muốn thêm hình, đặt con trỏ ngay dưới câu hỏi (hoặc trong dòng đáp án/lựa chọn) rồi chọn Insert → Pictures trong Word. Ảnh nhúng sẽ được gắn vào câu gần nhất, hiển thị co giãn và bấm để phóng to.</li>
   </ol>
   <div class="warn">Chỉ nhận tệp <b>.docx</b> tối đa 8 MB; không nhận .doc. Có thể chọn tối đa <b>10 file DOCX trong một lần</b>; mỗi file trở thành một đề độc lập, tối đa 50 câu/đề và tối đa 50 đề được lưu. Bố mẹ có thể sửa tiêu đề, mở từng đề để sửa câu hỏi, hoặc bỏ đề khỏi danh sách import. File cũ chỉ có Câu/A–D/Đáp án/Giải thích vẫn được hỗ trợ. Import chỉ thêm câu hỏi vào bản nháp, không tự giao cho con. Bố mẹ cần xem trước, chỉnh sửa nếu cần rồi mới bấm Lưu và giao bài.</div>
-  <p>Ba dạng câu hỏi: trắc nghiệm và điền đáp án được chấm tự động; tự luận cho bé nhập lời giải hoặc trình bày trên giấy, sau đó bố mẹ đối chiếu đáp án mẫu và chấm Đạt/Cần sửa trên app.</p>
+  <p>Ba dạng câu hỏi: trắc nghiệm và điền đáp án được chấm tự động; tự luận cho bé nhập lời giải hoặc trình bày trên giấy, sau đó bố mẹ đối chiếu đáp án mẫu và chấm Đạt/Cần sửa trên máy của bố mẹ.</p>
 </section>
 <div class="card backtop"><a class="btn" href="./">▶ Mở app Cú Bông</a><a class="btn ghost" href="#top">⬆ Lên đầu trang</a></div>
 </main>

@@ -1,0 +1,57 @@
+// Thử giao bài trên hai máy giả lập (máy con + điện thoại bố mẹ) với máy chủ chạy đúng mã gs-v5.js (hoặc gs-v4.js: --v4).
+// Chỉ dùng localhost và dữ liệu giả. Chạy: node tests/v2/cong-cu/giao-bai-hai-may.js [--v4] [--anh=thư-mục]
+const http=require('http'),fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
+let pw;try{pw=require('playwright')}catch(e){pw=require('/opt/node-tools/node_modules/playwright')}
+const ROOT=path.join(__dirname,'../../..'),V4=process.argv.includes('--v4'),ANH=(process.argv.find(a=>a.startsWith('--anh='))||'').slice(6),PORT=V4?8982:8981;
+function may(f){const props=new Map(),cache=new Map();const ctx={PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.has(k)?props.get(k):null,setProperty:(k,v)=>{if(Buffer.byteLength(String(v))>9216)throw Error('9KB '+k);props.set(k,String(v))},setProperties:o=>{for(const k in o){if(Buffer.byteLength(o[k])>9216)throw Error('9KB '+k);props.set(k,o[k])}},deleteProperty:k=>props.delete(k)})},CacheService:{getScriptCache:()=>({get:k=>cache.has(k)?cache.get(k):null,put:(k,v)=>cache.set(k,v)})},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},Utilities:{formatDate:d=>d.toISOString().slice(0,10).replace(/-/g,''),DigestAlgorithm:{SHA_256:1},computeDigest:(a,s)=>[...crypto.createHash('sha256').update(s).digest()],base64Encode:b=>Buffer.from(b.map(x=>x&255)).toString('base64')},ContentService:{createTextOutput:s=>({s,setMimeType(){return this}}),MimeType:{JSON:1}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx);ctx.props=props;return ctx}
+const S=may(V4?'gs-v4.js':'gs-v5.js');
+async function gas(route){const r=route.request(),o=r.method()==='POST'?S.doPost({postData:{contents:r.postData()||'{}'}}):S.doGet({parameter:Object.fromEntries(new URL(r.url()).searchParams)});return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:o.s})}
+const T={'.html':'text/html; charset=utf-8','.json':'application/json','.js':'text/javascript','.mp3':'audio/mpeg'};
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'text/plain'});fs.createReadStream(f).pipe(r)}).listen(PORT);
+const FAM='4815162342',sl=ms=>new Promise(r=>setTimeout(r,ms)),errs=[];let fail=0,n=0;
+const ok=(t,c,x)=>{n++;if(!c)fail++;console.log((c?'Đạt ':'KHÔNG ĐẠT ')+t+(c?'':' '+JSON.stringify(x)))};
+(async()=>{const b=await pw.chromium.launch({executablePath:fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined});
+const dev=async role=>{const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});await c.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());await c.route(/script\.google\.com/,gas);const p=await c.newPage();p.on('pageerror',e=>errs.push(role+': '+e.message));await p.goto(`http://localhost:${PORT}/?test=1`);await p.evaluate(([F,r])=>{localStorage.setItem('shushi_fam',F);localStorage.setItem('shushi_role',JSON.stringify(r))},[FAM,role]);await p.reload();await p.waitForSelector('#map button');await sl(400);return p};
+const K=await dev('kid'),P=await dev('parent'),anh=async(p,t,full)=>{if(ANH)await p.screenshot({path:path.join(ANH,t+'.png'),fullPage:!!full})};
+const sy=async p=>{await p.evaluate(()=>__cb.sync(1));await sl(500)},x=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('shushi_x')||'{}'));
+const home=p=>p.evaluate(()=>{const v=s=>{const e=document.querySelector(s);return !!e&&!!e.offsetParent};return{plan:v('#todayPlan'),games:v('#btnGames'),review:v('#btnReview'),n:document.querySelectorAll('#map [data-u]').length,today:[...document.querySelectorAll('#todayPlan li')].map(e=>e.innerText.replace(/\s+/g,' '))}});
+const giao=async()=>{await P.evaluate(()=>__cb.parentSum());await P.click('[data-pt="assign"]');await sl(700)};
+await sy(K);await sy(P);const h0=await home(K);await giao();await anh(P,'giao-bai');
+const cao=await P.evaluate(()=>{const m=document.querySelector('#modalBox');return{cao:m.scrollHeight,nut:[...m.querySelectorAll('button,input,select,textarea')].filter(e=>e.offsetParent).length,nho:[...m.querySelectorAll('button,select,input[type=search]')].filter(e=>e.offsetParent&&e.offsetHeight<44&&!e.classList.contains('pvlink')).map(e=>e.outerHTML.slice(0,120)+e.offsetHeight),ngang:m.scrollWidth>m.clientWidth+1}});console.log('Trang Giao bài:',cao);
+ok('Trang Giao bài gọn dưới 2,5 màn hình',cao.cao<844*2.5,cao);ok('Không tràn ngang, nút đủ to',!cao.ngang&&!cao.nho.length,cao);
+ok('Máy bố mẹ thấy Bài hôm nay của con',(await P.innerText('#pvToday')).includes(h0.today[0].replace(/^\S+\s*/,'').slice(0,12)),[await P.innerText('#pvToday'),h0]);
+// 1 cham giao bai
+await P.fill('#gvQ','tuan 16');await sl(100);await anh(P,'giao-bai-tim');const id1=await P.getAttribute('#gvRes [data-give]:not([disabled])','data-give');await P.click('#gvRes [data-give="'+id1+'"]');await sl(200);
+await sy(P);await sy(K);let h=await home(K);ok('Giao 1 bài: đứng đầu Bài hôm nay của con',/Bố mẹ giao/.test(h.today[0]),h);ok('Giao thêm không ẩn bài, trò chơi, ôn tập',h.plan&&h.games&&h.review&&h.n===h0.n&&h.today.length>=h0.today.length,[h0,h]);
+await sl(1800);await sy(P);await giao();ok('Máy bố mẹ báo máy con đã nhận',/đã nhận/.test(await P.innerText('#gvGiven')),await P.innerText('#gvGiven'));await anh(K,'con-trang-chu',1);
+// de rieng
+await P.click('#pvMake');await sl(150);await anh(P,'tao-de');
+await P.evaluate(()=>{const s=(i,v)=>{const e=document.querySelector(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};s('#cqTitle','Ôn cộng trừ');s('#cqImportText','Câu 1: 25 + 17 = ?\nA. 32\nB. 42\nC. 43\nĐáp án: B\nGiải thích: 5+7=12 viết 2 nhớ 1.\nCâu 2: Viết phép tính 24 cộng 15\nLoại: Điền đáp án\nĐáp án: 24 + 15 = 39\nGiải thích: ok\nCâu 3: Lan có 24 nhãn vở, thêm 15. Hỏi có bao nhiêu?\nLoại: Tự luận\nĐáp án mẫu: 24 + 15 = 39 nhãn vở\nGiải thích: ok');document.querySelector('#cqImportBtn').click()});await sl(300);
+await P.evaluate(()=>{const e=document.querySelector('#cqTitle');e.value='Ôn cộng trừ';e.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#cqSave').click()});await sl(400);
+const de=(await x(P)).custom?.v?.[0];ok('Lưu đề xong về trang Giao bài, không lỗi',!!de&&de.id.length<=8&&await P.isVisible('#gvGiven'),[de&&de.id,errs]);
+await sy(P);await sy(P);await sy(K);await sy(K);h=await home(K);const co=h.today.some(t=>/Ôn cộng trừ/.test(t));
+if(V4){ok('(v4) Đề riêng chưa sang được nhưng con không mất bài',!co&&h.plan&&h.games&&h.n===h0.n,h);ok('(v4) Máy bố mẹ báo rõ chưa sang được',/chưa cập nhật/.test(await P.innerText('#gvGiven')),await P.innerText('#gvGiven'))}
+else{ok('Đề riêng sang máy con, vào Bài hôm nay',co,h);await K.reload();await K.waitForSelector('#map button');await sl(500);
+ // con lam de
+ await K.evaluate(()=>{localStorage.setItem('shushi_anx','0')});await K.evaluate(()=>__cb.run(__cb.ALL().toan.find(u=>u.custom).id,0));await sl(200);
+ await K.click('.opt:has-text("42")');await sl(1600);await K.fill('#typedAnswer','24+15=39');await K.click('#submitTyped');await sl(1500);
+ await K.fill('#essayAnswer','24 + 15 = 39 nhãn vở');await K.evaluate(()=>{const c=document.querySelector('#essayCanvas'),r=c.getBoundingClientRect();const f=(t,x,y)=>c.dispatchEvent(new PointerEvent(t,{pointerId:1,clientX:r.left+x,clientY:r.top+y,bubbles:true}));c.setPointerCapture=()=>{};f('pointerdown',20,20);f('pointermove',80,60);f('pointermove',120,30);f('pointerup',120,30)});
+ await K.click('#submitEssay');await sl(300);const t=await K.innerText('#stage');await anh(K,'con-nop-tu-luan');ok('Con không tự chấm được, không thấy đáp án mẫu',!/Đạt|Đáp án mẫu/.test(t)&&/đã nộp bài/.test(t),t);
+ await sl(2200);const hi=await K.evaluate(()=>JSON.parse(localStorage.shushi_hist||'[]').pop());ok('Điểm chỉ tính câu máy chấm được, "24+15=39" được tính đúng',hi&&hi.c===2&&hi.q===2&&hi.s===10,hi);
+ await K.evaluate(()=>__cb.home());await sl(300);h=await home(K);ok('Làm xong đề: tích xanh trong Bài hôm nay',h.today.some(t=>/✅.*Ôn cộng trừ/.test(t)),h);
+ await sl(1600);await sy(K);await sy(K);await sy(P);await sy(P);await giao();ok('Bố mẹ thấy bài chờ chấm + con đã xong đề',await P.isVisible('#esCard')&&/Con đã xong/.test(await P.innerText('#gvGiven')),await P.innerText('#gvGiven'));await anh(P,'bo-me-cham');
+ const net=await P.evaluate(()=>{const c=document.querySelector('#esCard canvas');if(!c)return 0;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n});ok('Bố mẹ xem được nét viết tay của con',net>20,net);
+ await P.click('.essayReviewYes');await sl(300);await sy(P);await sy(P);await sy(K);await sy(K);ok('Con thấy kết quả bố mẹ chấm',/Đạt/.test(await K.innerText('#today')),await K.innerText('#today'));await anh(K,'con-xem-ket-qua');await K.click('#esSeen');ok('Bấm "Con biết rồi" thì ẩn',!await K.$('#esKid'),1);
+ // giao lai
+ await giao();await P.click('[data-regive]');await sl(200);await sy(P);await sy(K);h=await home(K);ok('Giao lại: bài quay lại Bài hôm nay chưa tích',h.today.some(t=>/⬜.*Ôn cộng trừ/.test(t)),h);
+ // de bien the
+ await K.evaluate(()=>{const X=JSON.parse(localStorage.shushi_x);const u=__cb.ALL().toan.find(u=>u.exam);const qs=u.exam.flatMap(s=>s.gen).slice(0,6).map(g=>Object.assign(__cb.G[g](),{g,say:'x',lang:'vi'}));X.mathVariants={v:[{id:'mabc123',parentId:u.id,title:u.title,number:1,sourceKind:'exam',createdAt:Date.now(),qs,attempts:[]}],t:Date.now()};localStorage.shushi_x=JSON.stringify(X)});await sy(K);await sy(P);await sy(P);
+ await giao();await P.click('#pvMore summary');await P.check('[data-assigned-variant]');await sl(200);await sy(P);await sy(K);h=await home(K);ok('Đề biến thể sang máy bố mẹ, giao được, vào Bài hôm nay',h.today.some(t=>/Đề luyện 1/.test(t)),h);
+ // de nang hinh
+ const nang=await P.evaluate(()=>{const X=JSON.parse(localStorage.shushi_x),q=X.custom.v[0];X.custom.v.push(Object.assign({},q,{id:'tcnang01',title:'Đề nặng',createdAt:Date.now(),questions:[Object.assign({},q.questions[0],{images:[{src:'data:image/webp;base64,'+'A'.repeat(70000)}]})]}));localStorage.shushi_x=JSON.stringify(X)});await sy(P);await sy(P);await sy(K);await sy(K);ok('Đề có hình 70 KB sang được máy con',(await x(K)).custom.v.some(u=>u.id==='tcnang01'&&u.questions[0].images[0].src.length>70000),0);
+ let max=0,tot=0;S.props.forEach(v=>{const n=Buffer.byteLength(v);max=Math.max(max,n);tot+=n});console.log('Máy chủ: mục lớn nhất',max,'tổng',tot);
+}
+// che do tap trung cu voi id la: khong duoc trong man
+await K.evaluate(()=>{const X=JSON.parse(localStorage.shushi_x);X.screen={v:{mode:'selected',items:['tcustom_khong_co']},t:Date.now()+1000};localStorage.shushi_x=JSON.stringify(X)});await K.reload();await K.waitForSelector('#map button');await sl(500);h=await home(K);ok('Chế độ "chỉ bài được chọn" với đề lạ: con vẫn đủ bài',h.plan&&h.games&&h.n===h0.n,h);
+await P.evaluate(()=>__cb.parentSum());await P.click('[data-pt="all"]');await sl(400);await anh(P,'thiet-lap');ok('Trang Thiết lập vẫn đủ mục',await P.isVisible('#pvKn')&&await P.isVisible('#syncCard')&&await P.isVisible('#pvSl'),0);
+ok('Không có lỗi JS',!errs.length,errs);console.log((n-fail)+'/'+n+' ca đạt');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.error(e,errs);process.exit(2)});

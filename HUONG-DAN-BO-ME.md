@@ -6,37 +6,22 @@ Tài liệu này hướng dẫn các thao tác giao bài và theo dõi việc h�
 
 1. Mở Cú Bông trên thiết bị của bố mẹ.
 2. Chọn biểu tượng **Góc bố mẹ** (👨‍👩‍👧) ở góc trên màn hình.
-3. Mở khu vực **Giao bài** để đi tới phần thiết lập nội dung con được học.
+3. Bấm **🎯 Giao bài**.
 
-## 2. Giao bài theo 3 bước
+## 2. Giao bài
 
-### Bước 1 – Chọn chế độ hiển thị
-
-Trong phần **Chọn chế độ**, chọn cách con được nhìn thấy nội dung:
-- **Tất cả nội dung**: hiển thị các nội dung phù hợp với cấu hình hiện tại.
-- **Chỉ nội dung được chọn**: chỉ hiển thị những bài/đề mà bố mẹ đã đánh dấu ở bước 2.
-- **Chế độ chỉ kiểm tra** (nếu có trong cấu hình): tập trung vào đề kiểm tra; bài luyện tập và đề biến thể không thuộc danh sách kiểm tra sẽ không hiện.
-
-Lưu ý: nếu muốn giao riêng một vài bài, hãy chọn chế độ **Chỉ nội dung được chọn** trước khi đánh dấu.
-
-### Bước 2 – Chọn bài học hoặc đề
-
-1. Chọn môn học cần giao.
-2. Đánh dấu các bài học hoặc đề kiểm tra muốn con thực hiện.
-3. Với Toán, các đề biến thể đủ điều kiện sẽ được liệt kê dưới bài/đề kiểm tra nguồn. Chọn từng đề biến thể muốn giao.
-4. Kiểm tra lại lựa chọn trước khi rời khu vực giao bài.
-
-### Bước 3 – Tạo đề riêng (khi cần)
-
-Dùng khu vực **Tạo đề riêng** nếu muốn tạo nội dung/đề tùy chỉnh. Đây là luồng riêng, không bắt buộc khi giao bài học hoặc đề đã có sẵn.
+- App **tự giao bài mỗi ngày** theo tuần học ở lớp. Bố mẹ không cần thao tác.
+- Muốn giao thêm: ở thẻ **Giao thêm một bài**, chọn bài gợi ý hoặc gõ tìm ("tuần 16", "đồng hồ", "đề kiểm tra"), bấm **＋ Giao**. Bài đứng đầu **Bài hôm nay** của con, các bài khác vẫn còn.
+- Mục **Đã giao** cho biết máy con đã nhận chưa, con làm tới đâu, mấy điểm. **Bỏ** để rút bài, **Giao lại** để con làm lại.
+- **Tạo đề riêng**: nhập từ Word, dán chữ hoặc tự soạn; lưu xong là đề được giao.
+- **Tuỳ chọn thêm** (cuối trang): chỉ hiện bài được chọn, đề Toán biến thể. Chế độ "chỉ hiện" tự hết khi qua ngày hoặc con làm xong.
 
 ## 3. Bật và giao đề Toán biến thể
 
-1. Trong Góc bố mẹ → Thiết lập học tập, tìm mục **Đề kiểm tra Toán biến thể**.
+1. Trong Góc bố mẹ → Giao bài → **Tuỳ chọn thêm**, tìm mục **Đề kiểm tra Toán biến thể**.
 2. Bật **Tự động tạo đề biến thể sau mỗi đề kiểm tra Toán**.
 3. Sau khi con hoàn thành một đề kiểm tra Toán có câu hỏi được bộ sinh hỗ trợ, hệ thống mới tạo đề biến thể.
 4. Quay lại danh sách **Đề luyện Toán biến thể**, đánh dấu đề muốn giao.
-5. Đảm bảo chế độ hiển thị là **Chỉ nội dung được chọn** nếu muốn chỉ giao đúng các đề đã đánh dấu.
 
 ### Giới hạn hiện tại cần biết
 
@@ -56,7 +41,7 @@ Dùng khu vực **Tạo đề riêng** nếu muốn tạo nội dung/đề tùy 
 
 - Con mở bài/đề được giao trên màn hình chính.
 - Với câu tự luận, con có thể dùng bàn phím; nếu giao diện câu hỏi hỗ trợ, con có thể viết trực tiếp hoặc trả lời bằng giọng nói.
-- Sau khi nộp bài, bố mẹ mở phần kết quả/lịch sử học tập để xem câu trả lời và kết quả được lưu.
+- Câu tự luận do bố mẹ chấm: mở Góc bố mẹ, thẻ **Bài chờ bố mẹ chấm**, bấm **Đạt** hoặc **Cần sửa**. Con không tự chấm được.
 - Nếu chưa thấy kết quả, kiểm tra kết nối và trạng thái đồng bộ trên cả hai thiết bị.
 
 ## 6. Khi gặp sự cố
@@ -64,7 +49,7 @@ Dùng khu vực **Tạo đề riêng** nếu muốn tạo nội dung/đề tùy 
 | Hiện tượng | Cách kiểm tra |
 |---|---|
 | Con vẫn thấy nhiều môn dù bố mẹ chỉ chọn một môn | Kiểm tra chế độ hiển thị và bộ lọc môn; đồng bộ lại sau khi lưu |
-| Đã đánh dấu đề biến thể nhưng con không thấy | Kiểm tra chế độ **Chỉ nội dung được chọn**, mã ghép nối và trạng thái đồng bộ |
+| Đã đánh dấu đề biến thể nhưng con không thấy | Xem dòng trạng thái ở mục **Đã giao** (đã gửi / máy con đã nhận) và mã gia đình |
 | Không có đề biến thể sau khi làm kiểm tra | Kiểm tra đã bật tự động tạo; đề nguồn có dùng dạng câu hỏi được hỗ trợ hay không |
 | Điện thoại chưa thấy giao diện mới | Đóng/mở lại ứng dụng, kiểm tra kết nối; phiên bản trình duyệt có thể đang giữ bộ nhớ đệm |
 | Bài tự luận chưa hiện ở phía bố mẹ | Kiểm tra con đã gửi bài và thiết bị đã đồng bộ lịch sử hay chưa |

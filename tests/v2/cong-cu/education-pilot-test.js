@@ -324,7 +324,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261221h';"),'chưa bump cache Service Worker cho bản cập nhật hiện tại');
+  assert.ok(sw.includes("const VER = 'cubong-v20261222a';"),'chưa bump cache Service Worker cho bản cập nhật hiện tại');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -369,7 +369,7 @@ testCase('EDU-37: toàn bộ bài Toán chính được phân loại theo chủ 
 });
 testCase('EDU-38: bố mẹ xem và giao từng đề biến thể từ giao diện Góc bố mẹ',()=>{
   assert.ok(index.includes('function mathVariantAssignmentPanel(screen)'),'thiếu khu vực quản lý đề biến thể trong Góc bố mẹ');
-  assert.ok(index.includes('data-assigned-variant=')&&index.includes("v.mathVariantIds=[...ids]"),'thiếu lưu danh sách đề biến thể được giao');
+  assert.ok(index.includes('data-assigned-variant=')&&index.includes('giveIt(id,true)'),'thiếu lưu danh sách đề biến thể được giao');
   assert.ok(index.includes('Đã giao ${ids.size} / ${all.length} đề.'),'thiếu số lượng đề đã giao');
   assert.ok(index.includes('mathVariantAssignmentPanel(screen)'),'chưa gắn danh sách đề vào giao diện bố mẹ');
 });
@@ -383,7 +383,7 @@ testCase('EDU-39: đề biến thể được giao xuất hiện trên giao di�
 testCase('EDU-40: điện thoại bố mẹ tự làm mới danh sách sau khi đồng bộ dữ liệu biến thể',()=>{
   assert.ok(index.includes('x0=JSON.stringify(X())'),'thiếu chụp trạng thái cấu hình trước đồng bộ');
   assert.ok(index.includes('JSON.stringify(X())!==x0))parentAll(1)'),'không làm mới Góc bố mẹ khi dữ liệu đề biến thể vừa đồng bộ');
-  assert.ok(index.includes("const APPV='2026-12-21f'"),'chưa cập nhật mã phiên bản giao diện');
+  assert.ok(index.includes("const APPV='2026-12-22a'"),'chưa cập nhật mã phiên bản giao diện');
   assert.ok(index.includes('mathVariantAssignCount'),'thiếu trạng thái số lượng đề được giao');
 });
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{
@@ -399,7 +399,14 @@ testCase('EDU-43: Góc bố mẹ có lối vào Giao bài riêng và cuộn đú
   assert.ok(index.includes("b('assign','🎯 Giao bài',t==='assign','pvAssign')"),'thiếu tab Giao bài riêng');
   assert.ok(index.includes('assign:()=>parentAll()'),'tab Giao bài chưa mở khu vực thiết lập');
   assert.ok(index.includes('id="pvAssign"'),'thiếu điểm đến Giao bài');
-  assert.ok(index.includes('Thực hiện theo 3 bước')&&index.includes('Chọn chế độ')&&index.includes('Chọn bài/đề')&&index.includes('Tạo đề riêng'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
+  assert.ok(index.includes('App tự giao bài mỗi ngày')&&index.includes('Giao thêm một bài')&&index.includes('data-give=')&&index.includes('Tạo đề riêng'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
+});
+testCase('EDU-47: giao thêm bài không ẩn bài khác, chỉ bố mẹ chấm tự luận, đề đi qua kho riêng',()=>{
+  assert.ok(!index.includes("cfg.mode='selected'"),'tạo đề không được tự chuyển sang chế độ chỉ bài được chọn');
+  assert.ok(index.includes('function scMode(sc)')&&index.includes('viewMode=scMode(screenCfg)'),'thiếu chốt chống trống màn hình của con');
+  const a=index.indexOf('const submitEssay=got=>{'),block=index.slice(a,index.indexOf('btn.onclick=()=>submitEssay',a));
+  assert.ok(a>0&&!block.includes('essayReview')&&!block.includes('sampleAnswer'),'máy con không được tự chấm hoặc xem đáp án mẫu khi nộp');
+  assert.ok(index.includes('const X_BIG={custom:1,qbank:1,mathVariants:1}')&&index.includes('function syBlobs(j)'),'đề phải đi qua kho riêng, không nằm trong gói cài đặt');
 });
 testCase('EDU-44: bài tự luận hỗ trợ viết tay cảm ứng và lưu nét viết',()=>{
   assert.ok(index.includes('id="essayCanvas"')&&index.includes('touch-action:none'),'thiếu vùng viết tay hỗ trợ cảm ứng');

@@ -31,7 +31,23 @@
 - **Dữ liệu (V2):** không đổi cấu trúc khoá `shushi_*`; không có bản beta trên máy bé (cùng origin = chung bộ nhớ); kiểm thử chỉ trên `localhost` với dữ liệu giả `tests/v2/fixtures.js`.
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
+- **Giao bài (từ 22a):** app tự giao hằng ngày; bài bố mẹ giao thêm đứng ĐẦU "Bài hôm nay" và KHÔNG ẩn bài, trò chơi, ôn tập khác (`screen.items` + `screen.at`, `gvList`, `giveIt`). Tạo đề không tự đổi chế độ. Chế độ "chỉ hiện bài được chọn" chỉ có hiệu lực trong ngày và tự tắt khi xong hoặc khi máy con chưa nhận được bài (`scMode`): máy con không bao giờ trống màn.
+- **Tự luận (từ 22a):** chỉ bố mẹ chấm, trong Góc bố mẹ (`cb_es`, `esCard`). Máy con không có nút Đạt, không thấy đáp án mẫu; câu chờ chấm không tính đúng/sai, không vào điểm.
+- **Dữ liệu dài (từ 22a):** đề riêng, đề biến thể, tự luận đi qua kho riêng của Code-v5 (`syBlobs`, khoá q/m/e). KHÔNG đưa vào payload `x`: máy chủ bỏ giá trị dài. Id đề ≤ 8 ký tự (`nid`). Mã máy chủ: `tests/v2/cong-cu/gs-v5.js`. Sửa giao bài/đồng bộ thì chạy `node tests/v2/cong-cu/giao-bai-hai-may.js` (và `--v4`).
+- **Câu đọc hiểu (từ 22a):** phương án sai dài tương đương đáp án, để con không đoán theo độ dài.
+
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22a – giao bài hai máy, trang Giao bài gọn, đọc hiểu và hình học HK1
+- **Giao bài:** sửa lỗi đề riêng/đề biến thể không sang máy con và máy con mất hết bài; lưu đề xong không còn lỗi JS. Máy con báo lại "đã nhận", "đã xong", Bài hôm nay của con. Máy chủ đồng bộ cần **Code-v5** để đề riêng, đề biến thể, tự luận sang máy khác; chưa cập nhật thì app vẫn chạy như cũ và báo rõ.
+- **Trang 🎯 Giao bài** tách khỏi Thiết lập, còn khoảng 2 màn hình điện thoại (trước hơn 10): app tự giao, giao thêm 1 chạm có gợi ý + ô tìm, danh sách đã giao, đề của bố mẹ; phần ít dùng gập vào "Tuỳ chọn thêm". Trang tạo đề mở riêng.
+- **Tự luận:** bố mẹ chấm trên máy bố mẹ, xem được nét viết tay của con. Câu điền: bỏ qua dấu cách ("24+15=39" = "24 + 15 = 39").
+- **Tiếng Việt:** thêm chặng Đọc hiểu (đoạn tự soạn, 4 câu) cho tuần 10–17, 19–26; viết lại phương án sai của các câu dễ đoán (đáp án đúng dài nhất: 55/76 câu → 41/140 câu).
+- **Toán:** t81 Điểm, đoạn thẳng, ba điểm thẳng hàng (Bài 25, 27), t82 Xem lịch tháng (Bài 30–31); 6 dạng mới, thêm vào t15, t16, t51, t52.
+- Nhỏ: máy con hỏi máy chủ gọn hơn (`lite`), nút "Theo chủ đề/Theo tuần" đủ 48px, lời chào ngắn lại, khung đọc hiểu cao hơn.
+
+### 2026-12-19 đến 21 · Ghi bù các bản sửa trên GitHub (21a–21f)
+- Giao bài theo chế độ hiển thị, tạo đề riêng (nhập tay, Word, đường link), ngân hàng câu hỏi, câu điền đáp án và tự luận (viết tay, giọng nói), đề Toán biến thể sau đề kiểm tra, Tiếng Việt đủ 35 tuần, ngân hàng Toán theo chủ đề/tuần, thông báo bản mới, sửa chồng tiếng (`yes()` không phát lời khen để không đè tiếng đọc).
 
 ### 2026-12-19 · PR nháp Giai đoạn 2 – sửa metadata bài Toán t10
 - Đổi chap của t10 (Bài 13–14, bài toán nhiều hơn/ít hơn) từ Chủ đề 4 về Chủ đề 2: Phép cộng, phép trừ trong phạm vi 20.

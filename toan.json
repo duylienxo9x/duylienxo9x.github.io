@@ -189,6 +189,28 @@
    "sgk": "Bài 13–14"
   },
   {
+   "id": "t81",
+   "no": 81,
+   "chap": "Chủ đề 5: Hình phẳng",
+   "title": "Điểm, đoạn thẳng, ba điểm thẳng hàng",
+   "vi": "Đường thẳng, đường cong, đo và vẽ đoạn thẳng",
+   "color": "#38b6ff",
+   "sticker": "📏",
+   "intro": "Đoạn thẳng AB nối điểm A với điểm B. Kéo dài đoạn thẳng về hai phía, ta được đường thẳng AB. Ba điểm cùng nằm trên một đường thẳng là ba điểm thẳng hàng. Khi đo, con đặt vạch 0 của thước trùng với một đầu đoạn thẳng.",
+   "gen": [
+    "diem-doan",
+    "thang-hang",
+    "do-doan",
+    "ve-doan"
+   ],
+   "weeks": [
+    14,
+    15
+   ],
+   "sgk": "Bài 25, 27",
+   "nguon": "SGK Toán 2 Kết nối tri thức tập 1, Bài 25 tr.98–101 (Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng), Bài 27 tr.106–109 (Vẽ đoạn thẳng). Đối chiếu phân phối chương trình KNTT trên hoatieu.vn; câu hỏi và hình tự soạn"
+  },
+  {
    "id": "t11",
    "no": 11,
    "chap": "Chủ đề 5: Hình phẳng",
@@ -205,7 +227,7 @@
     14,
     15
    ],
-   "sgk": "Bài 25–28"
+   "sgk": "Bài 26–28"
   },
   {
    "id": "t12",
@@ -224,6 +246,25 @@
     16
    ],
    "sgk": "Bài 29–32"
+  },
+  {
+   "id": "t82",
+   "no": 82,
+   "chap": "Chủ đề 6: Ngày – giờ, giờ – phút",
+   "title": "Xem lịch tháng",
+   "vi": "Tờ lịch, số ngày trong tháng",
+   "color": "#ff7a59",
+   "sticker": "🗓️",
+   "intro": "Tờ lịch tháng có 7 cột, từ thứ Hai đến Chủ nhật. Muốn biết một ngày là thứ mấy, con tìm số ngày rồi nhìn lên đầu cột. Muốn biết tháng có bao nhiêu ngày, con nhìn số cuối cùng.",
+   "gen": [
+    "to-lich",
+    "so-ngay-thang"
+   ],
+   "weeks": [
+    16
+   ],
+   "sgk": "Bài 30–31",
+   "nguon": "SGK Toán 2 Kết nối tri thức tập 1, Bài 30 tr.116–118 (Ngày – tháng), Bài 31 tr.119–121 (Thực hành xem đồng hồ, xem lịch). Đối chiếu giáo án Bài 30 trên vietjack.com và phân phối chương trình trên hoatieu.vn; câu hỏi và tờ lịch tự soạn"
   },
   {
    "id": "t13",
@@ -293,7 +334,11 @@
     "gap-khuc",
     "dong-ho",
     "ngay-thang",
-    "hinh",
+    "thang-hang",
+    "do-doan",
+    "to-lich",
+    "diem-doan",
+    "so-ngay-thang",
     "dong-ho"
    ],
    "weeks": [
@@ -310,7 +355,7 @@
    "color": "#bb6bd9",
    "sticker": "🏆",
    "test": true,
-   "n": 12,
+   "n": 14,
    "intro": "",
    "gen": [
     "so-sanh",
@@ -324,7 +369,9 @@
     "gap-khuc",
     "dong-ho",
     "ngay-thang",
-    "hon-kem"
+    "hon-kem",
+    "do-doan",
+    "to-lich"
    ],
    "weeks": [
     17,
@@ -960,7 +1007,9 @@
    "gen": [
     "hinh",
     "gap-khuc",
-    "gap-khuc-go"
+    "gap-khuc-go",
+    "thang-hang",
+    "do-doan"
    ],
    "weeks": [
     18
@@ -981,7 +1030,8 @@
     "kg-lit",
     "kg-lit-go",
     "dong-ho",
-    "ngay-thang"
+    "ngay-thang",
+    "to-lich"
    ],
    "weeks": [
     18
