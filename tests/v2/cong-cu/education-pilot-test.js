@@ -324,7 +324,7 @@ testCase('EDU-30: đề thi thử mặc định 40 phút, mẫu Word mới và g
   assert.ok(index.includes('chưa giao cho con; bố mẹ kiểm tra rồi bấm Lưu và giao bài.'),'import có nguy cơ tự giao bài');
 });
 testCase('EDU-31: đổi cache Service Worker để thiết bị nhận bản đề thi mới',()=>{
-  assert.ok(sw.includes("const VER = 'cubong-v20261222d';"),'chưa bump cache Service Worker cho bản cập nhật hiện tại');
+  assert.ok(sw.includes("const VER = 'cubong-v20261222e';"),'chưa bump cache Service Worker cho bản cập nhật hiện tại');
   assert.ok(sw.includes("self.skipWaiting()")&&sw.includes('self.clients.claim()'),'Service Worker không tự kích hoạt bản mới');
 });
 testCase('EDU-32: import nhiều DOCX tạo đề riêng, xem trước và xác nhận trước khi giao',()=>{
@@ -383,7 +383,7 @@ testCase('EDU-39: đề biến thể được giao xuất hiện trên giao di�
 testCase('EDU-40: điện thoại bố mẹ tự làm mới danh sách sau khi đồng bộ dữ liệu biến thể',()=>{
   assert.ok(index.includes('x0=JSON.stringify(X())'),'thiếu chụp trạng thái cấu hình trước đồng bộ');
   assert.ok(index.includes('JSON.stringify(X())!==x0))parentAll(1)'),'không làm mới Góc bố mẹ khi dữ liệu đề biến thể vừa đồng bộ');
-  assert.ok(index.includes("const APPV='2026-12-22d'"),'chưa cập nhật mã phiên bản giao diện');
+  assert.ok(index.includes("const APPV='2026-12-22e'"),'chưa cập nhật mã phiên bản giao diện');
   assert.ok(index.includes('mathVariantAssignCount'),'thiếu trạng thái số lượng đề được giao');
 });
 testCase('EDU-34: ngân hàng Toán chuyển được giữa chủ đề và tuần, giữ nguyên dữ liệu gốc',()=>{

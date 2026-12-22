@@ -42,6 +42,11 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22e – Tiếng Việt: sai nhiều thì chưa nhận sao (bố mẹ yêu cầu 22/12)
+- Nghe chọn từ, Điền vần, Đọc hiểu (và các cấp ng/ngh dùng chung `vlv`), Từ và câu: phải đúng ngay lần đầu khoảng 2/3 số câu mới nhận sao (`need23`: 3→2, 4→3, 5→3, 6→4, 8→5), cùng mức Thử thách Toán. Trước đây làm hết là có sao.
+- Chưa đủ thì vẫn chữa bài, rồi hiện "Gần được rồi!" (`starMiss`) với Làm lại / Để lần sau. Để lần sau trong Bài hôm nay thì "Học tiếp" chuyển sang việc khác trước (`PSKIP`).
+- Quy tắc: sao đã có không bị mất. Vẫn 2 lần chọn mỗi câu: dùng `meta.need`, không dùng `pass` (hạ còn 1 lần).
+
 ### 2026-12-22 · Bản 2026-12-22d – giảm thao tác đợt 1 (bố mẹ chọn 22/12)
 - **Con:** bài giảng Toán tự chạy, trước đây con phải bấm "Tiếp" 9–16 lần; bài mẫu thứ hai thành câu con tự làm (có ghi nhật ký như câu khác); học xong luyện tập luôn. Kế hoạch của ngày đang dở giữ nguyên, có hiệu lực từ ngày hôm sau.
 - **Bố mẹ:** Tổng quan từ 3,4 màn hình còn khoảng 1,1; nút "Xem câu sai", "+15 phút" khi con sắp hết giờ, nút Giao ở gợi ý và ở từng kỹ năng (`gxBtn`, `gxOn`, chỉ gọi `giveIt`). Làm mới 20 giây giữ nguyên vị trí cuộn và phần đang mở.
