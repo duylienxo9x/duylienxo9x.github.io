@@ -1,0 +1,25 @@
+<!-- CSS: hộp thoại, màn khoá -->
+<style>
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
+#lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:linear-gradient(#1d2a4d,#3b4a8a)}
+#lock .lockbox{background:#fff;border-radius:28px;max-width:520px;width:100%;padding:24px;text-align:center;font-size:20px}
+#lock h2{margin:8px 0;color:#1d2a4d}
+.bnote{background:var(--soft);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:18px}.bnew{font-size:19px;margin-top:6px;animation:pop .5s}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.bdg{border-radius:16px;padding:6px;background:#eef0f5;color:#8a90a0;display:grid;justify-items:center;font-size:14px}.bdg span{font-size:30px}.bdg.got{background:#fff;color:#1d2a4d;border:3px solid var(--bc);box-shadow:0 3px 0 var(--bc)}.bdg small{font-size:12px}
+.box{background:var(--card);color:var(--ink);border-radius:30px;padding:26px;max-width:560px;width:100%;text-align:center;display:grid;gap:14px;max-height:90vh;overflow:auto}
+.box h3{font-size:32px}
+.box table{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
+.box td,.box th{padding:6px;border-bottom:1px solid var(--soft)}
+.book{background:repeating-linear-gradient(0deg,transparent 0 27px,#38b6ff22 27px 28px),#fffdf5;border-radius:22px;padding:14px;border:3px dashed #ffc93c}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:12px}
+.stk button{background:none;padding:0;border-radius:18px;display:grid;justify-items:center;gap:2px;color:#1d2a4d;font-size:13px;font-weight:700;line-height:1.15;min-height:0}
+.stk svg{width:100%;max-width:110px;filter:drop-shadow(0 4px 3px #0003)}
+.stk .got svg{animation:float 3s ease-in-out infinite;animation-delay:var(--d)}
+.stk .off svg{filter:grayscale(1) opacity(.45)}
+@keyframes float{50%{transform:translateY(-5px) rotate(var(--r))}}
+.bigstk{width:min(70vw,240px);margin:auto;filter:drop-shadow(0 8px 6px #0004);animation:win 1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes win{0%{transform:scale(0) rotate(-200deg)}100%{transform:scale(1) rotate(0)}}
+.shine{animation:sh 2.4s linear infinite}@keyframes sh{0%{transform:translateX(-140px) rotate(25deg)}60%,100%{transform:translateX(140px) rotate(25deg)}}
+.meter{height:16px;background:var(--soft);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffc93c,#ff5c8a)}
+.confetti{font-size:70px;animation:pop .6s 2}
+</style>

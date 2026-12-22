@@ -1,0 +1,60 @@
+/* ---------- làm đề kiểm tra và đề riêng ---------- */
+function ttest(i){const EX=cur.exam;let qs=[];
+ if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.g=g;q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
+ else{const n=cur.n||10;qs=genUniqueQs(cur,n);if(!qs.length){toast('Chưa thể tạo đủ câu hỏi mới cho đề này. Con thử lại sau nhé.');return}}
+ qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
+ let k=0,tm=null,hU=0;const res=[],HL=hintMax(qs.length);$('#btnBack').onclick=()=>{if(k>0&&k<qs.length){modal('<div class="confetti">🤔</div><h3>Con dừng bài kiểm tra?</h3><p>Bài đang làm sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();clearInterval(tm);PLAN=null;openUnit(cur.id)};return}askLeave(()=>{clearInterval(tm);openUnit(cur.id)})};
+ const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,sl:q.sl};
+  const sec=EX&&EX[q.sec];if(EX&&q.lab==='a')speak(`Bài ${q.sec+1}. ${sec.title}`,'vi');
+  $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}<button class="ghost" id="hintBtn" ${hU>=HL?'disabled':''}>💡 ${hU>=HL?'Hết lượt gợi ý':'Gợi ý (còn '+(HL-hU)+' lần)'}</button></div><div id="hintBox"></div><div id="scrBox"></div><div id="ansArea"></div>`;
+  /* gợi ý: không trừ điểm, tối đa 10% số câu/ý (làm tròn lên), không tự hiện */
+  const showHint=()=>{if(q.hinted||hU>=HL||!hb.isConnected)return;q.hinted=true;hU++;const H=solve(q).hint;hb.remove();$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(H)}</b><br><small>Bài này con còn ${HL-hU} lần gợi ý.</small></div>`;speak(H,'vi')};
+  const hb=$('#hintBtn');hb.onclick=showHint;
+  if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q);fitScr()};
+  $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
+  const go=(ok,got)=>{clearInterval(tm);res.push({q,ok,got});logAns(q,got,ok,q.hinted?1:0);k++;setTimeout(next,700)};
+  if(q.col||q.typ){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)},1);$('#ansArea').querySelector('#hint').remove()}
+  else{$('#ansArea').innerHTML=`<div class="topts">${q.opts.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
+   $('#ansArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];if(b.disabled)return;b.classList.add('sel');$('#ansArea').querySelectorAll('.opt').forEach(x=>x.disabled=true);go(o===q.ans,o)})}};
+ const result=()=>{const wr=res.filter(x=>!x.ok),cr=x=>x.ok?1:0,sc=res.filter(x=>x.ok).length,nh=res.filter(x=>x.q.hinted).length;let ten=Math.round(res.reduce((t,x)=>t+cr(x),0)/qs.length*40)/4;
+  if(EX)ten=Math.round(res.reduce((t,x)=>t+cr(x)*x.q.w,0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
+  const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
+  const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si).reduce((t,x)=>t+cr(x)*x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
+  let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs);sync();
+  setProg(1,1);
+  $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${String(ten).replace('.',',')} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}${nh?' · dùng gợi ý '+nh+' lần':''}</p><div class="hintbox" id="rmk">${esc(remark(sc,qs.length,res))}</div>${tbl}
+  <div id="fixFlow"></div><div class="fix${wr.length?' hide':''}" id="fixAll"><h3 style="text-align:left;margin:14px 0 4px">📝 Cả bài</h3>${res.map((x,j)=>{const s=solve(x.q),st=x.ok?(x.q.hinted?'💡':'✅'):'❌';return `<details ${x.ok?'':'open'}><summary>${st} ${EX?'Bài '+(x.q.sec+1)+x.q.lab+')':'Câu '+(j+1)+'.'} ${esc(x.q.q)}</summary>${x.q.pic&&!x.q.col?'<div class="mpic">'+x.q.pic+'</div>':''}<p style="margin:6px 0">Con trả lời: <b style="color:${x.ok?'var(--green)':'var(--pink)'}">${esc(x.got||'—')}</b> · Đáp án đúng: <b style="color:var(--green)">${esc(x.q.ans)}</b></p><div class="hintbox">Cách làm: ${esc(s.hint)}</div><ol class="steps">${s.sol.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><button class="ghost" data-fx="${j}">🔊 Nghe cách làm</button></details>`}).join('')}</div>
+  <div class="row${wr.length?' hide':''}" id="finRow"><button class="ghost" id="redo">Làm lại</button><button class="big" id="fin">${pass?'Nhận sao ⭐':'Về bài học'}</button></div>`;
+  const p0=speak(`Con được ${String(ten).replace('.',',')} điểm. `+remark(sc,qs.length,res)+(wr.length?' Mình cùng chữa các câu sai nhé.':''),'vi');
+  if(wr.length)fixFlow($('#fixFlow'),wr,()=>{$('#fixFlow').innerHTML='<div class="hintbox">✅ Con đã chữa xong '+wr.length+' câu sai. Lần sau con nhớ cẩn thận nhé!</div>';$('#fixAll').classList.remove('hide');$('#finRow').classList.remove('hide')},p0);
+  $('#stage').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const s=solve(res[+b.dataset.fx].q);const x=res[+b.dataset.fx];speak((x.ok?'':'Con chọn '+(x.got||'chưa trả lời')+'. Đáp án đúng là '+x.q.ans+'. ')+s.hint+'. '+s.sol.join('. '),'vi')});
+  $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
+ next();
+}
+function saveCustomQuizResult(id,ok,total,expired,points,totalPoints){
+ const H=histOf(),score=Number.isFinite(+points)&&+totalPoints>0?Math.round((+points/+totalPoints)*100)/10:Math.round(ok/Math.max(1,total)*10);H.push({i:id,t:Date.now(),s:score,c:ok,q:total,points:+points||0,totalPoints:+totalPoints||0,expired:expired?1:0});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
+}
+function cquiz(i){
+ const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.say||q.q.replace(/_+/g,' chỗ trống '),after:q.after||q.ans,lang:q.lang||'vi',show:true,pic:q.lang==='en'&&mute('en')&&!audParts(q.say)?'<div class="psg">'+esc(q.say)+'</div>':q.psg&&u.psg?'<div class="psg"><b>'+esc(u.psg.t)+'</b> <span class="psh">(kéo để đọc tiếp)</span><br>'+esc(u.psg.x).replace(/\n/g,'<br>')+'</div>':q.pic}));
+ const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total,points,totalPoints,pend})=>{
+  if(assessment.finished||assessment.expired)return;assessment.finished=true;clearTimeout(assessment.timer);
+  if(total>0)saveCustomQuizResult(u.id,ok,total,false,points,totalPoints);const wt=pend?pend+' câu tự luận chờ bố mẹ chấm.':'';toast(total>0?'Con hoàn thành bài kiểm tra: '+ok+'/'+total+' câu đúng · '+(Math.round((points/(totalPoints||1))*100)/10).toString().replace('.',',')+'/10 điểm.'+(wt?' '+wt:''):'Con đã nộp bài. '+wt);
+ }};
+ activeCustomAssessment=assessment;
+ if(+u.timeLimit>0)assessment.timer=setTimeout(()=>{
+  if(assessment.finished||assessment.expired)return;assessment.expired=true;
+  const ok=ACC&&ACC.u===u.id?ACC.ok:0,points=ACC&&ACC.u===u.id?ACC.points||0:0,totalPoints=qs.reduce((a,q)=>a+(+q.points||0),0)||10;saveCustomQuizResult(u.id,ok,qs.length,true,points,totalPoints);
+  toast('Đã hết thời gian. Kết quả: '+ok+'/'+qs.length+' câu đúng.');stepDone(i);
+ },Math.max(1,+u.timeLimit)*60000);
+ if(!u.psg)return tquiz(i,qs,assessment);
+ /* đề có bài đọc: cho con đọc trọn bài trước rồi mới vào câu hỏi */
+ setProg(0,1);$('#stage').innerHTML=`<div class="ask">📖 Con đọc thầm bài này rồi làm đề nhé</div><div class="rdp full">${qs.find(q=>q.psg).pic}</div><p style="font-size:15px;color:#667">Khi trả lời câu hỏi con vẫn xem lại được bài.</p><div class="row"><button class="big" id="go">Con đọc xong rồi →</button></div>`;
+ $('#go').onclick=()=>tquiz(i,qs,assessment);
+}
+/* Tiếng Việt: đúng ngay lần đầu khoảng 2/3 số câu mới nhận sao (cùng mức 4/6 của Thử thách Toán). Dùng meta.need, không dùng pass vì pass hạ còn 1 lần chọn. */
+const need23=n=>({need:Math.round(n*2/3)}),PSKIP={};
+function starMiss(i,ok,n,need){QZ=0;ACC=null;micStop();const had=progOf(cur.id)[i],t=had?'Con vẫn giữ ngôi sao cũ. Làm lại để nhớ kỹ hơn nhé!':'Cần đúng '+need+' câu để nhận ngôi sao. Mình làm lại nhé!';
+ modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${n} câu ngay lần đầu. ${t}</p><div class="row"><button class="big" id="mOk">Làm lại</button><button class="ghost" id="mLater">Để lần sau</button></div>`);speak('Gần được rồi! '+t,'vi');
+ $('#mOk').onclick=()=>{closeModal();const bk=$('#btnBack').onclick;play(i);$('#btnBack').onclick=bk};
+ /* để lần sau: trong Bài hôm nay thì "Học tiếp" chuyển sang việc khác trước, không kẹt ở chặng này */
+ $('#mLater').onclick=()=>{closeModal();if(PLAN){PSKIP[PLAN.key]=1;PLAN=null;show('home')}else{PSKIP[cur.id+':'+i]=1;openUnit(cur.id)}}}

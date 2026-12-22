@@ -6,8 +6,9 @@
 1. Hỏi bố mẹ trước khi đẩy code lên GitHub / đăng lên app.
 2. **Chỉ đẩy đúng phần vừa sửa, không ghi đè cả file.** Trước khi đăng: kéo bản mới nhất trên `main`, áp bản sửa lên trên (rebase/apply diff), kiểm tra các cải tiến của lần trước vẫn còn. Không bao giờ đẩy lại một bản cũ đã chờ lâu (bản chờ 1,2 đẩy sau sẽ xoá mất 3,4 đã đăng).
 3. Trước khi sửa: giao 1 agent rà soát (chỉ đọc) đối chiếu nhật ký này + code để không gỡ mất cải tiến đã chốt.
-4. Tiết kiệm token: chỉ đọc đúng đoạn code cần sửa (grep/sed theo dòng), không mở cả `index.html`; sửa nhỏ thì kiểm thử nhanh phần liên quan (`node tests/e2e.js --only=<id>`), chỉ chạy đủ bộ khi sửa lớn.
-5. Mỗi bản đăng: đổi nhãn "Phiên bản" trong `index.html` và `VER` trong `sw.js`.
+4. Tiết kiệm token: chỉ đọc đúng đoạn code cần sửa (grep/sed theo dòng), không mở cả `index.html`, mở đúng file trong `src/`; sửa nhỏ thì kiểm thử nhanh phần liên quan (`node tests/e2e.js --only=<id>`), chỉ chạy đủ bộ khi sửa lớn.
+5. **Mã nguồn ở `src/` (từ 22t), `index.html` là file ghép ra:** sửa trong `src/`, chạy `node cong-cu/ghep.js`, đọc `src/DOC-TRUOC.md` để biết sửa gì ở file nào. Lỡ sửa thẳng `index.html` thì chạy `node cong-cu/ghep.js --tach`.
+6. Mỗi bản đăng: chỉ đổi `APPV` trong `src/10-nen-tang-luu-tru.js` rồi ghép, `VER` trong `sw.js` tự đổi theo.
 
 ## Quy tắc sản phẩm đã chốt (không được gỡ)
 - Toán theo *Kết nối tri thức*, Tiếng Việt theo tuần SGK KNTT; Tiếng Anh *Global Success*. Không ghi tên bé trong code.
@@ -52,6 +53,13 @@
 - **Trò chơi đổi câu mỗi ván (từ 22s):** mọi trò thưởng chọn câu qua `frPick`/`frNew`/`frWords`, tránh câu vừa hỏi (`shushi_frc`, tối đa 60 câu mỗi trò, chỉ lưu trên máy). Chỉ trộn bài con đã học, không lấy bài Toán nâng cao; luôn có câu của bài đang chọn.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22t – Tách code thành từng phần (bố mẹ yêu cầu 22/12)
+- App không đổi gì với con và bố mẹ: vẫn một file `index.html`, cùng dữ liệu, cùng màn hình. Không tách thành nhiều file lúc chạy để tránh máy con tải lệch bản và để học được khi mất mạng.
+- `src/` gồm 43 phần theo chức năng; `cong-cu/ghep.js` ghép lại, có `--kiem` (GitHub chạy mỗi lần đẩy) và `--tach`.
+- `FUN` là danh sách trò chơi duy nhất (thay `FUN`, `GAMES`, `funList`, bảng trong `playFun`). `CONG_TAC` là danh sách nút bật/tắt duy nhất.
+- `parentAll` chia theo trang: `giaoBaiThemHtml/On`, `soanDeHtml/On`, `thietLapHtml/On` (5 mục `tl…Html`). **Quy tắc:** cả ba trang luôn được vẽ, trang không xem thì ẩn; không giữ `customDraft` trong biến riêng qua các nút.
+- Đã so bản cũ và mới với cùng dữ liệu, cùng giờ, cùng số ngẫu nhiên: mọi bài, chặng, trò chơi và Góc bố mẹ giống nhau.
 
 ### 2026-12-22 · Bản 2026-12-22s – Trò chơi đổi câu hỏi sau mỗi ván
 - **Lỗi:** Bắt bong bóng và Ô cửa bí mật chỉ lấy từ của một bài (thường 3 từ cho 5 câu) nên ván nào cũng y như nhau; Câu cá lặp 7 chữ cái; Qua suối chỉ một bài nên hay gặp lại câu.

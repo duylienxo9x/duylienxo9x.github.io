@@ -1,0 +1,72 @@
+/* ---------- giấy nháp ---------- */
+function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
+ /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
+ let st=null,m;
+ if(m=s.match(/^⬜ ([+-]) (\d+) = (\d+)/))st=[{n:[m[3],m[2]],op:m[1]==='+'?'-':'+'}];
+ else if(m=s.match(/^(\d+) ([+-]) ⬜ = (\d+)/))st=[{n:m[2]==='+'?[m[3],m[1]]:[m[1],m[3]],op:'-'}];
+ else if(m=s.match(/(?:^|: )(\d+(?: [+-] \d+)+)/)){const t=m[1].split(' ');st=[];for(let k=1;k<t.length;k+=2)st.push({n:[k===1?t[0]:'',t[k+1]],op:t[k]})}
+ else if(gk){const n=(s.match(/\d+(?= cm| dm| m\b)/g)||s.match(/\d+/g)||[]).slice(0,4);if(n.length>1){st=[];for(let k=1;k<n.length;k++)st.push({n:[k===1?n[0]:'',n[k]],op:'+'})}}
+ if(q.nocol)st=null;
+ const free=!q.nocol&&!st&&!/⬜|chục|×|\d : \d|chia|mỗi/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
+ if(free)st=[{n:s.match(/\d+/g).slice(0,2),op:'?',free:true}];
+ const R=q._scr||(q._scr={S:[]});if(R.st)st=R.st;else R.st=st;
+ box.innerHTML=`<div class="scr"><div class="tabs">${st?'<button class="ghost on" data-t="c">🔢 Đặt tính</button>':''}<button class="ghost${st?'':' on'}" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
+ const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
+ tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));t.dataset.t==='c'?colPad():drawPad()});
+ box.querySelector('#scrX').onclick=()=>{box.innerHTML=''};
+ let si=0,tmr=null;
+ const val=x=>{const v=x.res.join('').replace(/^0+(?=\d)/,'');return v};
+ const prep=k=>{const p=st[k];if(k>0){const a=val(st[k-1]);if(p.n[0]!==a){p.n[0]=a;p.res=null}}
+  const nums=p.n.map(x=>x||'0'),W=Math.max(...nums.map(x=>x.length)),r=p.op!=='-'?nums.reduce((t,x)=>t+ +x,0):nums.reduce((t,x,j)=>j?t-x:+x,0),RW=Math.max(W,String(Math.abs(r)).length);
+  if(!p.res||p.res.length!==RW){p.res=Array(RW).fill('');p.cy=Array(RW).fill('');p.cc=RW-1}};
+ function colPad(){clearTimeout(tmr);prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
+  const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
+  const ob=p.op!=='×'?`<button class="opb" id="opb" aria-label="Đổi dấu">${p.op==='-'?'−':p.op==='?'?'?':'+'}</button>`:`<span class="op">${p.op}</span>`;
+  const chips=st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}" ${k>si&&!st[k-1].res?.every(Boolean)?'disabled':''}>Phép ${k+1}: ${x.n[0]||'?'} ${x.op} ${x.n[1]}${x.res&&x.res.every(Boolean)?' = '+val(x):''}</button>`).join('')}</div>`:'';
+  const pick=p.free?`<div class="opPick"><p style="margin:4px 0;font-weight:700">${p.op==='?'?'Bài này làm phép cộng hay phép trừ? Con chọn nhé:':'Con đã chọn phép '+(p.op==='+'?'cộng':'trừ')+'. Muốn đổi thì chọn lại:'}</p><div class="row" style="gap:10px"><button class="ghost${p.op==='+'?' on':''}" data-op="+" style="font-size:26px;min-width:110px${p.op==='+'?';background:#3db4f2;color:#fff;outline:3px solid #1d2a4d':''}">＋ Cộng</button><button class="ghost${p.op==='-'?' on':''}" data-op="-" style="font-size:26px;min-width:110px${p.op==='-'?';background:#3db4f2;color:#fff;outline:3px solid #1d2a4d':''}">− Trừ</button></div></div>`:'';
+  B.innerHTML=`<div class="colw">${chips}${pick}<div class="col"><div class="crow cy"><span></span>${cy.map((v,k)=>k<RW-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${nums.map((n,k)=>row(n,k===nums.length-1?ob:'')).join('')}<div class="cline"></div><div class="crow"><span class="op"></span>${res.map((d,k)=>`<span class="cell ${k===p.cc?'act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
+   ${p.op==='?'?'':'<p class="note" style="margin:0">Bấm vào dấu <b>'+(p.op==='-'?'−':'+')+'</b> để đổi cộng ↔ trừ. Bấm ô nhỏ phía trên để ghi nhớ 1.</p>'}${si<st.length-1?'<p class="note" style="margin:0">Viết xong kết quả, Cú Bông chuyển sang phép tính tiếp theo.</p>':''}
+   <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div></div>`;
+  B.querySelectorAll('[data-st]').forEach(c=>c.onclick=()=>{si=+c.dataset.st;colPad()});
+  B.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{p.cc=+c.dataset.c;colPad()});
+  B.querySelectorAll('[data-cy]').forEach(c=>c.onclick=()=>{cy[+c.dataset.cy]=cy[+c.dataset.cy]?'':'1';colPad()});
+  const o=B.querySelector('#opb');if(o)o.onclick=()=>{if(p.op==='?'){const k=B.querySelector('.opPick');k&&k.animate&&k.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],400);return}p.op=p.op==='+'?'-':'+';p.res=null;colPad()};
+  B.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{if(p.op!==b.dataset.op){p.op=b.dataset.op;p.res=null}colPad()});
+  B.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const d=k.dataset.k;if(p.op==='?'){const o=B.querySelector('.opPick')||B.querySelector('#opb');if(o){o.animate&&o.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],400)}return}
+   if(d==='c'){res.fill('');cy.fill('');p.cc=RW-1;return colPad()}
+   if(d==='x'){if(!res[p.cc]&&p.cc<RW-1)p.cc++;res[p.cc]='';return colPad()}
+   res[p.cc]=d;if(p.cc>0)p.cc--;colPad();
+   if(si<st.length-1&&res.every(Boolean))tmr=setTimeout(()=>{si++;colPad()},900)})}
+ function drawPad(){clearTimeout(tmr);B.innerHTML='<canvas></canvas><div class="row"><button class="ghost" id="clr">🧽 Xoá bảng</button></div>';const cv=B.querySelector('canvas'),r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;
+  cv.width=r.width*dp;cv.height=r.height*dp;const g=cv.getContext('2d');g.scale(dp,dp);g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1d2a4d';let on=false,cs=null;
+  R.w=Math.round(r.width);R.h=Math.round(r.height);paintStrokes(g,R.S);g.beginPath();
+  const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);g.beginPath();g.moveTo(x,y);cs=[[Math.round(x),Math.round(y)]];R.S.push(cs)};
+  cv.onpointermove=e=>{if(!on)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke();const l=cs[cs.length-1];if(cs.length<400&&Math.abs(x-l[0])+Math.abs(y-l[1])>=3)cs.push([Math.round(x),Math.round(y)])};cv.onpointerup=cv.onpointercancel=()=>{on=false};
+  B.querySelector('#clr').onclick=()=>{g.clearRect(0,0,cv.width,cv.height);R.S.length=0}}
+ st?colPad():drawPad();
+}
+/* giấy nháp lưu lại cho bố mẹ xem: đặt tính gọn trong nhật ký (e.c), nét vẽ tay chỉ lưu trên máy (shushi_scr) */
+function paintStrokes(g,S){S.forEach(s=>{if(!s.length)return;g.beginPath();g.moveTo(s[0][0],s[0][1]);if(s.length<2)g.lineTo(s[0][0]+.1,s[0][1]);s.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.stroke()})}
+function scrPack(q){const R=q&&q._scr;if(!R)return null;
+ const c=(R.st||[]).filter(p=>p.res&&p.res.some(Boolean)).map(p=>[p.n.map(x=>x||'0').join(','),p.op,p.res.map(x=>x||'_').join(''),(p.cy||[]).map(x=>x||'_').join('')].join('|')).join(';').slice(0,90);
+ const S=(R.S||[]).filter(x=>x.length),d=S.length?{w:R.w,h:R.h,s:S.map(x=>x.map(p=>p.join(',')).join(' ')).join('|').slice(0,9000)}:null;
+ return c||d?{c,d}:null}
+function saveDraw(key,d){const D=LS('shushi_scr',{});D[key]=d;let K=Object.keys(D).sort((a,b)=>parseInt(a)-parseInt(b));while(K.length>150||(K.length>1&&JSON.stringify(D).length>6e5))delete D[K.shift()];LW('shushi_scr',D)}
+function colMini(c){return c.split(';').map(x=>{const[ns,op,res,cy]=x.split('|'),n=(ns||'').split(','),r=(res||'').replace(/_/g,' '),W=Math.max(r.length,...n.map(v=>v.length)),cl=v=>v.padStart(W,' ').split('').map(d=>`<span>${esc(d.trim())}</span>`).join('');
+ return `<div class="col mini">${/1/.test(cy||'')?`<div class="crow cy"><span></span>${cl((cy||'').replace(/_/g,' '))}</div>`:''}${n.map((v,k)=>`<div class="crow"><span class="op">${k===n.length-1?(op==='-'?'−':esc(op||'')):''}</span>${cl(v)}</div>`).join('')}<div class="cline"></div><div class="crow"><span class="op"></span>${cl(r)}</div></div>`}).join('')}
+function paintDraws(box,D){box.querySelectorAll('canvas.rvd').forEach(cv=>{const d=D[cv.dataset.dr];if(!d)return;
+ const S=String(d.s||'').split('|').map(t=>t.split(' ').map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&p.every(v=>!isNaN(v)))),P=S.flat();if(!P.length)return cv.remove();
+ /* cắt sát phần con viết cho gọn */
+ const x0=Math.min(...P.map(p=>p[0]))-12,y0=Math.min(...P.map(p=>p[1]))-12,bw=Math.max(...P.map(p=>p[0]))+12-x0,bh=Math.max(...P.map(p=>p[1]))+12-y0,k=Math.min(1,260/bw,200/bh),dp=window.devicePixelRatio||1,w=Math.max(40,bw*k),h=Math.max(30,bh*k);
+ cv.style.width=w+'px';cv.style.height=h+'px';cv.width=w*dp;cv.height=h*dp;const g=cv.getContext('2d');g.scale(k*dp,k*dp);g.translate(-x0,-y0);g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1d2a4d';paintStrokes(g,S)})}
+function colHTML(a,b,op,show){const r=op==='+'?a+b:a-b,L=Math.max(String(a).length,String(b).length,String(r).length),pad=(x)=>String(x).padStart(L,' ').split('');
+ const row=(d,o)=>`<div class="crow"><span class="op">${o||''}</span>${d.map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
+ return `<div class="col">${row(pad(a))}${row(pad(b),op)}<div class="cline"></div>${row(show?pad(r):Array(L).fill('?'))}</div>`}
+function colHint(a,b,op){if(a>99||b>99)return colHint3(a,b,op);const ua=a%10,ub=b%10,ta=Math.floor(a/10),tb=Math.floor(b/10);
+ if(op==='+'){const s=ua+ub,c=s>=10?1:0;return `Hàng đơn vị: ${ua} cộng ${ub} bằng ${s}${c?', viết '+(s%10)+', nhớ 1':', viết '+s}. Hàng chục: ${ta} cộng ${tb} bằng ${ta+tb}${c?', thêm 1 bằng '+(ta+tb+1):''}, viết ${ta+tb+c}.`}
+ const c=ua<ub?1:0;return `Hàng đơn vị: ${c?ua+' không trừ được '+ub+', lấy 1'+ua+' trừ '+ub+' bằng '+(10+ua-ub)+', viết '+(10+ua-ub)+', nhớ 1':ua+' trừ '+ub+' bằng '+(ua-ub)+', viết '+(ua-ub)}. Hàng chục: ${c?tb+' thêm 1 bằng '+(tb+1)+', '+ta+' trừ '+(tb+1)+' bằng '+(ta-tb-1):ta+' trừ '+tb+' bằng '+(ta-tb)}, viết ${ta-tb-c}.`}
+function colQ(a,b,op){const r=op==='+'?a+b:a-b,s=op==='+'?' cộng ':' trừ ';return{q:`Đặt tính rồi tính: ${a} ${op} ${b}`,say:`Đặt tính rồi tính: ${a}${s}${b}`,ans:String(r),col:{a,b,op},pic:colHTML(a,b,op,false),showPic:colHTML(a,b,op,true),hint:colHint(a,b,op)}}
+G['dat-tinh-cong']=()=>{let a,b;do{a=RN(15,89);b=RN(5,99-a)}while(a%10+b%10<10||b<10&&Math.random()<.5);return colQ(a,b,'+')};
+G['dat-tinh-tru']=()=>{let a,b;do{a=RN(21,99);b=RN(5,a-10)}while(a%10>=b%10);return colQ(a,b,'-')};
+G['dat-tinh-kn']=()=>Math.random()<.5?(()=>{let a,b;do{a=RN(10,89);b=RN(10,99-a)}while(a%10+b%10>9);return colQ(a,b,'+')})():(()=>{let a,b;do{a=RN(20,99);b=RN(10,a-1)}while(a%10<b%10);return colQ(a,b,'-')})();
