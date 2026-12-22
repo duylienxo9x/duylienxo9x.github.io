@@ -40,9 +40,9 @@ function lnStop(){lnK++;clearTimeout(lnT);lnRun=false}
 const lnCan=()=>(!TST||__cb.anx)&&LS('shushi_anx',1)!==0,lnBtn=()=>lnCan()?`<div class="row"><button class="ghost" id="lnA">${lnOff?'▶ Tự chạy tiếp':'⏸ Dừng lại'}</button></div>`:'';
 function lnAuto(sel,p,text){lnStop();const b=$(sel);if(!b||!lnCan()||lnOff)return;const k=lnK,t0=Date.now(),w=String(text||'').split(/\s+/).length,min=1200+w*350;lnRun=true;
  /* máy không có giọng đọc thì speak() xong ngay: vẫn chờ đủ thời gian đọc chữ; giọng bị treo thì không chờ mãi */
- Promise.race([Promise.resolve(p).catch(()=>{}),new Promise(z=>setTimeout(z,6000+w*900))]).then(()=>{if(k!==lnK)return;
+ Promise.race([Promise.resolve(p).catch(()=>{}),new Promise(z=>setTimeout(z,6000+w*900))]).then(v=>{if(k!==lnK)return;
   const go=()=>{if(k!==lnK||!b.isConnected||!b.offsetParent)return;if(document.hidden||lockOn||!$('#modal').classList.contains('hide')){lnT=setTimeout(go,1000);return}lastAct=Date.now();b.click()};
-  lnT=setTimeout(go,Math.max(900,min-(Date.now()-t0)))})}
+  lnT=setTimeout(go,v===true?900:Math.max(900,min-(Date.now()-t0)))/* đọc xong thật (true) thì sang bước sau 0,9 giây, không chờ thêm */})}
 function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(gu,2);lnOff=false;
  const LS_=lsteps(cur);let li=0;
  /* đọc rồi hẹn tự bấm nút sel; "Nghe lại" đọc lại từ đầu và hẹn lại */

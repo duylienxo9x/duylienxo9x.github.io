@@ -55,6 +55,13 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22w – Nháp đặt tính đủ các phép, lời giải có tiếng đọc từng bước (bố mẹ báo lỗi)
+- Nháp bài lời văn hai bước (`loi-van-2b`, `pc4-2buoc`) trước chỉ có phép đầu, con dễ dừng ở kết quả phép 1. Nay có Phép 1, Phép 2 (`lvBuoc` lấy số từ `solve(q).sol`); kết quả con viết ở phép 1 tự sang phép 2, con tự chọn cộng/trừ ở TỪNG phép, không lộ dấu và đáp án. Bài "chum nào nhiều nước nhất" (`pc4-lonnhat`) có đủ 3 phép riêng. Kết quả ít chữ số hơn (20 - 14 = 6) vẫn sang được phép sau. Bài quy luật hình chỉ còn Vẽ tay.
+- Lời đọc: máy không có giọng Việt trước đây im ở mọi bước có số. Nay ghép từ mẩu ghi âm `audio/vi/m` + `manh.json` (`viManh`, `playManh`). Máy có giọng Việt vẫn dùng giọng máy, câu dài chia đoạn ngắn (`viDoan`) để không bị tắt giữa chừng; giọng máy im 3,5 giây thì chuyển sang mẩu ghi âm.
+- `lnAuto`: đọc xong thật (`speak` trả `true`) thì sang bước sau 0,9 giây, không chờ thêm. "Bước 1: 37 + 40" không còn đọc thành "1 chia 37"; đọc đủ "7 + 3 + 2".
+- `dangDoc()`: app có đang đọc hay không, dùng cho lời nhắc khác để không nói chồng.
+- Quy tắc: thêm dạng Toán hoặc sửa câu lời giải thì chạy `node tests/build-manh-vi.js` (chỉ tải mẩu còn thiếu), rồi `node tests/v2/cong-cu/nhap-va-loi-doc.js`.
+
 ### 2026-12-22 · Bản 2026-12-22v – Hỏi lại từ vựng Tiếng Anh và chính tả sau vài ngày
 - Bài hôm nay: việc "🧠 Nhớ lại từ đã học", mỗi ngày tối đa 8 câu (4 từ Tiếng Anh nghe chọn hình, 4 từ chính tả điền chữ còn thiếu; môn này thiếu từ thì lấy bù môn kia). Chỉ hỏi từ đã học và đến hẹn; dưới 3 từ thì để hôm khác. Không có từ hẹn thì danh sách như cũ.
 - **Lỗi:** một buổi học hỏi mỗi từ 2–3 lần nên từ nhảy 2–3 hộp, lần hỏi lại đầu tiên bị lùi đến 2–4 ngày. Nay mỗi ngày chỉ lên 1 hộp. Toán không đổi.

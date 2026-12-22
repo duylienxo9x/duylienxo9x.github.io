@@ -1,29 +1,36 @@
 /* ---------- giấy nháp ---------- */
+/* bài lời văn nhiều bước: lấy các phép tính nối nhau trong lời giải (chỉ lấy số, KHÔNG lấy dấu và kết quả). r = số hạng nào là kết quả phép trước (con tự tính ra) */
+function lvBuoc(q){let E=[];try{solve(q).sol.forEach(t=>{const m=!/^Thử lại/.test(t)&&t.match(/(?:^|: )(\d+) ([+-]) (\d+) = (\d+)/);if(m)E.push(m)})}catch(e){}
+ if(E.length<2)return null;const de=(q.q||'').match(/\d+/g)||[],R=[];
+ for(let k=0;k<E.length;k++){const n=[E[k][1],E[k][3]],t=k?E[k-1][4]:null,r=k?n[1]===t?1:n[0]===t?0:-1:-1;if(k&&r<0||n.some((x,j)=>j!==r&&!de.includes(x)))return null;if(r>=0)n[r]='';R.push({n,op:'?',free:true,r})}
+ return R}
 function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
  let st=null,m;
  if(m=s.match(/^⬜ ([+-]) (\d+) = (\d+)/))st=[{n:[m[3],m[2]],op:m[1]==='+'?'-':'+'}];
  else if(m=s.match(/^(\d+) ([+-]) ⬜ = (\d+)/))st=[{n:m[2]==='+'?[m[3],m[1]]:[m[1],m[3]],op:'-'}];
- else if(m=s.match(/(?:^|: )(\d+(?: [+-] \d+)+)/)){const t=m[1].split(' ');st=[];for(let k=1;k<t.length;k+=2)st.push({n:[k===1?t[0]:'',t[k+1]],op:t[k]})}
- else if(gk){const n=(s.match(/\d+(?= cm| dm| m\b)/g)||s.match(/\d+/g)||[]).slice(0,4);if(n.length>1){st=[];for(let k=1;k<n.length;k++)st.push({n:[k===1?n[0]:'',n[k]],op:'+'})}}
+ else if((m=[...s.matchAll(/(?:^|: )(\d+(?: [+-] \d+)+)/g)]).length){st=[];m.forEach(y=>{const t=y[1].split(' ');for(let k=1;k<t.length;k+=2)st.push({n:[k===1?t[0]:'',t[k+1]],op:t[k],r:k===1?-1:0})})}
+ else if(gk){const n=(s.match(/\d+(?= cm| dm| m\b)/g)||s.match(/\d+/g)||[]).slice(0,4);if(n.length>1){st=[];for(let k=1;k<n.length;k++)st.push({n:[k===1?n[0]:'',n[k]],op:'+',r:k===1?-1:0})}}
  if(q.nocol)st=null;
- const free=!q.nocol&&!st&&!/⬜|chục|×|\d : \d|chia|mỗi/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
- if(free)st=[{n:s.match(/\d+/g).slice(0,2),op:'?',free:true}];
+ const free=!q.nocol&&!st&&!/⬜|chục|×|\d : \d|chia|mỗi|quy luật/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
+ if(free)st=lvBuoc(q)||[{n:s.match(/\d+/g).slice(0,2),op:'?',free:true}];
  const R=q._scr||(q._scr={S:[]});if(R.st)st=R.st;else R.st=st;
  box.innerHTML=`<div class="scr"><div class="tabs">${st?'<button class="ghost on" data-t="c">🔢 Đặt tính</button>':''}<button class="ghost${st?'':' on'}" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
  const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));t.dataset.t==='c'?colPad():drawPad()});
  box.querySelector('#scrX').onclick=()=>{box.innerHTML=''};
  let si=0,tmr=null;
- const val=x=>{const v=x.res.join('').replace(/^0+(?=\d)/,'');return v};
- const prep=k=>{const p=st[k];if(k>0){const a=val(st[k-1]);if(p.n[0]!==a){p.n[0]=a;p.res=null}}
+ const val=x=>x.res?x.res.join('').replace(/^0+(?=\d)/,''):'',xong=x=>!!x.res&&/^ *\d+$/.test(x.res.map(d=>d||' ').join(''));/* ô bên trái được để trống: 20 - 14 = 6 */
+ /* kết quả con viết ở phép trước chuyển sang phép sau; con sửa phép trước thì phép sau tính lại */
+ const noi=()=>{for(let k=1;k<st.length;k++){const p=st[k],r=p.r??0;if(r<0)continue;const a=xong(st[k-1])?val(st[k-1]):'';if(p.n[r]!==a){p.n[r]=a;p.res=null}}};
+ const prep=k=>{const p=st[k];
   const nums=p.n.map(x=>x||'0'),W=Math.max(...nums.map(x=>x.length)),r=p.op!=='-'?nums.reduce((t,x)=>t+ +x,0):nums.reduce((t,x,j)=>j?t-x:+x,0),RW=Math.max(W,String(Math.abs(r)).length);
-  if(!p.res||p.res.length!==RW){p.res=Array(RW).fill('');p.cy=Array(RW).fill('');p.cc=RW-1}};
- function colPad(){clearTimeout(tmr);prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
+  p.L=String(Math.abs(r)).length;if(!p.res||p.res.length!==RW){p.res=Array(RW).fill('');p.cy=Array(RW).fill('');p.cc=RW-1}};
+ function colPad(){clearTimeout(tmr);noi();prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
   const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
   const ob=p.op!=='×'?`<button class="opb" id="opb" aria-label="Đổi dấu">${p.op==='-'?'−':p.op==='?'?'?':'+'}</button>`:`<span class="op">${p.op}</span>`;
-  const chips=st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}" ${k>si&&!st[k-1].res?.every(Boolean)?'disabled':''}>Phép ${k+1}: ${x.n[0]||'?'} ${x.op} ${x.n[1]}${x.res&&x.res.every(Boolean)?' = '+val(x):''}</button>`).join('')}</div>`:'';
-  const pick=p.free?`<div class="opPick"><p style="margin:4px 0;font-weight:700">${p.op==='?'?'Bài này làm phép cộng hay phép trừ? Con chọn nhé:':'Con đã chọn phép '+(p.op==='+'?'cộng':'trừ')+'. Muốn đổi thì chọn lại:'}</p><div class="row" style="gap:10px"><button class="ghost${p.op==='+'?' on':''}" data-op="+" style="font-size:26px;min-width:110px${p.op==='+'?';background:#3db4f2;color:#fff;outline:3px solid #1d2a4d':''}">＋ Cộng</button><button class="ghost${p.op==='-'?' on':''}" data-op="-" style="font-size:26px;min-width:110px${p.op==='-'?';background:#3db4f2;color:#fff;outline:3px solid #1d2a4d':''}">− Trừ</button></div></div>`:'';
+  const chips=st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}" ${k>si&&(x.r??0)>=0&&!xong(st[k-1])?'disabled':''}>Phép ${k+1}: ${x.n.some(v=>!v)?x.free?(x.n[0]||x.n[1])+' và kết quả phép '+k:'? '+x.op+' '+x.n[1]:x.free&&x.op==='?'?x.n.join(' và '):x.n[0]+' '+x.op+' '+x.n[1]}${xong(x)?' = '+val(x):''}</button>`).join('')}</div>`:'';
+  const pick=p.free?`<div class="opPick"><p style="margin:4px 0;font-weight:700">${p.op==='?'?(st.length>1?'Phép '+(si+1)+' là':'Bài này làm')+' phép cộng hay phép trừ? Con chọn nhé:':'Con đã chọn phép '+(p.op==='+'?'cộng':'trừ')+'. Muốn đổi thì chọn lại:'}</p><div class="row" style="gap:10px"><button class="ghost${p.op==='+'?' on':''}" data-op="+" style="font-size:26px;min-width:110px${p.op==='+'?';background:#3db4f2;color:#fff;outline:3px solid #1d2a4d':''}">＋ Cộng</button><button class="ghost${p.op==='-'?' on':''}" data-op="-" style="font-size:26px;min-width:110px${p.op==='-'?';background:#3db4f2;color:#fff;outline:3px solid #1d2a4d':''}">− Trừ</button></div></div>`:'';
   B.innerHTML=`<div class="colw">${chips}${pick}<div class="col"><div class="crow cy"><span></span>${cy.map((v,k)=>k<RW-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${nums.map((n,k)=>row(n,k===nums.length-1?ob:'')).join('')}<div class="cline"></div><div class="crow"><span class="op"></span>${res.map((d,k)=>`<span class="cell ${k===p.cc?'act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
    ${p.op==='?'?'':'<p class="note" style="margin:0">Bấm vào dấu <b>'+(p.op==='-'?'−':'+')+'</b> để đổi cộng ↔ trừ. Bấm ô nhỏ phía trên để ghi nhớ 1.</p>'}${si<st.length-1?'<p class="note" style="margin:0">Viết xong kết quả, Cú Bông chuyển sang phép tính tiếp theo.</p>':''}
    <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div></div>`;
@@ -36,7 +43,7 @@ function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
    if(d==='c'){res.fill('');cy.fill('');p.cc=RW-1;return colPad()}
    if(d==='x'){if(!res[p.cc]&&p.cc<RW-1)p.cc++;res[p.cc]='';return colPad()}
    res[p.cc]=d;if(p.cc>0)p.cc--;colPad();
-   if(si<st.length-1&&res.every(Boolean))tmr=setTimeout(()=>{si++;colPad()},900)})}
+   if(si<st.length-1&&(res.every(Boolean)||xong(p)&&val(p).length===p.L))tmr=setTimeout(()=>{si++;colPad()},900)})}
  function drawPad(){clearTimeout(tmr);B.innerHTML='<canvas></canvas><div class="row"><button class="ghost" id="clr">🧽 Xoá bảng</button></div>';const cv=B.querySelector('canvas'),r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;
   cv.width=r.width*dp;cv.height=r.height*dp;const g=cv.getContext('2d');g.scale(dp,dp);g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1d2a4d';let on=false,cs=null;
   R.w=Math.round(r.width);R.h=Math.round(r.height);paintStrokes(g,R.S);g.beginPath();
