@@ -23,8 +23,8 @@ for u in e['units']:
         add(f'Which word starts with {l}?',1)
 for c in 'abcdefghijklmnopqrstuvwxyz': items[c]=NAME[c]
 for t in ['Well done!','Amazing! You finished the unit!']: add(t)
-idx={}
 old=json.load(open(OUT+'/index.json')) if os.path.exists(OUT+'/index.json') else {}
+idx=dict(old)  # giữ các bản ghi khác: phonics (build-phonics.py), câu hỏi và đoạn nghe của bài ôn
 todo=[]
 for k,t in items.items():
     f=re.sub(r'[^a-z0-9]+','-',k).strip('-')[:40]+'-'+hashlib.md5(t.encode()).hexdigest()[:6]+'.mp3'

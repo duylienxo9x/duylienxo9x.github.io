@@ -47,6 +47,12 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22h – Bài đọc Tiếng Việt học kì 2 dài hơn, Tiếng Anh nghe đúng âm (bố mẹ đồng ý kế hoạch 22/12)
+- Đọc hiểu tuần 19–35: 17 bài tự biên soạn dài từ 49–78 lên 126–185 tiếng, dài dần theo tuần, chia đoạn; mỗi bài 6 câu (thêm 1 nhận biết, 1 thông hiểu, câu vận dụng để cuối). Không đổi số chặng nên sao giữ nguyên.
+- Màn đọc bài hiện trọn bài (`.rdp.full`), màn câu hỏi có nhắc "kéo để đọc tiếp" khi bài dài hơn 400 kí tự. Giọng đọc ghi sẵn `audio/vi/bai-doc-v*.mp3`.
+- Tiếng Anh, chặng Chữ cái Unit 1–16: nút "Nghe âm và từ" đọc ÂM của chữ rồi đọc từ (`audio/en/phonics-*.mp3`, khoá `phonics <chữ>`). Phần bảng chữ cái vẫn đọc TÊN chữ.
+- Quy tắc: âm lấy bằng cách cắt từ một từ đọc thật (`tests/build-phonics.py`), không cho máy đọc âm rời vì sẽ thêm nguyên âm. `tests/build-audio.py` giữ lại các bản ghi khác. Sửa chữ trong bài đọc tuần 19–35 thì phải ghi lại giọng (tra theo toàn văn).
+
 ### 2026-12-22 · Bản 2026-12-22g – Làm gọn trang Thiết lập và Tạo đề
 - Thiết lập: 5 mục gập lại, bỏ hàng nút nhảy mục; giờ học tự lưu, bỏ nút Lưu; "Sao lưu Đầy đủ trước" ở mục Bảo mật báo kết quả bằng thông báo nổi.
 - Tạo đề: chọn File Word / Dán chữ / Tự soạn rồi chỉ hiện phần đó; Tự soạn chỉ hiện ô hợp với loại câu; đặt tên, mức độ, thời gian để sau khi đã có câu hỏi; ngân hàng câu hỏi gập lại.

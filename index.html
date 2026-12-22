@@ -25,7 +25,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* bài thử 2 tuần: bàn phím số, bài đọc */
-.nin{min-height:64px;font-size:40px;font-weight:800;border:3px solid #38b6ff;border-radius:14px;background:#fff;margin:8px auto;max-width:220px;display:flex;align-items:center;justify-content:center;letter-spacing:4px}.nin.no{border-color:#e0457b;background:#fff0f4}.nin.ok{border-color:var(--green);background:#eafff3}.npad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}.npad button{min-height:56px;font-size:26px;font-weight:800}.fit1 .npad button{min-height:48px;font-size:22px}.fit1 .nin{min-height:50px;font-size:32px;margin:4px auto}.psg{text-align:left;font-size:19px;line-height:1.55;background:var(--soft);border-radius:14px;padding:10px 14px;max-height:38vh;overflow:auto}.rdp .psg{max-height:54vh}.rdp.full .psg{max-height:none}.rdp.full .psh{display:none}.psh{font-size:14px;color:#667}
+.nin{min-height:64px;font-size:40px;font-weight:800;border:3px solid #38b6ff;border-radius:14px;background:#fff;margin:8px auto;max-width:220px;display:flex;align-items:center;justify-content:center;letter-spacing:4px}.nin.no{border-color:#e0457b;background:#fff0f4}.nin.ok{border-color:var(--green);background:#eafff3}.npad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}.npad button{min-height:56px;font-size:26px;font-weight:800}.fit1 .npad button{min-height:48px;font-size:22px}.fit1 .nin{min-height:50px;font-size:32px;margin:4px auto}.psg{text-align:left;font-size:19px;line-height:1.55;background:var(--soft);border-radius:14px;padding:10px 14px;max-height:38vh;overflow:auto}.rdp .psg{max-height:54vh}.rdp.full .psg{max-height:none}.psg{white-space:pre-line}.rdp.full .psh{display:none}.psh{font-size:14px;color:#667}
 </style>
 <style>
 #kidNotice{background:#fff3c4;color:#1d2a4d;border:2px solid #e5ad25;border-radius:18px;padding:14px 16px;margin:0 0 12px;box-shadow:0 4px 0 #d99a00;text-align:left}
@@ -416,7 +416,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-22g';
+const APPV='2026-12-22h';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -754,9 +754,9 @@ function pick(i){
 }
 function letter(i){
  const L=cur.letter,first=cur.words.every(x=>x.en.startsWith(L)),others=DATA.filter(u=>u.id!==cur.id).flatMap(u=>u.words||[]).filter(w=>first?!w.en.startsWith(L):!w.en.includes(L));
- const w=cur.words;
- $('#stage').innerHTML=`<div class="letter">${L.length>1?L:L.toUpperCase()+' '+L}</div><div class="ask">${first?'Chữ':'Âm'} “${L}” trong ${w.map(x=>'<b>'+esc(x.en)+'</b>').join(', ')}</div><div class="row" style="font-size:60px">${w.map(x=>x.pic).join(' ')}</div><div class="row"><button class="big" id="hear">🔊 ${L.length>1?'Nghe âm':'Nghe chữ và từ'}</button></div>${micBlock(w.map(x=>x.en).join(' '),()=>setTimeout(()=>{const x=$('#go');if(x&&x.isConnected)x.click()},1100))}<button class="big" id="go">Chơi tìm chữ ${L} →</button>`;
- const chant=()=>speak(L.length>1?w.map(x=>L+', '+L+', '+x.en).join('. '):L+'. '+w.map(x=>x.en+', '+x.en).join('. '));
+ const w=cur.words,ph=audParts('phonics '+L)?'phonics '+L:'';/* file ghi sẵn: âm của chữ (không phải tên chữ) rồi từ, tạo bằng tests/build-phonics.py */
+ $('#stage').innerHTML=`<div class="letter">${L.length>1?L:L.toUpperCase()+' '+L}</div><div class="ask">${first?'Chữ':'Âm'} “${L}” trong ${w.map(x=>'<b>'+esc(x.en)+'</b>').join(', ')}</div><div class="row" style="font-size:60px">${w.map(x=>x.pic).join(' ')}</div><div class="row"><button class="big" id="hear">🔊 ${ph?'Nghe âm và từ':L.length>1?'Nghe âm':'Nghe chữ và từ'}</button></div>${micBlock(w.map(x=>x.en).join(' '),()=>setTimeout(()=>{const x=$('#go');if(x&&x.isConnected)x.click()},1100))}<button class="big" id="go">Chơi tìm chữ ${L} →</button>`;
+ const chant=()=>speak(ph?ph:L.length>1?w.map(x=>L+', '+L+', '+x.en).join('. '):L+'. '+w.map(x=>x.en+', '+x.en).join('. '));
  $('#hear').onclick=()=>{micStop();chant()};autoMic(chant());
  $('#go').onclick=()=>{micStop();
   const rounds=shuf(w).map(a=>({ask:first?'Từ nào bắt đầu bằng chữ “'+L+'”?':'Từ nào có “'+L+'”?',say:first?'Which word starts with '+L+'?':'Which word has '+L+'?',ans:a,showWord:true,opts:shuf([a].concat(shuf(others).slice(0,2)))}));
@@ -1442,10 +1442,10 @@ const numPad=()=>`<div class="nin" id="nin" aria-live="polite">&nbsp;</div><div 
 document.addEventListener('keydown',e=>{const n=document.getElementById('nin');if(!n||e.ctrlKey||e.metaKey||e.altKey)return;const k=/^\d$/.test(e.key)?e.key:e.key==='Backspace'?'⌫':e.key==='Enter'?'✓':null;if(!k)return;const b=document.querySelector(`#stage [data-nk="${k}"]`);if(b){e.preventDefault();b.click()}});
 function tlv(i){const L=cur.lvls[i-1],gs=shuf(L.gen.slice());tquiz(i,[...Array(L.n||6)].map((_,j)=>{const g=gs[j%gs.length],q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}))}
 function vlv(i){const offset=cur.baseSteps?STEPS_V.length+(cur.story?1:0):0,L=cur.lvls[i-offset],psg=L.text?`<div class="psg"><b>${esc(L.title||'')}</b><br>${esc(L.text)}</div>`:'',
- Q=(L.qs||[]).map(it=>({q:it.q,say:it.say||it.q.replace(/_+/g,' chỗ trống '),lang:'vi',ans:it.a,opts:shuf(it.o.slice()),after:it.after,why:it.why,h1:it.h1,pic:it.pic?'<div style="font-size:80px">'+it.pic+'</div>':psg}));
+ Q=(L.qs||[]).map(it=>({q:it.q,say:it.say||it.q.replace(/_+/g,' chỗ trống '),lang:'vi',ans:it.a,opts:shuf(it.o.slice()),after:it.after,why:it.why,h1:it.h1,pic:it.pic?'<div style="font-size:80px">'+it.pic+'</div>':L.text&&L.text.length>400?psg.replace('</b><br>','</b> <span class="psh">(kéo để đọc tiếp)</span><br>'):psg}));
  const go=()=>tquiz(i,L.text?Q:shuf(Q),null,need23(Q.length));
  if(!L.text)return go();setProg(0,1);
- $('#stage').innerHTML=`<div class="ask">📖 Con đọc bài, rồi trả lời ${Q.length} câu hỏi</div><div class="rdp">${psg}</div><p style="font-size:15px;color:#667">${esc(L.note||'')}</p><div class="row"><button class="ghost" id="hear">🔊 Nghe đọc bài</button><button class="big" id="go">Con đọc xong rồi →</button></div>`;
+ $('#stage').innerHTML=`<div class="ask">📖 Con đọc bài, rồi trả lời ${Q.length} câu hỏi</div><div class="rdp${L.text.length>400?' full':''}">${psg}</div><p style="font-size:15px;color:#667">${esc(L.note||'')}</p><div class="row"><button class="ghost" id="hear">🔊 Nghe đọc bài</button><button class="big" id="go">Con đọc xong rồi →</button></div>`;
  $('#hear').onclick=()=>speak((L.title?L.title+'. ':'')+L.text,'vi');$('#go').onclick=go}
 function hintMax(n){return Math.max(1,Math.ceil(n*0.1))}
 function errWhy(q,got){const N=x=>{const m=String(x==null?'':x).trim().match(/^(\d+)(.*)$/);return m?[+m[1],m[2]]:null},G=N(got),A=N(q.ans);if(!G||!A||G[1]!==A[1]||G[0]===A[0])return null;const g=G[0],R=A[0],s=String(q.q||''),E=(k,t)=>({k,t});let a=null,b,op,m;
