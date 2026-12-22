@@ -10,6 +10,8 @@ const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:84
 const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto(`http://localhost:${PORT}/?test=1`);await p.waitForTimeout(600);
 const X=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('shushi_x')||'{}')),vis=s=>p.isVisible(s),mo=()=>p.evaluate(()=>[...document.querySelectorAll('.pvsec')].filter(x=>x.open).map(x=>x.id));
 const cao=()=>p.evaluate(()=>{const m=document.querySelector('#modalBox');return{cao:m.scrollHeight,ngang:m.scrollWidth>m.clientWidth+1,nho:[...m.querySelectorAll('button,select,.cqup')].filter(e=>e.checkVisibility()&&e.offsetHeight<44&&!e.classList.contains('pvlink')).map(e=>e.outerHTML.slice(0,90)+e.offsetHeight)}});
+// Bấm các nút của Góc bố mẹ rồi Đóng: trang chủ phải còn (lỗi màn trống trước 22k)
+for(const s of ['[data-pt="assign"]','[data-go="pvKn"]']){await p.evaluate(()=>__cb.parentSum());await p.click(s);await p.waitForTimeout(120);const con=await vis('#home');await p.click('#mOk');ok('Bấm '+s+' rồi Đóng: vẫn thấy trang chủ',con&&await vis('#home')&&await vis('#top'),con)}
 await p.evaluate(()=>__cb.parentSum());await p.click('[data-go="pvKn"]');await p.waitForTimeout(150);
 ok('Nút Kết nối thiết bị mở đúng mục',(await mo()).join()==='pvKn'&&await vis('#syncCard'),await mo());
 await p.check('#roleP');await p.waitForTimeout(100);ok('Đổi vai trò máy: mục không tự gập',(await mo()).join()==='pvKn'&&/máy bố mẹ|Chưa nối/.test(await p.innerText('#pvKn>summary')),await mo());await p.uncheck('#roleP');

@@ -49,6 +49,11 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22k – Sửa màn trống khi đóng Góc bố mẹ
+- **Lỗi (có từ 21/12, #32):** nút "Giao bài", "Kết nối thiết bị", "Đổi tuần học" dùng `data-go` để cuộn tới mục, nhưng bộ nghe bấm chung lại hiểu là lệnh `show()` nên ẩn hết trang chủ; bấm Đóng thì chỉ còn nền. Bị cả ở máy con khi mở Góc bố mẹ.
+- **Sửa:** bộ nghe chung bỏ qua `data-u`, `data-go` nằm trong `#modal`; `closeModal` nếu thấy mọi màn đều ẩn thì tự về trang chủ.
+- Bấm mở thẻ ở Kỹ năng cũng không còn ngầm mở bài học phía sau.
+
 ### 2026-12-22 · Bản 2026-12-22j – Đưa lại 20 đề Toán thi học kì 1 của bố mẹ
 - Lỗi: từ 22a, mục "Đề của bố mẹ" ở trang Giao bài chỉ hiện 4 đề mới nhất, 16 đề còn lại phải gõ tên mới thấy. Kho đồng bộ (tối đa 300.000 ký tự) chỉ chứa được khoảng 8 trong 20 đề có hình, nên máy con thiếu đề.
 - Thêm `de-hk1.json`: 20 đề Word bố mẹ soạn (300 câu, 72 hình), có sẵn trên mọi máy, id `tx01`–`tx20`, cờ `pk`. Không chiếm kho đồng bộ, không tính vào giới hạn 50 đề, không có nút xoá.
