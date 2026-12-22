@@ -48,8 +48,15 @@
 - **Học tiếp (từ 22f):** xong Bài hôm nay thì `nextMore`/`goMore` mở chặng mới kế tiếp, KHÔNG ghi vào `shushi_plan` (nếu ghi thì "đã xong" bị mất và báo sai sang máy bố mẹ). Không hiện khi hết giờ học.
 
 - **Bài hôm nay ở lớp (từ 22q):** ba ô Toán, Tiếng Việt, Tiếng Anh (`clOpts`, `data-cl`) chỉ có bài học (`clOk`), không có đề kiểm tra, đề thi, nâng cao. Bài bố mẹ chọn luôn có trong Bài hôm nay: ngày có đề thì đứng sau đề; hôm trước ngày thi vẫn hiện.
+- **Số bài bố mẹ giao (từ 22r, bố mẹ chốt 22/12):** KHÔNG giới hạn ở mức cố định, chỉ khuyến cáo (`gvLoad`, `gvWarn`, `gvSaid`). Chỉ dừng khi danh sách dài quá mức máy chủ đồng bộ nhận (1500 ký tự).
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22r – Danh sách của con chia hai nhóm, khuyến cáo khi giao nhiều
+- Máy con (`tdKid`): có bài bố mẹ giao thì chia "🎯 Bố mẹ giao" và "📅 Bài hôm nay", mỗi nhóm có số đã xong. Nhóm trên dài hơn 5 bài thì thu gọn. Không có bài giao thì như cũ. Thứ tự làm bài không đổi.
+- Máy bố mẹ: khuyến cáo ở Tổng quan và Giao bài khi con còn từ 3 bài giao chưa làm, hoặc từ 2 bài mà ước tính lâu hơn giờ học một ngày; lời nhắc hiện ngay khi bấm Giao. Bỏ mức chặn 12 bài.
+- Đồng bộ: máy chủ bỏ khoá dài hơn 300 ký tự, nên giờ con làm xong (`asd`) chia thành `asd`, `asd1`–`asd3` (đọc qua `asdAll`), kế hoạch báo về (`tp`) gộp bớt bài giao thành `n:<số bài>` thay vì cắt cụt.
+- **Quy tắc:** đọc giờ làm xong qua `asdAll()`, không đọc thẳng `X().asd`. Kiểm thử: `node tests/v2/cong-cu/giao-nhieu-bai.js`.
 
 ### 2026-12-22 · Bản 2026-12-22q – Ô "Bài hôm nay ở lớp" đủ ba môn, không lẫn đề
 - **Lỗi:** ô "Bài Toán hôm nay ở lớp" lấy mọi mục Toán có tuần học, kể cả đề (tuần 17 có 6 bài học lẫn 7 đề). Nay chỉ còn bài học, chia nhóm Tuần này, Tuần trước, Tuần sau. Lựa chọn cũ đang trỏ vào đề thì bỏ qua.
