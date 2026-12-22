@@ -49,6 +49,14 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22l – Thêm bài Tiếng Anh, Tiếng Việt (bố mẹ yêu cầu 22/12)
+- Tiếng Anh: 2 đề cuối học kì 1 `ke1`, `ke2` (Unit 1–8, 20 câu × 0,5 điểm: nghe chọn hình, nghe trả lời, đọc chọn câu, viết chữ còn thiếu; app tự chấm). Bài ôn `er1`, `er2` thêm chặng "Viết từ" (`rspell`).
+- Tiếng Việt: đề cuối kì 1 số 3 `vk3`; 4 bài Luyện viết `vw1`–`vw4` (nghe viết 50–55 chữ, viết đoạn 4–5 câu, bố mẹ chấm); chặng Từ và câu cho tuần 18–35 (`tvc`), nay đủ 35 tuần.
+- `cquiz` nhận câu tiếng Anh (`lang:'en'`, `say`, `after`); máy không đọc được thì hiện chữ. Lựa chọn chỉ có một hình thì hiện hình to. Ô gõ đáp án có viền (`--line` trước đây chưa khai báo), tắt tự sửa chữ.
+- Quy tắc: chặng thêm vào bài đã đăng thì đánh dấu `x:1` trong danh sách chặng và đặt cuối, để sticker cũ không mất (`done`).
+- Quy tắc: đề Tiếng Anh chỉ tự vào Bài hôm nay đúng tuần ghi trong `weeks` (`buildPlan`). Luyện viết không có `weeks` nên chỉ làm khi con chọn hoặc bố mẹ giao.
+- Bot `tests/e2e.js` biết gõ `#typedAnswer`.
+
 ### 2026-12-22 · Bản 2026-12-22k – Sửa màn trống khi đóng Góc bố mẹ
 - **Lỗi (có từ 21/12, #32):** nút "Giao bài", "Kết nối thiết bị", "Đổi tuần học" dùng `data-go` để cuộn tới mục, nhưng bộ nghe bấm chung lại hiểu là lệnh `show()` nên ẩn hết trang chủ; bấm Đóng thì chỉ còn nền. Bị cả ở máy con khi mở Góc bố mẹ.
 - **Sửa:** bộ nghe chung bỏ qua `data-u`, `data-go` nằm trong `#modal`; `closeModal` nếu thấy mọi màn đều ẩn thì tự về trang chủ.

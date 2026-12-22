@@ -88,6 +88,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const nk = $$('#stage [data-nk]').filter(vis);
     if (nk.length && q.num) { const ok = Math.random() < acc, a = ok ? String(q.ans) : String(+q.ans + 1);
       a.split('').forEach(d => nk.find(k => k.dataset.nk === d).click()); nk.find(k => k.dataset.nk === '✓').click(); return 'tự gõ ' + (ok ? 'đúng' : 'sai') }
+    const ti = $('#typedAnswer'); if (vis(ti) && vis($('#submitTyped'))) { const ok = Math.random() < acc; ti.value = ok ? String(q.ans) : 'zz'; $('#submitTyped').click(); return 'gõ chữ ' + (ok ? 'đúng' : 'sai') }
     const pool = $$('#pool .tile').filter(vis);
     if (pool.length && q.order) { const slot = $$('#slot .tile').map(t => t.textContent), need = q.order.split(' ')[slot.length];
       if (slot.join(' ') !== q.order.split(' ').slice(0, slot.length).join(' ')) { $$('#slot .tile')[slot.length - 1].click(); return 'gỡ thẻ' }

@@ -648,6 +648,619 @@
    "dc": "2026-12-22"
   },
   {
+   "id": "ke1",
+   "no": 1,
+   "lb": "Đề",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Đề cuối học kì 1",
+   "chap": "Học kì 1",
+   "title": "Đề Tiếng Anh cuối kì 1 – số 1",
+   "vi": "Nghe, đọc và viết từ Unit 1–8, 20 câu",
+   "color": "#2f80ed",
+   "sticker": "📝",
+   "weeks": [
+    17,
+    18
+   ],
+   "questions": [
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "The popcorn is yummy.",
+     "lang": "en",
+     "opts": [
+      "🍝",
+      "🍿",
+      "🍕"
+     ],
+     "ans": "🍿",
+     "after": "The popcorn is yummy.",
+     "why": "Popcorn là bỏng ngô.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "I can see a rainbow.",
+     "lang": "en",
+     "opts": [
+      "🌊",
+      "🌈",
+      "⛵"
+     ],
+     "ans": "🌈",
+     "after": "I can see a rainbow.",
+     "why": "Rainbow là cầu vồng.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "Is there a fox? Yes, there is.",
+     "lang": "en",
+     "opts": [
+      "🐂",
+      "🐱",
+      "🦊"
+     ],
+     "ans": "🦊",
+     "after": "Is there a fox? Yes, there is.",
+     "why": "Fox là con cáo.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "Pass me the juice, please.",
+     "lang": "en",
+     "opts": [
+      "📦",
+      "🧃",
+      "🍿"
+     ],
+     "ans": "🧃",
+     "after": "Pass me the juice, please.",
+     "why": "Juice là nước ép.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "She's riding a bike.",
+     "lang": "en",
+     "opts": [
+      "🪁",
+      "🚲",
+      "🚐"
+     ],
+     "ans": "🚲",
+     "after": "She's riding a bike.",
+     "why": "Bike là xe đạp.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn nhỏ nhìn thấy gì?",
+     "say": "What can you see? I can see a river.",
+     "lang": "en",
+     "opts": [
+      "Con đường",
+      "Cầu vồng",
+      "Dòng sông"
+     ],
+     "ans": "Dòng sông",
+     "after": "What can you see? I can see a river.",
+     "why": "River là dòng sông.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn trai đang làm gì?",
+     "say": "What's he doing? He's doing a quiz.",
+     "lang": "en",
+     "opts": [
+      "Giải câu đố",
+      "Trả lời câu hỏi",
+      "Tô màu hình vuông"
+     ],
+     "ans": "Giải câu đố",
+     "after": "What's he doing? He's doing a quiz.",
+     "why": "Doing a quiz là đang giải câu đố.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn trai có đang thả diều không?",
+     "say": "Is he flying a kite? No, he isn't.",
+     "lang": "en",
+     "opts": [
+      "Có",
+      "Bạn ấy chưa trả lời",
+      "Không"
+     ],
+     "ans": "Không",
+     "after": "Is he flying a kite? No, he isn't.",
+     "why": "No, he isn't nghĩa là không.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn nhỏ vẽ được gì?",
+     "say": "Can you draw a van? Yes, I can.",
+     "lang": "en",
+     "opts": [
+      "Quả bóng chuyền",
+      "Ngôi làng",
+      "Xe tải nhỏ"
+     ],
+     "ans": "Xe tải nhỏ",
+     "after": "Can you draw a van? Yes, I can.",
+     "why": "Van là xe tải nhỏ.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn nhỏ muốn lấy món gì?",
+     "say": "Pass me the jam, please. Here you are.",
+     "lang": "en",
+     "opts": [
+      "Thạch",
+      "Nước ép",
+      "Mứt"
+     ],
+     "ans": "Mứt",
+     "after": "Pass me the jam, please. Here you are.",
+     "why": "Jam là mứt.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "I like pasta.",
+      "I can see the sea.",
+      "I like pizza."
+     ],
+     "ans": "I like pizza.",
+     "why": "Hình là pizza.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🍕</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "Let's look at the sail!",
+      "Let's look at the sand!",
+      "I can see a road."
+     ],
+     "ans": "Let's look at the sail!",
+     "why": "Hình có cánh buồm, sail là cánh buồm.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">⛵</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "She's riding a bike.",
+      "She's doing a quiz.",
+      "She's flying a kite."
+     ],
+     "ans": "She's flying a kite.",
+     "why": "Hình là con diều, kite là con diều.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🪁</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "There is a fox.",
+      "There is an ox.",
+      "There is a box."
+     ],
+     "ans": "There is a box.",
+     "why": "Hình là cái hộp, box là cái hộp.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">📦</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "I can draw a volleyball.",
+      "I can draw a van.",
+      "I can draw a village."
+     ],
+     "ans": "I can draw a volleyball.",
+     "why": "Hình là bóng chuyền, volleyball.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🏐</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: fo_",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "x",
+     "acceptedAnswers": [
+      "x",
+      "fox"
+     ],
+     "why": "Từ đúng là fox, nghĩa là con cáo.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🦊</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _ike",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "b",
+     "acceptedAnswers": [
+      "b",
+      "bike"
+     ],
+     "why": "Từ đúng là bike, nghĩa là xe đạp.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🚲</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _izza",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "p",
+     "acceptedAnswers": [
+      "p",
+      "pizza"
+     ],
+     "why": "Từ đúng là pizza, nghĩa là bánh pizza.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🍕</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _ea",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "s",
+     "acceptedAnswers": [
+      "s",
+      "sea"
+     ],
+     "why": "Từ đúng là sea, nghĩa là biển.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🌊</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _an",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "v",
+     "acceptedAnswers": [
+      "v",
+      "van"
+     ],
+     "why": "Từ đúng là van, nghĩa là xe tải nhỏ.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🚐</div>"
+    }
+   ],
+   "src": "Cấu trúc tham khảo: hoatieu.vn/de-thi-hoc-ki-1-tieng-anh-lop-2-global-success-242780 (nghe và khoanh, nghe và đánh dấu, đọc và đánh dấu, nhìn và viết). Từ và mẫu câu: Tiếng Anh 2 Global Success Unit 1–8. Câu hỏi tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-22"
+  },
+  {
+   "id": "ke2",
+   "no": 2,
+   "lb": "Đề",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Đề cuối học kì 1",
+   "chap": "Học kì 1",
+   "title": "Đề Tiếng Anh cuối kì 1 – số 2",
+   "vi": "Nghe, đọc và viết từ Unit 1–8, 20 câu",
+   "color": "#27ae60",
+   "sticker": "📋",
+   "weeks": [
+    18
+   ],
+   "questions": [
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "I like pasta.",
+     "lang": "en",
+     "opts": [
+      "🍕",
+      "🧃",
+      "🍝"
+     ],
+     "ans": "🍝",
+     "after": "I like pasta.",
+     "why": "Pasta là mì Ý.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "He's playing with a kitten.",
+     "lang": "en",
+     "opts": [
+      "🐱",
+      "🦊",
+      "🐂"
+     ],
+     "ans": "🐱",
+     "after": "He's playing with a kitten.",
+     "why": "Kitten là mèo con.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "I can see the sea.",
+     "lang": "en",
+     "opts": [
+      "🌈",
+      "🌊",
+      "🛣️"
+     ],
+     "ans": "🌊",
+     "after": "I can see the sea.",
+     "why": "Sea là biển.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "She's colouring a square.",
+     "lang": "en",
+     "opts": [
+      "🔵",
+      "⭐",
+      "🟥"
+     ],
+     "ans": "🟥",
+     "after": "She's colouring a square.",
+     "why": "Square là hình vuông.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 1: Nghe, chọn hình",
+     "q": "Con nghe rồi chọn đúng hình",
+     "say": "Is there an ox? Yes, there is.",
+     "lang": "en",
+     "opts": [
+      "🐱",
+      "🐂",
+      "🦊"
+     ],
+     "ans": "🐂",
+     "after": "Is there an ox? Yes, there is.",
+     "why": "Ox là con bò đực.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn nhỏ nhìn thấy gì?",
+     "say": "What can you see? I can see a road.",
+     "lang": "en",
+     "opts": [
+      "Dòng sông",
+      "Con đường",
+      "Cánh buồm"
+     ],
+     "ans": "Con đường",
+     "after": "What can you see? I can see a road.",
+     "why": "Road là con đường.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn gái đang làm gì?",
+     "say": "What's she doing? She's answering a question.",
+     "lang": "en",
+     "opts": [
+      "Giải câu đố",
+      "Trả lời câu hỏi",
+      "Thả diều"
+     ],
+     "ans": "Trả lời câu hỏi",
+     "after": "What's she doing? She's answering a question.",
+     "why": "Answering a question là đang trả lời câu hỏi.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn gái có đang đi xe đạp không?",
+     "say": "Is she riding a bike? Yes, she is.",
+     "lang": "en",
+     "opts": [
+      "Không",
+      "Có",
+      "Bạn ấy chưa trả lời"
+     ],
+     "ans": "Có",
+     "after": "Is she riding a bike? Yes, she is.",
+     "why": "Yes, she is nghĩa là có.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn nhỏ có vẽ được ngôi làng không?",
+     "say": "Can you draw a village? No, I can't.",
+     "lang": "en",
+     "opts": [
+      "Không vẽ được",
+      "Vẽ được một nửa",
+      "Vẽ được"
+     ],
+     "ans": "Không vẽ được",
+     "after": "Can you draw a village? No, I can't.",
+     "why": "No, I can't nghĩa là không vẽ được.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 2: Nghe, trả lời",
+     "q": "Bạn nhỏ muốn lấy món gì?",
+     "say": "Pass me the jelly, please. Here you are.",
+     "lang": "en",
+     "opts": [
+      "Thạch",
+      "Bỏng ngô",
+      "Mứt"
+     ],
+     "ans": "Thạch",
+     "after": "Pass me the jelly, please. Here you are.",
+     "why": "Jelly là thạch.",
+     "points": 0.5
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "The popcorn is yummy.",
+      "The pizza is yummy.",
+      "The pasta is yummy."
+     ],
+     "ans": "The popcorn is yummy.",
+     "why": "Hình là bỏng ngô, popcorn.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🍿</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "I can see a rainbow.",
+      "I can see a road.",
+      "I can see a river."
+     ],
+     "ans": "I can see a rainbow.",
+     "why": "Hình là cầu vồng, rainbow.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🌈</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "He's flying a kite.",
+      "He's doing a quiz.",
+      "He's riding a bike."
+     ],
+     "ans": "He's riding a bike.",
+     "why": "Hình là xe đạp, riding a bike là đi xe đạp.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🚲</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "There is a box.",
+      "There is a fox.",
+      "There is an ox."
+     ],
+     "ans": "There is a fox.",
+     "why": "Hình là con cáo, fox.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🦊</div>"
+    },
+    {
+     "section": "Phần 3: Đọc, chọn câu",
+     "q": "Con đọc và chọn câu đúng với hình",
+     "opts": [
+      "I can draw a village.",
+      "I can draw a volleyball.",
+      "I can draw a van."
+     ],
+     "ans": "I can draw a van.",
+     "why": "Hình là xe tải nhỏ, van.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🚐</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: bo_",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "x",
+     "acceptedAnswers": [
+      "x",
+      "box"
+     ],
+     "why": "Từ đúng là box, nghĩa là cái hộp.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">📦</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _ite",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "k",
+     "acceptedAnswers": [
+      "k",
+      "kite"
+     ],
+     "why": "Từ đúng là kite, nghĩa là con diều.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🪁</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _ainbow",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "r",
+     "acceptedAnswers": [
+      "r",
+      "rainbow"
+     ],
+     "why": "Từ đúng là rainbow, nghĩa là cầu vồng.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🌈</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _uice",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "j",
+     "acceptedAnswers": [
+      "j",
+      "juice"
+     ],
+     "why": "Từ đúng là juice, nghĩa là nước ép.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">🧃</div>"
+    },
+    {
+     "section": "Phần 4: Viết chữ còn thiếu",
+     "q": "Viết chữ còn thiếu: _ail",
+     "say": "Con viết chữ còn thiếu của từ này",
+     "type": "short_answer",
+     "ans": "s",
+     "acceptedAnswers": [
+      "s",
+      "sail"
+     ],
+     "why": "Từ đúng là sail, nghĩa là cánh buồm.",
+     "points": 0.5,
+     "pic": "<div style=\"font-size:72px\">⛵</div>"
+    }
+   ],
+   "src": "Cấu trúc tham khảo: hoatieu.vn/de-thi-hoc-ki-1-tieng-anh-lop-2-global-success-242780 (nghe và khoanh, nghe và đánh dấu, đọc và đánh dấu, nhìn và viết). Từ và mẫu câu: Tiếng Anh 2 Global Success Unit 1–8. Câu hỏi tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-22"
+  },
+  {
    "id": "u9",
    "no": 9,
    "title": "In the grocery store",
