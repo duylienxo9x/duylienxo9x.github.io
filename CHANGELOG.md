@@ -54,8 +54,15 @@
 - **Lỗi con hay mắc (từ 22u):** khối `loi*` chỉ đọc nhật ký, không ghi khoá mới. Từ 2 lần trong 10 câu có thể gặp lỗi mới tính ("mới thấy, chưa chắc"), từ 3 lần mới gọi "hay mắc"; đã đỡ = đúng liền ≥ 5 câu ở ≥ 2 ngày. Bài hôm nay có tối đa MỘT việc 🔧 (`{rev:1,lk}`) mỗi ngày, không hai ngày liền, thay việc ôn Toán chứ không làm danh sách dài thêm; không vào ngày có đề, nhường đề bố mẹ giao.
 
 - **Tay chỉ và lời nhắc (từ 22x):** con trả lời xong mà chưa bấm tiếp thì 👆 chỉ nút, yên 3 giây nữa Cú Bông nhắc bằng lời (`FGS`, ghi sẵn `audio/vi/nhac-*.mp3`). Chỉ nhắc, KHÔNG tự bấm thay con; tối đa 2 lần mỗi nút (trang chủ, màn chặng 1 lần); không nói khi app đang đọc, micro đang nghe, bài giảng tự chạy hoặc đang đếm ngược. Không chỉ khi con chưa trả lời, không so với đáp án, không giục ✓ trong đề kiểm tra (`data-kt`). Nút "đi tiếp" mới thì thêm id vào `fgTarget`.
+- **Đọc đề Toán (từ 22y):** mọi câu app đọc trong môn Toán phải đủ mẩu ghi âm để máy không có giọng Việt vẫn nghe được. Danh sách câu ở `tests/cau-doc-toan.js`; thêm dạng Toán, sửa chữ đề, thêm câu nói của trò chơi thì cập nhật danh sách này, chạy `node tests/build-manh-vi.js` (chỉ tải mẩu còn thiếu), rồi `node tests/v2/cong-cu/nhap-va-loi-doc.js`. Đăng file mp3 cùng lúc với `manh.json`.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22y – Ghi âm phần đọc đề Toán
+- Máy không có giọng Việt (Chrome trên máy tính) trước đây im ở nhiều đề có số: lời văn, gấp khúc, ki-lô-gam, tìm số, so sánh, 20 đề HK1. Nay thêm khoảng 1.000 mẩu vào `audio/vi/m`: đề của mọi dạng Toán, 20 đề HK1, bài giảng, nhận xét cuối bài, trò chơi Toán. Đề bố mẹ tự soạn đọc được khi mọi từ đều đã có mẩu. Máy có giọng Việt vẫn dùng giọng máy như cũ.
+- Đề kiểm tra: tên phần ("Bài 1. Chọn đáp án đúng") trước bị câu đề ngắt mất ngay, nay đọc liền với câu đầu của phần.
+- `sayM`: đề kết thúc bằng ")?" không còn đọc thừa "bao nhiêu". Mẩu ghi âm đọc "8,5 điểm" là "8 phẩy 5 điểm", "5/10 câu" là "5 trên 10 câu".
+- Kiểm thử: `node tests/v2/cong-cu/nhap-va-loi-doc.js`.
 
 ### 2026-12-22 · Bản 2026-12-22x – Tay chỉ và lời nhắc khi con chưa bấm tiếp
 - **Lỗi:** tay chỉ có từ 18v nhưng trong bài không bao giờ hiện: đồng hồ phút vẽ lại 5 giây một lần làm hẹn giờ 6 giây bị tính lại từ đầu. Nay chạy theo nhịp 0,5 giây, chỉ tính lại khi nút cần chỉ đổi hoặc con chạm, gõ.

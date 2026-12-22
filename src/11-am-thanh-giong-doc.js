@@ -67,7 +67,7 @@ function mathSpeechText(text){
 const viSo=n=>{if(n>1000)return null;if(n<=100||n===1000)return[String(n)];const r=n%100;return[String(n-r)].concat(r?r<10?['linh',String(r)]:[String(r)]:[])};
 /* đổi câu thành danh sách từ; '' là chỗ nghỉ */
 function viTu(text){const D={cm:'xăng-ti-mét',dm:'đề-xi-mét',km:'ki-lô-mét',kg:'ki-lô-gam',m:'mét',l:'lít','+':'cộng','−':'trừ','-':'trừ','×':'nhân','=':'bằng','>':'lớn hơn','<':'bé hơn','⬜':'ô trống','✓':''};
- return mathSpeechText(text).normalize('NFC').replace(/\p{Extended_Pictographic}|\uFE0F/gu,x=>x==='✓'?x:' ').replace(/[“”"'‘’*]/g,'').replace(/[+×=<>⬜✓]/g,' $& ').replace(/[.,;:!?()…·\[\]/]+/g,' | ').split(/\s+/).filter(Boolean)
+ return mathSpeechText(text).normalize('NFC').replace(/(\d),(\d+)(?= điểm)/g,'$1 phẩy $2').replace(/(\d)\/(?=\d)/g,'$1 trên ').replace(/\p{Extended_Pictographic}|\uFE0F/gu,x=>x==='✓'?x:' ').replace(/[“”"'‘’*]/g,'').replace(/[+×=<>⬜✓]/g,' $& ').replace(/[.,;:!?()…·\[\]/–—]+/g,' | ').split(/\s+/).filter(Boolean)
   .flatMap((w,k,A)=>{if(w==='|')return[''];if(/^\d+$/.test(w)&&w.length<5){const n=viSo(+w);return n||[w]}
    const c=w.toLowerCase();if((c==='m'||c==='l')&&(w!==c||!/^\d+$/.test(A[k-1]||'')&&!/^(mấy|nhiêu|là)$/.test(A[k-1]||'')))return[c];return(D[c]??c).split(' ')})}
 /* ghép câu từ các mẩu dài nhất có thể; thiếu một từ thì trả null để dùng cách khác */

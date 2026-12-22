@@ -5,13 +5,13 @@ function ttest(i){const EX=cur.exam;let qs=[];
  qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
  let k=0,tm=null,hU=0;const res=[],HL=hintMax(qs.length);$('#btnBack').onclick=()=>{if(k>0&&k<qs.length){modal('<div class="confetti">🤔</div><h3>Con dừng bài kiểm tra?</h3><p>Bài đang làm sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();clearInterval(tm);PLAN=null;openUnit(cur.id)};return}askLeave(()=>{clearInterval(tm);openUnit(cur.id)})};
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,sl:q.sl};
-  const sec=EX&&EX[q.sec];if(EX&&q.lab==='a')speak(`Bài ${q.sec+1}. ${sec.title}`,'vi');
+  const sec=EX&&EX[q.sec];const dau=EX&&q.lab==='a'?`Bài ${q.sec+1}. ${sec.title}. `:'';/* đọc liền với đề, nếu đọc riêng thì bị câu đề ngắt mất */
   $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}<button class="ghost" id="hintBtn" ${hU>=HL?'disabled':''}>💡 ${hU>=HL?'Hết lượt gợi ý':'Gợi ý (còn '+(HL-hU)+' lần)'}</button></div><div id="hintBox"></div><div id="scrBox"></div><div id="ansArea" data-kt="1"></div>`;
   /* gợi ý: không trừ điểm, tối đa 10% số câu/ý (làm tròn lên), không tự hiện */
   const showHint=()=>{if(q.hinted||hU>=HL||!hb.isConnected)return;q.hinted=true;hU++;const H=solve(q).hint;hb.remove();$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(H)}</b><br><small>Bài này con còn ${HL-hU} lần gợi ý.</small></div>`;speak(H,'vi')};
   const hb=$('#hintBtn');hb.onclick=showHint;
   if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q);fitScr()};
-  $('#again').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
+  $('#again').onclick=()=>speak(q.say,'vi');speak(dau+q.say,'vi');
   const go=(ok,got)=>{clearInterval(tm);res.push({q,ok,got});logAns(q,got,ok,q.hinted?1:0);k++;setTimeout(next,700)};
   if(q.col||q.typ){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)},1);$('#ansArea').querySelector('#hint').remove()}
   else{$('#ansArea').innerHTML=`<div class="topts">${q.opts.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
