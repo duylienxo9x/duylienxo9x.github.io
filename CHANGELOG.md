@@ -53,7 +53,16 @@
 - **Trò chơi đổi câu mỗi ván (từ 22s):** mọi trò thưởng chọn câu qua `frPick`/`frNew`/`frWords`, tránh câu vừa hỏi (`shushi_frc`, tối đa 60 câu mỗi trò, chỉ lưu trên máy). Chỉ trộn bài con đã học, không lấy bài Toán nâng cao; luôn có câu của bài đang chọn.
 - **Lỗi con hay mắc (từ 22u):** khối `loi*` chỉ đọc nhật ký, không ghi khoá mới. Từ 2 lần trong 10 câu có thể gặp lỗi mới tính ("mới thấy, chưa chắc"), từ 3 lần mới gọi "hay mắc"; đã đỡ = đúng liền ≥ 5 câu ở ≥ 2 ngày. Bài hôm nay có tối đa MỘT việc 🔧 (`{rev:1,lk}`) mỗi ngày, không hai ngày liền, thay việc ôn Toán chứ không làm danh sách dài thêm; không vào ngày có đề, nhường đề bố mẹ giao.
 
+- **Tay chỉ và lời nhắc (từ 22x):** con trả lời xong mà chưa bấm tiếp thì 👆 chỉ nút, yên 3 giây nữa Cú Bông nhắc bằng lời (`FGS`, ghi sẵn `audio/vi/nhac-*.mp3`). Chỉ nhắc, KHÔNG tự bấm thay con; tối đa 2 lần mỗi nút (trang chủ, màn chặng 1 lần); không nói khi app đang đọc, micro đang nghe, bài giảng tự chạy hoặc đang đếm ngược. Không chỉ khi con chưa trả lời, không so với đáp án, không giục ✓ trong đề kiểm tra (`data-kt`). Nút "đi tiếp" mới thì thêm id vào `fgTarget`.
+
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22x – Tay chỉ và lời nhắc khi con chưa bấm tiếp
+- **Lỗi:** tay chỉ có từ 18v nhưng trong bài không bao giờ hiện: đồng hồ phút vẽ lại 5 giây một lần làm hẹn giờ 6 giây bị tính lại từ đầu. Nay chạy theo nhịp 0,5 giây, chỉ tính lại khi nút cần chỉ đổi hoặc con chạm, gõ.
+- Chỉ thêm các chỗ còn thiếu: Câu tiếp, Bước của phần chữa bài, Tiếp tục, Nhận sao, ✓ khi đã điền đủ mà chưa bấm, thẻ cần gỡ khi xếp câu sai.
+- Lời nhắc bằng giọng ghi sẵn, đúng tên nút. Bài đọc chờ theo số chữ; lời giải chờ đọc xong.
+- Thiết lập thêm công tắc `shushi_fgs` (tắt riêng lời nhắc; tắt 👆 thì tắt cả hai).
+- Kiểm thử: `node tests/v2/cong-cu/tay-chi.js [thư mục ảnh]`.
 
 ### 2026-12-22 · Bản 2026-12-22w – Nháp đặt tính đủ các phép, lời giải có tiếng đọc từng bước (bố mẹ báo lỗi)
 - Nháp bài lời văn hai bước (`loi-van-2b`, `pc4-2buoc`) trước chỉ có phép đầu, con dễ dừng ở kết quả phép 1. Nay có Phép 1, Phép 2 (`lvBuoc` lấy số từ `solve(q).sol`); kết quả con viết ở phép 1 tự sang phép 2, con tự chọn cộng/trừ ở TỪNG phép, không lộ dấu và đáp án. Bài "chum nào nhiều nước nhất" (`pc4-lonnhat`) có đủ 3 phép riêng. Kết quả ít chữ số hơn (20 - 14 = 6) vẫn sang được phép sau. Bài quy luật hình chỉ còn Vẽ tay.

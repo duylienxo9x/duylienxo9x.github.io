@@ -1,5 +1,5 @@
 // Chạy offline: mạng trước, hết mạng thì dùng bản đã lưu. Đổi VER khi cập nhật.
-const VER = 'cubong-v20261222w';
+const VER = 'cubong-v20261222x';
 const AM = 'cubong-am-thanh'; // kho âm thanh (.mp3) riêng, KHÔNG xoá khi đổi VER
 const FILES = ['toan.json', 'de-hk1.json', 'tiengviet.json', './', 'index.html', 'units.json', 'manifest.webmanifest', 'huong-dan.html', 'icon-192.png', 'icon-512.png', 'audio/en/index.json', 'audio/vi/index.json', 'audio/vi/manh.json', 'audio/vi/dung-roi.mp3', 'audio/vi/dung-roi-gioi-lam.mp3', 'audio/vi/dung-roi-tuyet-voi.mp3', 'audio/vi/dung-roi-gioi-qua.mp3', 'audio/vi/doc-dung-roi.mp3'];
 const laAm = u => { const x = new URL(u); return x.origin === self.location.origin && /\/audio\/.*\.mp3$/.test(x.pathname); };

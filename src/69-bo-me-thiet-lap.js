@@ -2,6 +2,7 @@
 /* Danh sách nút bật/tắt. Thêm hay bỏ một nút: chỉ sửa một dòng ở đây. k: khoá lưu trên máy (mặc định bật), id: mã ô tích, t: chữ hiện, khi: việc làm thêm ngay sau khi lưu. */
 const CONG_TAC=[
  {k:'shushi_fg',id:'fgOn',t:'Hiện ngón tay 👆 chỉ nút con cần bấm tiếp'},
+ {k:'shushi_fgs',id:'fgsOn',t:'Cú Bông nhắc bằng lời khi con chưa bấm nút tiếp theo (đi cùng ngón tay 👆)'},
  {k:'shushi_prz',id:'przOn',t:'Khen “Đúng rồi!” bằng giọng nói khi con làm đúng',khi:on=>{if(on)praise()}},
  {k:'shushi_amic',id:'amicOn',t:'Tự bật micro khi đến lượt con đọc (Tiếng Anh)'},
  {k:'shushi_anx',id:'anxOn',t:'Bài giảng Toán tự chạy, xong chặng tự sang chặng tiếp sau 5 giây'},

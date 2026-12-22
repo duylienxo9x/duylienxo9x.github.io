@@ -5,28 +5,57 @@ document.addEventListener('click',e=>{const gp=e.target.closest('[data-grp]');if
  if(mv)openMathVariant(mv.dataset.mathVariant);else if(u)openUnit(u.dataset.u);else if(s)play(+s.dataset.s);else if(g)show(g.dataset.go)});
 $('.owl').onclick=()=>speak('Chào '+(kid||'bạn nhỏ')+'! Mình cùng học nhé.','vi');$('.owl').style.cursor='pointer';$('#btnReview').onclick=review;$('#btnGames').onclick=games;$('#btnParent').onclick=()=>adultGate(parentSum);$('#btnStickers').onclick=stickers;$('#btnBadge').onclick=badges;$('#btnBook').onclick=notebook;
 tickTime();
-/* ---------- ngón tay chỉ nút cần bấm tiếp ---------- */
+/* ---------- ngón tay chỉ nút cần bấm tiếp, kèm lời nhắc (22x) ---------- */
+/* Chạy theo nhịp 0,5 giây và chỉ tính lại giờ khi NÚT CẦN CHỈ đổi. Trước 22x hẹn giờ bị đặt lại mỗi khi trang đổi, kể cả đồng hồ phút (5 giây một lần), nên trong bài tay chỉ không bao giờ hiện.
+   Chỉ nhắc, không tự bấm thay con. Lời nhắc chỉ nói khi đã yên lặng, tối đa 2 lần mỗi nút (trang chủ, màn chặng 1 lần). */
 const FG=document.createElement('div');FG.id='finger';FG.setAttribute('aria-hidden','true');FG.innerHTML='<b></b><i>👆</i>';document.body.appendChild(FG);
-let fgEl=null,fgT=null,fgRaf=0;
-const fgVis=e=>e&&e.isConnected&&e.offsetParent!==null&&!e.disabled;
+let fgEl=null,fgRaf=0,fgC=null,fgT0=0,fgAct=0,fgQ=0,fgOnT=0,fgN=0,fgHome=0,fgChk=null;
+const fgVis=e=>e&&e.isConnected&&e.offsetParent!==null&&!e.disabled,fgPlay=()=>!$('#playView').classList.contains('hide')&&$('#modal').classList.contains('hide');
+/* câu nhắc: có ghi âm sẵn trong audio/vi, đổi chữ thì phải tạo lại file */
+const FGS={tiep:'Con xem xong rồi thì bấm nút Câu tiếp nhé!',hieu:'Con xem xong rồi thì bấm nút Con hiểu rồi nhé!',buoc:'Con bấm vào nút có ngón tay chỉ để xem bước tiếp theo nhé!',tich:'Con điền xong rồi thì bấm nút dấu tích để Cú Bông xem nhé!',traloi:'Con điền xong rồi thì bấm nút Trả lời nhé!',doc:'Con đọc xong rồi thì bấm nút Con đọc xong rồi nhé!',go:'Chưa đúng thứ tự rồi. Con bấm vào thẻ ở trên để gỡ ra, rồi xếp lại nhé!',nay:'Con bấm vào nút có ngón tay chỉ để học bài hôm nay nhé!',bai:'Con bấm vào bài có ngón tay chỉ để học nhé!',chang:'Con bấm vào chặng có ngón tay chỉ để học tiếp nhé!',nut:'Con bấm vào nút có ngón tay chỉ nhé!'};
+/* con đã điền đủ mà chưa bấm ✓. Không so với đáp án (tránh lộ số chữ số); vừa kiểm tra xong mà chưa sửa gì thì thôi; đề kiểm tra (data-kt) thì không, vì ✓ là nộp luôn */
+function fgAns(){const S=$('#stage'),A=S.querySelector('#nin,#typV,.slr,#ansRow,#typedAnswer');if(!A||S.querySelector('[data-kt]'))return null;
+ const v=(A.value!=null?A.value:A.textContent).trim(),b=S.querySelector('[data-nk="✓"],.keys [data-d="ok"],#submitTyped');
+ if(!v||!b||A.id==='ansRow'&&[...A.querySelectorAll('.cell')].some(c=>!c.textContent)||A.classList.contains('slr')&&b.textContent!=='✓')return null;
+ return{b,v,A}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-nk="✓"],.keys [data-d="ok"],#submitTyped'))fgChk=fgAns()},true);
 function fgTarget(){try{if(lockOn)return null}catch(e){}
  if(!$('#modal').classList.contains('hide')){const b=$('#modalBox');return b.querySelector('.confetti,.bigstk')?b.querySelector('#mOk'):null}
- if(!$('#playView').classList.contains('hide'))return lnRun?null:['#next','#go','#sh','#fxGot'].map(x=>$('#stage').querySelector(x)).find(fgVis)||null;
+ if(!$('#playView').classList.contains('hide')){if(lnRun||micCur)return null;const S=$('#stage'),t=['#qNext','#fxStep','#fxGot','#fxOk','#fin','#next','#go','#sh'].map(x=>S.querySelector(x)).find(fgVis);if(t)return t;
+  const m=S.querySelector('.mic'),k=S.querySelector('#skip');if(fgVis(k)&&(!m||fgVis(document.getElementById(m.id+'k'))))return k;/* chưa nói theo thì chưa chỉ nút bỏ qua */
+  const L=S.querySelectorAll('#slot .tile'),fb=S.querySelector('#fb');if(L.length&&!S.querySelector('#pool .tile')&&fb&&/^Chưa đúng/.test(fb.textContent))return L[L.length-1];
+  const a=fgAns();return a&&fgVis(a.b)&&!(fgChk&&fgChk.A===a.A&&fgChk.v===a.v)?a.b:null}
  if(!$('#unitView').classList.contains('hide'))return $('#stepList').querySelector('.step[data-s]:not(.done)');
  if(!$('#home').classList.contains('hide')&&role()!=='parent'){const t=$('#tdGo');if(t&&!t.dataset.xong)return t;const m=$('#map').querySelector('.isle.next');return m&&m.offsetParent?m:null}
  return null}
+function fgSay(t){const i=t.id;if(i==='qNext')return /hiểu/.test(t.textContent)?FGS.hieu:FGS.tiep;if(i==='fxGot')return FGS.hieu;if(i==='fxStep')return FGS.buoc;if(i==='go'&&$('#stage').querySelector('.rdp'))return FGS.doc;
+ if(i==='submitTyped'||t.dataset.nk)return FGS.traloi;if(t.dataset.d)return FGS.tich;if(t.dataset.b)return FGS.go;if(i==='tdGo')return FGS.nay;if(t.classList.contains('isle'))return FGS.bai;if(t.classList.contains('step'))return FGS.chang;return FGS.nut}
+const fgBusy=()=>{const on=a=>a&&!a.paused&&!a.ended;try{return dangDoc()||on(audEl)||on(przEl)||!!(window.speechSynthesis&&speechSynthesis.speaking)}catch(e){return false}};
+/* chờ bao lâu mới chỉ: bài đọc và lời giải tính theo số chữ, để không giục con khi đang đọc */
+function fgWait(t){if(!fgPlay())return 1200;const S=$('#stage'),w=e=>e?e.textContent.trim().split(/\s+/).length:0;
+ if(t.id==='go'&&S.querySelector('.rdp'))return Math.max(2e4,w(S.querySelector('.rdp'))*900);
+ if(/^(qNext|fxStep|fxGot)$/.test(t.id))return Math.max(6000,Math.min(2e4,w(t.id==='qNext'?S.querySelector('#hintBox'):S.querySelector('.fixq'))*300));
+ return S.querySelector('.mic')?12000:6000}
 function fgHide(){if(FG.classList.contains('on'))FG.classList.remove('on');fgEl=null;cancelAnimationFrame(fgRaf)}
 function fgPlace(){if(!fgVis(fgEl))return fgHide();const r=fgEl.getBoundingClientRect();
  if(r.bottom<0||r.top>innerHeight-30)FG.style.visibility='hidden';else{FG.style.visibility='';FG.style.left=Math.round(r.left+r.width/2-20)+'px';FG.style.top=Math.round(Math.min(innerHeight-60,r.bottom-22))+'px'}
  fgRaf=requestAnimationFrame(fgPlace)}
-function fgPlan(ms){clearTimeout(fgT);if(LS('shushi_fg',1)===0)return fgHide();
- if(ms==null)ms=!$('#playView').classList.contains('hide')&&$('#modal').classList.contains('hide')?6000:1200;
- fgT=setTimeout(()=>{if(document.hidden)return;const t=fgTarget();if(!t)return fgHide();
-  if(t!==fgEl){fgHide();fgEl=t;const r=t.getBoundingClientRect();if($('#home').classList.contains('hide')&&(r.bottom>innerHeight-60||r.top<0))t.scrollIntoView({block:'center',behavior:'smooth'})}
-  FG.classList.add('on');cancelAnimationFrame(fgRaf);fgPlace()},ms)}
-document.addEventListener('pointerdown',()=>{fgHide();fgPlan(5000)},true);
-if(TST)Object.assign(__cb,{sayM,fg:()=>fgEl,fam:()=>fam,remLog:()=>remLog,histOf,LS});
-new MutationObserver(R=>{if(R.every(m=>FG.contains(m.target)))return;if(!fgEl||!fgVis(fgEl)||fgTarget()!==fgEl){fgHide();fgPlan()}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+function fgTick(){if(document.hidden||LS('shushi_fg',1)===0)return fgHide();const t=fgTarget(),now=Date.now(),play=fgPlay(),busy=fgBusy();if(busy)fgQ=now;
+ if(!$('#playView').classList.contains('hide'))fgHome=0;
+ if(t!==fgC){fgC=t;fgT0=now;fgN=0;fgHide()}
+ if(!t||!fgVis(t))return fgHide();
+ if(!fgEl){/* đang đọc lời giải thì chờ đọc xong; máy báo "đang đọc" mãi thì chỉ chờ tối đa 1 phút */
+  if(now-fgT0<fgWait(t)||fgAct>fgT0&&now-fgAct<5000||play&&busy&&now-fgT0<6e4)return;
+  fgEl=t;fgOnT=now;const r=t.getBoundingClientRect();if($('#home').classList.contains('hide')&&(r.bottom>innerHeight-60||r.top<0))t.scrollIntoView({block:'center',behavior:'smooth'});
+  FG.classList.add('on');cancelAnimationFrame(fgRaf);fgPlace()}
+ /* lời nhắc: đã yên lặng 3 giây; lần hai cách ít nhất 15 giây; đang đếm ngược tự sang chặng thì không cần */
+ const out=$('#playView').classList.contains('hide')&&$('#modal').classList.contains('hide');
+ if(busy||!fgAct||LS('shushi_fgs',1)===0||(out?fgHome:fgN)>=(out?1:2)||now-Math.max(fgOnT,fgQ,fgAct)<(fgN?15000:3000)||$('#nxc b'))return;
+ fgN++;if(out)fgHome=1;speak(fgSay(t),'vi')}
+/* con chạm hay gõ phím: cất tay chỉ, đợi 5 giây yên mới chỉ lại */
+['pointerdown','keydown','input'].forEach(k=>document.addEventListener(k,()=>{fgAct=Date.now();fgHide()},true));
+if(TST)Object.assign(__cb,{sayM,fg:()=>fgEl,fgSay:()=>fgEl&&fgSay(fgEl),FGS,fam:()=>fam,remLog:()=>remLog,histOf,LS});
+setInterval(fgTick,500);
 migIds();sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{applyCustomUnits();DATA=ALL[sub]||[];renderMap();ackScreen();if(role()==='parent'&&$('#modal').classList.contains('hide'))parentSum();setTimeout(askSubject,600);return fetch('de-hk1.json').then(r=>r.json()).then(j=>{PACK=(j.units||[]).map(u=>Object.assign(u,{custom:true}));const ch=pkMap();applyCustomUnits();if(DATA.length&&!$('#home').classList.contains('hide'))renderMap();ackScreen();if(ch)sync()}).catch(()=>{}).then(()=>{exReady=1;if(exOn()&&DATA.length&&!$('#home').classList.contains('hide'))renderToday()})});
 if(TST)Object.assign(__cb,{nhDue,nhPick,nhGo,mAdd,loiOf,loiAll,loiPick,loiQs,loiGo,loiPa,parentLearn,mergeX,giveIt,asdMark,asdAll,gvList,gvLoad,tdParent,getPlan,exRows,exWeak,exHist,exOn,exTopic,nextMore,stepDone,parentAll:p=>{pvPage=p;parentAll()},parentSum,ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{mapOpen=true;sub=s;DATA=ALL[s];renderMap()}});
 hi();
