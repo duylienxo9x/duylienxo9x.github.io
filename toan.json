@@ -1895,7 +1895,7 @@
    "chap": "Bài kiểm tra",
    "lv": "Cấp 3 · Cộng, trừ có nhớ phạm vi 100",
    "title": "Kiểm tra: Cộng có nhớ phạm vi 100",
-   "vi": "Đặt tính và tính nhẩm cộng có nhớ",
+   "vi": "Đặt tính, tính nhẩm cộng có nhớ, bài toán nhiều hơn",
    "color": "#2d9cdb",
    "sticker": "➕",
    "test": true,
@@ -1906,7 +1906,7 @@
     "cong-nho",
     "dat-tinh-cong",
     "cong-nho",
-    "tim-so"
+    "loi-van-nhieu"
    ]
   },
   {
@@ -1915,7 +1915,7 @@
    "chap": "Bài kiểm tra",
    "lv": "Cấp 3 · Cộng, trừ có nhớ phạm vi 100",
    "title": "Kiểm tra: Trừ có nhớ phạm vi 100",
-   "vi": "Đặt tính và tính nhẩm trừ có nhớ",
+   "vi": "Đặt tính, tính nhẩm trừ có nhớ, bài toán ít hơn",
    "color": "#2d9cdb",
    "sticker": "➖",
    "test": true,
@@ -1926,7 +1926,7 @@
     "tru-nho",
     "dat-tinh-tru",
     "tru-nho",
-    "tim-so"
+    "loi-van-it"
    ]
   },
   {
@@ -1962,12 +1962,12 @@
      ]
     },
     {
-     "title": "Tìm số thích hợp",
+     "title": "Tính lần lượt từ trái sang phải",
      "pts": 1.5,
      "gen": [
-      "tim-so",
-      "tim-so",
-      "dien-dau"
+      "bieu-thuc",
+      "bieu-thuc",
+      "bieu-thuc"
      ]
     },
     {
@@ -1984,7 +1984,7 @@
      "gen": [
       "loi-van-nhieu",
       "loi-van-it",
-      "loi-van-2b"
+      "kg-lit"
      ]
     }
    ]
@@ -2007,7 +2007,7 @@
     "ngay-thang",
     "gap-khuc",
     "hinh",
-    "thoi-gian"
+    "to-lich"
    ]
   },
   {

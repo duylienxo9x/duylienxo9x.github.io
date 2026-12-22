@@ -15,6 +15,10 @@ const dev=async role=>{const c=await b.newContext({serviceWorkers:'block',viewpo
 let CO=false;/* pha 1: chưa có bộ đề (như bản 22i) */const mo=async r=>{const p=await dev(r);return p};
 const DE=JSON.parse(fs.readFileSync(path.join(ROOT,'de-hk1.json'))).units;
 ok('Bộ có 20 đề, mỗi đề 15 câu, tổng 10 điểm, id ngắn, đáp án nằm trong lựa chọn',DE.length===20&&DE.every(u=>/^tx\d\d$/.test(u.id)&&u.questions.length===15&&u.questions.reduce((a,q)=>a+q.points,0)===10&&u.questions.every(q=>q.type!=='choice'||q.opts.includes(q.ans))),DE.length);
+{const H=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),dm=eval('('+H.match(/PK_DM=(\{.*?\})/)[1]+')'),bad=DE.filter(u=>JSON.stringify(u.questions.map((q,i)=>/đề-xi|\bdm\b/.test(q.q+q.opts)?i+1:0).filter(Boolean))!==JSON.stringify(dm[u.id]||[])||!/hả năng|sự kiện|là điều/.test(u.questions[8].q)).map(u=>u.id);
+ ok('Ghi chú câu con chưa học khớp nội dung 20 đề',!bad.length,bad);
+ const NC=['tim-so','loi-van-2b','dien-dau','thoi-gian','chu-so','quy-luat-hinh','day-so','can-hinh'],lan=JSON.parse(fs.readFileSync(path.join(ROOT,'toan.json'))).units.filter(u=>u.test&&u.grp!=='mr'&&(u.gen||[]).concat((u.exam||[]).flatMap(e=>e.gen)).some(g=>NC.includes(g))).map(u=>u.id);
+ ok('Đề theo chủ đề không lẫn dạng nâng cao',!lan.length,lan)}
 const P=await mo('parent'),K=await mo('kid'),sy=async p=>{await p.evaluate(()=>__cb.sync(1));await sl(900)},x=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('shushi_x')||'{}')),anh=async(p,t)=>{if(ANH)await p.screenshot({path:path.join(ANH,t+'.png')})};
 const nap=async p=>{await p.reload();await p.waitForSelector('#map button',{state:'attached'});await sl(900)};
 for(const p of [P,K]){await p.context().route(/de-hk1\.json/,r=>CO?r.continue():r.abort());await nap(p)}

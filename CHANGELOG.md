@@ -49,6 +49,13 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22n – Tách câu nâng cao khỏi đề Toán theo chủ đề
+- 4 đề t41–t44 không còn câu nâng cao: bỏ `tim-so` (tìm số còn thiếu, SGK Toán 3 Bài 3), `loi-van-2b` (bài toán hai bước, chương trình lớp 3), `dien-dau`, `thoi-gian` (cộng thêm giờ). Các dạng này vẫn có trong nhóm Nâng cao (t22–t25, t45).
+- Thay bằng dạng đã học: t41 `loi-van-nhieu`, t42 `loi-van-it` (Bài 13), t43 `bieu-thuc` (tính hai dấu phép tính, SGK tập 1 trang 87, 93, 96) và `kg-lit`, t44 `to-lich` (Bài 30–31). Số câu, thang điểm giữ nguyên.
+- 20 đề của bố mẹ GIỮ NGUYÊN từng câu. Trang Giao bài ghi rõ câu con chưa học (`PK_DM`, `pkChua`, `pkNote`): câu 9 của cả 20 đề (Bài 66, tập 2) và 12 câu đề-xi-mét ở 11 đề (Bài 55, tập 2); 8 đề có câu 15 khó.
+- `mtMap`: tính hai dấu và so sánh phép tính là dạng SGK (`MT_SGK`), không còn bị ghi "có câu nâng cao".
+- **Quy tắc:** đề ngoài nhóm Nâng cao (`grp` khác `mr`) không chứa dạng nâng cao; `node tests/v2/cong-cu/de-hk1.js` kiểm điều này.
+
 ### 2026-12-22 · Bản 2026-12-22m – Lịch ôn thi học kì 1 tự động (bố mẹ chốt 22/12)
 - Từ 28 ngày trước ngày thi, `getPlan` dùng `examPlan`: cách ngày một đề đứng đầu Bài hôm nay (`exPick`: Toán `tx01`–`tx20`, Tiếng Việt `vk`/`vw`, Tiếng Anh `ke`; tỉ lệ khoảng 5:3:2, môn điểm thấp được thêm phần). Ngày không có đề: bài mới và tối đa 2 bài con còn yếu (`exWeak`), làm lại chặng Luyện tập. Hôm trước và đúng ngày thi: chỉ ôn nhẹ.
 - Ngày thi ở `X().ex` (`d`, `s` ngày riêng từng môn, `off`), mặc định tạm tính 11/1/2027. Thẻ `#pvEx` ở trang Giao bài; lịch hiện cho bố mẹ là dự kiến (`exRows`), không lưu.
