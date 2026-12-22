@@ -56,7 +56,19 @@
 - **Tay chỉ và lời nhắc (từ 22x):** con trả lời xong mà chưa bấm tiếp thì 👆 chỉ nút, yên 3 giây nữa Cú Bông nhắc bằng lời (`FGS`, ghi sẵn `audio/vi/nhac-*.mp3`). Chỉ nhắc, KHÔNG tự bấm thay con; tối đa 2 lần mỗi nút (trang chủ, màn chặng 1 lần); không nói khi app đang đọc, micro đang nghe, bài giảng tự chạy hoặc đang đếm ngược. Không chỉ khi con chưa trả lời, không so với đáp án, không giục ✓ trong đề kiểm tra (`data-kt`). Nút "đi tiếp" mới thì thêm id vào `fgTarget`.
 - **Đọc đề Toán (từ 22y):** mọi câu app đọc trong môn Toán phải đủ mẩu ghi âm để máy không có giọng Việt vẫn nghe được. Danh sách câu ở `tests/cau-doc-toan.js`; thêm dạng Toán, sửa chữ đề, thêm câu nói của trò chơi thì cập nhật danh sách này, chạy `node tests/build-manh-vi.js` (chỉ tải mẩu còn thiếu), rồi `node tests/v2/cong-cu/nhap-va-loi-doc.js`. Đăng file mp3 cùng lúc với `manh.json`.
 
+- **Sang câu tiếp (từ 22z):** trả lời đúng xong phải chờ Cú Bông đọc hết mới sang câu (`doiDoc`, tối đa 9 giây), không dùng `setTimeout` cố định. Con rời màn thì không tự chạy tiếp.
+- **Câu tiếng Việt mới hoặc sửa câu cũ (từ 22z):** chạy `node tests/build-cau-vi.js` để ghi âm cả câu, nếu không máy không có giọng Việt sẽ im.
+
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22z – Kiểm tra toàn bộ ba môn, sửa các lỗi tìm thấy (bố mẹ duyệt làm)
+- Đã kiểm tra: 105 dạng Toán (42.000 câu) và 20 đề HK1 (đáp án, lời giải, hình); đọc soát nội dung Tiếng Việt, Tiếng Anh; tiếng đọc của từng câu.
+- **Nháp:** bài phép nhân, so sánh, lịch, tiền, khả năng... trước đây mở "Đặt tính" với hai số đầu và hỏi cộng hay trừ, sai bài. Nay chỉ mở khi lời giải có đúng phép cộng/trừ hai số đó (`lvHop`), còn lại là Vẽ tay. Bài lời văn cộng/trừ giữ nguyên.
+- **Đọc bị cắt:** trả lời đúng xong app sang câu sau 1,3–1,8 giây dù chưa đọc xong. Nay chờ đọc xong (`doiDoc`).
+- **Tiếng Việt im trên máy không có giọng Việt:** ghi sẵn khoảng 2.300 câu (`audio/vi/c`): tranh kể chuyện, sổ tay từ, đọc hiểu, từ và câu, giải thích đề, nghĩa từ Tiếng Anh, bước học Toán, lời nhận xét. `viGhi` ghép câu ghi sẵn, câu Tiếng Anh nằm trong lời Việt đọc bằng giọng Anh. Công cụ: `tests/build-cau-vi.js`.
+- **Gợi ý sau lần sai đầu** không còn nói thẳng đáp án (`goiBuoc`).
+- Tiếng Anh: "Nghe chậm" cả câu dùng bản ghi phát chậm; 6 câu của đề ke1, ke2 có tiếng; chữ còn thiếu đọc cả từ. "Con tính lệch 1" chỉ nói ở bài tính. Sửa chữ nghĩa tiếng Việt ở Unit 9, 10 và một hình ở tuần 29.
+- Kiểm thử: `node tests/v2/cong-cu/doc-va-nhap-ba-mon.js`. Bot e2e: làm chưa đạt rồi về bài học không còn báo nhầm là kẹt.
 
 ### 2026-12-22 · Bản 2026-12-22y – Ghi âm phần đọc đề Toán
 - Máy không có giọng Việt (Chrome trên máy tính) trước đây im ở nhiều đề có số: lời văn, gấp khúc, ki-lô-gam, tìm số, so sánh, 20 đề HK1. Nay thêm khoảng 1.000 mẩu vào `audio/vi/m`: đề của mọi dạng Toán, 20 đề HK1, bài giảng, nhận xét cuối bài, trò chơi Toán. Đề bố mẹ tự soạn đọc được khi mọi từ đều đã có mẩu. Máy có giọng Việt vẫn dùng giọng máy như cũ.

@@ -27,7 +27,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
   <div class="row${wr.length?' hide':''}" id="finRow"><button class="ghost" id="redo">Làm lại</button><button class="big" id="fin">${pass?'Nhận sao ⭐':'Về bài học'}</button></div>`;
   const p0=speak(`Con được ${String(ten).replace('.',',')} điểm. `+remark(sc,qs.length,res)+(wr.length?' Mình cùng chữa các câu sai nhé.':''),'vi');
   if(wr.length)fixFlow($('#fixFlow'),wr,()=>{$('#fixFlow').innerHTML='<div class="hintbox">✅ Con đã chữa xong '+wr.length+' câu sai. Lần sau con nhớ cẩn thận nhé!</div>';$('#fixAll').classList.remove('hide');$('#finRow').classList.remove('hide')},p0);
-  $('#stage').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const s=solve(res[+b.dataset.fx].q);const x=res[+b.dataset.fx];speak((x.ok?'':'Con chọn '+(x.got||'chưa trả lời')+'. Đáp án đúng là '+x.q.ans+'. ')+s.hint+'. '+s.sol.join('. '),'vi')});
+  $('#stage').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const s=solve(res[+b.dataset.fx].q);const x=res[+b.dataset.fx];speak((x.ok?'':'Con chọn: '+(x.got||'chưa trả lời')+'. Đáp án đúng là: '+x.q.ans+'. ')+s.hint+'. '+s.sol.join('. '),'vi')});
   $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
  next();
 }

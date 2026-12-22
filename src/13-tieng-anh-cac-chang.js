@@ -27,8 +27,8 @@ function quiz(i,rounds,done){
   $('#again').onclick=()=>speak(r.say);setTimeout(()=>speak(r.say),n?250:300);
   let tried=false,lk=false,wn=0;
   $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=r.opts[+b.dataset.k];
-   if(lk)return;if(!tried)logAns({q:r.ask+': '+r.say,ans:r.ans.en},o.en,o.en===r.ans.en,0);else logAgain({q:r.ask+': '+r.say},o.en,o.en===r.ans.en);if(o.en===r.ans.en){lk=true;b.classList.add('ok');yes();if(!tried)score++;$('#fb').textContent='Đúng rồi! '+r.ans.en;speak(r.ans.en);n++;setTimeout(next,1400)}
-   else{tried=true;b.classList.add('no');beep(false);if(++wn>=mt){lk=true;$('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(r.opts[+x.dataset.k].en===r.ans.en)x.classList.add('right')});$('#fb').textContent='Đáp án đúng: '+r.ans.en;speak(r.ans.en);n++;return setTimeout(next,2500)}$('#fb').textContent='Chưa đúng, con nghe lại nhé!'+(mt-wn===1?' (còn 1 lần)':'');setTimeout(()=>b.classList.remove('no'),500);speak(r.say)}});
+   if(lk)return;if(!tried)logAns({q:r.ask+': '+r.say,ans:r.ans.en},o.en,o.en===r.ans.en,0);else logAgain({q:r.ask+': '+r.say},o.en,o.en===r.ans.en);if(o.en===r.ans.en){lk=true;b.classList.add('ok');yes();if(!tried)score++;$('#fb').textContent='Đúng rồi! '+r.ans.en;speak(r.ans.en);n++;doiDoc(1400,next)}
+   else{tried=true;b.classList.add('no');beep(false);if(++wn>=mt){lk=true;$('#stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(r.opts[+x.dataset.k].en===r.ans.en)x.classList.add('right')});$('#fb').textContent='Đáp án đúng: '+r.ans.en;speak(r.ans.en);n++;return doiDoc(2500,next)}$('#fb').textContent='Chưa đúng, con nghe lại nhé!'+(mt-wn===1?' (còn 1 lần)':'');setTimeout(()=>b.classList.remove('no'),500);speak(r.say)}});
  };next();
 
 }
@@ -61,7 +61,7 @@ function say(i){
    $('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built=built.filter(b=>b.k!=t.dataset.b);drawO()});
   };
   const check=()=>{drawO();if(built.length===words.length){const ok=built.map(b=>b.w).join(' ')===s.en;
-    if(ok){yes();$('#fb').textContent='Đúng rồi! 🎉';speak(s.en);setTimeout(()=>{n++;n<S.length?draw():stepDone(i)},1800)}
+    if(ok){yes();$('#fb').textContent='Đúng rồi! 🎉';$('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=null);speak(s.en);doiDoc(1800,()=>{n++;n<S.length?draw():stepDone(i)})}
     else{beep(false);$('#fb').textContent='Chưa đúng thứ tự, bấm thẻ ở trên để gỡ ra nhé.'}}};
   drawO();
  };

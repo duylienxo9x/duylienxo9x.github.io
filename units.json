@@ -889,6 +889,7 @@
       "x",
       "fox"
      ],
+     "after": "fox",
      "why": "Từ đúng là fox, nghĩa là con cáo.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🦊</div>"
@@ -903,6 +904,7 @@
       "b",
       "bike"
      ],
+     "after": "bike",
      "why": "Từ đúng là bike, nghĩa là xe đạp.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🚲</div>"
@@ -917,6 +919,7 @@
       "p",
       "pizza"
      ],
+     "after": "pizza",
      "why": "Từ đúng là pizza, nghĩa là bánh pizza.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🍕</div>"
@@ -931,6 +934,7 @@
       "s",
       "sea"
      ],
+     "after": "sea",
      "why": "Từ đúng là sea, nghĩa là biển.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🌊</div>"
@@ -945,6 +949,7 @@
       "v",
       "van"
      ],
+     "after": "van",
      "why": "Từ đúng là van, nghĩa là xe tải nhỏ.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🚐</div>"
@@ -1195,6 +1200,7 @@
       "x",
       "box"
      ],
+     "after": "box",
      "why": "Từ đúng là box, nghĩa là cái hộp.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">📦</div>"
@@ -1209,6 +1215,7 @@
       "k",
       "kite"
      ],
+     "after": "kite",
      "why": "Từ đúng là kite, nghĩa là con diều.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🪁</div>"
@@ -1223,6 +1230,7 @@
       "r",
       "rainbow"
      ],
+     "after": "rainbow",
      "why": "Từ đúng là rainbow, nghĩa là cầu vồng.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🌈</div>"
@@ -1237,6 +1245,7 @@
       "j",
       "juice"
      ],
+     "after": "juice",
      "why": "Từ đúng là juice, nghĩa là nước ép.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">🧃</div>"
@@ -1251,6 +1260,7 @@
       "s",
       "sail"
      ],
+     "after": "sail",
      "why": "Từ đúng là sail, nghĩa là cánh buồm.",
      "points": 0.5,
      "pic": "<div style=\"font-size:72px\">⛵</div>"
@@ -1289,7 +1299,7 @@
    "sentences": [
     {
      "en": "What do you want?",
-     "vi": "Con muốn gì?",
+     "vi": "Bạn muốn gì?",
      "pic": "🛒"
     },
     {
@@ -1333,17 +1343,17 @@
    "sentences": [
     {
      "en": "Do you like the zoo? Yes, I do.",
-     "vi": "Con có thích sở thú không? Có ạ.",
+     "vi": "Bạn có thích sở thú không? Có.",
      "pic": "🦁"
     },
     {
      "en": "Do you like the zebra? Yes, I do.",
-     "vi": "Con có thích ngựa vằn không? Có ạ.",
+     "vi": "Bạn có thích ngựa vằn không? Có.",
      "pic": "🦓"
     },
     {
      "en": "Do you like the zebu? No, I don't.",
-     "vi": "Con có thích bò u không? Không ạ.",
+     "vi": "Bạn có thích bò u không? Không.",
      "pic": "🐄"
     }
    ]

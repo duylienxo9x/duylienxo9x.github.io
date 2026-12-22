@@ -4,6 +4,9 @@ function lvBuoc(q){let E=[];try{solve(q).sol.forEach(t=>{const m=!/^Thử lại/
  if(E.length<2)return null;const de=(q.q||'').match(/\d+/g)||[],R=[];
  for(let k=0;k<E.length;k++){const n=[E[k][1],E[k][3]],t=k?E[k-1][4]:null,r=k?n[1]===t?1:n[0]===t?0:-1:-1;if(k&&r<0||n.some((x,j)=>j!==r&&!de.includes(x)))return null;if(r>=0)n[r]='';R.push({n,op:'?',free:true,r})}
  return R}
+/* bài làm bằng phép nhân, so sánh, đọc lịch... thì hai số trong đề không phải phép cộng, trừ: không mở đặt tính. Đề không có lời giải thì vẫn cho */
+function lvHop(q,a,b){let S=[];try{S=solve(q).sol}catch(e){}if(S.length<2&&/^Đáp án:/.test(S[0]||''))return true;
+ return S.some(t=>[...t.matchAll(/(\d+) [+-] (\d+) =/g)].some(m=>m[1]===a&&m[2]===b||m[1]===b&&m[2]===a))}
 function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
  let st=null,m;
@@ -13,7 +16,7 @@ function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  else if(gk){const n=(s.match(/\d+(?= cm| dm| m\b)/g)||s.match(/\d+/g)||[]).slice(0,4);if(n.length>1){st=[];for(let k=1;k<n.length;k++)st.push({n:[k===1?n[0]:'',n[k]],op:'+',r:k===1?-1:0})}}
  if(q.nocol)st=null;
  const free=!q.nocol&&!st&&!/⬜|chục|×|\d : \d|chia|mỗi|quy luật/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
- if(free)st=lvBuoc(q)||[{n:s.match(/\d+/g).slice(0,2),op:'?',free:true}];
+ if(free){const n=s.match(/\d+/g).slice(0,2);st=lvBuoc(q)||(lvHop(q,n[0],n[1])?[{n,op:'?',free:true}]:null)}
  const R=q._scr||(q._scr={S:[]});if(R.st)st=R.st;else R.st=st;
  box.innerHTML=`<div class="scr"><div class="tabs">${st?'<button class="ghost on" data-t="c">🔢 Đặt tính</button>':''}<button class="ghost${st?'':' on'}" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
  const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');

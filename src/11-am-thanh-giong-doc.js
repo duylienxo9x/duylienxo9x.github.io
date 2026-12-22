@@ -45,9 +45,10 @@ const akey=t=>String(t).replace(/’/g,"'").trim().replace(/[.!?]+$/,'').trim().
 function audParts(text){if(!AUD||LS('shushi_rec',1)===0)return null;const k=akey(text);if(AUD[k])return [AUD[k]];
  let P=k.split(/\s*\.\.\.\s*|\.\s+/).map(akey).filter(Boolean).flatMap(x=>AUD[x]?[x]:x.split(/,\s+/).map(akey));if(P.length<2&&/^([a-z] )+[a-z]$/.test(k))P=k.split(' ');
  return P.length>1&&P.every(x=>AUD[x])?P.map(x=>AUD[x]):null}
-function playAud(files,rate,run,base='audio/en/'){return new Promise(res=>{let n=0,ended=false;const done=v=>{if(ended)return;ended=true;res(v)};
- const a=audEl=new Audio();const nx=()=>{if(run!==speechSeq||a!==audEl)return done(false);if(n>=files.length)return done(true);a.src=base+files[n++];a.playbackRate=rate;a.play().catch(()=>done(n>1))};
- a.onended=()=>{if(run!==speechSeq)return done(false);setTimeout(nx,files.length>1?180:0)};a.onerror=()=>done(n>1);nx()})}
+/* du=1: phải phát đủ mọi file mới tính là đọc xong */
+function playAud(files,rate,run,base='audio/en/',du){return new Promise(res=>{let n=0,ended=false;const done=v=>{if(ended)return;ended=true;res(v)};
+ const a=audEl=new Audio();const nx=()=>{if(run!==speechSeq||a!==audEl)return done(false);if(n>=files.length)return done(true);a.src=base+files[n++];a.playbackRate=rate;a.play().catch(()=>done(!du&&n>1))};
+ a.onended=()=>{if(run!==speechSeq)return done(false);setTimeout(nx,files.length>1?180:0)};a.onerror=()=>done(!du&&n>1);nx()})}
 /* Chuyển ký hiệu phép tính thành lời trước khi đưa cho TTS tiếng Việt.
    Nhiều giọng đọc bỏ qua ký hiệu +, −, ×, ÷ và = nếu gửi nguyên văn. */
 function mathSpeechText(text){
@@ -81,9 +82,16 @@ function playManh(files,run){return new Promise(res=>{const A=[];let n=0;const n
 /* câu dài chia đoạn ngắn: giọng máy của Chrome tự tắt giữa chừng khi một đoạn đọc quá khoảng 15 giây */
 function viDoan(t){const S=(String(t).match(/[^.!?…\n]+[.!?…\n]*/g)||[]).map(x=>x.trim()).filter(x=>/[\p{L}\d]/u.test(x)),R=[];
  S.forEach(x=>{const k=R.length-1;if(k>=0&&R[k].length+x.length<130)R[k]+=' '+x;else R.push(x)});return R}
+/* cả câu đã ghi sẵn: chia câu, mỗi câu lấy file audio/vi; câu tiếng Anh nằm trong lời tiếng Việt lấy audio/en; "Đáp án đúng là: ..." tách ở dấu hai chấm. Thiếu một câu thì trả null */
+const viCau=t=>(String(t).match(/[^.!?…\n]+[.!?…\n]*/g)||[]).map(x=>x.replace(/[“”"]/g,'').trim()).filter(x=>/[\p{L}\d]/u.test(x));
+const viFile=d=>{const k=akey(d),f=VIA&&(VIA[k]||VIA[akey(mathSpeechText(d))]);return f?'audio/vi/'+f:AUD&&(k.length>2||k==='ox')&&/^[\x20-\x7e]+$/.test(k)&&AUD[k]?'audio/en/'+AUD[k]:null};
+function viGhi(text){const U=viCau(text).flatMap(d=>viFile(d)?[d]:d.split(/:\s+/)),R=[];
+ for(let k=0;k<U.length;){let n=Math.min(4,U.length-k),f;while(n&&!(f=viFile(U.slice(k,k+n).join(' '))))n--;if(!n)return null;R.push(f);k+=n}return R.length?R:null}
 let viHong=false;/* giọng Việt của máy không chạy được: lần sau dùng luôn mẩu ghi âm */
 async function speakVi(text,run){const co=!voices.length||!!pickVoice('vi-VN'),rec=LS('shushi_rec',1)!==0;
  for(const d of viDoan(text)){if(run!==speechSeq)return false;const M=rec?viManh(d):null;
+  if(!M&&rec&&(!window.speechSynthesis||!co||viHong)){/* máy không có giọng Việt: đọc từng câu bằng bản ghi cả câu hoặc mẩu ghép */const C=viCau(d).map(c=>({f:viGhi(c),m:viManh(c)}));
+   if(C.length&&C.every(c=>c.f||c.m)){let het=true;for(const c of C){if(run!==speechSeq)return false;if(!(c.f&&await playAud(c.f,1,run,'',1)||c.m&&await playManh(c.m,run)))het=false}if(het)continue;return false}}
   if(M&&(!window.speechSynthesis||!co||viHong)&&await playManh(M,run))continue;if(run!==speechSeq)return false;
   if(await synth(mathSpeechText(d),'vi',run,!!M))continue;if(run!==speechSeq)return false;
   if(M&&!viHong){viHong=true;if(await playManh(M,run))continue}return false}
@@ -93,13 +101,15 @@ let docRun=0;const dangDoc=()=>docRun>0&&docRun===speechSeq;
 async function speak(text,lang='en'){const run=docRun=stopSpeech();try{return await speakRun(text,lang,run)}finally{if(docRun===run)docRun=0}}
 async function speakRun(text,lang,run){
  const spoken=lang==='vi'?mathSpeechText(text):String(text);
- if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(text)]||VIA[akey(spoken)];if(f&&await playAud([f],1,run,'audio/vi/'))return true}
+ if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(text)]||VIA[akey(spoken)];if(f&&await playAud([f],1,run,'audio/vi/'))return true;if(run!==speechSeq)return;const C=viGhi(text);if(C&&await playAud(C,1,run,'',1))return true}
  if(run!==speechSeq)return;
- if(lang==='en'){const f=audParts(text);if(TST&&!f)(__cb.miss=__cb.miss||[]).push(String(text));if(f&&await playAud(f,/\.\.\./.test(text)?.75:1,run))return true}
+ if(lang==='en'){const ch=/\.\.\./.test(text),f=audParts(text),c=!f&&ch?audParts(text.replace(/\s*\.\.\.\s*/g,' ')):null;/* nghe chậm: thiếu file từng từ thì phát chậm file cả câu */if(TST&&!f&&!c)(__cb.miss=__cb.miss||[]).push(String(text));if((f||c)&&await playAud(f||c,c?.65:ch?.75:1,run))return true}
  if(run!==speechSeq)return;
  if(ttsApi&&(typeof ttsApi.stop==='function'||typeof ttsApi.cancel==='function')){try{await ttsApi.speak(spoken,{language:lang==='vi'?'vi':'en',rate:lang==='vi'?.88:.8,voice:'airy'});return true}catch(e){if(e&&e.code==='not_granted')ttsApi=null}}
  if(run===speechSeq)return lang==='vi'?speakVi(text,run):synth(spoken,lang,run);
 }
+/* sang câu tiếp sau khi trả lời: chờ ít nhất min ms, và chờ Cú Bông đọc xong (tối đa 9 giây) để lời đọc không bị cắt ngang. Con rời màn thì thôi */
+function doiDoc(min,fn){const t0=Date.now(),e=$('#fb'),k=()=>{if(!e||!e.isConnected||$('#playView').classList.contains('hide'))return;if(!$('#modal').classList.contains('hide'))return setTimeout(k,300);if((!TST||__cb.doi)&&dangDoc()&&Date.now()-t0<9000)return setTimeout(k,120);fn()};setTimeout(k,min)}
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
 function matchSpeech(heard,target){const h=norm(heard).split(' '),t=norm(target).split(' ').filter(Boolean);let hit=t.filter(w=>h.includes(w)).length;return hit/Math.max(1,t.length)>=.6}
 

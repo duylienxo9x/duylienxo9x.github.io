@@ -12,6 +12,9 @@ const CAU=require('./cau-doc-toan.js'),NAMES='lan|minh|hoa|nam|mai|an|bình|hà|
  const de=CAU.coDinh().concat(await p.evaluate(CAU.deTrongTrang,400));
  const {W,HOA}=await p.evaluate(de=>{const S=new Set(de),lay=t=>{if(t)S.add(String(t))};
   for(const g in __cb.G)for(let i=0;i<400;i++){try{const q=__cb.G[g]();q.g=g;const s=__cb.solve(q);lay(s.hint);s.sol.forEach(lay);lay(q.ans);(q.opts||[]).forEach(o=>{lay(o);if(i<60){const e=__cb.errWhy(q,String(o));if(e)lay(e.t)}});if(i<60&&/^\d+$/.test(q.ans))[1,-1,10,-10].forEach(d=>{const e=__cb.errWhy(q,String(+q.ans+d));if(e)lay(e.t)})}catch(e){}}
+  /* lời nhận xét cuối bài và lời app có số thay đổi */
+  for(let c=0;c<=10;c++)lay(__cb.remark(c,10,[]));[['25 + 37 = ?','62','52'],['25 + 34 = ?','59','69'],['25 + 14 = ?','39','11'],['52 - 17 = ?','35','45'],['5 × 3 = ?','15','8'],['5 × 3 = ?','15','10'],['34 + 5 = ?','39','38'],['⬜ + 7 = 12','5','19'],['Viết phép tính','5 × 3 = 15','5 + 3 = 8'],['Viết phép tính','5 × 3 = 15','5 × 3 = 12'],['Viết phép tính','5 × 3 = 15','3 × 5 = 15'],['Viết phép tính','5 × 3 = 15','5 × 4 = 20'],['Xếp','1 < 2 < 3','3 < 2 < 1']].forEach(([q,ans,got])=>{const x={q:{q,ans},got,ok:false};lay(__cb.remark(3,6,[x]));lay(__cb.remark(3,6,[x,x]))});
+  ['Câu này con chọn','Con được 8 điểm','Con được 7,5 điểm','Cần đúng 4 câu để nhận ngôi sao','Đúng rồi. Đáp án là 14 quả cam','Con đã biết 5 bài rồi','Con chọn 25, chưa đúng','Giỏi lắm','Cú Bông gợi ý nhé'].forEach(lay);
   const A=[...S];return{W:A.map(t=>__cb.viTu(t)),HOA:[...new Set(A.join(' ').match(/(?<![\p{L}])[A-Z]{1,5}(?![\p{L}])/gu)||[])]}},de);
  await b.close();srv.close();
  const M=fs.existsSync(IDX)?JSON.parse(fs.readFileSync(IDX,'utf8')):{},can=new Set();for(let i=0;i<=100;i++)can.add(String(i));for(let i=200;i<=1000;i+=100)can.add(String(i));can.add('linh');

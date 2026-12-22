@@ -68,6 +68,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const M = $('#modal'), mt = M.classList.contains('hide') ? '' : $('#modalBox').innerText;
     if (mt) { if (/ngôi sao|sticker|ôn xong|Gần được rồi|Bài hôm nay|điểm/i.test(mt) && $('#mOk')) return 'END:' + mt.replace(/\s+/g, ' ').slice(0, 60);
       const b = $('#mOk') || $('#modalBox button'); if (b) { b.click(); return 'modal:' + mt.slice(0, 30) } }
+    if ($('#playView').classList.contains('hide') && !$('#unitView').classList.contains('hide')) return 'END:chưa đạt, về bài học';
     const st = $('#stage'), txt = st.innerText;
     if (/\bundefined\b|\bNaN\b|\[object /.test(txt)) return 'BUG:hiện chữ lạ trên màn: ' + txt.replace(/\s+/g, ' ').slice(0, 120);
     if (document.documentElement.scrollWidth > innerWidth + 2) return 'BUG:tràn ngang ' + document.documentElement.scrollWidth + 'px';
