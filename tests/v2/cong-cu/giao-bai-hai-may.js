@@ -22,7 +22,7 @@ ok('Trang Giao bài gọn dưới 2,5 màn hình',cao.cao<844*2.5,cao);ok('Khôn
 ok('Máy bố mẹ thấy Bài hôm nay của con',(await P.innerText('#pvToday')).includes(h0.today[0].replace(/^\S+\s*/,'').slice(0,12)),[await P.innerText('#pvToday'),h0]);
 // 1 cham giao bai
 await P.fill('#gvQ','tuan 16');await sl(100);await anh(P,'giao-bai-tim');const id1=await P.getAttribute('#gvRes [data-give]:not([disabled])','data-give');await P.click('#gvRes [data-give="'+id1+'"]');await sl(200);
-await sy(P);await sy(K);let h=await home(K);ok('Giao 1 bài: đứng đầu Bài hôm nay của con',/Bố mẹ giao/.test(h.today[0]),h);ok('Giao thêm không ẩn bài, trò chơi, ôn tập',h.plan&&h.games&&h.review&&h.n===h0.n&&h0.today.every(t=>{const ten=t.replace(/^\S+\s+/,'').replace(/^🔢 Toán: /,'').split(' · ')[0];return h.today.some(y=>y.includes(ten))})/* giao đúng bài Toán hôm nay thì hai chặng gộp thành một việc */,[h0,h]);
+await sy(P);await sy(K);let h=await home(K);ok('Giao 1 bài: đứng đầu Bài hôm nay của con',/Bố mẹ giao/.test(h.today[0]),h);ok('Giao thêm không ẩn bài, trò chơi, ôn tập',h.plan&&h.games&&h.review&&h.n===h0.n&&h0.today.every(t=>{const ten=t.replace(/^\S+\s+/,'').replace(/^(🔢 Toán|📖 Tiếng Việt|🇬🇧 Tiếng Anh): /,'').split(' · ')[0];return h.today.some(y=>y.includes(ten))})/* giao đúng bài Toán hôm nay thì hai chặng gộp thành một việc */,[h0,h]);
 await sl(1800);await sy(P);await giao();ok('Máy bố mẹ báo máy con đã nhận',/đã nhận/.test(await P.innerText('#gvGiven')),await P.innerText('#gvGiven'));await anh(K,'con-trang-chu',1);
 // de rieng
 await P.click('#pvMake');await sl(150);await anh(P,'tao-de');

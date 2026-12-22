@@ -332,10 +332,16 @@
       ],
       "generatorIds": [
         "nhan-y-nghia",
+        "nhan-y-nghia-go",
         "thua-so-tich",
+        "thua-so-tich-go",
         "bang-nhan-2",
+        "bang-nhan-2-go",
         "bang-nhan-5",
-        "loi-van-nhan"
+        "bang-nhan-5-go",
+        "loi-van-nhan",
+        "loi-van-nhan2",
+        "loi-van-nhan5"
       ],
       "sourceRefs": [
         "Toán 2 KNTT tập 1, Bài 37–40"
@@ -361,10 +367,15 @@
       ],
       "generatorIds": [
         "chia-y-nghia",
-        "thanh-phan-chia",
+        "chia-y-nghia-go",
+        "thanh-phan-chia-go",
         "bang-chia-2",
+        "bang-chia-2-go",
         "bang-chia-5",
-        "loi-van-chia"
+        "bang-chia-5-go",
+        "loi-van-chia",
+        "loi-van-chia2",
+        "loi-van-chia5"
       ],
       "sourceRefs": [
         "Toán 2 KNTT tập 1, Bài 41–44"

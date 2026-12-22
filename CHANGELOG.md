@@ -39,6 +39,8 @@
 - **Cùng học Toán (từ 22d):** bài giảng tự chạy (`lnAuto`), con chạm "Dừng lại" được, tắt chung công tắc `shushi_anx`; chỉ còn 1 bài mẫu, câu thứ hai con tự làm qua `tquiz`. Rời màn phải gọi `lnStop()`.
 - **Bài hôm nay (từ 22d):** chặng Cùng học Toán luôn đi kèm chặng Luyện tập của bài đó trong cùng buổi.
 - **Tổng quan bố mẹ (từ 22d):** khoảng một màn hình điện thoại (hôm nay, bài chờ chấm, MỘT gợi ý có nút Giao), phần còn lại trong "Xem thêm" (`#pvSumMore`). Máy bố mẹ mở app là vào thẳng đây, phần học của con ẩn sau nút `#tdAll`.
+- **Câu tự viết phép tính (HK2):** `q.typ` + `q.sl` (nhiều ô, `slUI`), con tự gõ số và tự chọn dấu + − × :. `q.ans` là cả phép tính, tối đa 16 ký tự. Phép nhân viết đúng thứ tự SGK (số của mỗi nhóm trước, số nhóm sau); phép cộng viết đổi chỗ vẫn đúng (`q.alt`). Sai lần 1 chỉ báo lỗi cụ thể, không lộ đáp án. Bài t26–t34 luôn giữ ít nhất một dạng chọn đáp án (kiểm tra đầu vào, trò chơi cần).
+
 - **Thiết lập (Góc bố mẹ, từ 22g):** 5 mục là `<details class="pvsec">` gập sẵn, dòng nhỏ dưới tên mục báo tình trạng. Mục đang mở nhớ trong `pvOpen` để vẽ lại trang không tự gập; nút nhảy tới mục (`data-go`) phải mở mục đó. Giờ học đổi là tự lưu, chỉ ghi ô vừa đổi.
 - **Tạo đề (từ 22g):** hỏi cách nhập trước (`cqWay`: word/text/self), phần không dùng chỉ ẩn bằng `.hide`, KHÔNG bỏ khỏi trang vì nút Thêm/Lưu đọc mọi ô `cq*`. Sửa câu thì câu vẫn nằm trong đề (`customDraft.editAt`), lưu mới thay.
 
@@ -46,6 +48,13 @@
 - **Học tiếp (từ 22f):** xong Bài hôm nay thì `nextMore`/`goMore` mở chặng mới kế tiếp, KHÔNG ghi vào `shushi_plan` (nếu ghi thì "đã xong" bị mất và báo sai sang máy bố mẹ). Không hiện khi hết giờ học.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22i – Toán học kì 2: thêm dạng tự gõ đáp án (kế hoạch bố mẹ duyệt 22/12)
+- Chủ đề 8 (phép nhân, phép chia, tuần 19–24) trước đây toàn câu chọn đáp án, nay phần lớn con tự gõ: `nhan-y-nghia-go`, `thua-so-tich-go`, `chia-y-nghia-go`, `thanh-phan-chia-go`, `bang-chia-2-go`, `bang-chia-5-go`, cùng `bang-nhan-2-go`, `bang-nhan-5-go` đã có.
+- Bài toán lời văn con tự viết cả phép tính: `loi-van-nhan2/5`, `loi-van-chia2/5`, `loi-van-cong3v/tru3v`, `loi-van-cong3k/tru3k` (không nhớ, cho Bài 59, 61). Sắp thứ tự số: `xep-so-tron`, `xep-so-3`.
+- `toan.json`: chỉ đổi `gen` của t26–t35, t46, t56, t59, t63–t67, t71–t73, t76, t78 và một phần `exam` của t36, t80. Bài Bảng nhân 2, Bảng chia 2 không còn lẫn câu bảng 5 chưa học.
+- Sửa: lời văn phạm vi 1000 có lúc ra phép nhớ 2 lượt (vượt chương trình); phím số ở câu tự gõ và đặt tính hẹp 32px trên điện thoại, nay rộng hết khung; máy tính gõ được bằng bàn phím; câu tự gõ sai lần 1 báo lỗi cụ thể (`errWhy`) như câu chọn. Lỗi mới có trong `ERN` và `PS_ERR`: xep, pheptinh, tinh, doicho, laysai.
+- Nguồn: SGK Toán 2 KNTT tập 2, Bài 37 tr.6 và Bài 41 tr.16 (vietjack.com/toan-2-ket-noi), Bài 50 tr.49 và Bài 53 tr.59–60 (loigiaihay.com); lời văn dùng lại đề đã có nguồn.
 
 ### 2026-12-22 · Bản 2026-12-22h – Bài đọc Tiếng Việt học kì 2 dài hơn, Tiếng Anh nghe đúng âm (bố mẹ đồng ý kế hoạch 22/12)
 - Đọc hiểu tuần 19–35: 17 bài tự biên soạn dài từ 49–78 lên 126–185 tiếng, dài dần theo tuần, chia đoạn; mỗi bài 6 câu (thêm 1 nhận biết, 1 thông hiểu, câu vận dụng để cuối). Không đổi số chặng nên sao giữ nguyên.

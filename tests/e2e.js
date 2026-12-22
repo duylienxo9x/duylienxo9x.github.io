@@ -35,7 +35,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (const g in G) { const seen = {}; for (let k = 0; k < N; k++) { let q; try { q = G[g](); q.g = g } catch (e) { out.push([g, 'sinh đề lỗi: ' + e.message]); break }
       const t = JSON.stringify(q.col || q.typ ? [q.q, q.ans] : [q.q, q.ans, q.opts]);
       const err = !q.q ? 'thiếu đề' : q.ans == null ? 'thiếu đáp án' : /undefined|NaN|null|\[object/.test(t) ? 'có chữ undefined/NaN: ' + t
-        : q.typ && !/^\d+$/.test(q.ans) ? 'câu tự gõ đáp án không phải số: ' + t
+        : q.sl && (q.sl.map(x => x.a || x).join(' ') !== q.ans || q.ans.length > 16 || !q.sl.some(x => x.a)) ? 'câu nhiều ô không khớp đáp án: ' + t
+        : q.typ && !q.sl && !/^\d+$/.test(q.ans) ? 'câu tự gõ đáp án không phải số: ' + t
         : !q.col && !q.typ && (!Array.isArray(q.opts) || !q.opts.includes(q.ans)) ? 'đáp án không nằm trong lựa chọn: ' + t
         : !q.col && !q.typ && new Set(q.opts).size !== q.opts.length ? 'lựa chọn bị trùng: ' + t
         : !q.col && !q.typ && q.opts.length < 3 ? 'ít hơn 3 lựa chọn: ' + t : '';
@@ -79,6 +80,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (opts.length && q.opts) { const ok = Math.random() < acc; const want = opts.find(b => q.opts[+b.dataset.k] === q.ans), wrong = opts.filter(b => b !== want);
       const b = ok || !wrong.length ? want : wrong[Math.floor(Math.random() * wrong.length)]; if (!b) return 'BUG:không có nút đáp án đúng (' + q.ans + ')'; b.click(); return ok ? 'đúng' : 'sai' }
     const keys = $$('#stage [data-d]').filter(vis);
+    if (keys.length && q.sl) { const ok = Math.random() < acc, B = q.sl.filter(x => x.a), hit = d => keys.find(k => k.dataset.d === d).click();
+      [...document.querySelectorAll('#stage .slc')][0].click();
+      B.forEach((x, j) => { if (x.o) return hit(x.a); const a = !ok && j === B.length - 1 ? String(+x.a + 1) : x.a; a.split('').forEach(hit); hit('ok') }); return 'viết phép tính ' + (ok ? 'đúng' : 'sai') }
     if (keys.length && (q.col || q.typ)) { const ok = Math.random() < acc, a = ok ? String(q.ans) : String(+q.ans + 1);
       (q.typ ? a.split('') : a.split('').reverse()).forEach(d => keys.find(k => k.dataset.d === d).click()); keys.find(k => k.dataset.d === 'ok').click(); return (q.typ ? 'tự gõ ' : 'đặt tính ') + (ok ? 'đúng' : 'sai') }
     const nk = $$('#stage [data-nk]').filter(vis);
