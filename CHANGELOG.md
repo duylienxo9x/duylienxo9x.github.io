@@ -49,8 +49,16 @@
 
 - **Bài hôm nay ở lớp (từ 22q):** ba ô Toán, Tiếng Việt, Tiếng Anh (`clOpts`, `data-cl`) chỉ có bài học (`clOk`), không có đề kiểm tra, đề thi, nâng cao. Bài bố mẹ chọn luôn có trong Bài hôm nay: ngày có đề thì đứng sau đề; hôm trước ngày thi vẫn hiện.
 - **Số bài bố mẹ giao (từ 22r, bố mẹ chốt 22/12):** KHÔNG giới hạn ở mức cố định, chỉ khuyến cáo (`gvLoad`, `gvWarn`, `gvSaid`). Chỉ dừng khi danh sách dài quá mức máy chủ đồng bộ nhận (1500 ký tự).
+- **Trò chơi đổi câu mỗi ván (từ 22s):** mọi trò thưởng chọn câu qua `frPick`/`frNew`/`frWords`, tránh câu vừa hỏi (`shushi_frc`, tối đa 60 câu mỗi trò, chỉ lưu trên máy). Chỉ trộn bài con đã học, không lấy bài Toán nâng cao; luôn có câu của bài đang chọn.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22s – Trò chơi đổi câu hỏi sau mỗi ván
+- **Lỗi:** Bắt bong bóng và Ô cửa bí mật chỉ lấy từ của một bài (thường 3 từ cho 5 câu) nên ván nào cũng y như nhau; Câu cá lặp 7 chữ cái; Qua suối chỉ một bài nên hay gặp lại câu.
+- Bắt bong bóng, Ô cửa, Câu cá: trộn từ, chữ cái của các bài Tiếng Anh con đã học. Qua suối: tối đa 2 câu dạng khác từ bài Toán đã học, còn lại theo bài đang chọn.
+- Cửa hàng, Đồng hồ, Cân: đổi món, giá, hoạt động, giờ, số cân; Săn hình đổi thứ tự hình cần tìm.
+- Giới hạn: con mới học một bài Tiếng Anh thì từ vẫn lặp, vì trò không hỏi từ chưa học.
+- Kiểm thử: `node tests/v2/cong-cu/tro-choi-moi.js` (chơi 5 ván mỗi trò, đếm câu trùng).
 
 ### 2026-12-22 · Bản 2026-12-22r – Danh sách của con chia hai nhóm, khuyến cáo khi giao nhiều
 - Máy con (`tdKid`): có bài bố mẹ giao thì chia "🎯 Bố mẹ giao" và "📅 Bài hôm nay", mỗi nhóm có số đã xong. Nhóm trên dài hơn 5 bài thì thu gọn. Không có bài giao thì như cũ. Thứ tự làm bài không đổi.
