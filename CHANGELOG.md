@@ -38,6 +38,12 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22b – Toán theo chủ đề ở trang Giao bài (bố mẹ chọn cách xếp 22/12)
+- Trang Giao bài: thêm thẻ "📘 Toán theo chủ đề" (`mtMap`, `mtNext`, `mtHtml`, `mtOn`). Chủ đề đang học mở sẵn, các chủ đề khác gập theo học kì, phần nâng cao để riêng. Đề kiểm tra nằm dưới chủ đề cuối cùng nó kiểm tra, mở ra xem đề gồm bài nào và bài nào con còn yếu.
+- Ô "Sắp tới": kì kiểm tra gần nhất theo tuần học, một nút giao tối đa 5 bài con còn yếu (vẫn giữ giới hạn 12 bài của `giveIt`).
+- Gợi ý phía trên chỉ còn Tiếng Việt, Tiếng Anh (tối đa 3), vì Toán đã có trong khung.
+- Quy tắc: `toan.json` không đổi; bài/đề mới tự vào khung theo `chap`, `gen`, `grp`, `sgk`. Mỗi bài, đề chỉ nằm một chỗ. Trang Giao bài lúc mới mở vẫn dưới 2,5 màn hình điện thoại.
+
 ### 2026-12-22 · Bản 2026-12-22a – giao bài hai máy, trang Giao bài gọn, đọc hiểu và hình học HK1
 - **Giao bài:** sửa lỗi đề riêng/đề biến thể không sang máy con và máy con mất hết bài; lưu đề xong không còn lỗi JS. Máy con báo lại "đã nhận", "đã xong", Bài hôm nay của con. Máy chủ đồng bộ cần **Code-v5** để đề riêng, đề biến thể, tự luận sang máy khác; chưa cập nhật thì app vẫn chạy như cũ và báo rõ.
 - **Trang 🎯 Giao bài** tách khỏi Thiết lập, còn khoảng 2 màn hình điện thoại (trước hơn 10): app tự giao, giao thêm 1 chạm có gợi ý + ô tìm, danh sách đã giao, đề của bố mẹ; phần ít dùng gập vào "Tuỳ chọn thêm". Trang tạo đề mở riêng.
