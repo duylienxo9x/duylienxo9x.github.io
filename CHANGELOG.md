@@ -39,11 +39,19 @@
 - **Cùng học Toán (từ 22d):** bài giảng tự chạy (`lnAuto`), con chạm "Dừng lại" được, tắt chung công tắc `shushi_anx`; chỉ còn 1 bài mẫu, câu thứ hai con tự làm qua `tquiz`. Rời màn phải gọi `lnStop()`.
 - **Bài hôm nay (từ 22d):** chặng Cùng học Toán luôn đi kèm chặng Luyện tập của bài đó trong cùng buổi.
 - **Tổng quan bố mẹ (từ 22d):** khoảng một màn hình điện thoại (hôm nay, bài chờ chấm, MỘT gợi ý có nút Giao), phần còn lại trong "Xem thêm" (`#pvSumMore`). Máy bố mẹ mở app là vào thẳng đây, phần học của con ẩn sau nút `#tdAll`.
+- **Thiết lập (Góc bố mẹ, từ 22g):** 5 mục là `<details class="pvsec">` gập sẵn, dòng nhỏ dưới tên mục báo tình trạng. Mục đang mở nhớ trong `pvOpen` để vẽ lại trang không tự gập; nút nhảy tới mục (`data-go`) phải mở mục đó. Giờ học đổi là tự lưu, chỉ ghi ô vừa đổi.
+- **Tạo đề (từ 22g):** hỏi cách nhập trước (`cqWay`: word/text/self), phần không dùng chỉ ẩn bằng `.hide`, KHÔNG bỏ khỏi trang vì nút Thêm/Lưu đọc mọi ô `cq*`. Sửa câu thì câu vẫn nằm trong đề (`customDraft.editAt`), lưu mới thay.
 
 - **Trang chủ của con (từ 22f):** danh sách bài gập lại, bấm môn mới mở (`mapOpen`, `mapShut`, lớp `mshut`, chỉ ẩn bằng CSS). Không gập trên máy bố mẹ, ở chế độ "chỉ hiện", khi bố mẹ ẩn Bài hôm nay/môn học, hoặc khi kế hoạch trống.
 - **Học tiếp (từ 22f):** xong Bài hôm nay thì `nextMore`/`goMore` mở chặng mới kế tiếp, KHÔNG ghi vào `shushi_plan` (nếu ghi thì "đã xong" bị mất và báo sai sang máy bố mẹ). Không hiện khi hết giờ học.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22g – Làm gọn trang Thiết lập và Tạo đề
+- Thiết lập: 5 mục gập lại, bỏ hàng nút nhảy mục; giờ học tự lưu, bỏ nút Lưu; "Sao lưu Đầy đủ trước" ở mục Bảo mật báo kết quả bằng thông báo nổi.
+- Tạo đề: chọn File Word / Dán chữ / Tự soạn rồi chỉ hiện phần đó; Tự soạn chỉ hiện ô hợp với loại câu; đặt tên, mức độ, thời gian để sau khi đã có câu hỏi; ngân hàng câu hỏi gập lại.
+- Sửa lỗi cũ: bấm Sửa một câu rồi bỏ dở thì câu đó mất khỏi đề. Nay câu giữ nguyên chỗ, có nút "Thôi sửa".
+- Kiểm thử: `node tests/v2/cong-cu/thiet-lap-tao-de.js`.
 
 ### 2026-12-22 · Bản 2026-12-22f – giảm thao tác đợt 2
 - **Chữa bài:** các bước Toán tự hiện theo giọng đọc (`lnAuto`), con chỉ bấm "Con hiểu rồi" mỗi câu; vẫn bắt buộc, vẫn bấm tay hoặc "Dừng lại" được. Bài chỉ 1 câu (câu "Đến lượt con"): lời giải vừa hiện chính là phần chữa bài, không chữa lại lần hai.

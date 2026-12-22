@@ -53,5 +53,5 @@ else{ok('Đề riêng sang máy con, vào Bài hôm nay',co,h);await K.reload();
 }
 // che do tap trung cu voi id la: khong duoc trong man
 await K.evaluate(()=>{const X=JSON.parse(localStorage.shushi_x);X.screen={v:{mode:'selected',items:['tcustom_khong_co']},t:Date.now()+1000};localStorage.shushi_x=JSON.stringify(X)});await K.reload();await K.waitForSelector('#map button',{state:'attached'});await sl(500);h=await home(K);ok('Chế độ "chỉ bài được chọn" với đề lạ: con vẫn đủ bài',h.plan&&h.games&&h.n===h0.n,h);
-await P.evaluate(()=>__cb.parentSum());await P.click('[data-pt="all"]');await sl(400);await anh(P,'thiet-lap');ok('Trang Thiết lập vẫn đủ mục',await P.isVisible('#pvKn')&&await P.isVisible('#syncCard')&&await P.isVisible('#pvSl'),0);
+await P.evaluate(()=>__cb.parentSum());await P.click('[data-pt="all"]');await sl(400);await anh(P,'thiet-lap');ok('Trang Thiết lập vẫn đủ mục',await P.isVisible('#pvKn')&&await P.click('#pvKn>summary').then(()=>P.isVisible('#syncCard'))&&await P.isVisible('#pvSl'),0);
 ok('Không có lỗi JS',!errs.length,errs);console.log((n-fail)+'/'+n+' ca đạt');await b.close();srv.close();process.exit(fail?1:0)})().catch(e=>{console.error(e,errs);process.exit(2)});
