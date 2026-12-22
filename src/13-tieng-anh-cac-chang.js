@@ -19,9 +19,10 @@ function learn(i){
   $('#next').onclick=()=>{micStop();if(n<list.length-1){n++;draw();autoMic(speak(list[n].en))}else stepDone(i)};
  };draw();autoMic(speak(list[0].en));
 }
-function quiz(i,rounds,make){
+/* done: gọi khi hết câu, thay cho stepDone (dùng khi nối tiếp phần khác) */
+function quiz(i,rounds,done){
  let n=0,score=0;const mt=i<0?LIM.test:LIM.practice;
- const next=()=>{if(n>=rounds.length)return stepDone(i);setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
+ const next=()=>{if(n>=rounds.length)return done?done():stepDone(i);setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
   $('#stage').innerHTML=`<div class="ask">${r.ask}</div>${mute('en')?'<div class="word">'+esc(r.say)+'</div>':''}<div class="row"><button class="big" id="again">🔊 Nghe lại</button></div><div class="opts">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="e">${o.pic}</span>${r.showWord?'<span>'+esc(o.en)+'</span>':''}</button>`).join('')}</div><div class="heard" id="fb"></div>`;
   $('#again').onclick=()=>speak(r.say);setTimeout(()=>speak(r.say),n?250:300);
   let tried=false,lk=false,wn=0;

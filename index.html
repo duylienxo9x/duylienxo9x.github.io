@@ -421,7 +421,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-22u';
+const APPV='2026-12-22v';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -743,9 +743,10 @@ function learn(i){
   $('#next').onclick=()=>{micStop();if(n<list.length-1){n++;draw();autoMic(speak(list[n].en))}else stepDone(i)};
  };draw();autoMic(speak(list[0].en));
 }
-function quiz(i,rounds,make){
+/* done: gọi khi hết câu, thay cho stepDone (dùng khi nối tiếp phần khác) */
+function quiz(i,rounds,done){
  let n=0,score=0;const mt=i<0?LIM.test:LIM.practice;
- const next=()=>{if(n>=rounds.length)return stepDone(i);setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
+ const next=()=>{if(n>=rounds.length)return done?done():stepDone(i);setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
   $('#stage').innerHTML=`<div class="ask">${r.ask}</div>${mute('en')?'<div class="word">'+esc(r.say)+'</div>':''}<div class="row"><button class="big" id="again">🔊 Nghe lại</button></div><div class="opts">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="e">${o.pic}</span>${r.showWord?'<span>'+esc(o.en)+'</span>':''}</button>`).join('')}</div><div class="heard" id="fb"></div>`;
   $('#again').onclick=()=>speak(r.say);setTimeout(()=>speak(r.say),n?250:300);
   let tried=false,lk=false,wn=0;
@@ -1949,19 +1950,20 @@ function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test|
   /* học bài mới xong thì luyện tập luôn trong buổi (22d) */
   const S2=stepsOf(tu);if(S2[k].k==='tlearn'&&S2[k+1]&&S2[k+1].k==='tpractice'&&!(prog[tu.id]||[])[k+1])it.push({s:'toan',u:tu.id,i:k+1,why:whyOf(tu,k+1)})}
  const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);const lk=nt||more?null:loiPick();if(lk)it.push(lk);else if(old.length&&!loiDone())it.push({s:'toan',rev:1,why:WHY_REV});
+ const nh=nt||more?null:nhPick();if(nh)it.push(nh);
  if(C.tv.length)it.push(...C.tv);else{const V=(ALL.tv||[]).filter(u=>u.weeks&&!(nt&&u.test)),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:whyOf(v,firstUndone(v))})}
  if(C.en.length)it.push(...C.en);else{const E=(ALL.en||[]).filter(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0),e=!nt&&E.find(u=>u.test&&(u.weeks||[]).includes(w))||E.find(u=>!u.test);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))})}
  return it}
 function getPlan(){const d=dayStr(),cl=PV_SUB.map(s=>(clPick(s)||{id:''}).id),src=wkNow()+'|'+cl[0]+'|tv'+(cl[1]||cl[2]?'|c'+cl[1]+','+cl[2]:'')+(exOn()?'|x'+exKey():'');let P=LS('shushi_plan',null);
- if(!P||P.d!==d||P.src!==src||!P.items.length){/* đổi giữa ngày: giữ mọi việc đã xong; đã học rồi thì hôm nay không ra đề mới, đề đang chờ thì vẫn giữ */const same=P&&P.d===d,old=same?P.items.filter(x=>x.ok):[],ex0=same&&P.items.some(x=>x.ex&&!x.ok);if(exOn()){P={d,src,items:planKeep(old,examPlan(old.length>0&&!ex0))};if(exReady)LW('shushi_plan',P)}else{/* môn đã học xong phần hôm nay thì không giao thêm, trừ bài bố mẹ vừa chọn */const hs=x=>!x.cl&&old.some(o=>o.s===x.s&&!o.rev===!x.rev&&(o.u!==x.u||!lrn(o)));P={d,src,items:planKeep(old,buildPlan().filter(x=>!hs(x)))};LW('shushi_plan',P)}}P.items.forEach(x=>{if(x.u&&!x.as&&!x.re&&(prog[x.u]||[])[x.i])x.ok=1});
+ if(!P||P.d!==d||P.src!==src||!P.items.length){/* đổi giữa ngày: giữ mọi việc đã xong; đã học rồi thì hôm nay không ra đề mới, đề đang chờ thì vẫn giữ */const same=P&&P.d===d,old=same?P.items.filter(x=>x.ok):[],ex0=same&&P.items.some(x=>x.ex&&!x.ok);if(exOn()){P={d,src,items:planKeep(old,examPlan(old.length>0&&!ex0))};if(exReady)LW('shushi_plan',P)}else{/* môn đã học xong phần hôm nay thì không giao thêm, trừ bài bố mẹ vừa chọn */const hs=x=>!x.cl&&!x.nh&&old.some(o=>!o.nh&&o.s===x.s&&!o.rev===!x.rev&&(o.u!==x.u||!lrn(o)));P={d,src,items:planKeep(old,buildPlan().filter(x=>!hs(x)))};LW('shushi_plan',P)}}P.items.forEach(x=>{if(x.u&&!x.as&&!x.re&&(prog[x.u]||[])[x.i])x.ok=1});
  if(P.items.some(x=>x.ex&&!x.ok)){const H=histOf();P.items.forEach(x=>{if(x.ex&&H.some(e=>e.i===x.u&&dayStr(e.t)===d))x.ok=1})}
  /* bài bố mẹ giao thêm đứng đầu kế hoạch, không thay bài app tự giao; làm lần lượt các chặng tới khi xong */
  const G=gvList().filter(x=>x.u||x.v).map(x=>{const n=x.u?nSteps(x.u):1,i=x.u?(firstUndone(x.u)>=0?firstUndone(x.u):n-1):-1;return x.v?{s:'toan',as:x.id,mv:1,i:-1,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+gvName(x)}:{s:subOf(x.u),as:x.id,u:x.id,i,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+x.u.title+(n>1&&!x.ok?' · '+stepsOf(x.u)[i].t:'')}}).filter(x=>!x.ok||(gvList().find(y=>y.id===x.as)||{}).at>=secNow()-86400);
  const gT=G.some(g=>!g.ok&&(g.mv||(uById(g.u)||{}).test||(uById(g.u)||{}).custom)),base=P.items.filter(x=>!x.as&&(x.ok||!((x.ex||x.lk)&&gT)&&!G.some(g=>g.u&&g.u===x.u)));/* bố mẹ đang giao đề thì đề tự động nhường */
  P=Object.assign({},P,{items:G.concat(base)});
- if(role()!=='parent'&&fam&&P.items.length){/* máy chủ nhận tối đa 300 ký tự: dài quá thì gộp bớt bài bố mẹ giao thành n:<số bài>, giữ đủ bài app giao */const z=x=>[x.mv?'v':x.as?'a':x.lk?'l':x.rev?'r':/^(📝|💪)/u.test(x.why)?'x':'u',x.as||x.lk||x.u||'',x.i==null?'':x.i,x.ok?1:0].join(':'),a=P.items.filter(x=>x.as).map(z),b=P.items.filter(x=>!x.as).map(z);let k=a.length,sg;do sg=a.slice(0,k).concat(k<a.length?['n:'+(a.length-k)]:[],b).join(',');while(sg.length>250&&k-->0);const o=X().tp&&X().tp.v;if(!o||o.d!==d||o.s!==sg)setX('tp',{d,s:sg})}
+ if(role()!=='parent'&&fam&&P.items.length){/* máy chủ nhận tối đa 300 ký tự: dài quá thì gộp bớt bài bố mẹ giao thành n:<số bài>, giữ đủ bài app giao */const z=x=>[x.mv?'v':x.as?'a':x.lk?'l':x.nh?'h':x.rev?'r':/^(📝|💪)/u.test(x.why)?'x':'u',x.as||x.lk||x.u||'',x.i==null?'':x.i,x.ok?1:0].join(':'),a=P.items.filter(x=>x.as).map(z),b=P.items.filter(x=>!x.as).map(z);let k=a.length,sg;do sg=a.slice(0,k).concat(k<a.length?['n:'+(a.length-k)]:[],b).join(',');while(sg.length>250&&k-->0);const o=X().tp&&X().tp.v;if(!o||o.d!==d||o.s!==sg)setX('tp',{d,s:sg})}
  return P}
-const planKey=t=>t.as?'a'+t.as:t.lk?'lk'+t.lk:t.rev?'rev':(t.re?'re':'')+t.u+':'+t.i;
+const planKey=t=>t.as?'a'+t.as:t.lk?'lk'+t.lk:t.nh?'nh':t.rev?'rev':(t.re?'re':'')+t.u+':'+t.i;
 function planMark(i){const P=getPlan(),t=P.items.find(x=>planKey(x)===PLAN.key);if(!t)return false;if(t.as)return t.mv?i<0:!!(cur&&t.u===cur.id);if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;planSave(P);return true}return false}
 function planSave(P){LW('shushi_plan',Object.assign({},P,{items:P.items.filter(x=>!x.as)}))}
 /* danh sách của con: có bài bố mẹ giao thì chia hai nhóm; chỉ đổi cách hiện, thứ tự làm vẫn theo getPlan (22r) */
@@ -1992,6 +1994,7 @@ function runPlan(){if(exOn()&&!exReady){toast('Đang tải đề, con chờ mộ
  PLAN={k,key:planKey(t)};
  if(t.mv){openMathVariant(t.as);const b=$('#btnBack').onclick;$('#btnBack').onclick=e=>{if(!QZ)PLAN=null;b&&b(e)};return}
  if(t.lk)return loiGo(t);
+ if(t.nh)return nhGo();
  if(t.rev){const w=wkNow(),T=(ALL.toan||[]).filter(u=>!u.test&&u.gen&&(u.weeks||[]).some(x=>x<w&&x>=w-4)),g=mPick(T.flatMap(u=>u.gen).map(x=>'t:'+x),6).map(x=>x.slice(2));
   sub='toan';DATA=ALL.toan;cur=null;$('#playTitle').textContent='🔁 Ôn tuần trước';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>{PLAN=null;show('home')});
   return tquiz(-1,g.map(x=>{const q=G[x]();q.g=x;q.say=q.say||sayM(q.q);q.lang='vi';return q}))}
@@ -2004,7 +2007,7 @@ function logAns(q,got,ok,hn){QZ=1;if(role()==='parent')return;if(ACC&&cur&&ACC.u
  if(Date.now()-lastSend>8000)sync(1);else sync()}
 /* ---------- mức thành thạo: mỗi kiến thức (dạng Toán, từ Anh, từ Việt) → đã thạo / đang luyện / cần hỗ trợ ---------- */
 const mKey=q=>q.g?'t:'+q.g:(sub==='en'?'e:':'v:')+String(q.after||q.ans||'').slice(0,30);
-function mAdd(k,ok,h){if(!k||/:$/.test(k))return;const M=LS('shushi_mst',{}),m=M[k]||(M[k]={r:'',t:0});const b0=mBox(m);m.b=ok?(h?b0:Math.min(b0+1,M_IV.length-1)):0;m.r=(m.r+(ok?(h?'h':'1'):'0')).slice(-8);m.t=Date.now();m.d=m.t+M_IV[m.b];LW('shushi_mst',M)}
+function mAdd(k,ok,h){if(!k||/:$/.test(k))return;const M=LS('shushi_mst',{}),m=M[k]||(M[k]={r:'',t:0});const b0=mBox(m),again=k[0]!=='t'&&/1$/.test(m.r)&&dNo(m.t)===dNo(Date.now());/* từ vựng, chính tả: đúng nhiều lần trong một ngày chỉ lên 1 hộp (22v) */m.b=ok?(h||again?b0:Math.min(b0+1,M_IV.length-1)):0;m.r=(m.r+(ok?(h?'h':'1'):'0')).slice(-8);m.t=Date.now();m.d=m.t+M_IV[m.b];LW('shushi_mst',M)}
 function mLevel(m){if(!m||!m.r)return 0;const r=m.r,L=r.slice(-5),good=[...L].filter(c=>c==='1').length,n=L.length;
  if(n>=3&&/1{3}$/.test(r)&&good/n>=.8)return 3;if((n>=2&&/00$/.test(r))||(n>=3&&good/n<.5))return 1;return 2}
 const M_DUE=[0,0,864e5,3*864e5]; /* (cũ, dùng khi chưa có ngày hẹn) */
@@ -2022,6 +2025,19 @@ function mPick(keys,n){const M=LS('shushi_mst',{}),now=Date.now(),sc=k=>{const m
 function mSet(keys,n){const M=LS('shushi_mst',{}),K=mPick(keys,n),W=K.filter(k=>M[k]&&(mLevel(M[k])===1||mErr(M[k])>=.5)).slice(0,Math.ceil(n/4)),
   B=K.filter(k=>!W.includes(k)).slice(0,Math.max(0,n-2*W.length)),L=W.concat(W,B);let A=shuf(L);
  for(let t=0;t<30&&A.some((x,j)=>j&&x===A[j-1]);t++)A=shuf(L);return A}
+/* ---------- Nhớ lại từ đã học (22v) ----------
+ Việc {s:'tv',rev:1,nh:1} trong Bài hôm nay: tối đa 4 từ Tiếng Anh + 4 từ chính tả ĐẾN HẸN theo shushi_mst (tính theo ngày). Chỉ lấy từ đã học (xong chặng Nghe chọn hình / Điền vần)
+ và hôm nay chưa hỏi; dưới 3 từ thì để hôm khác. Không ghi khoá mới, lịch hẹn vẫn do mAdd. */
+const WHY_NH='🧠 Nhớ lại từ đã học',NH_N=4;
+function nhDue(){const M=LS('shushi_mst',{}),t=dNo(Date.now()),E={},V={},due=k=>{const m=M[k];return !m||!m.r||dNo(m.t)<t&&dNo(mDue(m))<=t},did=(u,k)=>{const i=stepsOf(u).findIndex(s=>s.k===k);return i>=0&&!!(prog[u.id]||[])[i]};
+ (ALL.en||[]).forEach(u=>{if(did(u,'pick'))(u.words||[]).forEach(w=>{const k='e:'+w.en;if(!E[k]&&due(k))E[k]=w})});
+ (ALL.tv||[]).forEach(u=>{if(did(u,'vgap'))(u.gaps||[]).forEach(g=>{const k='v:'+g.w;if(!V[k]&&due(k))V[k]=g})});return{E,V}}
+function nhPick(){try{const D=nhDue();return Object.keys(D.E).length+Object.keys(D.V).length>=3?{s:'tv',rev:1,nh:1,why:WHY_NH}:null}catch(e){return null}}
+function nhGo(){const D=nhDue(),ke=Object.keys(D.E),kv=Object.keys(D.V),ne=Math.min(ke.length,Math.max(NH_N,2*NH_N-kv.length)),EN=ke.length?mSet(ke,ne).map(k=>D.E[k]):[],TV=kv.length?mSet(kv,Math.min(kv.length,2*NH_N-EN.length)).map(k=>D.V[k]):[];
+ const go=s=>{sub=s;DATA=ALL[s];cur=null},A=(ALL.en||[]).flatMap(u=>u.words||[]);go('en');$('#playTitle').textContent=WHY_NH;$('#trip').innerHTML='';show('playView');QZ=0;$('#btnBack').onclick=()=>askLeave(()=>{PLAN=null;show('home')});
+ const tv=()=>{go('tv');if(!TV.length)return stepDone(-1);tquiz(-1,TV.map(g=>({section:'✍️ Chính tả',q:gapQ(g.w,g.gap),say:g.w,lang:'vi',show:1,ans:g.gap,after:g.w,opts:shuf(g.opts.slice()),pic:g.pic?'<div style="font-size:90px">'+g.pic+'</div>':''})))};
+ if(!EN.length)return tv();
+ quiz(-1,EN.map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(A.filter(x=>x.en!==a.en&&x.pic!==a.pic)).filter((x,k,B)=>B.findIndex(y=>y.pic===x.pic||y.en===x.en)===k).slice(0,2)))})),tv)}
 function mInit(){if(CB.get('shushi_mst'))return;const M={};LS('shushi_alog',[]).forEach(e=>{if(!e.g)return;const k='t:'+e.g,m=M[k]||(M[k]={r:'',t:0});m.r=(m.r+(e.ok?(e.h?'h':'1'):'0')).slice(-8);m.t=e.t});LW('shushi_mst',M)}
 try{mInit()}catch(e){}
 function mName(k){const x=k.slice(2);if(k[0]==='t'){const u=(ALL.toan||[]).find(u=>!u.test&&(u.gen||[]).includes(x));let ex='';try{ex=G[x]().q}catch(e){}return (u?u.title:x)+(ex?' (vd: '+ex.slice(0,28)+')':'')}
@@ -2031,7 +2047,7 @@ function mCard(){const M=LS('shushi_mst',{}),K=Object.keys(M);if(!K.length)retur
  const lst=(a,max)=>a.sort((x,y)=>M[y].t-M[x].t).slice(0,max).map(k=>`<li>${esc(mName(k))} <small style="color:#5b6687">${[...M[k].r.slice(-5)].map(c=>c==='1'?'✓':c==='h'?'½':'✗').join('')}</small></li>`).join('');
  return `<div class="pcard"><h4>🌱 Mức thành thạo của con</h4><p style="margin:0 0 6px">✅ Đã thạo <b>${g[3].length}</b> · 🟡 Đang luyện <b>${g[2].length}</b> · 🆘 Cần hỗ trợ <b>${g[1].length}</b> · 📅 Đến hẹn ôn hôm nay <b>${K.filter(k=>M[k].r&&mDue(M[k])<=Date.now()).length}</b></p>
  ${g[1].length?`<b>🆘 Cần hỗ trợ</b> <small>(${cnt(g[1])})</small><ul style="margin:2px 0 8px;padding-left:20px">${lst(g[1],8)}</ul>`:''}${g[2].length?`<details><summary><b>🟡 Đang luyện</b> <small>(${cnt(g[2])})</small></summary><ul style="margin:2px 0 8px;padding-left:20px">${lst(g[2],15)}</ul></details>`:''}${g[3].length?`<details><summary><b>✅ Đã thạo</b> <small>(${cnt(g[3])})</small></summary><ul style="margin:2px 0 8px;padding-left:20px">${lst(g[3],30)}</ul></details>`:''}
- <p class="note" style="margin:4px 0 0">Tính theo 5 lần làm gần nhất (✓ đúng ngay, ½ có gợi ý, ✗ sai). Đúng 3 lần liền là đã thạo; sai 2 lần liền là cần hỗ trợ. Bài Ôn tập tự đưa phần cần hỗ trợ lên trước (dạng hay sai được hỏi 2 lần); phần con đã nhớ hẹn ôn thưa dần: 1, 2, 4, 7, 14 rồi 30 ngày một lần. Sai thì quay lại ôn ngay.</p></div>`}
+ <p class="note" style="margin:4px 0 0">Tính theo 5 lần làm gần nhất (✓ đúng ngay, ½ có gợi ý, ✗ sai). Đúng 3 lần liền là đã thạo; sai 2 lần liền là cần hỗ trợ. Bài Ôn tập tự đưa phần cần hỗ trợ lên trước (dạng hay sai được hỏi 2 lần); phần con đã nhớ hẹn ôn thưa dần: 1, 2, 4, 7, 14 rồi 30 ngày một lần. Sai thì quay lại ôn ngay. Từ Tiếng Anh và chính tả đến hẹn được hỏi lại trong việc 🧠 ở Bài hôm nay.</p></div>`}
 /* ---------- kiểm tra đầu vào: mỗi bài 2 câu; đúng cả 2 là con đã biết, bài đó được đánh dấu xong để không phải học lại ---------- */
 function placeQ(u,j){if(sub==='toan'){const gs=shuf(u.gen.slice());for(let t=0;t<12;t++){const g=gs[(j+t)%gs.length],q=G[g]();if(q.col||!q.opts)continue;q.g=g;q.say=q.say||sayM(q.q);return {u,q,txt:q.q,opts:q.opts,ans:q.ans}}return null}
  const W=u.words,a=W[(j*3+RN(0,2))%W.length],o=shuf([a].concat(shuf(W.filter(x=>x.en!==a.en&&x.pic!==a.pic)).slice(0,2)));return {u,q:{q:'Nghe và chọn đúng hình: '+a.en,ans:a.en},say:a.en,opts:o.map(x=>x.en),pics:o.map(x=>x.pic),ans:a.en}}
@@ -2481,9 +2497,9 @@ const exWhy=(u,i)=>{const n={toan:'Toán',tv:'Tiếng Việt',en:'Tiếng Anh'}[
 /* việc của hôm nay trong mùa ôn thi; noEx: hôm nay không ra đề */
 function examPlan(noEx){const H=exHist(),mk=(u,i,o)=>Object.assign({s:subOf(u),u:u.id,i,why:exWhy(u,i)},(prog[u.id]||[])[i]?{re:1}:{},o),B=buildPlan(1),cap=(role()==='parent'?+TL().l:lockAt()?lockAt()-minsToday():0)||45;let left=cap-5;
  const out=[],add=L=>{L=L.filter(Boolean);if(L.length&&left>=5*L.length){out.push(...L);left-=5*L.length}},e=noEx?null:exPick(H,Date.now()),cl=B.filter(x=>x.cl),of=s=>B.filter(x=>x.s===s&&!x.rev&&!x.cl),rev=B.filter(x=>x.rev);
- if(e&&exFit(e)){out.push(mk(e,0,{ex:1}));left=cap-5-exMin(e)-5*cl.length;out.push(...cl);/* bài ở lớp bố mẹ chọn luôn có mặt, đứng sau đề */PV_SUB.filter(s=>s!==subOf(e)).forEach(s=>add(of(s)));return out}
+ if(e&&exFit(e)){out.push(mk(e,0,{ex:1}));left=cap-5-exMin(e)-5*cl.length;out.push(...cl);/* bài ở lớp bố mẹ chọn luôn có mặt, đứng sau đề */PV_SUB.filter(s=>s!==subOf(e)).forEach(s=>add(of(s)));add([nhPick()]);/* nhớ lại từ: đứng cuối, chỉ khi còn giờ */return out}
  const near=PV_SUB.filter(s=>exLeft(s)>=0).sort((a,b)=>exLeft(a)-exLeft(b)),light=near.length&&exLeft(near[0])<=1,W=exWeak().filter(r=>(light?exLeft(subOf(r.u))===exLeft(near[0]):exLeft(subOf(r.u))>=0)&&!B.some(x=>x.u===r.u.id)),a=W[0],b=a&&(W.find(r=>subOf(r.u)!==subOf(a.u))||W[1]),it=r=>[r&&mk(r.u,r.i)];
- out.push(...cl);left-=5*cl.length;const lk=loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add(of('toan'));add(of('tv'));add(of('en'))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
+ out.push(...cl);left-=5*cl.length;const lk=loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add([nhPick()]);add(of('toan'));add(of('tv'));add(of('en'))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
 /* lịch dự kiến cho bố mẹ xem */
 const exToday=()=>{const t=X().tp&&X().tp.v;if(role()==='parent'&&t&&t.d===dayStr()&&t.s){const x=t.s.split(',').map(z=>z.split(':')).find(z=>z[0]==='x'&&(uById(z[1])||{}).test);return x?uById(x[1]):null}const x=getPlan().items.find(x=>x.ex);return x?uById(x.u):null};
 const exGiven=()=>gvList().filter(x=>!x.ok&&(x.v||x.u&&(x.u.test||x.u.custom)));
@@ -2555,7 +2571,7 @@ const loiWords=k=>loiEn(k).map(w=>(ALL.en||[]).flatMap(u=>u.words||[]).find(a=>a
 const loiCo=x=>x.s==='en'?loiWords(x.k).every(Boolean):x.s==='tv'||loiQs(x).length>=4;
 /* việc luyện lỗi hôm nay (hoặc null). ok(s): môn được phép; lỗi lâu chưa luyện đứng trước để các lỗi thay phiên nhau */
 const loiPlan=()=>{const P=LS('shushi_plan',null);return P&&P.d===dayStr()?P.items||[]:[]},loiDone=()=>loiPlan().some(x=>x.lk&&x.ok);
-function loiPick(ok){try{const T=loiPlan(),y=dayStr(Date.now()-864e5);if(T.some(x=>x.ok&&x.rev||x.ex)||allLog().filter(e=>e.k===LOI_K&&dayStr(e.t)===y).length>=3)return null;
+function loiPick(ok){try{const T=loiPlan(),y=dayStr(Date.now()-864e5);if(T.some(x=>x.ok&&x.rev&&!x.nh||x.ex)||allLog().filter(e=>e.k===LOI_K&&dayStr(e.t)===y).length>=3)return null;
  const x=loiAll().filter(x=>x.st!=='do'&&(!ok||ok(x.s))).sort((a,b)=>(a.pd[a.pd.length-1]||'').localeCompare(b.pd[b.pd.length-1]||'')||b.n-a.n).find(loiCo);return x?{s:x.s,rev:1,lk:x.k,why:loiWhy(x.k)}:null}catch(e){return null}}
 /* màn luyện: nhắc lại câu con từng sai, rồi làm 6 câu; cách chấm, chữa bài như bài Ôn tập */
 function loiGo(t){const x=loiAll().find(x=>x.k===t.lk)||{k:t.lk,s:t.s,gs:[]},T=x.s==='toan',f=x.k.slice(2);sub=x.s;DATA=ALL[sub];cur=null;const Q=x.s==='en'?[]:loiQs(x);
@@ -2626,7 +2642,7 @@ function gvSent(){const e=X().screen;if(!e||role()!=='parent')return '';if(!fam)
 function gvListHtml(){const L=gvList(),H=histOf();if(!L.length)return '<p class="pvmu" style="margin:0">Chưa giao thêm bài nào. App vẫn tự giao bài hằng ngày ở trên.</p>';const s=gvSent();
  return L.map(x=>{const n=x.u?nSteps(x.u):1,k=x.u?Math.min(unitStars(x.u),n):0,h=H.filter(e=>e.i===x.id&&e.t/1e3-1767225600>=x.at-1).pop();return `<div class="pvgvd"><span><b>${esc(gvName(x))}</b><small>${x.ok?'✅ Con đã xong':k&&k<n?'◐ Đang làm '+k+'/'+n+' chặng':'⬜ Chưa làm'}${h?' · '+String(h.s).replace('.',',')+'/10 điểm':''}</small></span>${x.ok?`<button type="button" class="ghost" data-regive="${esc(x.id)}" data-v="${x.v?1:''}">Giao lại</button>`:`<button type="button" class="ghost" data-ungive="${esc(x.id)}">Bỏ</button>`}</div>`}).join('')+(s?`<p class="pvmu" id="gvSent" style="margin:4px 0 0">${s}</p>`:'')}
 function tdParent(){const t=X().tp&&X().tp.v,kidSaid=role()==='parent'&&t&&t.d===dayStr()&&t.s;if(!kidSaid)return{note:role()==='parent'&&fam?'Con chưa mở app hôm nay. Dự kiến:':'',L:getPlan().items};
- return{note:'',L:t.s.split(',').map(z=>{const[k,id,i,ok]=z.split(':');if(k==='r')return{ok:+ok,why:WHY_REV};if(k==='l')return{ok:+ok,why:loiWhy(id)};if(k==='n')return{ok:0,why:'🎯 … và '+(+id||0)+' bài bố mẹ giao nữa'};if(k==='v'){const v=mathVariantData().find(x=>x.id===id);return{ok:+ok,why:'🎯 Bố mẹ giao: '+(v?v.title:'Đề luyện')}}const u=uById(id);return{ok:+ok,why:u?(k==='a'?'🎯 Bố mẹ giao: '+u.title:k==='x'?exWhy(u,+i):whyOf(u,+i)):'Bài khác'}})}}
+ return{note:'',L:t.s.split(',').map(z=>{const[k,id,i,ok]=z.split(':');if(k==='r')return{ok:+ok,why:WHY_REV};if(k==='h')return{ok:+ok,why:WHY_NH};if(k==='l')return{ok:+ok,why:loiWhy(id)};if(k==='n')return{ok:0,why:'🎯 … và '+(+id||0)+' bài bố mẹ giao nữa'};if(k==='v'){const v=mathVariantData().find(x=>x.id===id);return{ok:+ok,why:'🎯 Bố mẹ giao: '+(v?v.title:'Đề luyện')}}const u=uById(id);return{ok:+ok,why:u?(k==='a'?'🎯 Bố mẹ giao: '+u.title:k==='x'?exWhy(u,+i):whyOf(u,+i)):'Bài khác'}})}}
 /* hai chặng liền nhau của cùng một bài (Cùng học, Luyện tập) hiện chung một dòng */
 const tdRows=L=>L.reduce((R,x)=>{const k=x.why.lastIndexOf(' · '),h=k>0?x.why.slice(0,k):'',p=R[R.length-1];if(h&&p&&p.h===h){p.why+=' + '+x.why.slice(k+3);p.half=p.ok!==!!x.ok;p.ok=p.ok&&!!x.ok}else R.push({why:x.why,ok:!!x.ok,h});return R},[]);
 const tdHtml=()=>{const T=tdParent();return (T.note?`<p class="pvmu" style="margin:0 0 4px">${T.note}</p>`:'')+`<ol class="pvtd">${tdRows(T.L).map(x=>`<li>${x.ok?'✅':x.half?'◐':'⬜'} ${esc(x.why)}</li>`).join('')||'<li>Chưa có bài</li>'}</ol>`};
@@ -2995,7 +3011,7 @@ document.addEventListener('pointerdown',()=>{fgHide();fgPlan(5000)},true);
 if(TST)Object.assign(__cb,{sayM,fg:()=>fgEl,fam:()=>fam,remLog:()=>remLog,histOf,LS});
 new MutationObserver(R=>{if(R.every(m=>FG.contains(m.target)))return;if(!fgEl||!fgVis(fgEl)||fgTarget()!==fgEl){fgHide();fgPlan()}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 migIds();sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{applyCustomUnits();DATA=ALL[sub]||[];renderMap();ackScreen();if(role()==='parent'&&$('#modal').classList.contains('hide'))parentSum();setTimeout(askSubject,600);return fetch('de-hk1.json').then(r=>r.json()).then(j=>{PACK=(j.units||[]).map(u=>Object.assign(u,{custom:true}));const ch=pkMap();applyCustomUnits();if(DATA.length&&!$('#home').classList.contains('hide'))renderMap();ackScreen();if(ch)sync()}).catch(()=>{}).then(()=>{exReady=1;if(exOn()&&DATA.length&&!$('#home').classList.contains('hide'))renderToday()})});
-if(TST)Object.assign(__cb,{loiOf,loiAll,loiPick,loiQs,loiGo,loiPa,parentLearn,mergeX,giveIt,asdMark,asdAll,gvList,gvLoad,tdParent,getPlan,exRows,exWeak,exHist,exOn,exTopic,nextMore,stepDone,parentAll:p=>{pvPage=p;parentAll()},parentSum,ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{mapOpen=true;sub=s;DATA=ALL[s];renderMap()}});
+if(TST)Object.assign(__cb,{nhDue,nhPick,nhGo,mAdd,loiOf,loiAll,loiPick,loiQs,loiGo,loiPa,parentLearn,mergeX,giveIt,asdMark,asdAll,gvList,gvLoad,tdParent,getPlan,exRows,exWeak,exHist,exOn,exTopic,nextMore,stepDone,parentAll:p=>{pvPage=p;parentAll()},parentSum,ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{mapOpen=true;sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[],end=[];
  return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;

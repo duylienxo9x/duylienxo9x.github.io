@@ -19,7 +19,7 @@
 - **Giấy nháp** (`scratch(box,q)`): đề có ⬜ vẫn có Đặt tính; đề nhiều phép tính (vd 9 + 9 + 9, gấp khúc 3 đoạn) tách Phép tính 1, Phép tính 2, kết quả phép trước tự điền vào phép sau; hàng kết quả đúng số ô; phép tính có sẵn trong đề có nút đổi cộng ↔ trừ, mặc định cộng; **bài toán có lời văn** (nhiều hơn/ít hơn...) KHÔNG điền sẵn dấu: hiện 2 số với dấu ?, bé tự chọn bằng 2 nút "＋ Cộng" / "− Trừ" rồi mới gõ được kết quả (từ 18z). Nháp lưu trong nhật ký (`e.c`), nét vẽ tay chỉ lưu máy bé.
 - Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
 - Huy hiệu theo điểm thang 10 (Giỏi 7–8, Xuất sắc 9–10). Mức thành thạo: 3 đúng liền = thạo, 2 sai liền = cần hỗ trợ.
-- **Ôn tập cách quãng (từ 19b):** mỗi dạng/từ có hộp `b` + ngày hẹn `d` trong `shushi_mst`; đúng ngay lên 1 hộp, có gợi ý giữ hộp, sai về hộp 0; hẹn ôn 0/1/2/4/7/14/30 ngày (`M_IV`). Bài Ôn tập (Toán, Anh, Việt) chọn qua `mSet`: dạng hay sai hỏi 2 lần (tối đa 1/4 bài, không liền nhau), dạng đã thạo chưa đến hẹn không hiện.
+- **Ôn tập cách quãng (từ 19b):** mỗi dạng/từ có hộp `b` + ngày hẹn `d` trong `shushi_mst`; đúng ngay lên 1 hộp, có gợi ý giữ hộp, sai về hộp 0; hẹn ôn 0/1/2/4/7/14/30 ngày (`M_IV`). Từ vựng và chính tả (khoá `e:`, `v:`): đúng nhiều lần trong một ngày chỉ lên 1 hộp (từ 22v). Bài Ôn tập (Toán, Anh, Việt) chọn qua `mSet`: dạng hay sai hỏi 2 lần (tối đa 1/4 bài, không liền nhau), dạng đã thạo chưa đến hẹn không hiện.
 - **Vừa màn hình (từ 19d):** màn làm bài (`#playView`) dài hơn màn hình thì `fitPlay()` (ResizeObserver trên `#stage`) thêm lần lượt `.fit1`→`.fit3` để co chữ, ô đặt tính, khoảng trống; nút vẫn ≥ 48px. Mở giấy nháp mà còn dài thì `fitScr()` cuộn cho giấy nháp + đáp án (4 ô một hàng) nằm gọn. Không có ở màn đủ chỗ (máy tính, máy tính bảng).
 - **Micro tự bật (từ 19c):** phần đọc to Tiếng Anh (học từ, âm chữ cái, nói theo câu), Cú Bông đọc mẫu xong tự bật micro (`autoMic`); im lặng/chưa đúng thì nhắc bằng giọng Việt ghi sẵn, đọc mẫu, nghe lại 1 lần; vẫn chưa được mới hiện "Con nói rồi". Đọc đúng hoặc bấm "Con nói rồi" thì tự sang từ/phần tiếp. Rời màn thì `micStop()`. Bố mẹ tắt được (`shushi_amic`). Bot test không tự bật (chỉ khi `__cb.amic=1`).
 - **Tự sang chặng (từ 19c):** màn "Giỏi lắm" của `stepDone` đếm ngược 5 giây rồi bấm `#mOk` (chỉ khi còn chặng tiếp / việc tiếp trong Bài hôm nay); bấm dòng đếm ngược để dừng; dừng khi khoá giờ học, đóng modal, đổi màn. Không tự bấm các modal khác (Gần được rồi, askLeave) và các nút xác nhận chữa bài (`#fxGot`, `#fxOk`, `#fin`, `#qNext`); từ 22f chỉ `#fxStep` được tự chạy. Bố mẹ tắt được (`shushi_anx`).
@@ -54,6 +54,13 @@
 - **Lỗi con hay mắc (từ 22u):** khối `loi*` chỉ đọc nhật ký, không ghi khoá mới. Từ 2 lần trong 10 câu có thể gặp lỗi mới tính ("mới thấy, chưa chắc"), từ 3 lần mới gọi "hay mắc"; đã đỡ = đúng liền ≥ 5 câu ở ≥ 2 ngày. Bài hôm nay có tối đa MỘT việc 🔧 (`{rev:1,lk}`) mỗi ngày, không hai ngày liền, thay việc ôn Toán chứ không làm danh sách dài thêm; không vào ngày có đề, nhường đề bố mẹ giao.
 
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22v – Hỏi lại từ vựng Tiếng Anh và chính tả sau vài ngày
+- Bài hôm nay: việc "🧠 Nhớ lại từ đã học", mỗi ngày tối đa 8 câu (4 từ Tiếng Anh nghe chọn hình, 4 từ chính tả điền chữ còn thiếu; môn này thiếu từ thì lấy bù môn kia). Chỉ hỏi từ đã học và đến hẹn; dưới 3 từ thì để hôm khác. Không có từ hẹn thì danh sách như cũ.
+- **Lỗi:** một buổi học hỏi mỗi từ 2–3 lần nên từ nhảy 2–3 hộp, lần hỏi lại đầu tiên bị lùi đến 2–4 ngày. Nay mỗi ngày chỉ lên 1 hộp. Toán không đổi.
+- Mùa ôn thi: ngày không đề đứng sau 🔧; ngày có đề đứng cuối, chỉ khi còn giờ; hôm sát ngày thi không có. Xong 🧠 không chặn 🔧.
+- Mã: `nhDue`, `nhPick`, `nhGo` trong `src/53`; item `{s:'tv',rev:1,nh:1}`, mã `h` trong `tp`. Không thêm khoá lưu trữ.
+- Kiểm thử: `node tests/v2/cong-cu/nho-lai-tu.js [thư mục ảnh]`.
 
 ### 2026-12-22 · Bản 2026-12-22u – Tự ra bài đúng lỗi con hay mắc
 - Nhận lỗi lặp lại từ câu con đã làm: Toán (quên nhớ, nhớ thừa, quên mượn, quên trả 1, nhầm dấu, toán lời văn chọn nhầm cộng/trừ, lệch 1...), Tiếng Việt (ng/ngh, c/k, g/gh, ch/tr, s/x, l/n, d/gi/r), Tiếng Anh (hai từ hay nhầm nhau).
