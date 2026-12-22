@@ -47,7 +47,18 @@
 - **Trang chủ của con (từ 22f):** danh sách bài gập lại, bấm môn mới mở (`mapOpen`, `mapShut`, lớp `mshut`, chỉ ẩn bằng CSS). Không gập trên máy bố mẹ, ở chế độ "chỉ hiện", khi bố mẹ ẩn Bài hôm nay/môn học, hoặc khi kế hoạch trống.
 - **Học tiếp (từ 22f):** xong Bài hôm nay thì `nextMore`/`goMore` mở chặng mới kế tiếp, KHÔNG ghi vào `shushi_plan` (nếu ghi thì "đã xong" bị mất và báo sai sang máy bố mẹ). Không hiện khi hết giờ học.
 
+- **Bài hôm nay ở lớp (từ 22q):** ba ô Toán, Tiếng Việt, Tiếng Anh (`clOpts`, `data-cl`) chỉ có bài học (`clOk`), không có đề kiểm tra, đề thi, nâng cao. Bài bố mẹ chọn luôn có trong Bài hôm nay: ngày có đề thì đứng sau đề; hôm trước ngày thi vẫn hiện.
+
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22q – Ô "Bài hôm nay ở lớp" đủ ba môn, không lẫn đề
+- **Lỗi:** ô "Bài Toán hôm nay ở lớp" lấy mọi mục Toán có tuần học, kể cả đề (tuần 17 có 6 bài học lẫn 7 đề). Nay chỉ còn bài học, chia nhóm Tuần này, Tuần trước, Tuần sau. Lựa chọn cũ đang trỏ vào đề thì bỏ qua.
+- Thêm ô Tiếng Việt (tuần ±1) và Tiếng Anh (16 Unit, 2 bài ôn; sách Anh không gắn tuần). Lưu chung `X().plan.v={d,u,tv,en}`, `u` vẫn là Toán; chỉ có hiệu lực trong ngày.
+- `clItems`: bài đã đủ sao thì giao làm lại chặng luyện (`re`) một lần; trước đây chọn bài đã xong thì không có gì xảy ra. "Học tiếp" (`nextMore`) không lặp bài này.
+- `planKeep`: đổi lựa chọn giữa buổi giữ việc đã xong, không giao thêm môn đã học xong, không làm mất đề đang chờ hôm nay.
+- Thông báo máy con nêu đúng bài vừa chọn của từng môn; bỏ chọn thì không báo.
+- Lịch ôn thi (`exRows`): đề bố mẹ đã giao không còn bị xếp lại vào ngày sau.
+- Kiểm thử: `node tests/v2/cong-cu/bai-o-lop.js`.
 
 ### 2026-12-22 · bản 2026-12-22p · Hướng dẫn cho bố mẹ cập nhật theo 22a–22o
 - `huong-dan.html`: thêm mục "📝 20 đề Toán thi học kì 1 của bố mẹ" (chỗ tìm trên máy bố mẹ và máy con, ghi chú "chưa học: câu…", "câu khó", không xoá, không tính giới hạn 50 đề); tối đa 12 bài giao chưa làm; câu nâng cao tách khỏi đề theo chủ đề; Góc bố mẹ 4 khu (thêm 🎯 Giao bài vào sơ đồ); thẻ 📘 Toán theo chủ đề + ô Sắp tới + nút "＋ Giao … bài cần ôn"; lịch ôn thi lấy đề từ đâu.
