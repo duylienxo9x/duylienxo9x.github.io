@@ -49,6 +49,14 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22m – Lịch ôn thi học kì 1 tự động (bố mẹ chốt 22/12)
+- Từ 28 ngày trước ngày thi, `getPlan` dùng `examPlan`: cách ngày một đề đứng đầu Bài hôm nay (`exPick`: Toán `tx01`–`tx20`, Tiếng Việt `vk`/`vw`, Tiếng Anh `ke`; tỉ lệ khoảng 5:3:2, môn điểm thấp được thêm phần). Ngày không có đề: bài mới và tối đa 2 bài con còn yếu (`exWeak`), làm lại chặng Luyện tập. Hôm trước và đúng ngày thi: chỉ ôn nhẹ.
+- Ngày thi ở `X().ex` (`d`, `s` ngày riêng từng môn, `off`), mặc định tạm tính 11/1/2027. Thẻ `#pvEx` ở trang Giao bài; lịch hiện cho bố mẹ là dự kiến (`exRows`), không lưu.
+- Câu sai trong 20 đề Word được nhận về bài ở lớp theo lời đề (`exTopic`).
+- **Quy tắc:** đề không bị đánh dấu xong khi bộ đề chưa tải (`exReady`); không ra đề nếu không đủ giờ làm trọn trước khi khoá (`exFit`); bố mẹ đang giao đề thì đề tự động nhường; đổi ngày thi giữa buổi vẫn giữ việc đã xong.
+- **Quy tắc:** việc làm lại chặng đã có sao mang cờ `re`, chỉ xong khi con làm lại. Trong mùa ôn, `buildPlan(1)` bỏ đề và không lấy bài học kì 2.
+- Kiểm thử: `node tests/v2/cong-cu/lich-on-thi.js`.
+
 ### 2026-12-22 · Bản 2026-12-22l – Thêm bài Tiếng Anh, Tiếng Việt (bố mẹ yêu cầu 22/12)
 - Tiếng Anh: 2 đề cuối học kì 1 `ke1`, `ke2` (Unit 1–8, 20 câu × 0,5 điểm: nghe chọn hình, nghe trả lời, đọc chọn câu, viết chữ còn thiếu; app tự chấm). Bài ôn `er1`, `er2` thêm chặng "Viết từ" (`rspell`).
 - Tiếng Việt: đề cuối kì 1 số 3 `vk3`; 4 bài Luyện viết `vw1`–`vw4` (nghe viết 50–55 chữ, viết đoạn 4–5 câu, bố mẹ chấm); chặng Từ và câu cho tuần 18–35 (`tvc`), nay đủ 35 tuần.
