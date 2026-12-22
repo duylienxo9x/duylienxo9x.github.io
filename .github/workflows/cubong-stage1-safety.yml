@@ -1,6 +1,8 @@
 name: Cú Bông - Stage 1 Data Safety
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     paths:

@@ -1,6 +1,8 @@
 name: Cú Bông - Education Quality
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     paths:

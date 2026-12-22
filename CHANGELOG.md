@@ -49,6 +49,12 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · Bản 2026-12-22o – Giữ âm thanh khi lên bản mới, tự kiểm thử khi đăng
+- `sw.js`: file .mp3 lưu ở kho riêng `cubong-am-thanh`, không bị xoá khi đổi `VER`; lần đầu lên bản này, âm thanh đã lưu ở kho bản cũ được chuyển sang. Vẫn ưu tiên lấy từ mạng như trước, nên thu âm lại cùng tên file thì con vẫn nghe bản mới.
+- Hai bộ kiểm thử trên GitHub chạy cả khi đẩy thẳng lên `main` (trước chỉ chạy khi có pull request). Kết quả có sau khi đăng, không chặn việc đăng.
+- `tests/v2/chay.js`: nhóm S1 báo sai 2–3 ca sao lưu vì app (từ khi có lịch ôn thi) tự ghi kế hoạch hôm nay lúc mở; nay bỏ phần kế hoạch ra trước khi so. Sao lưu/khôi phục của app không đổi.
+- Quy tắc: đừng đưa `cubong-am-thanh` vào phần dọn kho cũ.
+
 ### 2026-12-22 · Bản 2026-12-22n – Tách câu nâng cao khỏi đề Toán theo chủ đề
 - 4 đề t41–t44 không còn câu nâng cao: bỏ `tim-so` (tìm số còn thiếu, SGK Toán 3 Bài 3), `loi-van-2b` (bài toán hai bước, chương trình lớp 3), `dien-dau`, `thoi-gian` (cộng thêm giờ). Các dạng này vẫn có trong nhóm Nâng cao (t22–t25, t45).
 - Thay bằng dạng đã học: t41 `loi-van-nhieu`, t42 `loi-van-it` (Bài 13), t43 `bieu-thuc` (tính hai dấu phép tính, SGK tập 1 trang 87, 93, 96) và `kg-lit`, t44 `to-lich` (Bài 30–31). Số câu, thang điểm giữ nguyên.
