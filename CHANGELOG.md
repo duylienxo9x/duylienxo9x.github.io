@@ -36,7 +36,17 @@
 - **Dữ liệu dài (từ 22a):** đề riêng, đề biến thể, tự luận đi qua kho riêng của Code-v5 (`syBlobs`, khoá q/m/e). KHÔNG đưa vào payload `x`: máy chủ bỏ giá trị dài. Id đề ≤ 8 ký tự (`nid`). Mã máy chủ: `tests/v2/cong-cu/gs-v5.js`. Sửa giao bài/đồng bộ thì chạy `node tests/v2/cong-cu/giao-bai-hai-may.js` (và `--v4`).
 - **Câu đọc hiểu (từ 22a):** phương án sai dài tương đương đáp án, để con không đoán theo độ dài.
 
+- **Cùng học Toán (từ 22d):** bài giảng tự chạy (`lnAuto`), con chạm "Dừng lại" được, tắt chung công tắc `shushi_anx`; chỉ còn 1 bài mẫu, câu thứ hai con tự làm qua `tquiz`. Rời màn phải gọi `lnStop()`.
+- **Bài hôm nay (từ 22d):** chặng Cùng học Toán luôn đi kèm chặng Luyện tập của bài đó trong cùng buổi.
+- **Tổng quan bố mẹ (từ 22d):** khoảng một màn hình điện thoại (hôm nay, bài chờ chấm, MỘT gợi ý có nút Giao), phần còn lại trong "Xem thêm" (`#pvSumMore`). Máy bố mẹ mở app là vào thẳng đây, phần học của con ẩn sau nút `#tdAll`.
+
 ## Các lần sửa
+
+### 2026-12-22 · Bản 2026-12-22d – giảm thao tác đợt 1 (bố mẹ chọn 22/12)
+- **Con:** bài giảng Toán tự chạy, trước đây con phải bấm "Tiếp" 9–16 lần; bài mẫu thứ hai thành câu con tự làm (có ghi nhật ký như câu khác); học xong luyện tập luôn. Kế hoạch của ngày đang dở giữ nguyên, có hiệu lực từ ngày hôm sau.
+- **Bố mẹ:** Tổng quan từ 3,4 màn hình còn khoảng 1,1; nút "Xem câu sai", "+15 phút" khi con sắp hết giờ, nút Giao ở gợi ý và ở từng kỹ năng (`gxBtn`, `gxOn`, chỉ gọi `giveIt`). Làm mới 20 giây giữ nguyên vị trí cuộn và phần đang mở.
+- Hai chặng của cùng một bài hiện chung một dòng trong danh sách bên bố mẹ (`tdRows`).
+- Kiểm thử: `giao-bai-hai-may.js` đổi cách chờ trang bố mẹ, và so tên bài thay vì đếm số việc.
 
 ### 2026-12-22 · Bản 2026-12-22c – Tiếng Anh, Tiếng Việt: sửa lỗi và ôn thi cuối kì 1 (bố mẹ chọn 22/12)
 - Tiếng Việt: sửa 6 từ sai hoặc không hợp phần chính tả; thêm câu cho các cặp chính tả còn thiếu (hỏi/ngã, g/gh, ip/iêp, it/uyt...). Tuần 1–17 thêm chặng "🏷️ Từ và câu" (`tvc`, `vtc`). Hai đề cuối học kì 1 `vk1`, `vk2` (đọc hiểu, từ và câu, nghe viết, viết đoạn; bố mẹ chấm phần viết).

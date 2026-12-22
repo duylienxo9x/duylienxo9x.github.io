@@ -12,6 +12,7 @@ Tài liệu này hướng dẫn các thao tác giao bài và theo dõi việc h�
 
 - App **tự giao bài mỗi ngày** theo tuần học ở lớp. Bố mẹ không cần thao tác.
 - Muốn giao thêm: ở thẻ **Giao thêm một bài**, chọn bài gợi ý, mở **Toán theo chủ đề** (đề kiểm tra nằm dưới các bài của chủ đề) hoặc gõ tìm ("tuần 16", "đồng hồ", "đề kiểm tra"), bấm **＋ Giao**. Bài đứng đầu **Bài hôm nay** của con, các bài khác vẫn còn.
+- Giao nhanh bài con còn yếu: ở **Tổng quan** (Nên giúp con) hoặc trong từng bài ở **Học tập › Kỹ năng**, bấm **＋ Giao bài này cho con**.
 - Mục **Đã giao** cho biết máy con đã nhận chưa, con làm tới đâu, mấy điểm. **Bỏ** để rút bài, **Giao lại** để con làm lại.
 - **Tạo đề riêng**: nhập từ Word, dán chữ hoặc tự soạn; lưu xong là đề được giao.
 - **Tuỳ chọn thêm** (cuối trang): chỉ hiện bài được chọn, đề Toán biến thể. Chế độ "chỉ hiện" tự hết khi qua ngày hoặc con làm xong.

@@ -143,6 +143,8 @@ details.about{margin-top:6px}.hdl{color:var(--mute);font-size:15px;min-height:48
 .pvpill.ok{background:light-dark(#e3f6ec,#174b33);color:light-dark(#17703f,#bff0d3)}.pvpill.mid{background:light-dark(#fff3d6,#4d3d12);color:light-dark(#8a5a00,#ffe2a1)}.pvpill.warn{background:light-dark(#ffe9e0,#5a2a1c);color:light-dark(#a8401c,#ffd0bd)}
 .pvlist{display:grid;padding:2px 12px}.pvrow{display:grid;grid-template-columns:minmax(0,auto) 34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid #8883;padding:10px 2px;font:inherit;color:inherit;cursor:pointer;min-height:52px;box-shadow:none;border-radius:0;width:100%}.pvrow:last-child{border-bottom:0}.pvrow b{font-size:20px;text-align:center}
 @media(max-width:540px){.pvrow{grid-template-columns:minmax(0,1fr) auto auto}.pvrow small{grid-column:1/-1;grid-row:2}}
+#home.pdev>:is(#btnGames,#subj,#map,.tools2,.about){display:none}#home #tdAll{margin-top:10px;color:var(--ink)}
+.ps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.ps3 b{display:block;font-size:clamp(22px,6.4vw,30px);line-height:1.2}.pvact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pvact>button{flex:1 1 auto;min-height:48px}#pvSumMore>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}#pvSumMore[open]>*+*{margin-top:12px}
 .pvtip{background:light-dark(#eef4ff,#1b2d55);border:1px solid light-dark(#d6e2ff,#2e4a85);border-radius:14px;padding:12px;margin:0}
 .pvlink{background:none;border:0;color:light-dark(#0b6fb0,#8fd0ff);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0;min-height:44px;box-shadow:none;text-align:left}
 .pvlive{background:light-dark(#e3f6ec,#174b33);border-radius:12px;padding:10px 12px}.pvnote{margin:0;background:light-dark(#fff7e0,#4d3d12);border-radius:10px;padding:8px 12px}
@@ -411,7 +413,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-22c';
+const APPV='2026-12-22d';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -433,7 +435,7 @@ const STEPS_EN=[
  {k:'say',ic:'🗣️',t:'Nói câu',d:'Nghe, nói theo và ghép câu'},
  {k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}
 ];
-const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, xem ví dụ'},{k:'tpractice',ic:'✏️',t:'Luyện tập',d:'8 câu, đề được đọc to'},{k:'tchallenge',ic:'🏆',t:'Thử thách',d:'Đúng 4/6 câu để nhận sao'}];
+const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, rồi con thử 1 câu'},{k:'tpractice',ic:'✏️',t:'Luyện tập',d:'8 câu, đề được đọc to'},{k:'tchallenge',ic:'🏆',t:'Thử thách',d:'Đúng 4/6 câu để nhận sao'}];
 const STEP_STORY={k:'vstory',ic:'🖼️',t:'Xếp tranh kể chuyện',d:'Xếp tranh đúng thứ tự rồi kể lại'};const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi chọn đúng từ'},{k:'vgap',ic:'🔤',t:'Điền vần',d:'Chọn vần hoặc chữ còn thiếu'},{k:'vorder',ic:'🧩',t:'Ghép câu',d:'Nghe câu rồi xếp lại cho đúng'}];
 /* 22c: chặng Từ và câu (u.tvc) luôn đứng CUỐI để không lệch sao đã lưu; bài ôn Tiếng Anh kind 'enr' */
 const STEP_TVC={k:'vtc',ic:'🏷️',t:'Từ và câu',d:'Từ chỉ sự vật, hoạt động, đặc điểm; mẫu câu và dấu câu'};
@@ -586,7 +588,7 @@ function autoMic(p){if(!dict||(TST&&!__cb.amic)||micErr||LS('shushi_amic',1)===0
   setTimeout(()=>{if(b.isConnected&&!lockOn&&$('#modal').classList.contains('hide')&&b._auto&&!b.classList.contains('on'))b._auto()},350)})}
 
 /* ---------- điều hướng ---------- */
-function show(v){micStop();clearInterval(nxT);{const t=document.getElementById('trip');if(t)t.innerHTML=''}if(v!=='playView')QZ=0;['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){if(window._upd&&!window._rl){window._rl=1;return location.reload()}renderMap()}}
+function show(v){micStop();lnStop();clearInterval(nxT);{const t=document.getElementById('trip');if(t)t.innerHTML=''}if(v!=='playView')QZ=0;['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){if(window._upd&&!window._rl){window._rl=1;return location.reload()}renderMap()}}
 let mapG={},ISL=[],bankViewMode='topic',bankViewWeek=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bank-view]');if(!b)return;bankViewMode=b.dataset.bankView==='week'?'week':'topic';renderMap()});
@@ -1550,18 +1552,30 @@ const LVIS={t8:()=>[{s:'Khi cộng, ta cộng hàng đơn vị trước.'},{s:'V
 LVIS.tp1=LVIS.t8;
 function lsteps(u){if(LVIS[u.id])return LVIS[u.id]();const t=String(u.intro||u.title||'').trim(),P=t.split(/(?<=[.!?;])\s+/).map(x=>x.trim()).filter(Boolean),R=[];
  P.forEach(x=>{if(R.length&&R[R.length-1].s.split(' ').length<5)R[R.length-1].s+=' '+x;else R.push({s:x})});return R.length?R:[{s:u.title||''}]}
-function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(gu,2);
+/* Cùng học tự chạy (22d): Cú Bông đọc xong thì tự sang bước tiếp; con bấm nút vẫn được, chạm #lnA để dừng. Tắt cùng công tắc "tự sang chặng" (shushi_anx). */
+let lnK=0,lnT=null,lnOff=false,lnRun=false;
+function lnStop(){lnK++;clearTimeout(lnT);lnRun=false}
+const lnCan=()=>(!TST||__cb.anx)&&LS('shushi_anx',1)!==0,lnBtn=()=>lnCan()?`<div class="row"><button class="ghost" id="lnA">${lnOff?'▶ Tự chạy tiếp':'⏸ Dừng lại'}</button></div>`:'';
+function lnAuto(sel,p,text){lnStop();const b=$(sel);if(!b||!lnCan()||lnOff)return;const k=lnK,t0=Date.now(),w=String(text||'').split(/\s+/).length,min=1200+w*350;lnRun=true;
+ /* máy không có giọng đọc thì speak() xong ngay: vẫn chờ đủ thời gian đọc chữ; giọng bị treo thì không chờ mãi */
+ Promise.race([Promise.resolve(p).catch(()=>{}),new Promise(z=>setTimeout(z,6000+w*900))]).then(()=>{if(k!==lnK)return;
+  const go=()=>{if(k!==lnK||!b.isConnected||!b.offsetParent)return;if(document.hidden||lockOn||!$('#modal').classList.contains('hide')){lnT=setTimeout(go,1000);return}lastAct=Date.now();b.click()};
+  lnT=setTimeout(go,Math.max(900,min-(Date.now()-t0)))})}
+function tlearn(i){let n=0;const gu=cur.lgen?{gen:cur.lgen}:cur,ex=genUniqueQs(gu,2);lnOff=false;
  const LS_=lsteps(cur);let li=0;
+ /* đọc rồi hẹn tự bấm nút sel; "Nghe lại" đọc lại từ đầu và hẹn lại */
+ const say=(t,sel)=>{const f=()=>lnAuto(sel,speak(t,'vi'),t);$('#hear').onclick=f;const A=$('#lnA');if(A)A.onclick=()=>{lnOff=!lnOff;A.textContent=lnOff?'▶ Tự chạy tiếp':'⏸ Dừng lại';lnStop();if(lnOff)stopSpeech();else f()};f()};
  const intro=()=>{setProg(0,3);const x=LS_[li],last=li===LS_.length-1;
-  $('#stage').innerHTML=`${li?'':'<div class="tq">'+cur.sticker+' '+esc(cur.title)+'</div>'}<div class="ldots">${LS_.map((_,k)=>'<span class="'+(k<li?'d':k===li?'n':'')+'"></span>').join('')}</div><div class="lsay">${esc(x.s)}</div>${x.v||''}<div class="row"><button class="ghost" id="hear">🔊 Nghe lại</button><button class="big" id="go">${last?'Xem ví dụ →':'Tiếp →'}</button></div>`;
-  $('#hear').onclick=()=>speak(x.s,'vi');$('#go').onclick=()=>{if(last)return show1();li++;intro()};speak(x.s,'vi')};
- const show1=()=>{const q=ex[n],s=solve(q);let st=-1;setProg(n+1,3);
-  $('#stage').innerHTML=`<div class="ask">Bài mẫu ${n+1}</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div id="hb"></div><ol class="steps" id="stp"></ol><div class="ansbox" id="ab"></div><div class="row"><button class="ghost" id="hear">🔊 Đọc đề</button><button class="big" id="sh">👣 Cách làm</button></div>`;
-  $('#hear').onclick=()=>speak(q.say,'vi');speak(q.say,'vi');
-  $('#sh').onclick=()=>{st++;if(st===0){$('#hb').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b></div>`;speak(s.hint,'vi');$('#sh').textContent='Bước tiếp →';return}
-   if(st<=s.sol.length){const li=document.createElement('li');li.textContent=s.sol[st-1];$('#stp').appendChild(li);speak(s.sol[st-1],'vi');
-    if(st===s.sol.length){if(q.showPic)$('#stage').querySelector('.mpic').innerHTML=q.showPic;$('#ab').textContent='Đáp án: '+q.ans;$('#sh').textContent=n<1?'Bài mẫu tiếp →':'Xong ✓'}return}
-   n++;n<2?show1():stepDone(i)}};
+  $('#stage').innerHTML=`${li?'':'<div class="tq">'+cur.sticker+' '+esc(cur.title)+'</div>'}<div class="ldots">${LS_.map((_,k)=>'<span class="'+(k<li?'d':k===li?'n':'')+'"></span>').join('')}</div><div class="lsay">${esc(x.s)}</div>${x.v||''}<div class="row"><button class="ghost" id="hear">🔊 Nghe lại</button><button class="big" id="go">${last?'Xem ví dụ →':'Tiếp →'}</button></div>${lnBtn()}`;
+  $('#go').onclick=()=>{lnStop();if(last)return show1();li++;intro()};say(x.s,'#go')};
+ const show1=()=>{const q=ex[0];if(!q)return stepDone(i);const s=solve(q);let st=-1;setProg(1,3);
+  $('#stage').innerHTML=`<div class="ask">Bài mẫu</div>${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div id="hb"></div><ol class="steps" id="stp"></ol><div class="ansbox" id="ab"></div><div class="row"><button class="ghost" id="hear">🔊 Nghe lại</button><button class="big" id="sh">👣 Cách làm</button></div>${lnBtn()}`;
+  $('#sh').onclick=()=>{lnStop();st++;if(st===0){$('#hb').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b></div>`;$('#sh').textContent='Bước tiếp →';return say(s.hint,'#sh')}
+   if(st<=s.sol.length){const li=document.createElement('li');li.textContent=s.sol[st-1];$('#stp').appendChild(li);
+    if(st===s.sol.length){if(q.showPic)$('#stage').querySelector('.mpic').innerHTML=q.showPic;$('#ab').textContent='Đáp án: '+q.ans;$('#sh').textContent=ex[1]?'Đến lượt con →':'Xong ✓'}return say(s.sol[st-1],'#sh')}
+   mine()};say(q.say,'#sh')};
+ /* bài thứ hai con tự làm, dùng chung màn làm bài (2 lần chọn, gợi ý, chữa bài) */
+ const mine=()=>{const q=ex[1];if(!q)return stepDone(i);q.section='✋ Đến lượt con';tquiz(i,[q])};
  intro();
 }
 function mathVariantData(){const e=X().mathVariants;return e&&Array.isArray(e.v)?e.v:[]}
@@ -1798,12 +1812,14 @@ const YEAR0=+new Date(2026,8,7);/* ngày khai giảng (thứ Hai) – bố mẹ 
 function wkNow(){const w=X().wk&&X().wk.v,base=w?[+w.w,monday(+w.at)]:[1,monday(YEAR0)];return Math.max(1,Math.min(35,base[0]+Math.round((monday(Date.now())-base[1])/6048e5)))}
 function firstUndone(u){const p=progOf(u.id);for(let k=0;k<nSteps(u);k++)if(!p[k])return k;return -1}
 const WHY_REV='🔁 Ôn 6 câu Toán các tuần trước';
-function whyOf(u,i){const s=subOf(u),st=(stepsOf(u)[i]||{}).t||'';return s==='toan'?'🔢 Toán: '+u.title:s==='tv'?'📖 Tiếng Việt: '+u.title.split(' · ')[0]+' · '+st:'🇬🇧 Tiếng Anh: Unit '+u.no+' · '+st}
+function whyOf(u,i){const s=subOf(u),st=(stepsOf(u)[i]||{}).t||'';return s==='toan'?'🔢 Toán: '+u.title+(nSteps(u)>1&&st?' · '+st:''):s==='tv'?'📖 Tiếng Việt: '+u.title.split(' · ')[0]+' · '+st:'🇬🇧 Tiếng Anh: Unit '+u.no+' · '+st}
 function buildPlan(){const T=(ALL.toan||[]).filter(u=>!u.test||u.weeks),w=wkNow(),as=X().plan&&X().plan.v,it=[];
  let tu=as&&as.d===dayStr()?(ALL.toan||[]).find(u=>u.id===as.u):null;
  if(!tu){const W=T.filter(u=>(u.weeks||[]).includes(w));tu=W.find(u=>!u.test&&firstUndone(u)>=0)||W.find(u=>firstUndone(u)>=0)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&firstUndone(u)>=0)||null}
  if(tu&&firstUndone(tu)<0)tu=null;
- if(tu){const k=firstUndone(tu);it.push({s:'toan',u:tu.id,i:k,why:whyOf(tu,k)+(as&&as.u===tu.id?' (bài ở lớp hôm nay)':'')})}
+ if(tu){const k=firstUndone(tu);it.push({s:'toan',u:tu.id,i:k,why:whyOf(tu,k)+(as&&as.u===tu.id?' (bài ở lớp hôm nay)':'')});
+  /* học bài mới xong thì luyện tập luôn trong buổi (22d) */
+  const S2=stepsOf(tu);if(S2[k].k==='tlearn'&&S2[k+1]&&S2[k+1].k==='tpractice'&&!(prog[tu.id]||[])[k+1])it.push({s:'toan',u:tu.id,i:k+1,why:whyOf(tu,k+1)})}
  const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);if(old.length)it.push({s:'toan',rev:1,why:WHY_REV});
  const V=(ALL.tv||[]).filter(u=>u.weeks),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:whyOf(v,firstUndone(v))});
  const e=(ALL.en||[]).find(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))});
@@ -1819,8 +1835,10 @@ function getPlan(){const d=dayStr(),as=X().plan&&X().plan.v,src=wkNow()+'|'+(as&
 const planKey=t=>t.as?'a'+t.as:t.rev?'rev':t.u+':'+t.i;
 function planMark(i){const P=getPlan(),t=P.items.find(x=>planKey(x)===PLAN.key);if(!t)return false;if(t.as)return t.mv?i<0:!!(cur&&t.u===cur.id);if(t.rev?i<0:(cur&&t.u===cur.id&&t.i===i)){t.ok=1;planSave(P);return true}return false}
 function planSave(P){LW('shushi_plan',Object.assign({},P,{items:P.items.filter(x=>!x.as)}))}
+let pdevAll=false;/* máy bố mẹ: ẩn phần học của con, bấm nút mới hiện */
 function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
- if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button>';$('#tdWatch').onclick=()=>parentSum();return}
+ $('#home').classList.toggle('pdev',role()==='parent'&&!pdevAll);
+ if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button><button class="ghost" id="tdAll">'+(pdevAll?'Ẩn các bài học của con':'📚 Xem các bài học của con')+'</button>';$('#tdWatch').onclick=()=>parentSum();$('#tdAll').onclick=()=>{pdevAll=!pdevAll;renderToday()};return}
  const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,notice=LS('shushi_kid_notice',null);
  const assigned=notice&&notice.kind==='plan'&&X().plan&&X().plan.v?(ALL.toan||[]).find(u=>u.id===X().plan.v.u):null,customAssigned=notice&&notice.kind==='custom'&&notice.unitId?Object.values(ALL).flat().find(u=>u.id===notice.unitId):null,sc=(X().screen&&X().screen.v)||{},assignedCount=(sc.items||[]).length;
  const ntTitle=notice&&notice.kind==='custom'?'Bố mẹ vừa giao bài kiểm tra riêng!':notice&&notice.kind==='plan'?'Bố mẹ vừa giao bài học mới!':notice&&notice.kind==='screen'?'Bố mẹ vừa giao nhiệm vụ học tập!':'Bố mẹ vừa cập nhật chương trình học!';
@@ -2044,31 +2062,41 @@ function assignedWorkSummary(S){
  return '<div class="pvc"><h4 style="margin:0 0 6px">🎯 Tiến độ bài bố mẹ giao</h4><b>'+summary+'</b>'+list+(mode==='selected'?'<small class="pvmu" style="display:block;margin-top:7px">Tiến độ hiện tại có tính cả chặng con đã hoàn thành trước khi bố mẹ giao bài.</small>':'')+'</div>';
 }
 /* 🏠 Tổng quan (thay tab 🌟 Tóm tắt + 📊 Hôm nay): hôm nay, theo môn, 4 nhóm kỹ năng, 1–2 gợi ý có căn cứ, bài hôm nay; tự cập nhật 20 giây khi có mã gia đình */
-function parentSum(again){if(!again)clearInterval(watchT);const DAY=864e5,now=Date.now(),{A,S,nd}=psAll(),d0=dayStr();
+let sumMore=false;
+/* nút Giao đặt ngay cạnh kỹ năng/gợi ý (22d): chỉ gọi giveIt, không đổi chế độ, không ẩn bài khác */
+const gxBtn=u=>{const g=gvList().find(x=>x.id===u.id),on=g&&!g.ok;return `<button type="button" class="${on?'ghost':'big'}" data-gx="${esc(u.id)}" ${on?'disabled':''}>${on?'✓ Đã giao':'＋ Giao bài này cho con'}</button>${on&&gvSent()?'<small class="pvmu">'+gvSent()+'</small>':''}`};
+function gxOn(redraw){$('#modalBox').querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{if(giveIt(b.dataset.gx)){toast('Đã giao. Bài sẽ đứng đầu “Bài hôm nay” của con.');redraw(b.dataset.gx)}})}
+function parentSum(again){const keepY=again&&$('#psSum')?$('#modalBox').scrollTop:0;if(!again)clearInterval(watchT);const DAY=864e5,now=Date.now(),{A,S,nd}=psAll(),d0=dayStr();
  const T=A.filter(e=>dayStr(e.t)===d0),W=T.filter(e=>!e.ok),T7=A.filter(e=>e.t>now-7*DAY),m7=Math.round(T7.reduce((a,e)=>a+Math.min(e.ms||0,18e4),0)/6e4),
   lv=remLive&&now-remLive.t<18e4?remLive:null,P=getPlan(),la=lockAt(),grp=k=>S.filter(x=>PV_G[k].includes(x.d.st)).sort((a,b)=>b.d.last-a.d.last),
   G={tt:grp('tt'),ht:grp('ht'),giup:grp('giup'),cd:grp('cd')},nEv=S.filter(x=>x.d.st!=='cd').length;
  const sCard=s=>{const X=S.filter(x=>x.s===s).sort((a,b)=>b.d.last-a.d.last),t=T.filter(e=>{const u=psUnitOf(e);return u&&subOf(u)===s}),c=k=>X.filter(x=>PV_G[k].includes(x.d.st)).length,
    pl=!X.length?['neu','Chưa đủ dữ liệu']:c('giup')?['warn','Cần hỗ trợ: '+c('giup')+' bài']:c('ht')?['mid','Đang hình thành']:c('tt')?['ok','Có bài nắm vững']:['neu','Chưa đủ dữ liệu'];
    return `<button class="pvc pvbtn" data-pt="learn" data-ls="${s}" data-lf="all"><span class="pvsj"><span class="pvic">${SUBJ[s].ic}</span><span><b>${esc(SUBJ[s].name)}</b><br><small class="pvmu">${t.length?'Hôm nay '+t.length+' câu, đúng ngay '+t.filter(e=>e.ok).length:'Hôm nay chưa học'}</small></span></span><span class="pvpill ${pl[0]}">${pl[1]}</span><small class="pvmu">${X.length?'Gần nhất: '+esc(X[0].u.title):'Con chưa làm câu nào của môn này.'}</small></button>`};
- const tips=G.giup.concat(G.ht).slice(0,2).map(x=>`<div class="pvtip"><b>💡 ${esc(psTip(x))}</b><br><small class="pvmu">Cho bài: ${esc(uName(x.u.id))}. 👁 Căn cứ: con ${psWhyShort(x.d)}. 🤖 Máy nhận định: ${PS_ST[x.d.st][1]}.</small><br><button class="pvlink" data-pt="learn" data-ls="${x.s}" data-lf="all" data-lo="${x.u.id}">Xem bằng chứng →</button></div>`).join('');
+ const tip=(x,big)=>`<div class="pvtip"><b>💡 ${esc(psTip(x))}</b><br><small class="pvmu">Cho bài: ${esc(uName(x.u.id))}. 👁 Căn cứ: con ${psWhyShort(x.d)}. 🤖 Máy nhận định: ${PS_ST[x.d.st][1]}.</small><div class="pvact">${gxBtn(x.u)}<button class="pvlink" data-pt="learn" data-ls="${x.s}" data-lf="all" data-lo="${x.u.id}">Xem bằng chứng →</button></div></div>`,
+  TP=G.giup.concat(G.ht).slice(0,2),td=tdParent().L,ms=minsShown();
  modal(`<div class="pv2" data-v="sum"><h3>Góc bố mẹ</h3>${ptabs('sum')}${CB.canhBao()}
- <p class="pvsubt">Chào bố mẹ! Đây là tình hình học của ${kid?esc(kid):'con'}.</p>
- <p class="pvmu" style="margin:0">${fam?(role()==='parent'?'📱 Máy bố mẹ · ':'')+'Tự cập nhật 20 giây/lần. Lần cuối: '+hm(now)+(pull.v2===false?'. Để xem từng câu từ máy khác, cần cập nhật Apps Script đồng bộ (bản v2).':''):'Chưa kết nối máy khác: chỉ thấy bài làm trên máy này. <button class="pvlink" data-pt="all" data-go="pvKn">Kết nối thiết bị →</button>'}</p>
+ <p class="pvmu" style="margin:0">${fam?(role()==='parent'?'📱 Máy bố mẹ · ':'')+'Cập nhật lúc '+hm(now)+(pull.v2===false?'. Để xem từng câu từ máy khác, cần cập nhật Apps Script đồng bộ (bản v2).':''):'Chưa kết nối máy khác: chỉ thấy bài làm trên máy này. <button class="pvlink" data-pt="all" data-go="pvKn">Kết nối thiết bị →</button>'}</p>
  ${lv?`<div class="pvlive">🟢 Con đang học: <b>${esc(uName(lv.u))}</b> · ${esc(lv.k)} ${lv.n}/${lv.of}</div>`:''}
+ <div class="pvc" id="psSum"><h4 style="margin:0 0 8px">📅 Hôm nay của ${kid?esc(kid):'con'}</h4><div class="ps3"><div><b>${td.filter(x=>x.ok).length}/${td.length}</b><small class="pvmu">việc xong</small></div><div><b>${ms}${la?'/'+la:''}</b><small class="pvmu">phút học</small></div><div><b>${T.length?T.length-W.length+'/'+T.length:'–'}</b><small class="pvmu">${T.length?'câu đúng ngay':'chưa làm câu nào'}</small></div></div>
+ ${W.length||la&&ms>=la-10?`<div class="pvact">${W.length?`<button class="ghost" id="psWr">❌ Xem ${W.length} câu sai</button>`:''}${la&&ms>=la-10?'<button class="ghost" id="ps15">⏰ Cho học thêm 15 phút</button>':''}</div>`:''}</div>
+ ${esCard()}
+ ${TP.length?'<h4 class="pvh">Nên giúp con</h4>'+tip(TP[0]):'<p class="pvmu" style="margin:0">💡 '+(nEv?'Hiện chưa thấy bài nào cần bố mẹ giúp thêm.':'Chưa đủ dữ liệu để gợi ý. Con làm thêm vài buổi thì gợi ý sẽ hiện ở đây.')+'</p>'}
+ <details id="pvSumMore" ${sumMore?'open':''}><summary>Xem thêm: từng môn, kỹ năng, bài hôm nay ▾</summary>
+ <div class="pvc"><h4 style="margin:0 0 6px">📅 Bài hôm nay của con</h4>${tdHtml()}<small class="pvmu">Lớp đang học tuần ${wkNow()}. <button class="pvlink" data-pt="assign" data-go="pvWk">Đổi tuần học, giao thêm bài →</button></small></div>
  ${nd<14?`<p class="pvnote">App mới ghi được <b>${nd}</b> ngày học. Cần khoảng 14 ngày thì nhận định mới đáng tin; trước đó nhiều bài sẽ là "Chưa đủ dữ liệu".</p>`:''}
- <div class="pvg" id="psSum"><div class="pvc"><small class="pvmu">⏰ Thời gian học hôm nay</small><div class="pvm">${minsShown()}${la?'<small> / '+la+'</small>':''} phút</div><small class="pvmu">${bLevel().ic} Cấp ${esc(bLevel().n)} · 7 ngày qua khoảng ${m7} phút làm bài</small></div>
- <div class="pvc"><small class="pvmu">✏️ Câu con làm hôm nay</small><div class="pvm">${T.length}</div><small class="pvmu">${T.length?`Đúng ngay lần đầu ${T.length-W.length} (${Math.round((T.length-W.length)/T.length*100)}%), sai ${W.length}`:'Hôm nay con chưa làm câu nào.'}</small></div>
- <div class="pvc"><small class="pvmu">🧩 Bài có ghi nhận</small><div class="pvm">${S.length}</div><small class="pvmu">${!S.length?'Chưa đủ dữ liệu':nEv?nEv+' bài đủ dữ liệu để máy nhận định':'Chưa đủ dữ liệu để nhận định bài nào'}</small></div></div>
+ <p class="pvmu" style="margin:0">${bLevel().ic} Cấp ${esc(bLevel().n)} · 7 ngày qua con làm bài khoảng ${m7} phút · ${S.length} bài có ghi nhận${nEv?', '+nEv+' bài đủ dữ liệu để máy nhận định':''}</p>
  <h4 class="pvh">Tình hình theo môn</h4><div class="pvg">${PV_SUB.filter(s=>SUBJ[s]).map(sCard).join('')}</div>
- ${esCard()}${assignedWorkSummary(S)}
+ ${assignedWorkSummary(S)}
  <h4 class="pvh">Kỹ năng của con <small class="pvmu">· 🤖 máy nhận định theo bằng chứng, có thể sai</small></h4>
  <div class="pvc pvlist">${Object.keys(PV_GN).map(k=>{const L=G[k],n=PV_GN[k];return `<button class="pvrow" data-pt="learn" data-ls="all" data-lf="${k}"><span class="pvpill ${n[2]}">${n[0]} ${n[1]}</span><b>${L.length}</b><small class="pvmu">${L.length?L.slice(0,3).map(x=>esc(x.u.title)).join(' · ')+(L.length>3?' …':''):'Không có'}</small><span aria-hidden="true">›</span></button>`}).join('')}</div>
- ${tips?`<h4 class="pvh">Bố mẹ có thể giúp con</h4>${tips}`:''}
- <div class="pvc"><h4 style="margin:0 0 6px">📅 Bài hôm nay của con</h4>${tdHtml()}<small class="pvmu">Lớp đang học tuần ${wkNow()}. <button class="pvlink" data-pt="assign" data-go="pvWk">Đổi tuần học, giao thêm bài →</button></small></div>
- <div class="row"><button class="ghost" data-pt="rev">📝 Xem lại bài con làm${W.length?' · '+W.length+' câu sai hôm nay':''} →</button></div>
+ ${TP[1]?'<h4 class="pvh">Gợi ý khác</h4>'+tip(TP[1]):''}
+ <div class="row"><button class="ghost" data-pt="rev">📝 Xem lại bài con làm →</button></div>
  <p class="pvmu" style="margin:0">👁 Số câu, số phút: máy ghi lại được. 🤖 Mức kỹ năng: nhận định của máy, không phải điểm, có thể sai. ❔ Chưa đủ dữ liệu: máy chưa kết luận.</p>
+ </details>
  <div class="row"><button class="big" id="mOk">Đóng</button></div></div>`);
+ $('#pvSumMore').ontoggle=e=>{sumMore=e.target.open};if(keepY)$('#modalBox').scrollTop=keepY;gxOn(()=>parentSum(1));
+ if($('#psWr'))$('#psWr').onclick=()=>{rvDay=d0;rvAll=false;parentRev()};if($('#ps15'))$('#ps15').onclick=()=>{more15();toast('Đã mở thêm 15 phút cho hôm nay.');parentSum(1)};
  ptabsOn();$('#mOk').onclick=closeModal;esOn(()=>parentSum(1));
  if(!again&&typeof SYNC_URL!=='undefined'&&SYNC_URL&&fam){const up=()=>pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#psSum')&&document.activeElement.tagName!=='SELECT')parentSum(1)}).catch(()=>{});up();watchT=setInterval(()=>{if(!document.hidden)up()},20000)}}
 /* 📚 Học tập › 🧩 Kỹ năng: lọc theo môn và mức; mỗi bài có căn cứ (psWhy), câu sai gần nhất làm bằng chứng, lỗi hay gặp, gợi ý; tiến độ theo tuần; so với tuần trước; mức thành thạo ôn tập */
@@ -2081,7 +2109,7 @@ function parentLearn(){const {S}=psAll(),D=LS('shushi_scr',{}),now=Date.now(),DA
   <div class="pvdet"><div><b>🤖 Vì sao máy nói "${PS_ST[d.st][1]}"</b>${psWhy(d)}</div>
   ${d.top?`<p style="margin:0"><b>⚠️ Lỗi hay gặp:</b> ${esc((PS_ERR[d.top[0]]||[d.top[0]])[0])} (${d.top[1]} lần trong 10 câu gần nhất)</p>`:''}
   <div><b>👁 Bằng chứng: ${W.length?'câu sai gần nhất (con chọn gì, nháp)':'con chưa sai câu nào ở bài này'}</b>${W.map(e=>revItem(e,D)).join('')}</div>
-  <p class="pvtip"><b>💡 Bố mẹ có thể:</b> ${esc(psTip(x))}</p>
+  <p class="pvtip"><b>💡 Bố mẹ có thể:</b> ${esc(psTip(x))}</p><div class="pvact">${gxBtn(x.u)}</div>
   <button class="pvlink" data-rd="${ld}">📝 Xem cả buổi làm ngày ${ld.split('-').reverse().slice(0,2).join('/')} →</button></div></details>`};
  const wk=wkNow(),ws=lnS==='toan'||lnS==='tv'?lnS:null,U=ws?(ALL[ws]||[]).filter(u=>!u.test&&(u.weeks||[]).length):[],
   wkH=ws?[wk-2,wk-1,wk,wk+1].filter(w=>w>=1).map(w=>{const L=U.filter(u=>u.weeks.includes(w));return `<div class="pvwk ${w===wk?'now':''}"><b>Tuần ${w}${w===wk?' · lớp đang học':''}</b>${L.length?L.map(u=>{const s=unitStars(u),n=nSteps(u);return `<div>${s>=n?'✅':s?'◐':'○'} ${esc(u.title)} <small class="pvmu">⭐ ${s}/${n}</small></div>`}).join(''):'<div class="pvmu">Không có bài</div>'}</div>`}).join(''):'';
@@ -2093,7 +2121,7 @@ function parentLearn(){const {S}=psAll(),D=LS('shushi_scr',{}),now=Date.now(),DA
  <h4 class="pvh">📈 So với tuần trước</h4><div class="pvc">${tb.length?tb.map(([x,a,b])=>`<p style="margin:2px 0">${b>a+.1?'↗':b<a-.1?'↘':'→'} ${esc(uName(x.u.id))}: ${Math.round(a*100)}% → <b>${Math.round(b*100)}%</b> đúng ngay</p>`).join(''):'<p class="pvmu" style="margin:0">❔ Chưa đủ dữ liệu: chưa có bài nào con làm đủ ở cả 2 tuần để so.</p>'}</div>
  ${mCard()}
  <div class="row"><button class="big" id="mOk">Đóng</button></div></div>`);
- ptabsOn();$('#mOk').onclick=closeModal;paintDraws($('#modalBox'),D);
+ ptabsOn();gxOn(id=>{lnO=id;parentLearn()});$('#mOk').onclick=closeModal;paintDraws($('#modalBox'),D);
  $('#lnS').onchange=e=>{lnS=e.target.value;parentLearn()};$('#lnF').onchange=e=>{lnF=e.target.value;parentLearn()};
  $('#modalBox').querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{rvDay=b.dataset.rd;rvAll=true;parentRev()});
  if(lnO){const o=[...$('#modalBox').querySelectorAll('details[data-u]')].find(z=>z.dataset.u===lnO);lnO='';if(o)setTimeout(()=>o.scrollIntoView({block:'start'}),40)}}
@@ -2319,7 +2347,9 @@ function gvListHtml(){const L=gvList(),H=histOf();if(!L.length)return '<p class=
  return L.map(x=>{const n=x.u?nSteps(x.u):1,k=x.u?Math.min(unitStars(x.u),n):0,h=H.filter(e=>e.i===x.id&&e.t/1e3-1767225600>=x.at-1).pop();return `<div class="pvgvd"><span><b>${esc(gvName(x))}</b><small>${x.ok?'✅ Con đã xong':k&&k<n?'◐ Đang làm '+k+'/'+n+' chặng':'⬜ Chưa làm'}${h?' · '+String(h.s).replace('.',',')+'/10 điểm':''}</small></span>${x.ok?`<button type="button" class="ghost" data-regive="${esc(x.id)}" data-v="${x.v?1:''}">Giao lại</button>`:`<button type="button" class="ghost" data-ungive="${esc(x.id)}">Bỏ</button>`}</div>`}).join('')+(s?`<p class="pvmu" id="gvSent" style="margin:4px 0 0">${s}</p>`:'')}
 function tdParent(){const t=X().tp&&X().tp.v,kidSaid=role()==='parent'&&t&&t.d===dayStr()&&t.s;if(!kidSaid)return{note:role()==='parent'&&fam?'Con chưa mở app hôm nay. Dự kiến:':'',L:getPlan().items};
  return{note:'',L:t.s.split(',').map(z=>{const[k,id,i,ok]=z.split(':');if(k==='r')return{ok:+ok,why:WHY_REV};if(k==='v'){const v=mathVariantData().find(x=>x.id===id);return{ok:+ok,why:'🎯 Bố mẹ giao: '+(v?v.title:'Đề luyện')}}const u=uById(id);return{ok:+ok,why:u?(k==='a'?'🎯 Bố mẹ giao: '+u.title:whyOf(u,+i)):'Bài khác'}})}}
-const tdHtml=()=>{const T=tdParent();return (T.note?`<p class="pvmu" style="margin:0 0 4px">${T.note}</p>`:'')+`<ol class="pvtd">${T.L.map(x=>`<li>${x.ok?'✅':'⬜'} ${esc(x.why)}</li>`).join('')||'<li>Chưa có bài</li>'}</ol>`};
+/* hai chặng liền nhau của cùng một bài (Cùng học, Luyện tập) hiện chung một dòng */
+const tdRows=L=>L.reduce((R,x)=>{const k=x.why.lastIndexOf(' · '),h=k>0?x.why.slice(0,k):'',p=R[R.length-1];if(h&&p&&p.h===h){p.why+=' + '+x.why.slice(k+3);p.half=p.ok!==!!x.ok;p.ok=p.ok&&!!x.ok}else R.push({why:x.why,ok:!!x.ok,h});return R},[]);
+const tdHtml=()=>{const T=tdParent();return (T.note?`<p class="pvmu" style="margin:0 0 4px">${T.note}</p>`:'')+`<ol class="pvtd">${tdRows(T.L).map(x=>`<li>${x.ok?'✅':x.half?'◐':'⬜'} ${esc(x.why)}</li>`).join('')||'<li>Chưa có bài</li>'}</ol>`};
 function pvLive(){if($('#modal').classList.contains('hide'))return;const a=$('#gvGiven'),b=$('#pvToday');if(a&&pvPage==='assign'){a.innerHTML=gvListHtml();gvOn();if(b)b.innerHTML=tdHtml();if(esWait().length!==+(a.dataset.es||0)&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))parentAll(1)}}
 function gvOn(){const B=$('#modalBox'),re=b=>{const id=b&&b.closest('#pvToan')&&(b.dataset.give||b.dataset.ungive),y=id?b.getBoundingClientRect().top:0;parentAll(1);if(id){const n=B.querySelector(`#pvToan [data-give="${id}"],#pvToan [data-ungive="${id}"]`);if(n){B.scrollTop+=n.getBoundingClientRect().top-y;n.focus({preventScroll:true})}}};mtOn(re);
  B.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>{if(giveIt(b.dataset.give)){toast('Đã giao. Bài sẽ đứng đầu “Bài hôm nay” của con.');re(b)}});
@@ -2374,7 +2404,7 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  <div style="text-align:left;background:var(--soft);border-radius:16px;padding:12px;margin:8px 0"><b>Giọng đọc</b>
  <p style="margin:6px 0"><label>🇬🇧 Tiếng Anh <select id="vEn" style="font:inherit;max-width:100%"></select></label> <button class="ghost" id="tEn">▶ Nghe thử</button></p>
  <p style="margin:6px 0"><label>🇻🇳 Tiếng Việt <select id="vVi" style="font:inherit;max-width:100%"></select></label> <button class="ghost" id="tVi">▶ Nghe thử</button></p>
- <p style="margin:6px 0"><label><input type="checkbox" id="fgOn" ${LS('shushi_fg',1)?'checked':''} style="width:22px;height:22px"> Hiện ngón tay 👆 chỉ nút con cần bấm tiếp</label></p><p style="margin:6px 0"><label><input type="checkbox" id="przOn" ${LS('shushi_prz',1)?'checked':''} style="width:22px;height:22px"> Khen “Đúng rồi!” bằng giọng nói khi con làm đúng</label></p><p style="margin:6px 0"><label><input type="checkbox" id="amicOn" ${LS('shushi_amic',1)?'checked':''} style="width:22px;height:22px"> Tự bật micro khi đến lượt con đọc (Tiếng Anh)</label></p><p style="margin:6px 0"><label><input type="checkbox" id="anxOn" ${LS('shushi_anx',1)?'checked':''} style="width:22px;height:22px"> Xong chặng tự sang chặng tiếp sau 5 giây</label></p><p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
+ <p style="margin:6px 0"><label><input type="checkbox" id="fgOn" ${LS('shushi_fg',1)?'checked':''} style="width:22px;height:22px"> Hiện ngón tay 👆 chỉ nút con cần bấm tiếp</label></p><p style="margin:6px 0"><label><input type="checkbox" id="przOn" ${LS('shushi_prz',1)?'checked':''} style="width:22px;height:22px"> Khen “Đúng rồi!” bằng giọng nói khi con làm đúng</label></p><p style="margin:6px 0"><label><input type="checkbox" id="amicOn" ${LS('shushi_amic',1)?'checked':''} style="width:22px;height:22px"> Tự bật micro khi đến lượt con đọc (Tiếng Anh)</label></p><p style="margin:6px 0"><label><input type="checkbox" id="anxOn" ${LS('shushi_anx',1)?'checked':''} style="width:22px;height:22px"> Bài giảng Toán tự chạy, xong chặng tự sang chặng tiếp sau 5 giây</label></p><p style="margin:6px 0"><label><input type="checkbox" id="recOn" ${LS('shushi_rec',1)?'checked':''} style="width:22px;height:22px"> Tiếng Anh dùng giọng ghi âm sẵn (chuẩn, giống nhau trên mọi máy)</label></p><p class="note" style="margin:0">Giọng có chữ Natural, Online hoặc Google thường tự nhiên như người bản ngữ. Máy tính: Microsoft Edge có nhiều giọng bản ngữ nhất (Aria, Jenny, Guy, HoaiMy…). Điện thoại Android: cài “Dịch vụ lời nói của Google”.</p></div>
  <p class="note">Nút micro dùng nhận giọng nói khi trình duyệt cho phép; nếu không, bé nói to rồi bấm “Con nói rồi”.</p>
  <div class="row"><button class="ghost" data-inst="1">📲 Cài app lên máy này</button><button class="ghost" id="tv">🔊 Kiểm tra giọng đọc</button></div><div class="heard" id="tvr"></div>
  </section>
@@ -2430,7 +2460,7 @@ function parentAll(keep){const sc=!$('#modal').classList.contains('hide')&&$('#m
  $('#rs').onclick=async()=>{const q=$('#rsq');if(q.dataset.y){if(await rsDo()===1)closeModal()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
  $('#modalBox').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const x=$('#'+b.dataset.jump);x&&x.scrollIntoView({block:'start'})});$('#modalBox').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>saoLuu(true));
  $('#wkM').onclick=()=>{setX('wk',{w:Math.max(1,w-1),at:Date.now()});parentAll(1)};$('#wkP').onclick=()=>{setX('wk',{w:Math.min(35,w+1),at:Date.now()});parentAll(1)};
- $('#asU').onchange=e=>{setX('plan',{d,u:e.target.value});parentAll(1)};$('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');parentAll(1)};
+ $('#asU').onchange=e=>{setX('plan',{d,u:e.target.value});parentAll(1)};$('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');renderToday();parentAll(1)};
  const cqBind=(id,key)=>{const el=$('#'+id);if(el)el.oninput=e=>customDraft[key]=e.target.value};
  [['cqTitle','title'],['cqQuestion','question'],['cqShortAnswer','shortAnswer'],['cqSampleAnswer','sampleAnswer'],['cqA','a'],['cqB','b'],['cqC','c'],['cqD','d'],['cqWhy','why']].forEach(([id,key])=>cqBind(id,key));
  if($('#cqSubject'))$('#cqSubject').onchange=e=>customDraft.subject=e.target.value;if($('#cqType'))$('#cqType').onchange=e=>customDraft.questionType=e.target.value;if($('#cqPoints'))$('#cqPoints').oninput=e=>customDraft.points=+e.target.value;
@@ -2594,8 +2624,9 @@ function timeCard(){const T=TL(),L=lockAt(),o=(a,v,f)=>a.map(n=>`<option value="
  return `<div class="pcard"><h4>⏰ Giờ học mỗi ngày</h4><p style="margin:0 0 6px">Hôm nay con đã học <b>${minsShown()}</b> phút${L?' / '+L+' phút'+(extraToday()?' (đã mở thêm '+extraToday()+' phút)':''):''}. Chỉ đếm lúc con đang dùng app.</p>
  <div class="row" style="justify-content:flex-start"><label>Nhắc nghỉ mắt sau <select id="tlR" style="font:inherit">${o([0,15,20,25,30,40],T.r,n=>n?n+' phút':'Không nhắc')}</select></label> <label>Khoá app sau <select id="tlL" style="font:inherit">${o([0,30,40,45,60,75,90],T.l,n=>n?n+' phút':'Không khoá')}</select></label></div>
  <div class="row" style="justify-content:flex-start"><button class="ghost" id="tlSave">Lưu</button><button class="ghost" id="tlMore">+15 phút hôm nay</button></div><div class="heard" id="tlMsg"></div><p class="note" style="margin:0">Hết giờ, Cú Bông nói lời chào và khoá app đến hôm sau. Nếu con đang làm dở một chặng thì được làm nốt (tối đa 5 phút). Bố mẹ mở thêm bằng nút “Bố mẹ mở thêm giờ” trên màn khoá. Cài đặt tự đồng bộ sang máy con nếu dùng mã gia đình.</p></div>`}
+function more15(){const m=minsShown(),base=Math.max(0,m-(+TL().l||0));setX('ul',{d:dayStr(),m:Math.max(extraToday(),base)+15});hideLock();tickTime()}
 function timeOn(){if(!$('#tlSave'))return;$('#tlSave').onclick=()=>{setX('tl',{r:+$('#tlR').value,l:+$('#tlL').value});$('#tlMsg').textContent='Đã lưu ✓';tickTime()};
- $('#tlMore').onclick=()=>{const m=minsShown(),base=Math.max(0,m-(+TL().l||0));setX('ul',{d:dayStr(),m:Math.max(extraToday(),base)+15});hideLock();tickTime();$('#tlMsg').textContent='Đã mở thêm 15 phút cho hôm nay ✓'}}
+ $('#tlMore').onclick=()=>{more15();$('#tlMsg').textContent='Đã mở thêm 15 phút cho hôm nay ✓'}}
 function bNote(R){if(!R)return '';const bd=R.s>=9?BANDS[1]:R.s>=7?BANDS[0]:null;
  return `<div class="bnote">Chặng này con được <b>${vn(R.s)}</b> điểm ${bd?bd.ic:''}${R.nw.map(x=>`<div class="bnew">🎖️ Huy hiệu mới: <b>${x.b.ic} ${x.b.n} ${x.n} bài</b> · +${x.b.st} ⭐</div>`).join('')}${R.up?`<div class="bnew">${R.up.ic} Con lên cấp <b>${esc(R.up.n)}</b>!</div>`:''}</div>`}
 function bSay(R){if(!R||!(R.nw.length||R.up))return '';return (R.nw.length?' Con nhận huy hiệu mới!':'')+(R.up?' Con lên cấp '+R.up.n+'!':'')}
@@ -2617,7 +2648,7 @@ let fgEl=null,fgT=null,fgRaf=0;
 const fgVis=e=>e&&e.isConnected&&e.offsetParent!==null&&!e.disabled;
 function fgTarget(){try{if(lockOn)return null}catch(e){}
  if(!$('#modal').classList.contains('hide')){const b=$('#modalBox');return b.querySelector('.confetti,.bigstk')?b.querySelector('#mOk'):null}
- if(!$('#playView').classList.contains('hide'))return ['#next','#go','#sh'].map(x=>$('#stage').querySelector(x)).find(fgVis)||null;
+ if(!$('#playView').classList.contains('hide'))return lnRun?null:['#next','#go','#sh'].map(x=>$('#stage').querySelector(x)).find(fgVis)||null;
  if(!$('#unitView').classList.contains('hide'))return $('#stepList').querySelector('.step[data-s]:not(.done)');
  if(!$('#home').classList.contains('hide')&&role()!=='parent'){const t=$('#tdGo');if(t&&!/Học thêm/.test(t.textContent))return t;return $('#map').querySelector('.isle.next')}
  return null}
@@ -2633,7 +2664,7 @@ function fgPlan(ms){clearTimeout(fgT);if(LS('shushi_fg',1)===0)return fgHide();
 document.addEventListener('pointerdown',()=>{fgHide();fgPlan(5000)},true);
 if(TST)Object.assign(__cb,{sayM,fg:()=>fgEl,fam:()=>fam,remLog:()=>remLog,histOf,LS});
 new MutationObserver(R=>{if(R.every(m=>FG.contains(m.target)))return;if(!fgEl||!fgVis(fgEl)||fgTarget()!==fgEl){fgHide();fgPlan()}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-migIds();sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{applyCustomUnits();DATA=ALL[sub]||[];renderMap();ackScreen();setTimeout(askSubject,600)});
+migIds();sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).then(r=>r.json()).then(j=>{ALL[k]=(j.units||[]).map(u=>u.kind==='abc'&&!u.words?Object.assign(u,{words:u.letters.map(x=>({en:x.w,vi:x.vi||'',pic:x.pic}))}):u)}).catch(()=>{ALL[k]=[]}))).then(()=>{applyCustomUnits();DATA=ALL[sub]||[];renderMap();ackScreen();if(role()==='parent'&&$('#modal').classList.contains('hide'))parentSum();setTimeout(askSubject,600)});
 if(TST)Object.assign(__cb,{parentSum,ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[],end=[];
