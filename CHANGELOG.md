@@ -49,6 +49,11 @@
 
 ## Các lần sửa
 
+### 2026-12-22 · bản 2026-12-22p · Hướng dẫn cho bố mẹ cập nhật theo 22a–22o
+- `huong-dan.html`: thêm mục "📝 20 đề Toán thi học kì 1 của bố mẹ" (chỗ tìm trên máy bố mẹ và máy con, ghi chú "chưa học: câu…", "câu khó", không xoá, không tính giới hạn 50 đề); tối đa 12 bài giao chưa làm; câu nâng cao tách khỏi đề theo chủ đề; Góc bố mẹ 4 khu (thêm 🎯 Giao bài vào sơ đồ); thẻ 📘 Toán theo chủ đề + ô Sắp tới + nút "＋ Giao … bài cần ôn"; lịch ôn thi lấy đề từ đâu.
+- Sửa câu cũ: kho bài kiểm tra (Anh 2 đề cuối kì, Việt 3 đề + 4 Luyện viết, Toán 31 + 20 đề); đọc hiểu Tiếng Việt có ở cả 35 tuần (tuần 1–18 4 câu, từ tuần 19 6 câu); nút "Nghe âm và từ". Sửa thẻ `</div>` thừa ở mục 9.
+- Chỉ đổi `huong-dan.html`, `APPV`, `VER`. Không đổi JS app. Ghép trên 22o (6b9600b, giữ âm thanh khi lên bản mới).
+
 ### 2026-12-22 · Bản 2026-12-22o – Giữ âm thanh khi lên bản mới, tự kiểm thử khi đăng
 - `sw.js`: file .mp3 lưu ở kho riêng `cubong-am-thanh`, không bị xoá khi đổi `VER`; lần đầu lên bản này, âm thanh đã lưu ở kho bản cũ được chuyển sang. Vẫn ưu tiên lấy từ mạng như trước, nên thu âm lại cùng tên file thì con vẫn nghe bản mới.
 - Hai bộ kiểm thử trên GitHub chạy cả khi đẩy thẳng lên `main` (trước chỉ chạy khi có pull request). Kết quả có sau khi đăng, không chặn việc đăng.
