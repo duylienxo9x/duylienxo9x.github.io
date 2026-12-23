@@ -61,7 +61,7 @@ function say(i){
    $('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built=built.filter(b=>b.k!=t.dataset.b);drawO()});
   };
   const check=()=>{drawO();if(built.length===words.length){const ok=built.map(b=>b.w).join(' ')===s.en;
-    if(ok){yes();$('#fb').textContent='Đúng rồi! 🎉';$('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=null);speak(s.en);doiDoc(1800,()=>{n++;n<S.length?draw():stepDone(i)})}
+    if(ok){yes();$('#fb').textContent='Đúng rồi! 🎉';$('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=null);speak(s.en);doiDoc(1800,()=>{n++;n<S.length?draw():ASK[cur.id]?askGo(()=>stepDone(i)):stepDone(i)})}
     else{beep(false);$('#fb').textContent='Chưa đúng thứ tự, bấm thẻ ở trên để gỡ ra nhé.'}}};
   drawO();
  };

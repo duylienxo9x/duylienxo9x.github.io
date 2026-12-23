@@ -36,8 +36,9 @@ function vlv(i){const offset=cur.baseSteps?STEPS_V.length+(cur.story?1:0):0,L=cu
  Q=(L.qs||[]).map(it=>({q:it.q,say:it.say||it.q.replace(/_+/g,' chỗ trống '),lang:'vi',ans:it.a,opts:shuf(it.o.slice()),after:it.after,why:it.why,h1:it.h1,pic:it.pic?'<div style="font-size:80px">'+it.pic+'</div>':L.text&&L.text.length>400?psg.replace('</b><br>','</b> <span class="psh">(kéo để đọc tiếp)</span><br>'):psg}));
  const go=()=>tquiz(i,L.text?Q:shuf(Q),null,need23(Q.length));
  if(!L.text)return go();setProg(0,1);
- $('#stage').innerHTML=`<div class="ask">📖 Con đọc bài, rồi trả lời ${Q.length} câu hỏi</div><div class="rdp${L.text.length>400?' full':''}">${psg}</div><p style="font-size:15px;color:#667">${esc(L.note||'')}</p><div class="row"><button class="ghost" id="hear">🔊 Nghe đọc bài</button><button class="big" id="go">Con đọc xong rồi →</button></div>`;
- $('#hear').onclick=()=>speak((L.title?L.title+'. ':'')+L.text,'vi');$('#go').onclick=go}
+ $('#stage').innerHTML=`<div class="ask">📖 Con đọc bài, rồi trả lời ${Q.length} câu hỏi</div><div class="rdp${L.text.length>400?' full':''}">${psg}</div><p style="font-size:15px;color:#667">${esc(L.note||'')}</p><div id="gaBox"></div><div class="row"><button class="ghost" id="hear">🔊 Nghe đọc bài</button><button class="big" id="go">Con đọc xong rồi →</button></div>`;
+ $('#hear').onclick=()=>{micStop();speak((L.title?L.title+'. ':'')+L.text,'vi')};$('#go').onclick=()=>{micStop();go()};
+ gaKhung($('#gaBox'),{u:cur.id,i,ti:L.title||L.t,w:L.text.trim().split(/\s+/).length})}
 function hintMax(n){return Math.max(1,Math.ceil(n*0.1))}
 function errWhy(q,got){const Z=String(q.ans),W=String(got==null?'':got),PT=/^(\d+) ([+\-×:]) (\d+) = (\d+)$/,z=Z.match(PT),w=W.match(PT);
  if(/^\d+ < \d+ < \d+$/.test(Z)){if(Z===W)return null;const D=W.split(' < ').map(Number);return{k:'xep',t:D[0]>D[1]&&D[1]>D[2]?'Con đang viết từ lớn đến bé. Đề hỏi từ bé đến lớn.':'Thứ tự các số chưa đúng. Con so sánh hàng trăm trước, rồi đến hàng chục, hàng đơn vị.'}}

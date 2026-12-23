@@ -98,7 +98,7 @@ async function speakVi(text,run){const co=!voices.length||!!pickVoice('vi-VN'),r
  return true}
 /* trả true khi đã đọc xong thật; đang đọc hay không thì hỏi dangDoc() */
 let docRun=0;const dangDoc=()=>docRun>0&&docRun===speechSeq;
-async function speak(text,lang='en'){const run=docRun=stopSpeech();try{return await speakRun(text,lang,run)}finally{if(docRun===run)docRun=0}}
+async function speak(text,lang='en'){const run=docRun=stopSpeech();try{const r=await speakRun(text,lang,run);if(r===false&&run===speechSeq)skGhi('a',lang==='vi'?'Tiếng Việt':'Tiếng Anh');return r}finally{if(docRun===run)docRun=0}}
 async function speakRun(text,lang,run){
  const spoken=lang==='vi'?mathSpeechText(text):String(text);
  if(lang==='vi'&&VIA&&LS('shushi_rec',1)!==0){const f=VIA[akey(text)]||VIA[akey(spoken)];if(f&&await playAud([f],1,run,'audio/vi/'))return true;if(run!==speechSeq)return;const C=viGhi(text);if(C&&await playAud(C,1,run,'',1))return true}

@@ -16,10 +16,10 @@ function tickTime(){const now=Date.now(),dt=Math.min(15,(now-lastTick)/1e3);last
  $('#timer').textContent='⏱ '+Math.floor(m)+(L?'/'+L:'')+' phút';
  if(L&&m>=L){if($('#playView').classList.contains('hide')||m>=L+5){if(!lockOn||($('#lock')&&$('#lock').style.display==='none'&&free))showLock()}}
  else if(lockOn)hideLock()}
-function remind(left){const t=(kid?kid+' ơi, con':'Con')+' học được '+TL().r+' phút rồi, giỏi quá! Mình nghỉ mắt một chút nhé: nhìn ra xa, chớp mắt, đứng dậy vươn vai.'+(left?' Hôm nay con còn khoảng '+left+' phút học nữa.':'');
+function remind(left){micStop();const t=(kid?kid+' ơi, con':'Con')+' học được '+TL().r+' phút rồi, giỏi quá! Mình nghỉ mắt một chút nhé: nhìn ra xa, chớp mắt, đứng dậy vươn vai.'+(left?' Hôm nay con còn khoảng '+left+' phút học nữa.':'');
  modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt một chút nhé!</h3><p style="font-size:20px">${esc(t)}</p><div class="row"><button class="ghost" id="mSay">🔊 Nghe lại</button><button class="big" id="mOk">Vâng ạ</button></div>`);
  $('#mOk').onclick=closeModal;$('#mSay').onclick=()=>speak(t,'vi');speak(t,'vi')}
-function showLock(){lockOn=true;let d=$('#lock');if(!d){d=document.createElement('div');d.id='lock';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d)}
+function showLock(){lockOn=true;micStop();gaDung();let d=$('#lock');if(!d){d=document.createElement('div');d.id='lock';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d)}
  const m=minsToday(),t='Hôm nay '+(kid?kid:'con')+' đã học '+m+' phút rồi. Con học chăm lắm! Mắt con cần nghỉ ngơi. Cú Bông cũng đi nghỉ đây, ngày mai mình học tiếp nhé!';
  d.innerHTML=`<div class="lockbox"><div style="font-size:84px;line-height:1">🌙🦉</div><h2>Hôm nay con học đủ rồi!</h2><p>${esc(t)}</p><p style="font-size:18px">⭐ Hôm nay con có thêm <b>${todayStars()}</b> ngôi sao.</p><div class="row"><button class="big" id="lkSay">🔊 Nghe Cú Bông</button></div><div class="row"><button class="ghost" id="lkPar">👨‍👩‍👧 Bố mẹ mở thêm giờ</button></div></div>`;
  d.style.display='grid';try{speechSynthesis.cancel()}catch(e){}

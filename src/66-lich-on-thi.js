@@ -32,10 +32,10 @@ function exWeak(){const {A,S}=psAll(),now=Date.now(),R={},hk=u=>!u.test&&!u.cust
 const exWhy=(u,i)=>{const n={toan:'Toán',tv:'Tiếng Việt',en:'Tiếng Anh'}[subOf(u)];return u.test||u.custom?'📝 '+(/Tiếng/.test(u.title)?'':n+': ')+u.title:'💪 Ôn thi '+n+': '+u.title.split(' · ')[0]+' · '+((stepsOf(u)[i]||{}).t||'')};
 /* việc của hôm nay trong mùa ôn thi; noEx: hôm nay không ra đề */
 function examPlan(noEx){const H=exHist(),mk=(u,i,o)=>Object.assign({s:subOf(u),u:u.id,i,why:exWhy(u,i)},(prog[u.id]||[])[i]?{re:1}:{},o),B=buildPlan(1),cap=(role()==='parent'?+TL().l:lockAt()?lockAt()-minsToday():0)||45;let left=cap-5;
- const out=[],add=L=>{L=L.filter(Boolean);if(L.length&&left>=5*L.length){out.push(...L);left-=5*L.length}},e=noEx?null:exPick(H,Date.now()),cl=B.filter(x=>x.cl),of=s=>B.filter(x=>x.s===s&&!x.rev&&!x.cl),rev=B.filter(x=>x.rev);
+ const out=[],add=L=>{L=L.filter(Boolean);if(L.length&&left>=5*L.length){out.push(...L);left-=5*L.length}},kt=ktPlan(2)/* chỉ khi bố mẹ giao */,e=noEx||kt?null:exPick(H,Date.now()),cl=B.filter(x=>x.cl),of=s=>B.filter(x=>x.s===s&&!x.rev&&!x.cl),rev=B.filter(x=>x.rev);
  if(e&&exFit(e)){out.push(mk(e,0,{ex:1}));left=cap-5-exMin(e)-5*cl.length;out.push(...cl);/* bài ở lớp bố mẹ chọn luôn có mặt, đứng sau đề */PV_SUB.filter(s=>s!==subOf(e)).forEach(s=>add(of(s)));add([nhPick()]);/* nhớ lại từ: đứng cuối, chỉ khi còn giờ */return out}
  const near=PV_SUB.filter(s=>exLeft(s)>=0).sort((a,b)=>exLeft(a)-exLeft(b)),light=near.length&&exLeft(near[0])<=1,W=exWeak().filter(r=>(light?exLeft(subOf(r.u))===exLeft(near[0]):exLeft(subOf(r.u))>=0)&&!B.some(x=>x.u===r.u.id)),a=W[0],b=a&&(W.find(r=>subOf(r.u)!==subOf(a.u))||W[1]),it=r=>[r&&mk(r.u,r.i)];
- out.push(...cl);left-=5*cl.length;const lk=loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add([nhPick()]);add(of('toan'));add(of('tv'));add(of('en'))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
+ if(kt){out.push(kt);left-=KT_M}out.push(...cl);left-=5*cl.length;const lk=kt?null:loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add([nhPick()]);add(of('toan'));add(of('tv'));add(of('en'))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
 /* lịch dự kiến cho bố mẹ xem */
 const exToday=()=>{const t=X().tp&&X().tp.v;if(role()==='parent'&&t&&t.d===dayStr()&&t.s){const x=t.s.split(',').map(z=>z.split(':')).find(z=>z[0]==='x'&&(uById(z[1])||{}).test);return x?uById(x[1]):null}const x=getPlan().items.find(x=>x.ex);return x?uById(x.u):null};
 const exGiven=()=>gvList().filter(x=>!x.ok&&(x.v||x.u&&(x.u.test||x.u.custom)));
@@ -85,7 +85,8 @@ function loiOf(e){const q=String(e.q||''),A=String(e.a||'').trim().toLowerCase()
  /* toán lời văn: chọn nhầm cộng với trừ thì (đúng + sai) : 2 chính là số thứ nhất trong đề */
  if(/^loi-van-(them|bot|nhieu|it)$/.test(e.g||'')){const n=NUMS(q)[0];return{can:['lv'],err:!e.ok&&a!=null&&r!=null&&a!==r&&a+r===2*n?'lv':null,g:e.g}}
  if(e.ok||!e.g)return{can:[],err:null,g:e.g};let w=null;try{w=errWhy({q,ans:e.r},e.a)}catch(z){}return{can:[],err:w&&w.k!=='lech'&&LOI_T[w.k]?w.k:null,g:e.g}}
-function loiAll(){const now=Date.now(),DAY=864e5,L=allLog().filter(e=>e.t>now-30*DAY&&e.t<=now+6e4).map(e=>({e,o:loiOf(e)})),K={};
+/* T: xem như lúc T (báo cáo tuần dùng để biết lỗi nào đã đỡ trong tuần) */
+function loiAll(T){const now=T||Date.now(),DAY=864e5,L=allLog().filter(e=>e.t>now-30*DAY&&e.t<=now+6e4).map(e=>({e,o:loiOf(e)})),K={};
  L.forEach(x=>{if(x.o.err)(K[x.o.err]=K[x.o.err]||[]).push(x)});
  return Object.keys(K).map(k=>{const E=K[k],W=k.startsWith('e-')?k.slice(2).split('|'):null,gs=new Set(E.map(x=>x.o.g).filter(Boolean)),op=L.filter(x=>x.o.err===k||(W?W.includes(x.o.en):x.o.can.includes(k)||!x.o.can.length&&!x.o.en&&LOI_T[k]&&!LOI_T[k][1]&&gs.has(x.o.g))),
    last=op.map(x=>x.o.err===k).lastIndexOf(true),w=op.slice(Math.max(0,last-9),last+1),n=w.filter(x=>x.o.err===k).length,af=op.slice(last+1),good=af.filter(x=>x.e.ok),x=op[last].e,pd=[...new Set(op.filter(z=>z.e.k===LOI_K).map(z=>dayStr(z.e.t)))].sort(),

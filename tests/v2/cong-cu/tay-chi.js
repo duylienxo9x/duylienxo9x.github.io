@@ -23,11 +23,11 @@ m=await may();const en=await m.p.evaluate(()=>__cb.ALL().tv.find(u=>u.gaps).id);
 const toan=await m.p.evaluate(()=>__cb.ALL().toan.find(u=>u.gen&&!u.test&&u.gen.includes('so-sanh'))?.id||'t1');
 await bai(m.p,toan,2);await cho(m.p,20);await xoa(m.p);
 await saiHet(m.p);await cho(m.p,8);r=await xem(m.p);ok('Đang đọc lời giải: chưa chỉ, chưa nhắc chồng tiếng',!r.on&&!r.noi.length,r);
-await cho(m.p,14);r=await xem(m.p);ok('Đọc xong, con chưa bấm: tay chỉ vào Câu tiếp',r.on&&r.id==='qNext',r);ok('Có lời nhắc bấm Câu tiếp',r.noi[0]==='cau-tiep',r);if(SHOT)await m.p.screenshot({path:SHOT+'/cau-tiep.png'});
+await cho(m.p,14);for(let i=0;i<20&&!(await xem(m.p)).noi.length;i++)await cho(m.p,1);/* lời giải dài ngắn tuỳ câu */r=await xem(m.p);ok('Đọc xong, con chưa bấm: tay chỉ vào Câu tiếp',r.on&&r.id==='qNext',r);ok('Có lời nhắc bấm Câu tiếp',r.noi[0]==='cau-tiep',r);if(SHOT)await m.p.screenshot({path:SHOT+'/cau-tiep.png'});
 await cho(m.p,90);r=await xem(m.p);ok('Chỉ nhắc 2 lần, tay chỉ vẫn còn',r.on&&r.noi.length===2,r);
 await m.p.click('#qNext');await cho(m.p,1);r=await xem(m.p);ok('Bấm rồi thì tay chỉ mất, sang câu mới không chỉ khi con chưa trả lời',!r.on,r);await cho(m.p,30);r=await xem(m.p);ok('Câu chưa trả lời: không chỉ đáp án',!r.on,r);await m.c.close();
 // 2. Điền số mà chưa bấm ✓
-m=await may();const go=await m.p.evaluate(()=>{const u=__cb.ALL().toan.find(u=>u.gen&&!u.test&&u.gen.every(g=>{const q=__cb.G[g]();return q.typ&&!q.sl}));return u&&u.id});const cot=await m.p.evaluate(()=>{const u=__cb.ALL().toan.find(u=>u.gen&&!u.test&&u.gen.some(g=>__cb.G[g]().col));return u&&u.id});
+m=await may();const go=await m.p.evaluate(()=>{const u=__cb.ALL().toan.find(u=>u.gen&&!u.test&&u.gen.every(g=>Array.from({length:30},()=>__cb.G[g]()).every(q=>q.typ&&!q.sl)));return u&&u.id});const cot=await m.p.evaluate(()=>{const u=__cb.ALL().toan.find(u=>u.gen&&!u.test&&u.gen.some(g=>__cb.G[g]().col));return u&&u.id});
 for(const[id,ten]of[[go,'Ô tự gõ'],[cot,'Đặt tính']]){if(!id){console.log('Bỏ qua '+ten+': không có bài chỉ dùng dạng này');continue}
  for(let i=0;i<60;i++){await bai(m.p,id,1);if(id!==cot||await m.p.$('#ansRow'))break}await cho(m.p,16);r=await xem(m.p);ok(ten+': chưa điền thì không chỉ ✓',!r.on,r);await xoa(m.p);
  for(let i=0;i<3;i++)await m.p.evaluate(()=>document.querySelector('.keys [data-d="7"]').click());await cho(m.p,22);r=await xem(m.p);ok(ten+': điền xong chưa bấm thì chỉ ✓ và nhắc',r.id==='ok'&&r.noi[0]==='dau-tich',r);if(SHOT)await m.p.screenshot({path:SHOT+'/dau-tich-'+id+'.png'});

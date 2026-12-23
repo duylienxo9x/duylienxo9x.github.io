@@ -2,7 +2,7 @@
    - Đề bố mẹ tạo (X.custom), đề biến thể (X.mathVariants), bài tự luận (cb_es) không đi trong payload x (máy chủ bỏ giá trị dài) mà đi qua kho riêng của Code-v5: khoá q…/m…/e…, mới hơn (t) thắng.
    - screen.items/mathVariantIds = bài đang giao, screen.at[id] = lúc giao (giây). Chế độ 'all': bài giao vào ĐẦU "Bài hôm nay", không ẩn bài khác.
    - Máy con báo lại bằng khoá nhỏ: ack (đã nhận danh sách), asd (lúc xong từng bài), tp (Bài hôm nay của con). */
-const X_BIG={custom:1,qbank:1,mathVariants:1},X_PRI=['screen','plan','wk','ex','asd','asd1','asd2','asd3','ack','tp','mvOn','tl','ul','bd'];let XT={};
+const X_BIG={custom:1,qbank:1,mathVariants:1},X_PRI=['screen','plan','wk','ex','asd','asd1','asd2','asd3','ack','tp','mvOn','tl','ul','kq','kt','bc','bn','bd'];let XT={};
 const xtSet=j=>{const x=j&&j.data&&j.data.x;if(x){XT={};for(const k in x)XT[k]=+(x[k]&&x[k].t)||0}};
 function xSend(){const x=X(),o={},K=Object.keys(x).filter(k=>!X_BIG[k]&&x[k]);const nm=k=>k==='mathVariantsEnabled'?'mvOn':k,rk=k=>{const i=X_PRI.indexOf(nm(k));return i<0?99:i};
  K.sort((a,b)=>rk(a)-rk(b)).forEach(k=>{if((+x[k].t||0)>(XT[nm(k)]||0))o[nm(k)]=k==='screen'?{v:scSlim(x[k].v),t:x[k].t}:x[k]});return o}

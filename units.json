@@ -1442,6 +1442,147 @@
    ]
   },
   {
+   "id": "er3",
+   "no": 3,
+   "lb": "Ôn tập",
+   "kind": "enr",
+   "chap": "Học kì 2",
+   "title": "Review: Unit 9 – 12",
+   "vi": "Ôn từ, hỏi đáp và nghe đoạn ngắn",
+   "color": "#00a8a8",
+   "sticker": "🎖️",
+   "from": [
+    "u9",
+    "u10",
+    "u11",
+    "u12"
+   ],
+   "qa": [
+    {
+     "pic": "🪀",
+     "q": "What do you want?",
+     "a": "I want some yo-yos.",
+     "o": [
+      "I want some yo-yos.",
+      "I want some yams.",
+      "Yes, I do."
+     ],
+     "h1": "Con nhìn hình: đồ chơi yo-yo."
+    },
+    {
+     "pic": "🍠",
+     "q": "What do you want?",
+     "a": "I want some yams.",
+     "o": [
+      "I want some yams.",
+      "I want some yogurt.",
+      "They're sliding."
+     ],
+     "h1": "Con nhìn hình: củ khoai."
+    },
+    {
+     "pic": "🦓👍",
+     "q": "Do you like the zebra?",
+     "a": "Yes, I do.",
+     "o": [
+      "Yes, I do.",
+      "No, I don't.",
+      "I want some yogurt."
+     ],
+     "h1": "Ngón tay giơ lên là thích, mình trả lời Yes, I do."
+    },
+    {
+     "pic": "🐄👎",
+     "q": "Do you like the zebu?",
+     "a": "No, I don't.",
+     "o": [
+      "No, I don't.",
+      "Yes, I do.",
+      "They're riding bikes."
+     ],
+     "h1": "Ngón tay chỉ xuống là không thích, mình trả lời No, I don't."
+    },
+    {
+     "pic": "🚲",
+     "q": "What are they doing?",
+     "a": "They're riding bikes.",
+     "o": [
+      "They're riding bikes.",
+      "They're driving cars.",
+      "They're sliding."
+     ],
+     "h1": "Con nhìn hình: xe đạp."
+    },
+    {
+     "pic": "🍇",
+     "q": "Where are the grapes?",
+     "a": "The grapes are on the table.",
+     "o": [
+      "The grapes are on the table.",
+      "The cake is on the table.",
+      "They're driving cars."
+     ],
+     "h1": "Con nhìn hình: chùm nho."
+    }
+   ],
+   "stories": [
+    {
+     "t": "At the zoo",
+     "x": "We are at the zoo. Do you like the zebra? Yes, I do. Do you like the zebu? No, I don't.",
+     "qs": [
+      {
+       "q": "Các bạn đang ở đâu?",
+       "a": "Sở thú",
+       "o": [
+        "Sở thú",
+        "Sân chơi",
+        "Cửa hàng"
+       ],
+       "why": "Bạn nhỏ nói các bạn đang ở sở thú."
+      },
+      {
+       "q": "Bạn nhỏ thích con vật nào?",
+       "a": "Ngựa vằn",
+       "o": [
+        "Ngựa vằn",
+        "Bò u",
+        "Cả hai con"
+       ],
+       "why": "Bạn nhỏ thích ngựa vằn, không thích bò u."
+      }
+     ]
+    },
+    {
+     "t": "At the café",
+     "x": "We are at the café. The cake is on the table. The grapes are on the table. I want some yogurt.",
+     "qs": [
+      {
+       "q": "Trên bàn có gì?",
+       "a": "Bánh và nho",
+       "o": [
+        "Bánh và nho",
+        "Bánh và khoai",
+        "Nho và khoai"
+       ],
+       "why": "Cái bánh và chùm nho ở trên bàn."
+      },
+      {
+       "q": "Bạn nhỏ muốn món gì?",
+       "a": "Sữa chua",
+       "o": [
+        "Sữa chua",
+        "Củ khoai",
+        "Quả nho"
+       ],
+       "why": "Bạn nhỏ nói muốn ít sữa chua."
+      }
+     ]
+    }
+   ],
+   "src": "Từ và mẫu câu: Tiếng Anh 2 Global Success, đối chiếu vietjack.com/tieng-anh-2-kn. Đoạn nghe tự biên soạn.",
+   "dc": "2026-12-23"
+  },
+  {
    "id": "u13",
    "no": 13,
    "title": "In the maths class",
@@ -1653,6 +1794,147 @@
      "pic": "⛺"
     }
    ]
+  },
+  {
+   "id": "er4",
+   "no": 4,
+   "lb": "Ôn tập",
+   "kind": "enr",
+   "chap": "Học kì 2",
+   "title": "Review: Unit 13 – 16",
+   "vi": "Ôn từ, hỏi đáp và nghe đoạn ngắn",
+   "color": "#8e5bd6",
+   "sticker": "🏆",
+   "from": [
+    "u13",
+    "u14",
+    "u15",
+    "u16"
+   ],
+   "qa": [
+    {
+     "pic": "11",
+     "q": "What number is it?",
+     "a": "It's eleven.",
+     "o": [
+      "It's eleven.",
+      "It's twelve.",
+      "It's fifteen."
+     ],
+     "h1": "Con nhìn hình: số 11."
+    },
+    {
+     "pic": "15",
+     "q": "What number is it?",
+     "a": "It's fifteen.",
+     "o": [
+      "It's fifteen.",
+      "It's thirteen.",
+      "It's eleven."
+     ],
+     "h1": "Con nhìn hình: số 15."
+    },
+    {
+     "pic": "👦 19",
+     "q": "How old is your brother?",
+     "a": "He's nineteen.",
+     "o": [
+      "He's nineteen.",
+      "She's nineteen.",
+      "He's sixteen."
+     ],
+     "h1": "Hỏi về anh trai thì trả lời bằng He. Con nhìn số trong hình."
+    },
+    {
+     "pic": "👧 16",
+     "q": "How old is your sister?",
+     "a": "She's sixteen.",
+     "o": [
+      "She's sixteen.",
+      "He's sixteen.",
+      "She's eighteen."
+     ],
+     "h1": "Hỏi về chị gái thì trả lời bằng She. Con nhìn số trong hình."
+    },
+    {
+     "pic": "👟👉",
+     "q": "Where are the shoes?",
+     "a": "Over there.",
+     "o": [
+      "Over there.",
+      "It's fifteen.",
+      "He's eighteen."
+     ],
+     "h1": "Câu hỏi là Đôi giày ở đâu. Mình chỉ tay và nói Ở đằng kia."
+    },
+    {
+     "pic": "⛺",
+     "q": "Is the blanket near the tent?",
+     "a": "No, it isn't. It's in the tent.",
+     "o": [
+      "No, it isn't. It's in the tent.",
+      "Over there.",
+      "She's sixteen."
+     ],
+     "h1": "Câu hỏi bắt đầu bằng Is the blanket thì trả lời Yes, it is hoặc No, it isn't."
+    }
+   ],
+   "stories": [
+    {
+     "t": "My family",
+     "x": "This is my brother. How old is your brother? He's eighteen. This is my sister. She's sixteen.",
+     "qs": [
+      {
+       "q": "Anh trai bạn nhỏ bao nhiêu tuổi?",
+       "a": "18 tuổi",
+       "o": [
+        "18 tuổi",
+        "16 tuổi",
+        "19 tuổi"
+       ],
+       "why": "Anh trai 18 tuổi."
+      },
+      {
+       "q": "Ai 16 tuổi?",
+       "a": "Chị gái",
+       "o": [
+        "Chị gái",
+        "Anh trai",
+        "Bà"
+       ],
+       "why": "Chị gái 16 tuổi."
+      }
+     ]
+    },
+    {
+     "t": "At the campsite",
+     "x": "We are at the campsite. The teapot is on the table. Is the blanket on the table? No, it isn't. It's in the tent.",
+     "qs": [
+      {
+       "q": "Ấm trà ở đâu?",
+       "a": "Trên bàn",
+       "o": [
+        "Trên bàn",
+        "Trong lều",
+        "Gần lều"
+       ],
+       "why": "Ấm trà ở trên bàn."
+      },
+      {
+       "q": "Cái chăn ở đâu?",
+       "a": "Trong lều",
+       "o": [
+        "Trong lều",
+        "Trên bàn",
+        "Gần lều"
+       ],
+       "why": "Cái chăn không ở trên bàn mà ở trong lều."
+      }
+     ]
+    }
+   ],
+   "src": "Từ và mẫu câu: Tiếng Anh 2 Global Success, đối chiếu vietjack.com/tieng-anh-2-kn. Đoạn nghe tự biên soạn.",
+   "dc": "2026-12-23"
   },
   {
    "id": "a1",

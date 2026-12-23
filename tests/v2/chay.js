@@ -52,7 +52,7 @@ async function trangMoi(b) {
 }
 const nap = (p, d) => p.evaluate(d => { localStorage.clear(); for (const k in d) if (k[0] !== '_') localStorage.setItem(k, d[k]); }, d);
 // App tự ghi kế hoạch Bài hôm nay khi mở (shushi_plan và shushi_x.tp, từ bản 22m): bỏ ra trước khi so dữ liệu của con.
-const boKeHoach = o => { const r = { ...o }; delete r.shushi_plan; try { const x = JSON.parse(r.shushi_x); delete x.tp; if (Object.keys(x).length) r.shushi_x = JSON.stringify(x); else delete r.shushi_x; } catch (e) { } return r; };
+const boKeHoach = o => { const r = { ...o }; delete r.shushi_plan; try { const x = JSON.parse(r.shushi_x); delete x.tp; delete x.bc; delete x.sk; /* app tự tính lại: việc hôm nay, báo cáo tuần, tình trạng app */ if (Object.keys(x).length) r.shushi_x = JSON.stringify(x); else delete r.shushi_x; } catch (e) { } return r; };
 const chup = p => p.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; });
 const giongHet = (a, b) => { const ka = Object.keys(a).sort(), kb = Object.keys(b).sort(); return ka.join() === kb.join() && ka.every(k => a[k] === b[k]); };
 

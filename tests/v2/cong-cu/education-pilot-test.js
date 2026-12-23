@@ -160,7 +160,7 @@ testCase('EDU-15: chế độ giao bài tự mở môn có nội dung phù hợp
   assert.equal(sandbox.route('en','selected',[],null,['mv-1']),'toan','phải mở môn Toán khi chỉ được giao đề biến thể');
 });
 testCase('EDU-16: Tiếng Việt tuần 27–35 đủ bài luyện, đọc hiểu và đáp án hợp lệ',()=>{
-  const units=viet.units.filter(x=>x.no>=27&&x.no<=35);
+  const units=viet.units.filter(x=>!x.kind&&x.no>=27&&x.no<=35);
   assert.equal(units.length,9,'phải có đủ 9 tuần từ 27 đến 35');
   assert.ok(index.includes('u.baseSteps?STEPS_V.concat(u.story?[STEP_STORY]:[]):[]'),'chưa ghép bài luyện cơ bản với đọc hiểu');
   assert.ok(index.includes('function vlv(i){const offset=cur.baseSteps?STEPS_V.length+(cur.story?1:0):0,L=cur.lvls[i-offset],psg='),'chặng đọc hiểu không ánh xạ đúng cấp khi được nối sau bài luyện');

@@ -358,7 +358,7 @@
      "t": "Đọc hiểu · Ngày đầu năm học",
      "title": "Ngày đầu năm học",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Sáng khai trường, An thức dậy sớm. Em tự mặc đồng phục rồi kiểm tra sách vở trong cặp. Mẹ đưa An đến trường. Trước cổng, An gặp cô giáo và các bạn. Em lễ phép chào cô, vui vẻ chào bạn. Khi tiếng trống vang lên, An cùng cả lớp xếp hàng vào phòng học.",
+     "text": "Sáng khai trường, An thức dậy sớm. Em tự mặc đồng phục rồi kiểm tra sách vở trong cặp. Mẹ khen An đã ra dáng học sinh lớp 2.\nMẹ đưa An đến trường. Sân trường rực rỡ cờ hoa. Trước cổng, An gặp cô giáo và các bạn. Em lễ phép chào cô, vui vẻ chào bạn. Bạn Minh khoe chiếc cặp mới, còn An kể chuyện về quê thăm ông bà.\nBỗng An thấy một em lớp 1 đứng nép bên mẹ, mắt đỏ hoe. An lại gần, nắm tay em và nói: “Em đừng sợ, ở trường vui lắm!”. Em bé gật đầu, mỉm cười. Khi tiếng trống vang lên, An cùng cả lớp xếp hàng vào phòng học.",
      "qs": [
       {
        "q": "An thức dậy vào lúc nào?",
@@ -404,6 +404,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao em bé lớp 1 mắt đỏ hoe?",
+       "a": "Vì em còn sợ khi mới đến trường",
+       "o": [
+        "Vì em còn sợ khi mới đến trường",
+        "Vì em bị lạc mất mẹ ở cổng trường",
+        "Vì em không có chiếc cặp sách mới"
+       ],
+       "lv": "TH",
+       "why": "An nói “Em đừng sợ”, nghĩa là em bé đang lo sợ.",
+       "h1": "Con đọc lại lời An nói với em bé.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "An đã làm gì để giúp em bé?",
+       "a": "Nắm tay em và nói lời động viên",
+       "o": [
+        "Cho em mượn chiếc cặp mới của mình",
+        "Nắm tay em và nói lời động viên",
+        "Đưa em bé vào tận phòng học lớp 1"
+       ],
+       "lv": "NB",
+       "why": "An nắm tay em và nói “Em đừng sợ, ở trường vui lắm!”.",
+       "h1": "Con đọc đoạn cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Việc nào cho thấy An đã chuẩn bị chu đáo?",
@@ -609,7 +639,7 @@
      "t": "Đọc hiểu · Buổi sáng của hai anh em",
      "title": "Buổi sáng của hai anh em",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Sáng chủ nhật, Bi và Bống thức dậy sớm. Bi quét sân, còn Bống lau bàn. Làm xong, hai anh em cùng tưới cây trước cửa. Mẹ chuẩn bị bữa sáng và cảm ơn các con. Bi nói rằng việc nhà sẽ nhẹ hơn khi mọi người cùng làm.",
+     "text": "Sáng chủ nhật, Bi và Bống thức dậy sớm. Bi quét sân, còn Bống lau bàn. Trên bàn có vết mực, Bống lau mãi không hết. Bi liền lấy khăn ướt giúp em lau thật sạch.\nLàm xong, hai anh em cùng tưới cây trước cửa. Bi xách xô nước, Bống cầm chiếc gáo nhỏ. Nước chảy tới đâu, lá cây xanh mướt tới đó. Bống reo lên: “Anh ơi, cây cười với em kìa!”.\nMẹ chuẩn bị bữa sáng và cảm ơn các con. Cả nhà ngồi quanh chiếc bàn sạch bong, ăn bát phở nóng hổi. Bi nói rằng việc nhà sẽ nhẹ hơn khi mọi người cùng làm.",
      "qs": [
       {
        "q": "Bi làm việc gì đầu tiên?",
@@ -640,6 +670,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Bi giúp Bống làm gì?",
+       "a": "Lau sạch vết mực trên bàn",
+       "o": [
+        "Lau sạch vết mực trên bàn",
+        "Quét sạch lá khô ngoài sân",
+        "Rửa bát đũa sau bữa sáng"
+       ],
+       "lv": "NB",
+       "why": "Bống lau mãi không hết vết mực, Bi lấy khăn ướt giúp em.",
+       "h1": "Con đọc hai câu cuối của đoạn 1.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Vì sao Bống nói cây cười với em?",
+       "a": "Vì lá cây xanh mướt khi được tưới nước",
+       "o": [
+        "Vì cây vừa nở rất nhiều hoa màu đỏ",
+        "Vì gió thổi làm lá cây kêu rì rào",
+        "Vì lá cây xanh mướt khi được tưới nước"
+       ],
+       "lv": "TH",
+       "why": "Nước chảy tới đâu, lá cây xanh mướt tới đó, trông cây như vui hơn.",
+       "h1": "Con đọc câu ngay trước lời nói của Bống.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Vì sao mẹ cảm ơn hai anh em?",
@@ -860,7 +920,7 @@
      "t": "Đọc hiểu · Bức tranh của Hà",
      "title": "Bức tranh của Hà",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Trong giờ học Mĩ thuật, cô giáo yêu cầu mỗi bạn vẽ một cảnh đẹp. Hà chọn vẽ khu vườn sau nhà. Em vẽ cây xoài cao lớn, khóm hoa nhỏ xinh và một chú bướm vàng. Hà tô màu cẩn thận để bức tranh tươi sáng. Khi cô đi xem, Hà vui vẻ giới thiệu từng hình ảnh.",
+     "text": "Trong giờ học Mĩ thuật, cô giáo yêu cầu mỗi bạn vẽ một cảnh đẹp. Hà chọn vẽ khu vườn sau nhà. Em vẽ cây xoài cao lớn, khóm hoa nhỏ xinh và một chú bướm vàng.\nĐang vẽ, Hà thấy bạn Long ngồi im nhìn tờ giấy trắng. Long thì thầm: “Tớ không biết vẽ gì cả”. Hà hỏi: “Cậu thích nơi nào nhất?”. Long nhớ ra bờ ao nhà bà, nơi có đàn vịt bơi. Thế là Long vẽ say sưa.\nHà tô màu cẩn thận để bức tranh tươi sáng. Khi cô đi xem, Hà vui vẻ giới thiệu từng hình ảnh. Cô khen tranh của Hà và cả tranh đàn vịt của Long.",
      "qs": [
       {
        "q": "Hà vẽ cảnh gì?",
@@ -893,6 +953,36 @@
        "dc": "2026-12-20"
       },
       {
+       "q": "Vì sao lúc đầu Long ngồi im?",
+       "a": "Vì Long chưa biết nên vẽ gì",
+       "o": [
+        "Vì Long để quên hộp màu ở nhà",
+        "Vì Long chưa biết nên vẽ gì",
+        "Vì Long đã vẽ xong bức tranh"
+       ],
+       "lv": "TH",
+       "why": "Long nói “Tớ không biết vẽ gì cả”.",
+       "h1": "Con đọc lời thì thầm của Long.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Long vẽ cảnh gì?",
+       "a": "Bờ ao có đàn vịt bơi",
+       "o": [
+        "Bờ ao có đàn vịt bơi",
+        "Cây xoài có chú bướm vàng",
+        "Khu vườn có khóm hoa nhỏ"
+       ],
+       "lv": "NB",
+       "why": "Long nhớ ra bờ ao nhà bà, nơi có đàn vịt bơi, rồi vẽ say sưa.",
+       "h1": "Con tìm nơi Long thích nhất.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
        "q": "Vì sao Hà tô màu cẩn thận?",
        "a": "Để bức tranh tươi sáng",
        "o": [
@@ -901,8 +991,8 @@
         "Vì cô yêu cầu vẽ thật ít"
        ],
        "lv": "TH",
-       "why": "Câu thứ tư nêu mục đích tô màu là làm tranh tươi sáng.",
-       "h1": "Con đọc câu thứ tư.",
+       "why": "Hà tô màu cẩn thận để bức tranh tươi sáng.",
+       "h1": "Con tìm câu có từ “tô màu”.",
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
@@ -1110,7 +1200,7 @@
      "t": "Đọc hiểu · Người bạn dự bị",
      "title": "Người bạn dự bị",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Lớp 2B tổ chức một trận bóng nhỏ. Tuấn được chọn ngồi ghế dự bị trong hiệp đầu. Tuấn không buồn mà chăm chú quan sát cách các bạn chuyền bóng. Sang hiệp sau, cô giáo cho Tuấn vào sân. Tuấn chuyền bóng cho bạn Minh ghi bàn. Cả đội vui vẻ cảm ơn Tuấn vì đã phối hợp tốt.",
+     "text": "Lớp 2B tổ chức một trận bóng nhỏ. Tuấn được chọn ngồi ghế dự bị trong hiệp đầu. Tuấn không buồn mà chăm chú quan sát cách các bạn chuyền bóng. Thấy các bạn mệt, em chạy đi lấy nước mát cho cả đội.\nHết hiệp một, hai đội hòa nhau. Bạn Hùng bị đau chân, phải ngồi nghỉ. Sang hiệp sau, cô giáo cho Tuấn vào sân. Nhờ quan sát từ trước, Tuấn biết Minh hay đứng bên trái. Tuấn chuyền bóng cho bạn Minh ghi bàn. Cả sân reo hò vang dội.\nCả đội vui vẻ cảm ơn Tuấn vì đã phối hợp tốt. Hùng vỗ vai Tuấn: “Cậu ngồi ghế dự bị mà giỏi ghê!”.",
      "qs": [
       {
        "q": "Tuấn ngồi ở đâu trong hiệp đầu?",
@@ -1141,6 +1231,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao hiệp sau Tuấn được vào sân?",
+       "a": "Vì bạn Hùng bị đau chân phải nghỉ",
+       "o": [
+        "Vì bạn Minh mệt nên muốn ra nghỉ",
+        "Vì đội của Tuấn đang bị thua đậm",
+        "Vì bạn Hùng bị đau chân phải nghỉ"
+       ],
+       "lv": "TH",
+       "why": "Hùng bị đau chân, phải ngồi nghỉ, nên cô cho Tuấn vào sân.",
+       "h1": "Con đọc xem hết hiệp một có chuyện gì.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Nhờ đâu Tuấn biết Minh hay đứng bên trái?",
+       "a": "Nhờ Tuấn đã quan sát từ trước",
+       "o": [
+        "Nhờ Tuấn đã quan sát từ trước",
+        "Nhờ cô giáo đứng ngoài nhắc",
+        "Nhờ Minh gọi to tên của Tuấn"
+       ],
+       "lv": "NB",
+       "why": "Bài viết: “Nhờ quan sát từ trước, Tuấn biết Minh hay đứng bên trái”.",
+       "h1": "Con tìm câu có từ “bên trái”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Vì sao Tuấn được cả đội cảm ơn?",
@@ -1360,7 +1480,7 @@
      "t": "Đọc hiểu · Thời khóa biểu của Hà",
      "title": "Thời khóa biểu của Hà",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Tối chủ nhật, Hà ngồi cạnh mẹ để xem thời khóa biểu. Thứ hai, Hà học Toán, Tiếng Việt và Mĩ thuật. Em lấy sách Toán, vở Tiếng Việt và hộp màu để vào cặp. Mẹ nhắc Hà đặt đồng hồ báo thức. Hà vui vẻ đi ngủ sớm để sáng mai đến lớp đúng giờ.",
+     "text": "Tối chủ nhật, Hà ngồi cạnh mẹ để xem thời khóa biểu. Thứ hai, Hà học Toán, Tiếng Việt và Mĩ thuật. Em lấy sách Toán, vở Tiếng Việt và hộp màu để vào cặp. Mở hộp màu, Hà thấy thiếu cây bút màu xanh lá. Em tìm khắp nơi, cuối cùng thấy nó lăn dưới gầm bàn.\nMẹ hỏi: “Nếu sáng mai con mới tìm thì sao nhỉ?”. Hà lè lưỡi: “Chắc con sẽ đến lớp muộn mất ạ!”. Mẹ cười và nhắc Hà đặt đồng hồ báo thức.\nHà đặt chiếc cặp gọn gàng cạnh cửa. Em vui vẻ đi ngủ sớm để sáng mai đến lớp đúng giờ.",
      "qs": [
       {
        "q": "Hà xem thời khóa biểu vào tối nào?",
@@ -1406,6 +1526,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Hà tìm thấy cây bút màu xanh lá ở đâu?",
+       "a": "Dưới gầm bàn",
+       "o": [
+        "Trong cặp sách",
+        "Dưới gầm bàn",
+        "Cạnh cửa ra vào"
+       ],
+       "lv": "NB",
+       "why": "Cây bút màu lăn dưới gầm bàn.",
+       "h1": "Con đọc câu cuối của đoạn 1.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Nếu sáng hôm sau mới tìm bút, chuyện gì có thể xảy ra?",
+       "a": "Hà sẽ đến lớp muộn",
+       "o": [
+        "Hà sẽ đến lớp muộn",
+        "Hà sẽ đi ngủ muộn",
+        "Hà sẽ được nghỉ học"
+       ],
+       "lv": "TH",
+       "why": "Hà nói “Chắc con sẽ đến lớp muộn mất ạ!”.",
+       "h1": "Con đọc câu Hà trả lời mẹ.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Việc xem thời khóa biểu giúp Hà điều gì?",
@@ -1631,10 +1781,10 @@
      "t": "Đọc hiểu · Tiếng trống đầu giờ",
      "title": "Tiếng trống đầu giờ",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Mỗi sáng, bác bảo vệ đánh trống báo hiệu giờ vào lớp. Tiếng trống vang lên, các bạn nhanh chóng xếp hàng. Lớp trưởng kiểm tra sĩ số rồi báo với cô giáo. Khi mọi người đã ngồi ngay ngắn, cô bắt đầu bài học. Nhờ có nề nếp, lớp học luôn gọn gàng và yên tĩnh.",
+     "text": "Mỗi sáng, bác bảo vệ đánh trống báo hiệu giờ vào lớp. Tiếng trống vang lên, các bạn nhanh chóng xếp hàng. Lớp trưởng kiểm tra sĩ số rồi báo với cô giáo. Khi mọi người đã ngồi ngay ngắn, cô bắt đầu bài học.\nSáng nay, đã đến giờ mà sân trường vẫn im ắng. Thì ra bác bảo vệ bị ốm. Thầy hiệu trưởng bước ra, cầm dùi đánh ba hồi trống giòn giã. Các bạn ngạc nhiên rồi vỗ tay rào rào.\nGiờ ra chơi, lớp 2A viết một tấm thiệp chúc bác mau khỏe. Mấy hôm sau, bác trở lại, tiếng trống quen thuộc lại vang lên. Nhờ có nề nếp, lớp học luôn gọn gàng và yên tĩnh.",
      "qs": [
       {
-       "q": "Ai đánh trống báo hiệu giờ vào lớp?",
+       "q": "Mỗi sáng, ai đánh trống báo hiệu giờ vào lớp?",
        "a": "Bác bảo vệ",
        "o": [
         "Cô giáo",
@@ -1677,6 +1827,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao sáng nay sân trường vẫn im ắng?",
+       "a": "Vì bác bảo vệ bị ốm",
+       "o": [
+        "Vì chiếc trống bị hỏng",
+        "Vì học sinh được nghỉ",
+        "Vì bác bảo vệ bị ốm"
+       ],
+       "lv": "TH",
+       "why": "Bác bảo vệ bị ốm nên chưa có ai đánh trống.",
+       "h1": "Con đọc câu có từ “thì ra”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Lớp 2A làm gì để hỏi thăm bác bảo vệ?",
+       "a": "Viết thiệp chúc bác mau khỏe",
+       "o": [
+        "Viết thiệp chúc bác mau khỏe",
+        "Đánh ba hồi trống tặng bác",
+        "Hát một bài cho bác nghe"
+       ],
+       "lv": "NB",
+       "why": "Giờ ra chơi, lớp 2A viết một tấm thiệp chúc bác mau khỏe.",
+       "h1": "Con đọc câu đầu của đoạn cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Nề nếp tốt giúp lớp học như thế nào?",
@@ -1902,7 +2082,7 @@
      "t": "Đọc hiểu · Góc tranh của lớp",
      "title": "Góc tranh của lớp",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Cuối tuần, lớp 2C làm một góc trưng bày tranh. Mỗi bạn vẽ một điều mình yêu thích ở trường. Tranh của Nam có sân bóng và hàng cây. Tranh của Vy có cô giáo đang đọc sách. Cả lớp cùng viết lời giới thiệu ngắn dưới mỗi bức tranh. Góc lớp trở nên đẹp và sinh động.",
+     "text": "Cuối tuần, lớp 2C làm một góc trưng bày tranh. Mỗi bạn vẽ một điều mình yêu thích ở trường. Tranh của Nam có sân bóng và hàng cây. Tranh của Vy có cô giáo đang đọc sách. Tranh của Tú chỉ có một chiếc ghế đá trống không.\nCác bạn thắc mắc: “Sao cậu vẽ mỗi chiếc ghế thế?”. Tú đáp: “Đó là chỗ tớ với Phong hay ngồi. Phong chuyển trường rồi, tớ nhớ bạn ấy”. Mọi người lặng đi một lúc.\nSau đó, cả lớp cùng viết lời giới thiệu ngắn dưới mỗi bức tranh. Dưới tranh của Tú, các bạn viết: “Ghế đá chờ bạn”. Góc lớp trở nên đẹp và sinh động.",
      "qs": [
       {
        "q": "Lớp 2C làm gì vào cuối tuần?",
@@ -1935,6 +2115,21 @@
        "dc": "2026-12-20"
       },
       {
+       "q": "Vì sao Tú vẽ chiếc ghế đá?",
+       "a": "Vì Tú nhớ người bạn hay ngồi cùng",
+       "o": [
+        "Vì Tú không kịp vẽ thêm hình khác",
+        "Vì Tú nhớ người bạn hay ngồi cùng",
+        "Vì Tú muốn trường có thêm ghế mới"
+       ],
+       "lv": "TH",
+       "why": "Đó là chỗ Tú và Phong hay ngồi. Phong chuyển trường nên Tú nhớ bạn.",
+       "h1": "Con đọc lời Tú trả lời các bạn.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
        "q": "Vì sao các bạn viết lời giới thiệu dưới tranh?",
        "a": "Để người xem biết nội dung mỗi bức tranh",
        "o": [
@@ -1950,12 +2145,27 @@
        "dc": "2026-12-20"
       },
       {
+       "q": "Các bạn viết gì dưới tranh của Tú?",
+       "a": "Ghế đá chờ bạn",
+       "o": [
+        "Ghế đá chờ bạn",
+        "Ghế đá sân trường",
+        "Người bạn của Tú"
+       ],
+       "lv": "NB",
+       "why": "Dưới tranh của Tú, các bạn viết “Ghế đá chờ bạn”.",
+       "h1": "Con tìm lời giới thiệu trong ngoặc kép ở đoạn cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
        "q": "Điều gì làm góc lớp đẹp và sinh động?",
        "a": "Tranh vẽ và lời giới thiệu của các bạn",
        "o": [
-        "Chỉ có bàn ghế mới",
+        "Bàn ghế mới và rèm cửa của lớp",
         "Tranh vẽ và lời giới thiệu của các bạn",
-        "Các bạn không trang trí gì"
+        "Hoa tươi và bóng bay các bạn treo"
        ],
        "lv": "VD",
        "why": "Cả tranh và lời giới thiệu tạo nên góc trưng bày sinh động.",
@@ -2162,7 +2372,7 @@
      "t": "Đọc hiểu · Quyển sách của Nam",
      "title": "Quyển sách của Nam",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Nam rất thích quyển sách về các loài cây. Mỗi tối, Nam đọc vài trang rồi kể cho em gái nghe điều mới biết. Một hôm, em gái làm rơi sách xuống sàn. Nam nhẹ nhàng nhặt lên, phủi bụi và kiểm tra các trang. Hai anh em thống nhất sẽ đặt sách lên giá sau khi đọc xong.",
+     "text": "Nam rất thích quyển sách về các loài cây. Mỗi tối, Nam đọc vài trang rồi kể cho em gái nghe điều mới biết. Nhờ sách, Nam biết cây xương rồng chứa nước trong thân. Em gái thích nhất trang có bông hoa hướng dương.\nMột hôm, em gái làm rơi sách xuống sàn. Một trang sách bị rách góc. Em sợ quá, đứng im không dám nói. Nam nhẹ nhàng nhặt lên, phủi bụi và kiểm tra các trang. Rồi Nam lấy băng dính, cùng em dán lại chỗ rách.\nEm lí nhí: “Em xin lỗi anh”. Nam xoa đầu em: “Lần sau em nhớ cẩn thận nhé!”. Hai anh em thống nhất sẽ đặt sách lên giá sau khi đọc xong.",
      "qs": [
       {
        "q": "Nam thích quyển sách về điều gì?",
@@ -2193,6 +2403,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Nhờ sách, Nam biết điều gì về cây xương rồng?",
+       "a": "Cây chứa nước trong thân",
+       "o": [
+        "Cây luôn quay theo mặt trời",
+        "Cây chỉ sống ở dưới nước",
+        "Cây chứa nước trong thân"
+       ],
+       "lv": "NB",
+       "why": "Nam biết cây xương rồng chứa nước trong thân.",
+       "h1": "Con tìm câu có từ “xương rồng”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Vì sao em gái đứng im không dám nói?",
+       "a": "Vì em sợ khi làm rách sách của anh",
+       "o": [
+        "Vì em sợ khi làm rách sách của anh",
+        "Vì em chưa được đọc trang sách ấy",
+        "Vì em bị ngã đau lúc đi lấy sách"
+       ],
+       "lv": "TH",
+       "why": "Sách rơi, một trang bị rách góc nên em sợ quá.",
+       "h1": "Con đọc xem quyển sách bị làm sao.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Nam làm gì khi sách bị rơi?",
@@ -2412,7 +2652,7 @@
      "t": "Đọc hiểu · Một buổi ôn tập",
      "title": "Một buổi ôn tập",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Sáng thứ sáu, cô giáo tổ chức một buổi ôn tập cho lớp 2A. Cô viết ba từ lên bảng và yêu cầu các bạn tìm từ chỉ sự vật, hoạt động, đặc điểm. Sau đó, từng nhóm đặt câu với những từ đã chọn. Lan đọc câu của nhóm mình thật rõ ràng. Cô khen cả lớp biết hợp tác và lắng nghe nhau.",
+     "text": "Sáng thứ sáu, cô giáo tổ chức một buổi ôn tập cho lớp 2A. Cô viết ba từ lên bảng và yêu cầu các bạn tìm từ chỉ sự vật, hoạt động, đặc điểm. Sau đó, từng nhóm đặt câu với những từ đã chọn.\nNhóm của Lan có bạn Bình ít nói. Bình nghĩ ra một câu hay nhưng ngại, chỉ viết vào giấy nháp. Lan nhìn thấy liền bảo: “Câu của cậu hay lắm, nhóm mình chọn câu này nhé!”. Bình đỏ mặt, gật đầu.\nLan đọc câu của nhóm mình thật rõ ràng: “Đàn chim nhỏ bay qua cánh đồng xanh”. Cả lớp vỗ tay. Lan nói ngay: “Câu này là của bạn Bình ạ!”. Cô khen cả lớp biết hợp tác và lắng nghe nhau.",
      "qs": [
       {
        "q": "Cô giáo tổ chức ôn tập vào sáng nào?",
@@ -2449,8 +2689,8 @@
        "a": "Đặt câu với những từ đã chọn",
        "o": [
         "Đặt câu với những từ đã chọn",
-        "Đi ra sân chơi",
-        "Chép bài thơ"
+        "Vẽ tranh về những từ đã chọn",
+        "Chép lại những từ trên bảng"
        ],
        "lv": "TH",
        "why": "Câu thứ ba nói các nhóm đặt câu với từ đã chọn.",
@@ -2458,6 +2698,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao Bình chỉ viết câu của mình vào giấy nháp?",
+       "a": "Vì Bình ngại nói ra",
+       "o": [
+        "Vì Bình hết giấy vở",
+        "Vì Bình ngại nói ra",
+        "Vì cô bảo viết nháp"
+       ],
+       "lv": "NB",
+       "why": "Bình nghĩ ra một câu hay nhưng ngại, chỉ viết vào giấy nháp.",
+       "h1": "Con tìm câu có từ “giấy nháp”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Lan nói “Câu này là của bạn Bình ạ!” để làm gì?",
+       "a": "Để mọi người biết câu hay là do Bình nghĩ ra",
+       "o": [
+        "Để mọi người biết câu hay là do Bình nghĩ ra",
+        "Để cô giáo không hỏi Lan thêm câu nào nữa",
+        "Để cả lớp chọn Bình làm trưởng nhóm của Lan"
+       ],
+       "lv": "TH",
+       "why": "Cả lớp vỗ tay khen, Lan nói rõ người nghĩ ra câu là Bình.",
+       "h1": "Con xem trước đó cả lớp vừa làm gì.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Điều gì giúp buổi ôn tập diễn ra tốt?",
@@ -2664,7 +2934,7 @@
      "t": "Đọc hiểu · Lá thư gửi bạn",
      "title": "Lá thư gửi bạn",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Hè năm ngoái, nhà Thảo chuyển sang thành phố khác. Ngày đầu đến lớp mới, Thảo nhớ Ngân, người bạn vẫn ngồi cùng bàn. Tối đó, Thảo viết thư kể cho Ngân nghe về ngôi trường có hàng phượng. Em gửi kèm một chiếc lá phượng ép khô. Một tuần sau, Thảo nhận được thư của Ngân. Trong thư có tấm ảnh hai bạn chụp chung ở sân trường cũ.",
+     "text": "Hè năm ngoái, nhà Thảo chuyển sang thành phố khác. Ngày đầu đến lớp mới, Thảo nhớ Ngân, người bạn vẫn ngồi cùng bàn. Giờ ra chơi, Thảo đứng một mình bên cửa sổ, nhìn các bạn nhảy dây.\nTối đó, Thảo viết thư kể cho Ngân nghe về ngôi trường có hàng phượng. Em gửi kèm một chiếc lá phượng ép khô. Cuối thư, Thảo viết: “Tớ chưa quen ai cả. Tớ nhớ cậu lắm!”.\nMột tuần sau, Thảo nhận được thư của Ngân. Trong thư có tấm ảnh hai bạn chụp chung ở sân trường cũ. Ngân khuyên: “Cậu thử rủ các bạn chơi ô ăn quan xem, cậu chơi giỏi nhất mà!”. Hôm sau, Thảo mang mấy viên sỏi đến lớp. Chỉ một lát, bạn nào cũng muốn chơi cùng. Thảo mỉm cười, nghĩ đến lá thư sẽ viết cho Ngân tối nay.",
      "qs": [
       {
        "q": "Thảo gửi kèm vật gì trong thư?",
@@ -2710,6 +2980,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Ngân khuyên Thảo làm gì?",
+       "a": "Rủ các bạn chơi ô ăn quan",
+       "o": [
+        "Rủ các bạn cùng nhảy dây",
+        "Rủ các bạn cùng viết thư",
+        "Rủ các bạn chơi ô ăn quan"
+       ],
+       "lv": "NB",
+       "why": "Ngân viết: “Cậu thử rủ các bạn chơi ô ăn quan xem”.",
+       "h1": "Con tìm câu có từ “khuyên”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Nhờ lời khuyên của Ngân, điều gì đã xảy ra?",
+       "a": "Thảo có thêm bạn chơi cùng",
+       "o": [
+        "Thảo có thêm bạn chơi cùng",
+        "Thảo được về lại trường cũ",
+        "Thảo không còn nhớ Ngân nữa"
+       ],
+       "lv": "TH",
+       "why": "Thảo mang sỏi đến lớp, bạn nào cũng muốn chơi cùng.",
+       "h1": "Con đọc xem hôm sau ở lớp thế nào.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Việc hai bạn gửi thư cho nhau cho em thấy điều gì?",
@@ -2914,7 +3214,7 @@
      "t": "Đọc hiểu · Chiếc ô của Nhím",
      "title": "Chiếc ô của Nhím",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Trời bỗng đổ mưa. Sóc con đứng nép dưới gốc cây, lông ướt hết. Nhím đi ngang qua, tay cầm chiếc lá sen to làm ô. Nhím rụt rè hỏi: “Bạn có muốn đi chung với tớ không?”. Sóc vui mừng gật đầu. Hai bạn vừa đi vừa trò chuyện. Về đến nhà, Sóc mời Nhím vào sưởi ấm và ăn hạt dẻ. Từ hôm đó, chiều nào hai bạn cũng chơi cùng nhau.",
+     "text": "Trời bỗng đổ mưa. Sóc con đứng nép dưới gốc cây, lông ướt hết. Nhím đi ngang qua, tay cầm chiếc lá sen to làm ô. Nhím vốn nhút nhát, chưa bao giờ nói chuyện với Sóc. Nhím đi qua vài bước rồi dừng lại, rụt rè hỏi: “Bạn có muốn đi chung với tớ không?”. Sóc vui mừng gật đầu.\nHai bạn vừa đi vừa trò chuyện. Nhím cẩn thận đi cách Sóc một chút để gai không chạm vào bạn. Sóc nhận ra, liền nghiêng chiếc lá về phía Nhím cho bạn khỏi ướt.\nVề đến nhà, Sóc mời Nhím vào sưởi ấm và ăn hạt dẻ. Ngoài kia mưa vẫn rơi, nhưng trong nhà ấm áp lạ thường. Từ hôm đó, chiều nào hai bạn cũng chơi cùng nhau. Nhím không còn nhút nhát như trước nữa.",
      "qs": [
       {
        "q": "Nhím dùng vật gì làm ô?",
@@ -2941,7 +3241,7 @@
        ],
        "lv": "NB",
        "why": "Sóc mời Nhím vào sưởi ấm và ăn hạt dẻ.",
-       "h1": "Con đọc gần cuối đoạn.",
+       "h1": "Con đọc câu đầu của đoạn cuối.",
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
@@ -2960,6 +3260,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Vì sao Nhím đi cách Sóc một chút?",
+       "a": "Vì Nhím lo gai chạm vào bạn",
+       "o": [
+        "Vì Nhím không thích đi chung",
+        "Vì Nhím lo gai chạm vào bạn",
+        "Vì chiếc lá sen quá bé nhỏ"
+       ],
+       "lv": "TH",
+       "why": "Nhím đi cách một chút để gai không chạm vào Sóc.",
+       "h1": "Con tìm câu có từ “gai”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Từ khi có bạn, Nhím thay đổi thế nào?",
+       "a": "Không còn nhút nhát như trước",
+       "o": [
+        "Không còn nhút nhát như trước",
+        "Không dám đi chơi trời mưa",
+        "Không cần dùng ô lá sen nữa"
+       ],
+       "lv": "NB",
+       "why": "Câu cuối nói Nhím không còn nhút nhát như trước nữa.",
+       "h1": "Con đọc câu cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Em học được điều gì từ bạn Nhím?",
@@ -3165,7 +3495,7 @@
      "t": "Đọc hiểu · Chiếc diều giấy",
      "title": "Chiếc diều giấy",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Chiều thứ bảy, ông làm cho Nam một chiếc diều giấy. Ông vót tre làm khung, còn Nam dán giấy và gắn chiếc đuôi dài. Hai ông cháu mang diều ra bãi cỏ. Lần đầu, diều chao nghiêng rồi rơi xuống. Ông bảo Nam chạy ngược chiều gió và thả dây từ từ. Lần này, diều bay lên cao. Nam reo lên: “Diều bay rồi, ông ơi!”.",
+     "text": "Chiều thứ bảy, ông làm cho Nam một chiếc diều giấy. Ông vót tre làm khung, còn Nam dán giấy và gắn chiếc đuôi dài. Nam háo hức cầm diều chạy thử quanh sân, chiếc đuôi bay phấp phới.\nHai ông cháu mang diều ra bãi cỏ. Lần đầu, diều chao nghiêng rồi rơi xuống. Nam buồn thiu, định cuộn dây đi về. Ông nhặt diều lên, cười bảo: “Diều cũng như cháu tập đi xe, ngã rồi mới vững!”. Rồi ông dặn Nam chạy ngược chiều gió và thả dây từ từ.\nNam hít một hơi thật sâu rồi chạy. Lần này, diều bay lên cao. Nam reo lên: “Diều bay rồi, ông ơi!”. Hai ông cháu ngồi trên cỏ, ngắm chiếc diều nhỏ dần giữa trời xanh.",
      "qs": [
       {
        "q": "Nam làm việc gì khi làm diều?",
@@ -3198,6 +3528,36 @@
        "dc": "2026-12-22"
       },
       {
+       "q": "Khi diều rơi, lúc đầu Nam định làm gì?",
+       "a": "Cuộn dây đi về",
+       "o": [
+        "Làm chiếc diều khác",
+        "Cuộn dây đi về",
+        "Gắn lại đuôi diều"
+       ],
+       "lv": "NB",
+       "why": "Nam buồn thiu, định cuộn dây đi về.",
+       "h1": "Con tìm câu có từ “buồn thiu”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Ông nhắc chuyện Nam tập đi xe để khuyên Nam điều gì?",
+       "a": "Chưa được thì kiên trì thử lại",
+       "o": [
+        "Chưa được thì kiên trì thử lại",
+        "Chạy càng nhanh càng dễ bị ngã",
+        "Thả diều khó hơn tập đi xe đạp"
+       ],
+       "lv": "TH",
+       "why": "Đi xe ngã rồi mới vững, thả diều cũng phải thử lại nhiều lần.",
+       "h1": "Con nghĩ xem tập đi xe bị ngã thì phải làm gì.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
        "q": "Nhờ đâu lần thứ hai diều bay lên cao?",
        "a": "Nhờ Nam làm theo lời ông dặn",
        "o": [
@@ -3207,7 +3567,7 @@
        ],
        "lv": "TH",
        "why": "Ông dặn chạy ngược chiều gió, thả dây từ từ, rồi diều bay lên.",
-       "h1": "Con đọc xem ông đã bảo Nam làm gì.",
+       "h1": "Con đọc xem ông đã dặn Nam làm gì.",
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
@@ -3416,7 +3776,7 @@
      "t": "Đọc hiểu · Con mèo đất nặn",
      "title": "Con mèo đất nặn",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Giờ Mĩ thuật, cô giáo phát cho mỗi bạn một hộp đất nặn. Khôi nặn một con mèo màu cam. Em vê tròn làm đầu, vuốt dài làm đuôi, rồi gắn hai cái tai nhọn. Bạn Hân ngồi bên cạnh làm hỏng chú thỏ nên buồn lắm. Khôi chỉ cho Hân cách gắn lại tai thỏ. Cuối giờ, mèo và thỏ được đặt cạnh nhau trên bàn trưng bày.",
+     "text": "Giờ Mĩ thuật, cô giáo phát cho mỗi bạn một hộp đất nặn. Khôi nặn một con mèo màu cam. Em vê tròn làm đầu, vuốt dài làm đuôi, rồi gắn hai cái tai nhọn. Khôi còn vạch thêm mấy sợi ria mép. Con mèo trông như sắp kêu “meo” một tiếng.\nBạn Hân ngồi bên cạnh làm hỏng chú thỏ nên buồn lắm. Hai cái tai thỏ cứ rụng xuống. Khôi chỉ cho Hân cách gắn lại tai thỏ: “Cậu miết chỗ nối cho liền vào nhau là được”. Hân làm theo, đôi tai thỏ đứng thẳng lên. Hân nặn thêm một củ cà rốt tí hon tặng mèo của Khôi.\nCuối giờ, mèo và thỏ được đặt cạnh nhau trên bàn trưng bày. Cả lớp cười ồ khi thấy chú mèo ôm củ cà rốt.",
      "qs": [
       {
        "q": "Khôi nặn con vật nào?",
@@ -3462,6 +3822,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Khôi chỉ cho Hân cách nào để gắn tai thỏ?",
+       "a": "Miết chỗ nối cho liền vào nhau",
+       "o": [
+        "Miết chỗ nối cho liền vào nhau",
+        "Vê đất thật tròn rồi ấn xuống",
+        "Vuốt cho đôi tai dài hơn nữa"
+       ],
+       "lv": "NB",
+       "why": "Khôi nói: “Cậu miết chỗ nối cho liền vào nhau là được”.",
+       "h1": "Con đọc lời Khôi nói với Hân.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Vì sao cuối giờ cả lớp cười ồ?",
+       "a": "Vì thấy chú mèo ôm củ cà rốt",
+       "o": [
+        "Vì đôi tai thỏ lại rụng xuống",
+        "Vì chú mèo biết kêu “meo meo”",
+        "Vì thấy chú mèo ôm củ cà rốt"
+       ],
+       "lv": "TH",
+       "why": "Cà rốt là món của thỏ mà chú mèo lại ôm nên trông buồn cười.",
+       "h1": "Con đọc câu cuối.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Hân nên nói gì với Khôi?",
@@ -3666,7 +4056,7 @@
      "t": "Đọc hiểu · Hai chị em và củ khoai",
      "title": "Hai chị em và củ khoai",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Buổi chiều, bà nướng cho hai chị em Mây một củ khoai lang. Củ khoai chỉ có một, bẻ ra thì nửa to nửa nhỏ. Mây đưa nửa to cho em Gió. Gió lắc đầu, đẩy nửa to về phía chị: “Chị học bài nhiều, chị ăn nửa to đi!”. Bà nhìn hai cháu, mỉm cười. Bà lấy dao cắt thêm một miếng ở nửa to sang nửa nhỏ. Thế là hai phần bằng nhau.",
+     "text": "Buổi chiều, bà nướng cho hai chị em Mây một củ khoai lang. Mùi khoai thơm lừng cả gian bếp. Củ khoai chỉ có một, bẻ ra thì nửa to nửa nhỏ. Mây đưa nửa to cho em Gió: “Em ăn nhiều cho mau lớn!”. Gió lắc đầu, đẩy nửa to về phía chị: “Chị học bài nhiều, chị ăn nửa to đi!”. Hai chị em cứ nhường qua nhường lại, khoai sắp nguội mất rồi.\nBà nhìn hai cháu, mỉm cười. Bà lấy dao cắt thêm một miếng ở nửa to sang nửa nhỏ. Thế là hai phần bằng nhau. Mây và Gió cùng reo lên. Rồi mỗi chị em bẻ một miếng, đặt vào tay bà. Bà bảo chưa bao giờ được ăn củ khoai nào ngọt đến thế.",
      "qs": [
       {
        "q": "Bà nướng món gì cho hai chị em?",
@@ -3712,6 +4102,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Bà làm cách nào để hai phần khoai bằng nhau?",
+       "a": "Cắt bớt nửa to sang nửa nhỏ",
+       "o": [
+        "Nướng thêm một củ khoai nữa",
+        "Cắt bớt nửa to sang nửa nhỏ",
+        "Ăn bớt một miếng ở nửa to"
+       ],
+       "lv": "NB",
+       "why": "Bà cắt thêm một miếng ở nửa to sang nửa nhỏ.",
+       "h1": "Con tìm câu có từ “cắt”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Vì sao bà thấy củ khoai ngọt đến thế?",
+       "a": "Vì bà vui khi các cháu biết thương nhau",
+       "o": [
+        "Vì bà vui khi các cháu biết thương nhau",
+        "Vì bà đã nướng củ khoai rất lâu trên bếp",
+        "Vì bà được các cháu nhường phần to nhất"
+       ],
+       "lv": "TH",
+       "why": "Hai cháu nhường nhau, lại mời bà cùng ăn nên bà rất vui.",
+       "h1": "Con xem hai chị em vừa làm gì cho nhau và cho bà.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Câu chuyện khen hai chị em điều gì?",
@@ -3916,7 +4336,7 @@
      "t": "Đọc hiểu · Bữa cơm chiều của mẹ",
      "title": "Bữa cơm chiều của mẹ",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Chiều nay mẹ đi làm về muộn. Bố và Tít cùng vào bếp nấu cơm. Bố kho cá, còn Tít nhặt rau và bày bát đũa. Tít còn viết một tấm thiệp nhỏ đặt cạnh bát của mẹ. Khi mẹ mở cửa, cả nhà thơm mùi cá kho. Mẹ đọc tấm thiệp: “Con yêu mẹ nhiều”. Mẹ ôm Tít, mắt long lanh. Bữa cơm hôm ấy ai cũng ăn ngon.",
+     "text": "Chiều nay mẹ đi làm về muộn. Bố và Tít cùng vào bếp nấu cơm. Bố kho cá, còn Tít nhặt rau và bày bát đũa. Bố đeo chiếc tạp dề hoa của mẹ trông thật buồn cười. Chốc chốc, bố lại hỏi: “Tít ơi, mẹ hay cho mấy thìa nước mắm nhỉ?”. Hai bố con vừa làm vừa cười khúc khích.\nTít còn viết một tấm thiệp nhỏ đặt cạnh bát của mẹ. Ngoài trời bắt đầu mưa, Tít cứ ngóng ra cửa mãi. Khi mẹ mở cửa, cả nhà thơm mùi cá kho. Mẹ đọc tấm thiệp: “Con yêu mẹ nhiều”. Mẹ ôm Tít, mắt long lanh.\nCá hơi mặn một chút, nhưng bữa cơm hôm ấy ai cũng ăn ngon. Mẹ bảo đó là món cá ngon nhất mẹ từng ăn.",
      "qs": [
       {
        "q": "Bố làm món gì cho bữa cơm?",
@@ -3934,6 +4354,21 @@
        "dc": "2026-12-22"
       },
       {
+       "q": "Vì sao trông bố thật buồn cười?",
+       "a": "Vì bố đeo tạp dề hoa của mẹ",
+       "o": [
+        "Vì bố làm cháy mất nồi cá kho",
+        "Vì bố bị ướt mưa ngoài cửa",
+        "Vì bố đeo tạp dề hoa của mẹ"
+       ],
+       "lv": "NB",
+       "why": "Bố đeo chiếc tạp dề hoa của mẹ trông thật buồn cười.",
+       "h1": "Con tìm câu có từ “buồn cười”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
        "q": "Tít đặt vật gì cạnh bát của mẹ?",
        "a": "Một tấm thiệp nhỏ",
        "o": [
@@ -3943,7 +4378,7 @@
        ],
        "lv": "NB",
        "why": "Tít viết một tấm thiệp nhỏ đặt cạnh bát của mẹ.",
-       "h1": "Con đọc câu thứ tư.",
+       "h1": "Con đọc câu đầu của đoạn 2.",
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
@@ -3962,6 +4397,21 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Cá hơi mặn, vì sao mẹ vẫn khen ngon nhất?",
+       "a": "Vì hai bố con nấu bằng cả tình yêu thương",
+       "o": [
+        "Vì hai bố con nấu bằng cả tình yêu thương",
+        "Vì mẹ chưa được ăn món cá kho bao giờ",
+        "Vì mẹ đã tự tay kho lại nồi cá ấy rồi"
+       ],
+       "lv": "TH",
+       "why": "Bố và Tít tự nấu cơm chờ mẹ nên mẹ thấy món cá ngon nhất.",
+       "h1": "Con nghĩ xem ai nấu bữa cơm và nấu cho ai.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Việc nào em có thể làm để giúp bố mẹ như Tít?",
@@ -4166,7 +4616,7 @@
      "t": "Đọc hiểu · Chiếc kính của ông",
      "title": "Chiếc kính của ông",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Sáng nào ông cũng ngồi ở hiên đọc báo. Hôm nay, ông tìm mãi không thấy chiếc kính. Ngân tìm trên bàn, dưới gối rồi ra cả ngoài vườn. Bỗng Ngân bật cười vì thấy kính đang nằm trên trán ông. Ông xoa đầu Ngân, cười khà khà. Ngân kéo ghế ngồi cạnh và đọc báo cho ông nghe. Giọng em chậm rãi, còn ông thì gật gù khen hay.",
+     "text": "Sáng nào ông cũng ngồi ở hiên đọc báo. Hôm nay, ông tìm mãi không thấy chiếc kính. Không có kính, ông nhìn chữ nào cũng nhòe.\nNgân tìm trên bàn, dưới gối rồi ra cả ngoài vườn. Em hỏi cả chú mèo đang nằm sưởi nắng, nhưng chú chỉ vẫy đuôi. Bỗng Ngân bật cười vì thấy kính đang nằm trên trán ông. Em nói: “Ông ơi, ông sờ lên trán xem!”. Ông đưa tay lên rồi xoa đầu Ngân, cười khà khà: “Ông già rồi nên hay quên quá!”.\nNgân kéo ghế ngồi cạnh và đọc báo cho ông nghe. Gặp chữ khó, em dừng lại hỏi, ông giảng cho em hiểu. Giọng em chậm rãi, còn ông thì gật gù khen hay. Từ đó, sáng nào hiên nhà cũng có hai ông cháu cùng đọc báo.",
      "qs": [
       {
        "q": "Sáng nào ông cũng làm gì?",
@@ -4182,6 +4632,21 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Vì sao ông cần tìm chiếc kính?",
+       "a": "Vì không có kính, ông nhìn chữ bị nhòe",
+       "o": [
+        "Vì ông phải đeo kính khi ra vườn chơi",
+        "Vì không có kính, ông nhìn chữ bị nhòe",
+        "Vì ông muốn cho Ngân mượn chiếc kính"
+       ],
+       "lv": "TH",
+       "why": "Không có kính, ông nhìn chữ nào cũng nhòe nên không đọc báo được.",
+       "h1": "Con đọc câu cuối của đoạn 1.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Chiếc kính của ông ở đâu?",
@@ -4212,6 +4677,21 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Khi gặp chữ khó, Ngân làm gì?",
+       "a": "Dừng lại hỏi ông",
+       "o": [
+        "Dừng lại hỏi ông",
+        "Bỏ qua chữ khó ấy",
+        "Đọc nhanh cho xong"
+       ],
+       "lv": "NB",
+       "why": "Gặp chữ khó, em dừng lại hỏi, ông giảng cho em hiểu.",
+       "h1": "Con tìm câu có từ “chữ khó”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Việc làm nào cho thấy Ngân quan tâm đến ông?",
@@ -4417,7 +4897,7 @@
      "t": "Đọc hiểu · Chong chóng giấy",
      "title": "Chong chóng giấy",
      "note": "Đoạn đọc tự biên soạn.",
-     "text": "Bố gấp cho Tí và Tũn một chiếc chong chóng giấy màu đỏ. Tí cầm chong chóng chạy ra sân, cánh quay tít. Tũn còn nhỏ, chạy chậm nên chong chóng của em không quay. Tí liền nghĩ ra một cách. Tí bảo em đứng yên, giơ chong chóng ra trước, rồi Tí thổi thật mạnh. Chong chóng quay, Tũn cười giòn tan. Tí thấy vui hơn cả lúc mình chơi một mình.",
+     "text": "Bố gấp cho Tí và Tũn một chiếc chong chóng giấy màu đỏ. Bố dặn hai anh em nhớ thay nhau chơi. Tí cầm chong chóng chạy ra sân, cánh quay tít.\nĐến lượt Tũn. Tũn còn nhỏ, chạy chậm nên chong chóng của em không quay. Em chạy thêm một vòng, mồ hôi lấm tấm trên trán, mà cánh vẫn đứng im. Tũn mếu máo: “Chong chóng không thích em rồi!”.\nTí liền nghĩ ra một cách. Tí bảo em đứng yên, giơ chong chóng ra trước, rồi Tí thổi thật mạnh. Chong chóng quay, Tũn cười giòn tan. Tí thổi đến đỏ cả mặt mà vẫn chưa muốn dừng. Tí thấy vui hơn cả lúc mình chơi một mình. Bố đứng ở cửa nhìn hai con, gật đầu hài lòng.",
      "qs": [
       {
        "q": "Ai gấp chong chóng cho hai anh em?",
@@ -4448,6 +4928,36 @@
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-22"
+      },
+      {
+       "q": "Bố dặn hai anh em điều gì?",
+       "a": "Nhớ thay nhau chơi",
+       "o": [
+        "Nhớ chạy thật nhanh",
+        "Nhớ cất chong chóng",
+        "Nhớ thay nhau chơi"
+       ],
+       "lv": "NB",
+       "why": "Bố dặn hai anh em nhớ thay nhau chơi.",
+       "h1": "Con tìm câu có từ “dặn”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Vì sao chong chóng của Tũn không quay?",
+       "a": "Vì Tũn còn nhỏ, chạy chậm",
+       "o": [
+        "Vì Tũn còn nhỏ, chạy chậm",
+        "Vì chong chóng bị rách cánh",
+        "Vì hôm ấy trời mưa rất to"
+       ],
+       "lv": "TH",
+       "why": "Tũn còn nhỏ, chạy chậm nên chong chóng không quay.",
+       "h1": "Con đọc hai câu đầu của đoạn 2.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Tí làm cách nào để chong chóng của em quay?",
@@ -4667,7 +5177,7 @@
      "t": "Đọc hiểu · Ngày hội đọc sách",
      "title": "Ngày hội đọc sách",
      "note": "Đoạn đọc tự biên soạn để ôn tập cuối học kì.",
-     "text": "Trường của Mai tổ chức ngày hội đọc sách trước khi nghỉ Tết. Mỗi lớp chọn một góc để trưng bày sách. Mai mang đến một quyển truyện về tình bạn. Bạn An giới thiệu sách về các loài vật. Sau khi đọc, các bạn kể cho nhau nghe điều mình thích nhất. Cô giáo nhắc mọi người giữ gìn sách và chia sẻ sách với bạn.",
+     "text": "Trường của Mai tổ chức ngày hội đọc sách trước khi nghỉ Tết. Mỗi lớp chọn một góc để trưng bày sách. Mai mang đến một quyển truyện về tình bạn. Bạn An giới thiệu sách về các loài vật. Góc sách của lớp treo đèn lồng giấy trông rất vui mắt.\nSau khi đọc, các bạn kể cho nhau nghe điều mình thích nhất. Có một bạn nhỏ lớp khác cứ đứng xem mãi quyển truyện của Mai. Đến giờ về, bạn vẫn chưa đọc xong, tiếc nuối nhìn trang sách. Mai đoán ra, liền nói: “Cậu mang về đọc đi, hôm nào xong trả tớ cũng được”. Bạn nhỏ vui lắm, nâng niu quyển sách trong tay.\nCô giáo khen Mai. Cô nhắc mọi người giữ gìn sách và chia sẻ sách với bạn.",
      "qs": [
       {
        "q": "Trường Mai tổ chức ngày hội đọc sách khi nào?",
@@ -4708,11 +5218,41 @@
         "Đổi sách rồi mang ngay về nhà đọc"
        ],
        "lv": "TH",
-       "why": "Câu thứ năm nói các bạn kể điều mình thích sau khi đọc.",
-       "h1": "Con đọc câu thứ năm.",
+       "why": "Sau khi đọc, các bạn kể cho nhau nghe điều mình thích nhất.",
+       "h1": "Con đọc câu đầu của đoạn 2.",
        "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
        "st": "tu-bien-soan",
        "dc": "2026-12-20"
+      },
+      {
+       "q": "Vì sao bạn nhỏ tiếc nuối khi đến giờ về?",
+       "a": "Vì bạn chưa đọc xong quyển truyện",
+       "o": [
+        "Vì bạn chưa đọc xong quyển truyện",
+        "Vì bạn làm mất quyển sách của mình",
+        "Vì bạn chưa được xem đèn lồng giấy"
+       ],
+       "lv": "TH",
+       "why": "Đến giờ về, bạn vẫn chưa đọc xong nên tiếc nuối.",
+       "h1": "Con tìm câu có từ “tiếc nuối”.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
+      },
+      {
+       "q": "Mai đã làm gì cho bạn nhỏ?",
+       "a": "Cho bạn mượn truyện mang về đọc",
+       "o": [
+        "Kể nốt câu chuyện cho bạn nghe",
+        "Cho bạn mượn truyện mang về đọc",
+        "Tặng bạn chiếc đèn lồng giấy"
+       ],
+       "lv": "NB",
+       "why": "Mai nói: “Cậu mang về đọc đi, hôm nào xong trả tớ cũng được”.",
+       "h1": "Con đọc lời Mai nói với bạn.",
+       "src": "Nội dung và câu hỏi tự biên soạn, bám theo chủ điểm/kĩ năng Tiếng Việt 2 Kết nối tri thức; không sao chép văn bản SGK.",
+       "st": "tu-bien-soan",
+       "dc": "2026-12-23"
       },
       {
        "q": "Lời nhắc của cô giáo giúp các bạn điều gì?",
@@ -5439,6 +5979,652 @@
    "src": "Dạng đoạn văn theo tuần 2 (hoatieu 208642); độ dài nghe viết 50–55 chữ, đoạn 4–5 câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
    "st": "tu-bien-soan",
    "dc": "2026-12-22"
+  },
+  {
+   "id": "vw19",
+   "no": 19,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Tả đồ vật che mưa, che nắng",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#ffb400",
+   "sticker": "☂️",
+   "weeks": [
+    19
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Mùa mưa đến, nước tràn về đồng trắng xóa. Cá rô, cá chép theo nước bơi vào ruộng. Chú Ba chèo thuyền đi giăng lưới, thả câu. Đàn cò trắng kiếm ăn ven bờ. Chiều xuống, tiếng hát vang trên sông. Ai cũng vui vì mùa này có nhiều cá tôm.",
+     "sampleAnswer": "Đoạn cần viết: Mùa mưa đến, nước tràn về đồng trắng xóa. Cá rô, cá chép theo nước bơi vào ruộng. Chú Ba chèo thuyền đi giăng lưới, thả câu. Đàn cò trắng kiếm ăn ven bờ. Chiều xuống, tiếng hát vang trên sông. Ai cũng vui vì mùa này có nhiều cá tôm. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: tả một đồ vật con dùng để che mưa hoặc che nắng. Gợi ý: Đó là đồ vật gì? Nó có hình dáng, màu sắc thế nào? Con dùng nó khi nào? Con giữ gìn nó ra sao?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em có một chiếc ô màu vàng. Ô xòe ra tròn như cây nấm. Trên ô có in hình những chú vịt con. Trời mưa, em che ô đi học nên không bị ướt. Về nhà, em phơi ô cho khô rồi cất gọn."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 19: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw20",
+   "no": 20,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Viết thiệp chúc Tết",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#eb5757",
+   "sticker": "🧧",
+   "weeks": [
+    20
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Sáng mùng Một, cả xóm rộn ràng. Em mặc áo mới, theo bố mẹ sang chúc Tết ông bà. Trên bàn có đĩa bánh chưng xanh và khay mứt gừng. Ông mừng tuổi em một chiếc bút xinh xắn. Em ghé tai bà, chúc bà luôn mạnh khỏe và vui vẻ.",
+     "sampleAnswer": "Đoạn cần viết: Sáng mùng Một, cả xóm rộn ràng. Em mặc áo mới, theo bố mẹ sang chúc Tết ông bà. Trên bàn có đĩa bánh chưng xanh và khay mứt gừng. Ông mừng tuổi em một chiếc bút xinh xắn. Em ghé tai bà, chúc bà luôn mạnh khỏe và vui vẻ. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết thiệp",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–5 câu ra giấy: viết một tấm thiệp chúc Tết gửi ông bà, thầy cô hoặc bạn ở xa. Gợi ý: Con viết thiệp cho ai? Nhân dịp gì? Con chúc người đó điều gì? Cuối thiệp con kí tên là gì?",
+     "sampleAnswer": "Chấm: đủ 3–5 câu, có lời chào, lời chúc và tên người viết, ít lỗi chính tả. Ví dụ: Ông bà kính yêu! Năm mới đến, cháu chúc ông bà luôn mạnh khỏe và vui vẻ. Cháu chúc vườn cây của ông sai trĩu quả. Tết này cháu sẽ về gói bánh chưng cùng ông bà. Cháu của ông bà: Minh."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 20: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw21",
+   "no": 21,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể việc chăm sóc cây",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#2d9cdb",
+   "sticker": "🌱",
+   "weeks": [
+    21
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Sáng sớm, ông ra vườn chăm rau. Luống cải xanh rờn, giàn mướp đã trổ hoa vàng rực. Em nghe lời ông, nhổ cỏ, nhặt lá khô và tưới nước cho từng gốc. Ong bướm bay rập rờn. Ông nói cây cũng cần được chăm sóc mỗi ngày như chăm em bé.",
+     "sampleAnswer": "Đoạn cần viết: Sáng sớm, ông ra vườn chăm rau. Luống cải xanh rờn, giàn mướp đã trổ hoa vàng rực. Em nghe lời ông, nhổ cỏ, nhặt lá khô và tưới nước cho từng gốc. Ong bướm bay rập rờn. Ông nói cây cũng cần được chăm sóc mỗi ngày như chăm em bé. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể về việc con hoặc người thân chăm sóc cây. Gợi ý: Con chăm cây gì, ở đâu? Con làm những việc gì? Cây thay đổi thế nào? Con cảm thấy ra sao?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Ban công nhà em có một chậu hoa hồng. Chiều nào em cũng tưới nước cho cây. Em nhặt lá vàng và bắt sâu cùng mẹ. Mấy hôm nay, cây ra hai nụ đỏ. Em rất vui và mong hoa mau nở."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 21: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw22",
+   "no": 22,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể một việc em được tham gia",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#6fcf97",
+   "sticker": "🎋",
+   "weeks": [
+    22
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Làng em có lũy tre xanh mát. Buổi trưa nắng gắt, các bác nông dân ngồi nghỉ dưới bóng tre. Lá tre rung nhẹ, nắng lọt xuống lấm tấm trên mặt đường. Chiều đến, bọn trẻ ra đó chơi, cười nói náo nức cả xóm. Em rất yêu lũy tre làng.",
+     "sampleAnswer": "Đoạn cần viết: Làng em có lũy tre xanh mát. Buổi trưa nắng gắt, các bác nông dân ngồi nghỉ dưới bóng tre. Lá tre rung nhẹ, nắng lọt xuống lấm tấm trên mặt đường. Chiều đến, bọn trẻ ra đó chơi, cười nói náo nức cả xóm. Em rất yêu lũy tre làng. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể lại một việc con đã được xem hoặc tham gia ở nơi con sống. Gợi ý: Việc đó diễn ra ở đâu, khi nào? Có những ai? Mọi người làm gì? Con cảm thấy thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Chủ nhật vừa rồi, khu phố em tổng vệ sinh. Các bác quét đường, các cô nhổ cỏ. Em cùng các bạn nhặt rác bỏ vào thùng. Làm xong, con đường sạch và đẹp hơn hẳn. Em thấy mệt nhưng rất vui."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 22: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw23",
+   "no": 23,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Giới thiệu tranh về con vật",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#9b51e0",
+   "sticker": "🦌",
+   "weeks": [
+    23
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Chủ nhật, bố cho em đi sở thú. Chú voi dùng vòi cuốn bó mía, nhai ngon lành. Đàn hươu thong thả gặm cỏ. Mấy chú khỉ chuyền cành thoăn thoắt, kêu chí chóe. Em thích nhất chú hươu con có đôi mắt tròn. Buổi chiều trôi qua thật nhanh.",
+     "sampleAnswer": "Đoạn cần viết: Chủ nhật, bố cho em đi sở thú. Chú voi dùng vòi cuốn bó mía, nhai ngon lành. Đàn hươu thong thả gặm cỏ. Mấy chú khỉ chuyền cành thoăn thoắt, kêu chí chóe. Em thích nhất chú hươu con có đôi mắt tròn. Buổi chiều trôi qua thật nhanh. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: giới thiệu một bức tranh hoặc bức ảnh về một con vật con thích. Gợi ý: Tranh vẽ con vật gì? Nó có hình dáng, màu sắc thế nào? Nó đang làm gì? Vì sao con thích bức tranh?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em có bức tranh vẽ một chú voi. Chú to lớn, da màu xám, hai tai như hai chiếc quạt. Chú đang dùng vòi phun nước tắm mát. Trông chú rất vui vẻ. Em thích bức tranh vì chú voi ngộ nghĩnh."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 23: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw24",
+   "no": 24,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể về hoạt động của con vật",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#f2c94c",
+   "sticker": "🐔",
+   "weeks": [
+    24
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Nhà bà nuôi một đàn gà. Sáng sớm, gà trống gáy vang gọi mọi người dậy. Gà mẹ dẫn con ra vườn, bới đất tìm giun. Thấy trời sắp mưa, gà mẹ dang cánh cho đàn con nấp. Lũ gà con ríu rít gọi nhau, không chú nào bị ướt.",
+     "sampleAnswer": "Đoạn cần viết: Nhà bà nuôi một đàn gà. Sáng sớm, gà trống gáy vang gọi mọi người dậy. Gà mẹ dẫn con ra vườn, bới đất tìm giun. Thấy trời sắp mưa, gà mẹ dang cánh cho đàn con nấp. Lũ gà con ríu rít gọi nhau, không chú nào bị ướt. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể về hoạt động của một con vật con đã quan sát. Gợi ý: Đó là con vật gì? Con thấy nó ở đâu? Nó làm những việc gì? Con thấy nó thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Nhà bà em nuôi một chú mèo mướp. Buổi sáng, chú nằm sưởi nắng trên thềm. Thấy cuộn len, chú nhảy tới vờn qua vờn lại. Buổi tối, chú rình bắt chuột trong bếp. Em thấy chú vừa nghịch vừa chăm chỉ."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 24: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw25",
+   "no": 25,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Viết lời xin lỗi",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#27ae60",
+   "sticker": "🙇",
+   "weeks": [
+    25
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Đêm khuya, phố đã ngủ. Cô lao công vẫn cần mẫn quét từng chiếc lá trên đường. Tiếng chổi nghe xào xạc. Trời rét, tay cô lạnh cóng mà cô không nghỉ. Sáng ra, con đường sạch bong. Em tự nhủ sẽ không vứt rác bừa bãi ra đường nữa.",
+     "sampleAnswer": "Đoạn cần viết: Đêm khuya, phố đã ngủ. Cô lao công vẫn cần mẫn quét từng chiếc lá trên đường. Tiếng chổi nghe xào xạc. Trời rét, tay cô lạnh cóng mà cô không nghỉ. Sáng ra, con đường sạch bong. Em tự nhủ sẽ không vứt rác bừa bãi ra đường nữa. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: viết lời xin lỗi một người khi con làm sai. Gợi ý: Con xin lỗi ai? Con đã làm gì chưa đúng? Con thấy thế nào? Con hứa sẽ làm gì?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Hà ơi, tớ xin lỗi cậu nhé! Hôm qua tớ chạy nhanh nên làm đổ nước vào vở của cậu. Tớ thấy rất ân hận. Tớ sẽ cùng cậu chép lại bài. Từ nay tớ sẽ đi lại cẩn thận hơn."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 25: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw26",
+   "no": 26,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể việc bảo vệ môi trường",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#ff7a59",
+   "sticker": "♻️",
+   "weeks": [
+    26
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Sau cơn mưa, khu vườn nhỏ xanh tươi trở lại. Chú ốc sên bò chậm rãi trên phiến đá. Đàn kiến nối nhau tha mồi về tổ. Bỗng có tiếng kêu khe khẽ trong bụi cỏ. Thì ra một chú dế nhỏ đang tập hát. Em ngồi im lắng nghe.",
+     "sampleAnswer": "Đoạn cần viết: Sau cơn mưa, khu vườn nhỏ xanh tươi trở lại. Chú ốc sên bò chậm rãi trên phiến đá. Đàn kiến nối nhau tha mồi về tổ. Bỗng có tiếng kêu khe khẽ trong bụi cỏ. Thì ra một chú dế nhỏ đang tập hát. Em ngồi im lắng nghe. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể một việc con đã làm để bảo vệ môi trường. Gợi ý: Con làm việc gì, ở đâu? Con làm cùng ai? Con làm việc đó thế nào? Việc đó có ích gì?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Tuần trước, lớp em nhặt rác ở sân trường. Em và Nam đeo găng tay rồi đi quanh các gốc cây. Chúng em nhặt vỏ hộp sữa, giấy vụn cho vào túi. Sân trường trở nên sạch đẹp. Em vui vì đã làm một việc có ích."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 26: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw27",
+   "no": 27,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Ôn tập: Kể một việc tốt của em",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#2d9cdb",
+   "sticker": "🌅",
+   "weeks": [
+    27
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Buổi sáng, sương tan dần trên cánh đồng. Mặt trời nhô lên sau rặng tre, đỏ như quả gấc chín. Chim chóc gọi nhau ríu rít. Các bác nông dân vác cuốc ra đồng. Trên con đường làng, chúng em vui vẻ tới trường. Một ngày mới bắt đầu thật đẹp.",
+     "sampleAnswer": "Đoạn cần viết: Buổi sáng, sương tan dần trên cánh đồng. Mặt trời nhô lên sau rặng tre, đỏ như quả gấc chín. Chim chóc gọi nhau ríu rít. Các bác nông dân vác cuốc ra đồng. Trên con đường làng, chúng em vui vẻ tới trường. Một ngày mới bắt đầu thật đẹp. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể một việc tốt con đã làm giúp người khác. Gợi ý: Con giúp ai? Khi đó có chuyện gì? Con đã làm gì? Người đó nói gì? Con cảm thấy thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Giờ ra chơi, bạn Lan bị ngã ở sân trường. Em chạy tới đỡ bạn dậy. Em đưa bạn vào phòng y tế để cô rửa vết thương. Lan mỉm cười cảm ơn em. Em thấy rất vui vì giúp được bạn."
+    }
+   ],
+   "src": "Tuần ôn tập, ôn lại dạng đoạn đã học. hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw28",
+   "no": 28,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Giới thiệu đồ dùng học tập",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#9b51e0",
+   "sticker": "✏️",
+   "weeks": [
+    28
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Trường em có một thư viện nhỏ dưới gốc cây. Sách được xếp ngay ngắn trên những chiếc giá gỗ. Giờ ra chơi, chúng em ngồi thành vòng tròn, chăm chú đọc truyện. Đọc xong, ai cũng để sách về đúng chỗ. Em mong thư viện có thêm nhiều sách mới.",
+     "sampleAnswer": "Đoạn cần viết: Trường em có một thư viện nhỏ dưới gốc cây. Sách được xếp ngay ngắn trên những chiếc giá gỗ. Giờ ra chơi, chúng em ngồi thành vòng tròn, chăm chú đọc truyện. Đọc xong, ai cũng để sách về đúng chỗ. Em mong thư viện có thêm nhiều sách mới. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: giới thiệu một đồ dùng học tập của con. Gợi ý: Đó là đồ dùng gì? Nó có đặc điểm gì? Con dùng nó để làm gì? Nó giúp con học tập thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Đây là chiếc thước kẻ của em. Thước làm bằng nhựa trong, dài hai mươi xăng-ti-mét. Trên thước có các vạch chia rõ ràng. Em dùng thước để đo và kẻ đường thẳng. Nhờ có thước, bài của em luôn ngay ngắn."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 28: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw29",
+   "no": 29,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Tả đồ dùng trong gia đình",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#ff5c8a",
+   "sticker": "📺",
+   "weeks": [
+    29
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Bố em đi công tác xa. Tối nào bố cũng gọi điện về nhà. Nhìn bố qua màn hình, em khoe điểm tốt và kể chuyện chú mèo leo lên mái. Bố cười, nheo nheo mắt khen em. Dù ở nơi xa, em vẫn được nghe tiếng bố mỗi ngày.",
+     "sampleAnswer": "Đoạn cần viết: Bố em đi công tác xa. Tối nào bố cũng gọi điện về nhà. Nhìn bố qua màn hình, em khoe điểm tốt và kể chuyện chú mèo leo lên mái. Bố cười, nheo nheo mắt khen em. Dù ở nơi xa, em vẫn được nghe tiếng bố mỗi ngày. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: tả một đồ dùng trong gia đình con. Gợi ý: Đó là đồ dùng gì, đặt ở đâu? Nó có hình dáng, màu sắc thế nào? Nó dùng để làm gì? Con có thích nó không?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Phòng khách nhà em có một chiếc quạt cây. Quạt cao gần bằng em, thân màu trắng. Khi bật lên, ba cánh quạt quay tít. Mùa hè, quạt mang gió mát cho cả nhà. Em rất thích ngồi trước quạt sau khi đi học về."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 29: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw30",
+   "no": 30,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Viết lời cảm ơn chú bộ đội hải quân",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#ff7a59",
+   "sticker": "⚓",
+   "weeks": [
+    30
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Đảo nhỏ nằm giữa biển xanh. Sóng vỗ suốt ngày đêm. Các chú bộ đội thay nhau đứng gác, mắt luôn nhìn ra xa. Giờ nghỉ, các chú trồng rau, nuôi gà và viết thư về nhà. Nhận thiệp của học sinh gửi ra, chú nào cũng vui và xúc động.",
+     "sampleAnswer": "Đoạn cần viết: Đảo nhỏ nằm giữa biển xanh. Sóng vỗ suốt ngày đêm. Các chú bộ đội thay nhau đứng gác, mắt luôn nhìn ra xa. Giờ nghỉ, các chú trồng rau, nuôi gà và viết thư về nhà. Nhận thiệp của học sinh gửi ra, chú nào cũng vui và xúc động. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: viết lời cảm ơn các chú bộ đội hải quân đang canh giữ biển đảo. Gợi ý: Con viết cho ai? Các chú làm việc gì, vất vả thế nào? Con muốn cảm ơn điều gì? Con chúc và hứa điều gì?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Các chú bộ đội hải quân kính mến! Cháu biết các chú ngày đêm đứng gác giữa sóng gió. Cháu cảm ơn các chú đã canh giữ biển đảo. Cháu chúc các chú luôn mạnh khỏe. Cháu hứa sẽ chăm ngoan, học giỏi."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 30: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw31",
+   "no": 31,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể một việc em đã chứng kiến",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#3fb27f",
+   "sticker": "🌳",
+   "weeks": [
+    31
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Chiều thứ bảy, bạn Kim và bạn Hiếu ra vườn trường trồng cây. Kim nhẹ nhàng đặt cây bưởi non xuống hố, Hiếu vun đất rồi tưới nước. Hai bạn làm hàng rào nhỏ để che cho cây. Tháng sau, cây bưởi đã ra thêm nhiều chiếc lá xanh non.",
+     "sampleAnswer": "Đoạn cần viết: Chiều thứ bảy, bạn Kim và bạn Hiếu ra vườn trường trồng cây. Kim nhẹ nhàng đặt cây bưởi non xuống hố, Hiếu vun đất rồi tưới nước. Hai bạn làm hàng rào nhỏ để che cho cây. Tháng sau, cây bưởi đã ra thêm nhiều chiếc lá xanh non. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể lại một sự việc con đã nhìn thấy hoặc cùng làm. Gợi ý: Sự việc diễn ra ở đâu, khi nào? Có những ai? Mọi việc diễn ra thế nào? Con nghĩ gì về việc đó?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Sáng thứ hai, trường em tổ chức trồng cây. Thầy hiệu trưởng đào hố trồng cây phượng đầu tiên. Lớp em cùng nhau vun đất và tưới nước. Ai cũng làm hăng say. Em mong cây mau lớn để che mát sân trường."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 31: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw32",
+   "no": 32,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Giới thiệu đồ vật bằng tre hoặc gỗ",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#2d9cdb",
+   "sticker": "🎍",
+   "weeks": [
+    32
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Hè này, em được đi nhiều nơi. Ở Hà Nội, em ngắm Hồ Gươm xanh mát. Vào Huế, em đi thuyền trên sông Hương. Đến Cần Thơ, em thăm chợ nổi, thuyền chở đầy trái cây. Nơi nào cũng đẹp. Em yêu đất nước Việt Nam tươi đẹp của em.",
+     "sampleAnswer": "Đoạn cần viết: Hè này, em được đi nhiều nơi. Ở Hà Nội, em ngắm Hồ Gươm xanh mát. Vào Huế, em đi thuyền trên sông Hương. Đến Cần Thơ, em thăm chợ nổi, thuyền chở đầy trái cây. Nơi nào cũng đẹp. Em yêu đất nước Việt Nam tươi đẹp của em. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: giới thiệu một đồ vật làm bằng tre hoặc gỗ. Gợi ý: Đó là đồ vật gì? Nó làm bằng tre hay gỗ? Nó trông thế nào? Mọi người dùng nó để làm gì?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Nhà bà em có một chiếc rổ tre. Rổ tròn, được đan bằng những nan tre mỏng. Bà dùng rổ để đựng rau và hoa quả. Rổ nhẹ mà rất bền. Em thích chiếc rổ vì nó do ông em tự tay đan."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 32: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw33",
+   "no": 33,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể về một buổi đi chơi",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#9b51e0",
+   "sticker": "🏖️",
+   "weeks": [
+    33
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Dưới đáy biển có biết bao điều kì lạ. San hô đủ màu, trông như một khu rừng nhỏ. Đàn cá tí hon bơi qua bơi lại. Chú rùa biển già chậm chạp đi tìm thức ăn. Trên mặt nước, con tàu của các chú thợ lặn đứng im chờ đợi.",
+     "sampleAnswer": "Đoạn cần viết: Dưới đáy biển có biết bao điều kì lạ. San hô đủ màu, trông như một khu rừng nhỏ. Đàn cá tí hon bơi qua bơi lại. Chú rùa biển già chậm chạp đi tìm thức ăn. Trên mặt nước, con tàu của các chú thợ lặn đứng im chờ đợi. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể về một buổi đi chơi của con cùng người thân hoặc thầy cô, bạn bè. Gợi ý: Con đi đâu, với ai? Mọi người làm những gì? Con thích nhất điều gì? Con cảm thấy thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Hè vừa rồi, cả nhà em đi biển Sầm Sơn. Buổi sáng, em cùng bố tắm biển và nhảy sóng. Buổi chiều, em xây lâu đài cát với chị. Em nhặt được nhiều vỏ ốc rất đẹp. Em mong hè sang năm lại được đi biển."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 33: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw34",
+   "no": 34,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể công việc của người thân",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#ff5c8a",
+   "sticker": "👩‍🌾",
+   "weeks": [
+    34
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Cánh đồng quê em rộng mênh mông. Mùa gặt, lúa chín vàng rực, gió thổi rì rào như sóng. Các bác nông dân vừa gặt vừa trò chuyện rôm rả. Chiếc máy gặt chạy đều, hạt thóc chảy đầy bao. Mùi rơm mới thơm nồng khắp các nẻo đường làng.",
+     "sampleAnswer": "Đoạn cần viết: Cánh đồng quê em rộng mênh mông. Mùa gặt, lúa chín vàng rực, gió thổi rì rào như sóng. Các bác nông dân vừa gặt vừa trò chuyện rôm rả. Chiếc máy gặt chạy đều, hạt thóc chảy đầy bao. Mùi rơm mới thơm nồng khắp các nẻo đường làng. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể về công việc của một người thân. Gợi ý: Người đó là ai, làm nghề gì? Hằng ngày người đó làm những việc gì? Công việc đó có ích gì? Con nghĩ gì về công việc đó?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Mẹ em là y tá ở bệnh viện. Hằng ngày, mẹ phát thuốc và chăm sóc người bệnh. Có hôm, mẹ phải trực cả đêm. Nhờ có mẹ, nhiều người mau khỏi bệnh. Em rất tự hào về công việc của mẹ."
+    }
+   ],
+   "src": "Dạng đoạn văn tuần 34: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
+  },
+  {
+   "id": "vw35",
+   "no": 35,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 2",
+   "lv": "Luyện viết theo tuần",
+   "title": "Ôn tập: Kể kỉ niệm lớp 2",
+   "vi": "Nghe viết và viết đoạn, bố mẹ chấm",
+   "color": "#ff7a59",
+   "sticker": "🎓",
+   "weeks": [
+    35
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con làm trên giấy”.",
+     "say": "Tiếng ve kêu râm ran trên vòm phượng đỏ. Thế là năm học lớp Hai sắp hết. Chúng em chụp ảnh cùng cô giáo dưới sân trường. Cô dặn cả lớp nghỉ hè vui và nhớ đọc sách mỗi ngày. Em hứa sẽ thật ngoan và chăm chỉ hơn nữa.",
+     "sampleAnswer": "Đoạn cần viết: Tiếng ve kêu râm ran trên vòm phượng đỏ. Thế là năm học lớp Hai sắp hết. Chúng em chụp ảnh cùng cô giáo dưới sân trường. Cô dặn cả lớp nghỉ hè vui và nhớ đọc sách mỗi ngày. Em hứa sẽ thật ngoan và chăm chỉ hơn nữa. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra giấy: kể một việc đáng nhớ của con trong năm học lớp 2. Gợi ý: Đó là việc gì? Việc đó diễn ra khi nào, ở đâu, cùng ai? Mọi việc diễn ra thế nào? Vì sao con nhớ mãi?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em nhớ nhất hôm lớp em thi kéo co. Cả đội nắm chặt dây, nghe cô hô rồi cùng kéo. Các bạn đứng ngoài cổ vũ rất to. Lớp em thắng, ai cũng nhảy lên reo hò. Em nhớ mãi vì hôm đó cả lớp rất đoàn kết."
+    }
+   ],
+   "src": "Tuần ôn tập, ôn lại dạng đoạn đã học. hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642; độ dài nghe viết, số câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-23"
   },
   {
    "id": "v19",

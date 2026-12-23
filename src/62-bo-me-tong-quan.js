@@ -69,14 +69,16 @@ function parentSum(again){const keepY=again&&$('#psSum')?$('#modalBox').scrollTo
    return `<button class="pvc pvbtn" data-pt="learn" data-ls="${s}" data-lf="all"><span class="pvsj"><span class="pvic">${SUBJ[s].ic}</span><span><b>${esc(SUBJ[s].name)}</b><br><small class="pvmu">${t.length?'Hôm nay '+t.length+' câu, đúng ngay '+t.filter(e=>e.ok).length:'Hôm nay chưa học'}</small></span></span><span class="pvpill ${pl[0]}">${pl[1]}</span><small class="pvmu">${X.length?'Gần nhất: '+esc(X[0].u.title):'Con chưa làm câu nào của môn này.'}</small></button>`};
  const tip=(x,big)=>`<div class="pvtip"><b>💡 ${esc(psTip(x))}</b><br><small class="pvmu">Cho bài: ${esc(uName(x.u.id))}. 👁 Căn cứ: con ${psWhyShort(x.d)}. 🤖 Máy nhận định: ${PS_ST[x.d.st][1]}.</small><div class="pvact">${gxBtn(x.u)}<button class="pvlink" data-pt="learn" data-ls="${x.s}" data-lf="all" data-lo="${x.u.id}">Xem bằng chứng →</button></div></div>`,
   TP=G.giup.concat(G.ht).slice(0,2),td=tdParent().L,ms=minsShown();
- modal(`<div class="pv2" data-v="sum"><h3>Góc bố mẹ</h3>${ptabs('sum')}${CB.canhBao()}
+ modal(`<div class="pv2" data-v="sum"><h3>Góc bố mẹ</h3>${ptabs('sum')}${CB.canhBao()}${skLine()}
  <p class="pvmu" style="margin:0">${fam?(role()==='parent'?'📱 Máy bố mẹ · ':'')+'Cập nhật lúc '+hm(now)+(pull.v2===false?'. Để xem từng câu từ máy khác, cần cập nhật Apps Script đồng bộ (bản v2).':''):'Chưa kết nối máy khác: chỉ thấy bài làm trên máy này. <button class="pvlink" data-pt="all" data-go="pvKn">Kết nối thiết bị →</button>'}</p>
  ${lv?`<div class="pvlive">🟢 Con đang học: <b>${esc(uName(lv.u))}</b> · ${esc(lv.k)} ${lv.n}/${lv.of}</div>`:''}
  <div class="pvc" id="psSum"><h4 style="margin:0 0 8px">📅 Hôm nay của ${kid?esc(kid):'con'}</h4><div class="ps3"><div><b>${td.filter(x=>x.ok).length}/${td.length}</b><small class="pvmu">việc xong</small></div><div><b>${ms}${la?'/'+la:''}</b><small class="pvmu">phút học</small></div><div><b>${T.length?T.length-W.length+'/'+T.length:'–'}</b><small class="pvmu">${T.length?'câu đúng ngay':'chưa làm câu nào'}</small></div></div>
  ${W.length||la&&ms>=la-10?`<div class="pvact">${W.length?`<button class="ghost" id="psWr">❌ Xem ${W.length} câu sai</button>`:''}${la&&ms>=la-10?'<button class="ghost" id="ps15">⏰ Cho học thêm 15 phút</button>':''}</div>`:''}</div>
  ${gvWarn()}${esCard()}
+ ${wkLine()}
  ${TP.length?'<h4 class="pvh">Nên giúp con</h4>'+tip(TP[0]):'<p class="pvmu" style="margin:0">💡 '+(nEv?'Hiện chưa thấy bài nào cần bố mẹ giúp thêm.':'Chưa đủ dữ liệu để gợi ý. Con làm thêm vài buổi thì gợi ý sẽ hiện ở đây.')+'</p>'}
  ${loiLine()}
+ ${role()!=='parent'&&gaMoi()?`<button class="pvlink" data-pt="rev">🎙️ Con vừa đọc to ${gaMoi()} bài, bấm để nghe →</button>`:''}
  <details id="pvSumMore" ${sumMore?'open':''}><summary>Xem thêm: từng môn, kỹ năng, bài hôm nay ▾</summary>
  <div class="pvc"><h4 style="margin:0 0 6px">📅 Bài hôm nay của con</h4>${tdHtml()}<small class="pvmu">Lớp đang học tuần ${wkNow()}. <button class="pvlink" data-pt="assign" data-go="pvWk">Đổi tuần học, giao thêm bài →</button></small></div>
  ${nd<14?`<p class="pvnote">App mới ghi được <b>${nd}</b> ngày học. Cần khoảng 14 ngày thì nhận định mới đáng tin; trước đó nhiều bài sẽ là "Chưa đủ dữ liệu".</p>`:''}
@@ -115,7 +117,7 @@ function parentLearn(){const {S}=psAll(),D=LS('shushi_scr',{}),now=Date.now(),DA
  ${X.length?X.map(card).join(''):`<div class="pvc"><p style="margin:0">${S.length?'Không có bài nào ở mức này.':'❔ Chưa đủ dữ liệu: con chưa làm câu nào được ghi lại.'}</p></div>`}
  <h4 class="pvh">📅 Tiến độ theo tuần học${ws?' · '+esc(SUBJ[ws].name):''}</h4>${ws?`<div class="pvg">${wkH}</div><p class="pvmu" style="margin:0">⭐ là số sao con đã nhận trên số chặng của bài (máy ghi lại). Đổi tuần học ở Thiết lập.</p>`:`<p class="pvmu" style="margin:0">Chọn môn Toán hoặc Tiếng Việt để xem tiến độ theo tuần học. Tiếng Anh học theo Unit, không chia tuần.</p>`}
  <h4 class="pvh">📈 So với tuần trước</h4><div class="pvc">${tb.length?tb.map(([x,a,b])=>`<p style="margin:2px 0">${b>a+.1?'↗':b<a-.1?'↘':'→'} ${esc(uName(x.u.id))}: ${Math.round(a*100)}% → <b>${Math.round(b*100)}%</b> đúng ngay</p>`).join(''):'<p class="pvmu" style="margin:0">❔ Chưa đủ dữ liệu: chưa có bài nào con làm đủ ở cả 2 tuần để so.</p>'}</div>
- ${mCard()}
+ ${lnS==='all'||lnS==='toan'?tnCard():''}${mCard()}
  <div class="row"><button class="big" id="mOk">Đóng</button></div></div>`);
  ptabsOn();gxOn(id=>{lnO=id;parentLearn()});$('#mOk').onclick=closeModal;paintDraws($('#modalBox'),D);
  $('#lnS').onchange=e=>{lnS=e.target.value;parentLearn()};$('#lnF').onchange=e=>{lnF=e.target.value;parentLearn()};

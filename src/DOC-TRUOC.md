@@ -21,11 +21,14 @@ Dòng đầu mỗi file là mốc cắt cho `--tach`: giữ nguyên. Các file `
 | Chữa bài, nhận xét | `36-chua-bai-nhan-xet.js` |
 | Màn làm đề, làm từng câu | `37`, `38` |
 | Tiếng Việt, Tiếng Anh | `40`, `13` và `41` |
+| Con đọc to (ghi âm), Cú Bông hỏi con trả lời (`ASK`) | `42-doc-to-tra-loi.js` |
 | Bài hôm nay, lịch ôn thi | `52`, `66` |
 | Mức thành thạo | `53-muc-thanh-thao.js` |
 | Góc bố mẹ: Tổng quan / Giao bài / Tạo đề / Thiết lập | `62` / `65`, `67` / `51`, `68` / `69` |
 | Đồng bộ, mã gia đình, sao lưu | `55`, `64` |
+| Kiểm tra tháng, Báo cáo tuần | `72-do-tien-bo.js` |
 | Giờ học, huy hiệu | `71-gio-hoc-huy-hieu.js` |
+| Tính nhẩm từng phép, nghỉ Tết, nhật ký lỗi của app | `73-nham-tet-suc-khoe.js` |
 | Màu sắc, cỡ chữ | các file `css` 01–07 |
 
 Nội dung bài học nằm ở `toan.json`, `tiengviet.json`, `units.json`, `de-hk1.json`, không ở đây.

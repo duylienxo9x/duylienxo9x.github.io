@@ -58,8 +58,48 @@
 
 - **Sang câu tiếp (từ 22z):** trả lời đúng xong phải chờ Cú Bông đọc hết mới sang câu (`doiDoc`, tối đa 9 giây), không dùng `setTimeout` cố định. Con rời màn thì không tự chạy tiếp.
 - **Câu tiếng Việt mới hoặc sửa câu cũ (từ 22z):** chạy `node tests/build-cau-vi.js` để ghi âm cả câu, nếu không máy không có giọng Việt sẽ im.
+- **Bản ghi giọng con (từ 23a):** chỉ nằm trong IndexedDB `cubong_ghi_am` của máy con. KHÔNG đưa vào đồng bộ, tệp sao lưu hay gửi đi đâu nếu bố mẹ chưa quyết định. Giữ 60 bản gần nhất, mỗi bản tối đa 4 phút. Đang ghi thì `micCur` là hàm dừng ghi, nên tay chỉ và lời nhắc tự im; đổi màn, khoá giờ, nghỉ mắt phải gọi `micStop()`.
+- **Cú Bông hỏi, con trả lời (từ 23a):** câu hỏi ở `ASK` (src/42), lấy đúng mẫu câu của Unit. Không chấm phát âm, không `logAns`, không tính đúng sai; con không bao giờ bị kẹt vì máy nghe nhầm. Nằm trong chặng Nói câu, KHÔNG phải chặng riêng, để bài đã xong không thành chưa xong. Thêm câu thì thu tiếng: `tests/build-audio.py` (Anh), `tests/build-cau-vi.js` (Việt).
+
+- **Luyện viết theo tuần (từ 23b):** `vw19`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng KHÔNG tự vào Bài hôm nay (`buildPlan` bỏ `lt` "Luyện viết"): bài này cần bố mẹ chấm nên bố mẹ giao hoặc con tự chọn mới làm.
+- **Bài đọc hiểu (từ 23b):** cả 35 tuần dài trên 100 tiếng, 6 câu, có bản ghi âm cả bài tra theo toàn văn. Sửa chữ trong bài thì phải ghi lại giọng.
+
+- **Kiểm tra tháng (từ 23c):** 16 câu so sánh cố định dạng và khoảng số (`KT_G`): ĐỪNG đổi các dạng này, đổi là không so được với lần trước. Câu mới học (tối đa 4) tính riêng. Mỗi câu một lần, không gợi ý, không báo đúng sai giữa chừng, cuối bài chữa như thường. Chênh dưới 3 câu không gọi là tiến bộ hay sút. Máy con không nói "thua lần trước". Mỗi tháng một lần, cách nhau ít nhất 21 ngày, thay việc ôn trong ngày; không tự giao trong mùa ôn thi; nhường đề bố mẹ giao.
+- **Báo cáo tuần (từ 23c):** máy CON tính (`wkCalc`) vì máy bố mẹ chỉ nhận 8 ngày nhật ký; gửi qua `X().bc` (tuần trước), `X().bn` (tuần này), mỗi khoá dưới 300 ký tự. Ít hơn 20 câu thì không nhận xét. Chỉ nêu MỘT việc nên làm.
+
+- **Âm thanh và mạng yếu (từ 23d):** `sw.js` lấy mp3 trong kho `cubong-am-thanh` trước, hỏi bản mới ở phía sau (thay cách "mạng trước" của 22o: thu lại cùng tên thì LẦN NGHE SAU mới là bản mới). Trang và dữ liệu vẫn mạng trước, quá 5 giây thì mở bản đã lưu. Không áp giới hạn giờ cho đồng bộ (khác nguồn).
+- **Tính nhẩm từng phép (từ 23d):** `shushi_tn` theo dõi từng phép cộng, trừ qua 10 và bảng nhân, chia 2, 5. Chỉ hỏi trong việc 🧠, tối đa 6 phép mỗi ngày, chỉ phép của bài đã luyện tập; KHÔNG đẩy hộp của dạng trong `shushi_mst`, không cho con thấy giờ.
+- **Tuần học và Tết (từ 23d):** `wkNow` không tính tuần có từ 3 ngày nghỉ Tết (`tetTuan`). Đổi tuần ra ngày thì dùng `tuanNgay`.
 
 ## Các lần sửa
+
+### 2026-12-23 · Bản 2026-12-23d – Mạng yếu vẫn nghe ngay, tính nhẩm từng phép, nghỉ Tết, app tự ghi lỗi (bố mẹ nhờ tự rà soát và cải tiến 23/12)
+- **Lỗi:** mỗi câu đọc đều hỏi mạng trước dù máy đã có sẵn file: mạng chậm 3 giây thì con chờ 3 giây mỗi câu. Mạng treo (có sóng mà không tải được) thì app không mở. Nay câu đã nghe phát ngay từ máy, app mở bằng bản đã lưu sau 5 giây.
+- **Tính nhẩm:** việc 🧠 thêm tối đa 6 phép con hay quên hoặc đến hẹn. Trước đây app chỉ nhớ theo dạng ("cộng qua 10"), không biết con quên đúng 8 + 7. Căn cứ: Chương trình Toán lớp 2 (2018): cộng, trừ nhẩm trong phạm vi 20; vận dụng bảng nhân 2, 5. Bố mẹ xem ở Học tập, thẻ "⚡ Tính nhẩm từng phép".
+- **Nghỉ Tết:** tuần học trước đây chạy qua cả Tết nên bài của app sẽ đi trước lớp 1–2 tuần. Nay dừng đếm; ngày nghỉ tạm theo lịch Hà Nội (4/2–10/2/2027), bố mẹ sửa ở Giao bài.
+- **App có chạy ổn không:** máy con tự ghi lỗi và câu không ra tiếng (`cb_sk`), gửi máy bố mẹ bản tóm tắt ngắn (`X().sk`, không có tên con hay nội dung bài). Xem ở Thiết lập › Tùy chọn trải nghiệm; Tổng quan chỉ nhắc khi có lỗi. App xin trình duyệt không tự xoá tiến độ khi máy đầy.
+- Mã mới: `src/73-nham-tet-suc-khoe.js`. Kiểm thử: `node tests/v2/cong-cu/nham-tet-suc-khoe.js [thư mục ảnh]`, `node tests/v2/cong-cu/am-thanh-mat-mang.js`. Sửa `tay-chi.js` hay báo trượt ngẫu nhiên (lỗi của bài thử, không phải của app).
+
+### 2026-12-23 · Bản 2026-12-23c – Kiểm tra tháng và Báo cáo tuần (đợt 4 kế hoạch bố mẹ duyệt)
+- **Kiểm tra tháng:** việc 📏 trong Bài hôm nay, khoảng 15 phút, đủ ba môn. Bố mẹ xem bảng so với lần trước, bấm cho con làm luôn hoặc tắt tự giao.
+- **Báo cáo tuần:** mục 📬 Báo cáo trong Học tập, thẻ báo mới ở Tổng quan (xem rồi thì thu còn một dòng): con tiến bộ gì, còn yếu gì, một việc nên làm. Có từ 18 giờ Chủ nhật, giữ 12 tuần.
+- Mã mới ở `src/72-do-tien-bo.js`; `loiAll(T)` nhận thêm mốc thời gian. Không đổi nội dung bài học, không cần đổi Apps Script.
+- Thử: `node tests/v2/cong-cu/do-tien-bo.js [thư mục ảnh]`.
+
+### 2026-12-23 · Bản 2026-12-23b – Bài đọc tuần 1–18 dài hơn, luyện viết học kì 2, ôn Tiếng Anh Unit 9–16 (đợt 3 kế hoạch bố mẹ duyệt)
+- Tiếng Việt: 18 bài đọc tuần 1–18 từ 49–75 tiếng lên 111–146 tiếng, 4 câu lên 6 câu; giữ tên bài, nhân vật, thứ tự chặng nên sao cũ không đổi. Có giọng đọc cả bài.
+- Tiếng Việt: 17 bài Luyện viết `vw19`–`vw35`: nghe viết 50–52 chữ có âm vần của tuần, viết đoạn 4–5 câu đúng dạng của tuần (tuần 20 viết thiệp), bố mẹ chấm. Nguồn dạng bài: hoatieu 208642. Tuần 27, 35 ôn lại dạng đã học.
+- Tiếng Anh: bài ôn `er3` (Unit 9–12), `er4` (Unit 13–16), 4 chặng như `er1`, `er2`.
+- Ô "Bài Tiếng Anh ở lớp" chia học kì theo `chap`. Ô "Về chương trình" đếm riêng đề kiểm tra và bài luyện viết.
+- `tests/build-cau-vi.js` biết thêm mẫu câu Tiếng Anh của Unit 9–16.
+- Kiểm thử: `node tests/v2/cong-cu/luyen-viet-tuan.js`.
+
+### 2026-12-23 · Bản 2026-12-23a – Con đọc to và tự trả lời (đợt 2 của kế hoạch bố mẹ duyệt)
+- **Tiếng Việt:** màn đọc bài của chặng Đọc hiểu có nút "🎙️ Con đọc to": ghi âm, thanh báo micro có nghe thấy không, nghe lại, đọc lại (bản mới thay bản cũ). Không bắt buộc, con vẫn làm câu hỏi được.
+- **Góc bố mẹ › Bài con làm:** thẻ "🎙️ Con đọc to" theo ngày: nghe, tải về, xoá, tốc độ đọc ước tính. Tổng quan trên máy con có một dòng báo khi có bản chưa nghe. Máy bố mẹ chỉ báo bản ghi nằm trên máy con.
+- **Tiếng Anh:** cuối chặng Nói câu của Unit 1–16, Cú Bông hỏi 2–3 câu, con tự nói. Chưa đúng ý: gợi ý mở đầu, rồi nói theo câu mẫu. Luyện lại ở trang Unit, không tính sao. Unit 1, 3, 11, 12, 16 sách có câu kể nên lời mời bằng tiếng Việt.
+- Khoá giờ và nhắc nghỉ mắt nay tắt micro trước khi nói.
+- Mã mới: `src/42-doc-to-tra-loi.js`. Kiểm thử: `node tests/v2/cong-cu/doc-to-tra-loi.js [thư mục ảnh]`.
 
 ### 2026-12-22 · Bản 2026-12-22z – Kiểm tra toàn bộ ba môn, sửa các lỗi tìm thấy (bố mẹ duyệt làm)
 - Đã kiểm tra: 105 dạng Toán (42.000 câu) và 20 đề HK1 (đáp án, lời giải, hình); đọc soát nội dung Tiếng Việt, Tiếng Anh; tiếng đọc của từng câu.
