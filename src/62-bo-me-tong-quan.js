@@ -95,7 +95,7 @@ function parentSum(again){const keepY=again&&$('#psSum')?$('#modalBox').scrollTo
  $('#pvSumMore').ontoggle=e=>{sumMore=e.target.open};if(keepY)$('#modalBox').scrollTop=keepY;gxOn(()=>parentSum(1));
  if($('#psWr'))$('#psWr').onclick=()=>{rvDay=d0;rvAll=false;parentRev()};if($('#ps15'))$('#ps15').onclick=()=>{more15();toast('Đã mở thêm 15 phút cho hôm nay.');parentSum(1)};
  ptabsOn();$('#mOk').onclick=closeModal;esOn(()=>parentSum(1));
- if(!again&&typeof SYNC_URL!=='undefined'&&SYNC_URL&&fam){const up=()=>pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#psSum')&&document.activeElement.tagName!=='SELECT')parentSum(1)}).catch(()=>{});up();watchT=setInterval(()=>{if(!document.hidden)up()},20000)}}
+ if(!again&&typeof SYNC_URL!=='undefined'&&SYNC_URL&&fam){const up=()=>pull().then(()=>{if(!$('#modal').classList.contains('hide')&&$('#psSum')&&!/^(SELECT|INPUT|TEXTAREA)$/.test(document.activeElement.tagName))parentSum(1)}).catch(()=>{});up();watchT=setInterval(()=>{if(!document.hidden)up()},20000)}}
 /* 📚 Học tập › 🧩 Kỹ năng: lọc theo môn và mức; mỗi bài có căn cứ (psWhy), câu sai gần nhất làm bằng chứng, lỗi hay gặp, gợi ý; tiến độ theo tuần; so với tuần trước; mức thành thạo ôn tập */
 function parentLearn(){const {S}=psAll(),D=LS('shushi_scr',{}),now=Date.now(),DAY=864e5,opt=(v,n,c)=>`<option value="${v}" ${v===c?'selected':''}>${n}</option>`,
  X=S.filter(x=>(lnS==='all'||x.s===lnS)&&(lnF==='all'||PV_G[lnF].includes(x.d.st))).sort((a,b)=>b.d.last-a.d.last);

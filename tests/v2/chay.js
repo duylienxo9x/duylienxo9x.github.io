@@ -131,8 +131,8 @@ async function nhomS1() {
   const anhDe = html.includes("getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')") && html.includes('function examImageHtml(q)') && html.includes('images:(v.images||[]).map');
   ghi('TC-DL-22', 'DOCX: tách riêng trắc nghiệm / điền đáp án / tự luận khi Phần II gộp hai dạng', nhomDe ? DAT : KHONG, { nhomDe });
   ghi('TC-DL-23', 'DOCX: dự phòng đọc ảnh nhúng theo namespace và giữ ảnh khi lưu đề', anhDe ? DAT : KHONG, { anhDe });
-  const essayDraw = html.includes('id="essayCanvas"') && html.includes('touch-action:none') && html.includes('paintStrokes(g,R.S)') && html.includes("if(P&&P.d)saveDraw(e.t+e.u,P.d)");
-  const essayVoice = html.includes('window.SpeechRecognition||window.webkitSpeechRecognition') && html.includes("recognition.lang='vi-VN'") && html.includes('essayVoiceStatus') && html.includes('e.essay=String(got');
+  const essayDraw = html.includes('id="essayCanvas"') && html.includes('touch-action:none') && html.includes("bangVe($('#essayCanvas'),R.S") && html.includes('S.push(net)') && html.includes("if(P&&P.d)saveDraw(e.t+e.u,P.d)");
+  const essayVoice = html.includes('window.SpeechRecognition||window.webkitSpeechRecognition') && html.includes("r.lang='vi-VN'") && html.includes('essayVoiceStatus') && html.includes('e.essay=String(got');
   ghi('TC-DL-24', 'Tự luận: viết tay bằng pointer/touch, lưu nét vẽ để bố mẹ xem', essayDraw ? DAT : KHONG, { essayDraw });
   ghi('TC-DL-25', 'Tự luận: nhận dạng giọng nói tiếng Việt, có trạng thái và giữ văn bản để sửa', essayVoice ? DAT : KHONG, { essayVoice });
   const examVariants = html.includes('function makeMathExamVariant(u,sourceQs)') && html.includes("saveMathVariant(u,generated,'exam')") && html.includes("v.sourceKind==='exam'") && html.includes('Tự động tạo đề biến thể sau mỗi đề kiểm tra Toán') && html.includes("if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs)");

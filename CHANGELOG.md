@@ -71,7 +71,22 @@
 - **Tính nhẩm từng phép (từ 23d):** `shushi_tn` theo dõi từng phép cộng, trừ qua 10 và bảng nhân, chia 2, 5. Chỉ hỏi trong việc 🧠, tối đa 6 phép mỗi ngày, chỉ phép của bài đã luyện tập; KHÔNG đẩy hộp của dạng trong `shushi_mst`, không cho con thấy giờ.
 - **Tuần học và Tết (từ 23d):** `wkNow` không tính tuần có từ 3 ngày nghỉ Tết (`tetTuan`). Đổi tuần ra ngày thì dùng `tuanNgay`.
 
+- **Câu tự luận (từ 23f):** một chỗ làm bài `tuLuan` (src/38), con chọn Viết tay / Nói / Gõ, phần đang ẩn vẫn giữ và vẫn nộp. Hết giờ thì tự nộp phần đang viết (`assessment.nop`); câu tự luận KHÔNG tính vào điểm ở cả hai đường nộp. Vừa trả lời câu cuối là thôi tính giờ (`cuoi` trong tquiz), lời giải và phần chữa bài không bị cắt. Con bắt đầu viết là bật `QZ`.
+- **Nét viết tay (từ 23f):** lưu qua `netGon` (rút điểm thừa), không cắt ngang chuỗi: bố mẹ phải nhận đủ mọi nét con thấy.
+- **Micro tự luận (từ 23f):** gán `micCur`, chỉ một chỗ dừng (`dung`), gỡ bộ nghe cũ trước khi mở mới; con bấm Dừng thì chờ nhận nốt lời nói tối đa 1,5 giây, chữ tạm cũng được giữ; chỉ đổi phần vừa nói thành phép tính, KHÔNG sửa chữ con đã gõ. Sửa `raPhepTinh` thì chạy `ba-dot-sua.js` (có danh sách câu văn thường không được đổi).
+- **Mở nháp (từ 23f):** đề bài dính ở đầu màn. Con gõ thừa số thì chỉ nhắc và rung nút, không điền thay.
+- **Cần sửa (từ 23f):** con có nút "Làm lại câu này" (`esLai`), bài làm lại là một bài chờ chấm mới; bố mẹ nhắn được một câu (`r.m`), lời đang gõ dở giữ ở `esNh`; trang bố mẹ không tự vẽ lại khi đang gõ.
+
 ## Các lần sửa
+
+### 2026-12-23 · Bản 2026-12-23f – Sửa lỗi sau đánh giá độc lập (bố mẹ chọn "Sửa cả ba đợt")
+- **Mất bài:** hết giờ làm đề, bấm Quay lại ở câu tự luận đầu tiên, viết tay dài bị cắt khi lưu, bài đọc hiểu bị cắt mấy dòng cuối trên điện thoại. Có dòng "⏳ Còn … phút" trong 10 phút cuối và lời nhắc khi còn 5 phút.
+- **Con đọc phép tính:** nhận số có đơn vị ("44 cm trừ 14 cm"), "bớt", "một bốn", nói liền hai phép; không đổi nhầm "Câu 1:", "lớp hai chia hai nhóm". Micro tắt khi con nộp bài, đổi cách làm hoặc rời màn.
+- **Nháp:** đề không trôi khỏi màn, nhắc khi quên bấm dấu hoặc ＝, xoay máy không méo nét.
+- **Câu điền đáp án:** đáp án là số thì có bàn phím số, là dấu so sánh thì có 3 nút lớn (`dienKieu`). Nộp trống thì có lời nhắc.
+- **Bố mẹ:** nút trên thẻ nhìn ra là nút, thẻ chờ chấm thu còn một dòng, màu chữ đáp án dễ đọc ở chế độ tối, bài bố mẹ làm thử không vào mục chờ chấm. Màn xong đề nói rõ còn mấy câu chờ chấm.
+- Máy chủ: `tests/v2/cong-cu/gs-v6.js` (Code-v6) thêm nháp đặt tính của câu sai cho máy bố mẹ xem. App chạy được với cả v5 và v6.
+- Kiểm thử: `node tests/v2/cong-cu/ba-dot-sua.js [thư mục ảnh]`.
 
 ### 2026-12-23 · Bản 2026-12-23e – Nháp trống cho đề Toán riêng, lời đọc thành phép tính (bố mẹ báo)
 - **Nháp:** mọi câu Toán trong Bài kiểm tra riêng (cả 20 đề HK1) có nút ✏️ Nháp. Nháp mở TRỐNG (`scratch(box,q,true)`, `trongPad`): con tự gõ hai số, dấu, kết quả, ô nhớ, tối đa 4 phép. Dấu × và : chỉ có từ tuần 19.

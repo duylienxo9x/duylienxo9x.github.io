@@ -404,18 +404,18 @@ testCase('EDU-43: Góc bố mẹ có lối vào Giao bài riêng và cuộn đú
 testCase('EDU-47: giao thêm bài không ẩn bài khác, chỉ bố mẹ chấm tự luận, đề đi qua kho riêng',()=>{
   assert.ok(!index.includes("cfg.mode='selected'"),'tạo đề không được tự chuyển sang chế độ chỉ bài được chọn');
   assert.ok(index.includes('function scMode(sc)')&&index.includes('viewMode=scMode(screenCfg)'),'thiếu chốt chống trống màn hình của con');
-  const a=index.indexOf('const submitEssay=got=>{'),block=index.slice(a,index.indexOf('btn.onclick=()=>submitEssay',a));
+  const a=index.indexOf('function tuLuan('),block=index.slice(a,index.indexOf('function tquiz(',a));
   assert.ok(a>0&&!block.includes('essayReview')&&!block.includes('sampleAnswer'),'máy con không được tự chấm hoặc xem đáp án mẫu khi nộp');
   assert.ok(index.includes('const X_BIG={custom:1,qbank:1,mathVariants:1}')&&index.includes('function syBlobs(j)'),'đề phải đi qua kho riêng, không nằm trong gói cài đặt');
 });
 testCase('EDU-44: bài tự luận hỗ trợ viết tay cảm ứng và lưu nét viết',()=>{
   assert.ok(index.includes('id="essayCanvas"')&&index.includes('touch-action:none'),'thiếu vùng viết tay hỗ trợ cảm ứng');
-  assert.ok(index.includes('R.S.push(stroke)')&&index.includes('saveDraw(e.t+e.u,P.d)'),'nét viết chưa được lưu');
+  assert.ok(index.includes('S.push(net)')&&index.includes("bangVe($('#essayCanvas'),R.S")&&index.includes('saveDraw(e.t+e.u,P.d)'),'nét viết chưa được lưu');
   assert.ok(index.includes('data-dr=')&&index.includes("paintDraws($('#modalBox'),D)"),'thiếu hiển thị nét viết trong lịch sử');
 });
 testCase('EDU-45: tự luận hỗ trợ nhận dạng tiếng Việt và lưu nội dung để phụ huynh xem',()=>{
   assert.ok(index.includes('window.SpeechRecognition||window.webkitSpeechRecognition'),'thiếu kiểm tra API giọng nói');
-  assert.ok(index.includes("recognition.lang='vi-VN'")&&index.includes('recognition.interimResults=true'),'thiếu cấu hình nhận dạng tiếng Việt');
+  assert.ok(index.includes("r.lang='vi-VN'")&&index.includes('r.interimResults=true'),'thiếu cấu hình nhận dạng tiếng Việt');
   assert.ok(index.includes('essayVoiceStatus')&&index.includes('Con đọc lại và sửa nếu cần trước khi nộp.'),'thiếu trạng thái xác nhận nội dung nhận dạng');
   assert.ok(index.includes("if(q.type==='essay')e.essay=String(got==null?'':got).slice(0,2000)"),'chưa lưu nội dung tự luận vào lịch sử');
   assert.ok(index.includes('Bài trả lời của con:'),'phụ huynh chưa xem được nội dung tự luận');

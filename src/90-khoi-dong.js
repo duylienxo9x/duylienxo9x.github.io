@@ -60,9 +60,10 @@ migIds();sync(1);Promise.all(Object.entries(SUBJ).map(([k,s])=>fetch(s.file).the
 if(TST)Object.assign(__cb,{ktQs,ktGo,ktRes,ktDue,wkCalc,wkAll,wkViec,parentWeek,nhDue,nhPick,nhGo,mAdd,loiOf,loiAll,loiPick,loiQs,loiGo,loiPa,parentLearn,mergeX,giveIt,asdMark,asdAll,gvList,gvLoad,tdParent,getPlan,exRows,exWeak,exHist,exOn,exTopic,nextMore,stepDone,parentAll:p=>{pvPage=p;parentAll()},parentSum,ALL:()=>ALL,open(id){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];closeModal();openUnit(id)},run(id,i){const u=Object.values(ALL).flat().find(x=>x.id===id);sub=subOf(u);DATA=ALL[sub];cur=u;play(i)},home(){closeModal();PLAN=null;show('home')},G,solve,review:()=>review(),notebook,parent,stickers,runPlan,placement,doInstall,steps:u=>nSteps(u),badges,bAll,bEarned,overLimit,tick:tickTime,addMin(n){const M=dayMin();M.s+=n*60;LW('shushi_mins',M);tickTime()},sub:s=>{mapOpen=true;sub=s;DATA=ALL[s];renderMap()}});
 hi();
 function nativeDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null,fin=[],par=[],end=[];
- return{start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='en-US';rec.interimResults=true;
-  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript;(r.isFinal?fin:par).slice().forEach(f=>f({text:t}))}};
-  rec.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e&&e.error))micErr=1};rec.onend=()=>end.slice().forEach(f=>f());rec.start();res()}catch(e){rej(e)}})},
+ return{start(){return new Promise((res,rej)=>{try{const m=rec=new R();rec.lang='en-US';rec.interimResults=true;
+  /* lượt cũ báo kết thúc muộn thì bỏ qua, kẻo tắt lượt mới */
+  rec.onresult=e=>{if(m!==rec)return;for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript;(r.isFinal?fin:par).slice().forEach(f=>f({text:t}))}};
+  rec.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e&&e.error))micErr=1};rec.onend=()=>m===rec&&end.slice().forEach(f=>f());rec.start();res()}catch(e){rej(e)}})},
   stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},
   onFinal(f){fin.push(f);return()=>{fin=fin.filter(x=>x!==f)}},onPartial(f){par.push(f);return()=>{par=par.filter(x=>x!==f)}},onEnd(f){end.push(f);return()=>{end=end.filter(x=>x!==f)}}}}
 if(!window.claude){dict=nativeDict();
@@ -85,7 +86,7 @@ if(window.claude&&claude.use){
 }
 }
 /* mở giấy nháp mà màn vẫn dài: cuộn để giấy nháp + đáp án nằm gọn trong màn */
-function fitScr(){setTimeout(()=>{fitPlay();const b=document.getElementById('scrBox');if(b&&b.firstChild&&document.documentElement.scrollHeight>(window.visualViewport?visualViewport.height:innerHeight)+2)b.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+function fitScr(){setTimeout(()=>{fitPlay();const b=document.getElementById('scrBox');if(b&&b.firstChild&&document.documentElement.scrollHeight>(window.visualViewport?visualViewport.height:innerHeight)+2){const q=document.querySelector('#stage .tq');b.style.scrollMarginTop=(q?q.offsetHeight+8:0)+'px';b.scrollIntoView({behavior:'smooth',block:'start'})}},80)}
 /* Vừa màn hình (19d): chọn mức co nhỏ nhất để màn làm bài không phải vuốt; vẫn dài thì giữ mức 3. */
 let fitB=0;
 function fitPlay(){const V=document.getElementById('playView');if(!V||fitB)return;fitB=1;const H=(window.visualViewport?visualViewport.height:innerHeight)+2;

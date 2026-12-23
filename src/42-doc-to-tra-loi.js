@@ -27,7 +27,7 @@ const gaCo=()=>!!(window.MediaRecorder&&window.indexedDB&&navigator.mediaDevices
 /* khung ghi âm dưới bài đọc. m={u,i,ti,w}: mã bài, chặng, tên bài đọc, số tiếng */
 function gaKhung(box,m){if(!box||!gaCo())return;let cu=0;/* bản vừa ghi trong lần đọc này: đọc lại thì thay */
  const con=()=>box.isConnected,ve=(h,cls)=>{if(!con())return false;box.className='gab '+(cls||'');box.innerHTML=h;return true};
- const moi=msg=>{if(!ve(`<button class="big gaR" id="gaGo">🎙️ Con đọc to</button><small>${msg||'Cú Bông ghi lại giọng con, đọc xong con và bố mẹ cùng nghe nhé.'}</small>`))return;$('#gaGo').onclick=ghi};
+ const moi=msg=>{if(!ve(`<button class="big gaR" id="gaGo">🎙️ Con đọc to</button><small ${msg?'':'class="gad0"'}>${msg||'Cú Bông ghi lại giọng con, đọc xong con và bố mẹ cùng nghe nhé.'}</small>`))return;$('#gaGo').onclick=ghi};
  const xong=(t,ms,nho)=>{if(!ve(`<div class="gat">⭐ Con đã đọc to ${gaLoi(ms)}${nho?'. Giọng con hơi nhỏ, lần sau đọc to hơn nhé':''}</div><div class="row"><button class="ghost" id="gaNg">▶ Nghe lại</button><button class="ghost" id="gaGo">🔁 Đọc lại</button></div>`,'ok'))return;
   $('#gaGo').onclick=ghi;$('#gaNg').onclick=e=>{const b=e.currentTarget;if(gaA)return gaDung();b.textContent='⏹ Dừng';gaPhat(t,()=>{b.textContent='▶ Nghe lại'})}};
  async function ghi(){if(gaBusy||lockOn)return;micStop();gaDung();stopSpeech();gaBusy=1;let huy=false,st=null,ket=()=>{};
