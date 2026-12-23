@@ -7,7 +7,9 @@ function lvBuoc(q){let E=[];try{solve(q).sol.forEach(t=>{const m=!/^Thử lại/
 /* bài làm bằng phép nhân, so sánh, đọc lịch... thì hai số trong đề không phải phép cộng, trừ: không mở đặt tính. Đề không có lời giải thì vẫn cho */
 function lvHop(q,a,b){let S=[];try{S=solve(q).sol}catch(e){}if(S.length<2&&/^Đáp án:/.test(S[0]||''))return true;
  return S.some(t=>[...t.matchAll(/(\d+) [+-] (\d+) =/g)].some(m=>m[1]===a&&m[2]===b||m[1]===b&&m[2]===a))}
-function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
+/* nháp TRỐNG (đề kiểm tra riêng, tự luận): con tự gõ cả hai số, dấu, kết quả; app không lấy số trong đề, không báo đúng sai */
+const nhapMoi=()=>({tr:1,n:['',''],op:'?',r:-1,res:['','',''],cy:['','',''],cc:2,f:0});
+function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
  let st=null,m;
  if(m=s.match(/^⬜ ([+-]) (\d+) = (\d+)/))st=[{n:[m[3],m[2]],op:m[1]==='+'?'-':'+'}];
@@ -15,10 +17,11 @@ function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  else if((m=[...s.matchAll(/(?:^|: )(\d+(?: [+-] \d+)+)/g)]).length){st=[];m.forEach(y=>{const t=y[1].split(' ');for(let k=1;k<t.length;k+=2)st.push({n:[k===1?t[0]:'',t[k+1]],op:t[k],r:k===1?-1:0})})}
  else if(gk){const n=(s.match(/\d+(?= cm| dm| m\b)/g)||s.match(/\d+/g)||[]).slice(0,4);if(n.length>1){st=[];for(let k=1;k<n.length;k++)st.push({n:[k===1?n[0]:'',n[k]],op:'+',r:k===1?-1:0})}}
  if(q.nocol)st=null;
- const free=!q.nocol&&!st&&!/⬜|chục|×|\d : \d|chia|mỗi|quy luật/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
+ if(trong)st=[nhapMoi()];
+ const free=!trong&&!q.nocol&&!st&&!/⬜|chục|×|\d : \d|chia|mỗi|quy luật/.test(s)&&(s.match(/\d+/g)||[]).length>=2;
  if(free){const n=s.match(/\d+/g).slice(0,2);st=lvBuoc(q)||(lvHop(q,n[0],n[1])?[{n,op:'?',free:true}]:null)}
  const R=q._scr||(q._scr={S:[]});if(R.st)st=R.st;else R.st=st;
- box.innerHTML=`<div class="scr"><div class="tabs">${st?'<button class="ghost on" data-t="c">🔢 Đặt tính</button>':''}<button class="ghost${st?'':' on'}" data-t="d">✍️ Vẽ tay</button><button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con chọn đáp án ở dưới nhé.</p></div>`;
+ box.innerHTML=`<div class="scr"><div class="tabs">${st?'<button class="ghost on" data-t="c">🔢 Đặt tính</button>':''}${trong&&q.type==='essay'?'':`<button class="ghost${st?'':' on'}" data-t="d">✍️ Vẽ tay</button>`}<button class="ghost" id="scrX">✖ Đóng nháp</button></div><div id="scrB"></div><p class="note" style="margin:0">Giấy nháp không chấm điểm. Tính xong con ${trong&&q.type!=='choice'?'ghi vào bài làm':'chọn đáp án'} ở dưới nhé.</p></div>`;
  const B=box.querySelector('#scrB'),tabs=box.querySelectorAll('[data-t]');
  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));t.dataset.t==='c'?colPad():drawPad()});
  box.querySelector('#scrX').onclick=()=>{box.innerHTML=''};
@@ -29,7 +32,23 @@ function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
  const prep=k=>{const p=st[k];
   const nums=p.n.map(x=>x||'0'),W=Math.max(...nums.map(x=>x.length)),r=p.op!=='-'?nums.reduce((t,x)=>t+ +x,0):nums.reduce((t,x,j)=>j?t-x:+x,0),RW=Math.max(W,String(Math.abs(r)).length);
   p.L=String(Math.abs(r)).length;if(!p.res||p.res.length!==RW){p.res=Array(RW).fill('');p.cy=Array(RW).fill('');p.cc=RW-1}};
- function colPad(){clearTimeout(tmr);noi();prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
+ /* ô đang gõ: f = 0 số thứ nhất, 1 số thứ hai, 2 kết quả */
+ function trongPad(){const p=st[si],W=3,DAU=wkNow()>=19?['+','-','×',':']:['+','-'],ky=o=>({'+':'＋','-':'−'})[o]||o,ten={'+':'cộng','-':'trừ','×':'nhân',':':'chia'};
+  const hang=(k,o)=>`<div class="crow">${o}${p.n[k].padStart(W,' ').split('').map((d,j)=>`<span class="cell${p.f===k&&j===W-1?' act':''}" data-h="${k}">${d.trim()}</span>`).join('')}</div>`;
+  const viec=p.f===0?'Con gõ số thứ nhất, rồi chọn dấu.':p.f===1?(p.op==='?'?'Con chọn dấu của phép tính.':'Con gõ số thứ hai, rồi bấm ＝.'):'Con viết kết quả, từ hàng đơn vị sang trái.';
+  B.innerHTML=`<div class="colw">${st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}">Phép ${k+1}${x.n[0]?': '+x.n[0]+(x.op==='?'?'':' '+ky(x.op)+' '+x.n[1]):''}</button>`).join('')}</div>`:''}<p class="viec" style="margin:0;font-weight:700">${viec}</p>
+   <div class="col"><div class="crow cy"><span></span>${p.cy.map((v,k)=>k<W-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${hang(0,'<span class="op"></span>')}${hang(1,`<span class="op">${p.op==='?'?'':ky(p.op)}</span>`)}<div class="cline"></div><div class="crow"><span class="op"></span>${p.res.map((d,k)=>`<span class="cell${p.f===2&&k===p.cc?' act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
+   <div class="row dau" style="gap:8px">${DAU.map(o=>`<button class="ghost${p.op===o?' on':''}" data-dau="${o}" aria-label="Dấu ${ten[o]}">${ky(o)}</button>`).join('')}<button class="ghost" data-bang="1" aria-label="Dấu bằng">＝</button></div>
+   <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div>
+   ${st.length<4?'<div class="row"><button class="ghost" id="themP">📄 Thêm một phép tính nữa</button></div>':''}</div>`;
+  const on=(s,f)=>B.querySelectorAll(s).forEach(b=>b.onclick=()=>{f(b.dataset);trongPad()});
+  on('[data-st]',d=>{si=+d.st});on('[data-h]',d=>{p.f=+d.h});on('[data-c]',d=>{p.f=2;p.cc=+d.c});on('[data-cy]',d=>{p.cy[+d.cy]=p.cy[+d.cy]?'':'1'});
+  on('[data-dau]',d=>{p.op=d.dau;if(p.f===0&&p.n[0])p.f=1});on('[data-bang]',()=>{p.f=2;p.cc=W-1});on('#themP',()=>{st.push(nhapMoi());si=st.length-1});
+  on('[data-k]',({k:d})=>{if(d==='c')return Object.assign(p,nhapMoi());
+   if(p.f<2){if(d==='x')p.n[p.f]=p.n[p.f].slice(0,-1);else if(p.n[p.f].length<W)p.n[p.f]=(p.n[p.f]==='0'?'':p.n[p.f])+d;return}
+   if(d==='x'){if(!p.res[p.cc]&&p.cc<W-1)p.cc++;p.res[p.cc]='';return}
+   p.res[p.cc]=d;if(p.cc>0)p.cc--})}
+ function colPad(){if(trong)return trongPad();clearTimeout(tmr);noi();prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
   const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
   const ob=p.op!=='×'?`<button class="opb" id="opb" aria-label="Đổi dấu">${p.op==='-'?'−':p.op==='?'?'?':'+'}</button>`:`<span class="op">${p.op}</span>`;
   const chips=st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}" ${k>si&&(x.r??0)>=0&&!xong(st[k-1])?'disabled':''}>Phép ${k+1}: ${x.n.some(v=>!v)?x.free?(x.n[0]||x.n[1])+' và kết quả phép '+k:'? '+x.op+' '+x.n[1]:x.free&&x.op==='?'?x.n.join(' và '):x.n[0]+' '+x.op+' '+x.n[1]}${xong(x)?' = '+val(x):''}</button>`).join('')}</div>`:'';
@@ -59,11 +78,11 @@ function scratch(box,q){const s=q.q||'',gk=/gấp khúc/.test(s);
 /* giấy nháp lưu lại cho bố mẹ xem: đặt tính gọn trong nhật ký (e.c), nét vẽ tay chỉ lưu trên máy (shushi_scr) */
 function paintStrokes(g,S){S.forEach(s=>{if(!s.length)return;g.beginPath();g.moveTo(s[0][0],s[0][1]);if(s.length<2)g.lineTo(s[0][0]+.1,s[0][1]);s.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.stroke()})}
 function scrPack(q){const R=q&&q._scr;if(!R)return null;
- const c=(R.st||[]).filter(p=>p.res&&p.res.some(Boolean)).map(p=>[p.n.map(x=>x||'0').join(','),p.op,p.res.map(x=>x||'_').join(''),(p.cy||[]).map(x=>x||'_').join('')].join('|')).join(';').slice(0,90);
+ const c=(R.st||[]).filter(p=>p.tr?p.n.some(Boolean)||p.res.some(Boolean):p.res&&p.res.some(Boolean)).map(p=>p.tr?[p.n.map(x=>x||'_').join(','),p.op==='?'?'':p.op,p.res.map(x=>x||'_').join('').replace(/^_+(?=.)/,''),p.cy.map(x=>x||'_').join('')].join('|'):[p.n.map(x=>x||'0').join(','),p.op,p.res.map(x=>x||'_').join(''),(p.cy||[]).map(x=>x||'_').join('')].join('|')).join(';').slice(0,90);
  const S=(R.S||[]).filter(x=>x.length),d=S.length?{w:R.w,h:R.h,s:S.map(x=>x.map(p=>p.join(',')).join(' ')).join('|').slice(0,9000)}:null;
  return c||d?{c,d}:null}
 function saveDraw(key,d){const D=LS('shushi_scr',{});D[key]=d;let K=Object.keys(D).sort((a,b)=>parseInt(a)-parseInt(b));while(K.length>150||(K.length>1&&JSON.stringify(D).length>6e5))delete D[K.shift()];LW('shushi_scr',D)}
-function colMini(c){return c.split(';').map(x=>{const[ns,op,res,cy]=x.split('|'),n=(ns||'').split(','),r=(res||'').replace(/_/g,' '),W=Math.max(r.length,...n.map(v=>v.length)),cl=v=>v.padStart(W,' ').split('').map(d=>`<span>${esc(d.trim())}</span>`).join('');
+function colMini(c){return c.split(';').map(x=>{const[ns,op,res,cy]=x.split('|'),n=(ns||'').replace(/_/g,' ').split(','),r=(res||'').replace(/_/g,' '),W=Math.max(r.length,...n.map(v=>v.length)),cl=v=>v.padStart(W,' ').split('').map(d=>`<span>${esc(d.trim())}</span>`).join('');
  return `<div class="col mini">${/1/.test(cy||'')?`<div class="crow cy"><span></span>${cl((cy||'').replace(/_/g,' '))}</div>`:''}${n.map((v,k)=>`<div class="crow"><span class="op">${k===n.length-1?(op==='-'?'−':esc(op||'')):''}</span>${cl(v)}</div>`).join('')}<div class="cline"></div><div class="crow"><span class="op"></span>${cl(r)}</div></div>`}).join('')}
 function paintDraws(box,D){box.querySelectorAll('canvas.rvd').forEach(cv=>{const d=D[cv.dataset.dr];if(!d)return;
  const S=String(d.s||'').split('|').map(t=>t.split(' ').map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&p.every(v=>!isNaN(v)))),P=S.flat();if(!P.length)return cv.remove();

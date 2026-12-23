@@ -73,6 +73,13 @@
 
 ## Các lần sửa
 
+### 2026-12-23 · Bản 2026-12-23e – Nháp trống cho đề Toán riêng, lời đọc thành phép tính (bố mẹ báo)
+- **Nháp:** mọi câu Toán trong Bài kiểm tra riêng (cả 20 đề HK1) có nút ✏️ Nháp. Nháp mở TRỐNG (`scratch(box,q,true)`, `trongPad`): con tự gõ hai số, dấu, kết quả, ô nhớ, tối đa 4 phép. Dấu × và : chỉ có từ tuần 19.
+- **Micro tự luận Toán:** "44 trừ 14 bằng" ghi thành "44 - 14 =" (`raPhepTinh`), cả số đọc bằng chữ. App không tự điền kết quả.
+- Thẻ bố mẹ chấm hiện cả nháp đặt tính của con (`r.np` trong `cb_es`). Con chỉ làm nháp vẫn nộp được.
+- **Quy tắc:** nháp của câu trong đề riêng và tự luận KHÔNG điền sẵn số hay dấu. Nháp của bài Toán khác giữ như cũ.
+- Kiểm thử: `node tests/v2/cong-cu/nhap-trong.js [thư mục ảnh]`.
+
 ### 2026-12-23 · Bản 2026-12-23d – Mạng yếu vẫn nghe ngay, tính nhẩm từng phép, nghỉ Tết, app tự ghi lỗi (bố mẹ nhờ tự rà soát và cải tiến 23/12)
 - **Lỗi:** mỗi câu đọc đều hỏi mạng trước dù máy đã có sẵn file: mạng chậm 3 giây thì con chờ 3 giây mỗi câu. Mạng treo (có sóng mà không tải được) thì app không mở. Nay câu đã nghe phát ngay từ máy, app mở bằng bản đã lưu sau 5 giây.
 - **Tính nhẩm:** việc 🧠 thêm tối đa 6 phép con hay quên hoặc đến hẹn. Trước đây app chỉ nhớ theo dạng ("cộng qua 10"), không biết con quên đúng 8 + 7. Căn cứ: Chương trình Toán lớp 2 (2018): cộng, trừ nhẩm trong phạm vi 20; vận dụng bảng nhân 2, 5. Bố mẹ xem ở Học tập, thẻ "⚡ Tính nhẩm từng phép".
