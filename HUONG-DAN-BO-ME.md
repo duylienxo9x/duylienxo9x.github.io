@@ -42,7 +42,7 @@ Tài liệu này hướng dẫn các thao tác giao bài và theo dõi việc h�
 
 - Con mở bài/đề được giao trên màn hình chính.
 - Với câu tự luận, con có thể dùng bàn phím; nếu giao diện câu hỏi hỗ trợ, con có thể viết trực tiếp hoặc trả lời bằng giọng nói.
-- Câu tự luận do bố mẹ chấm: mở Góc bố mẹ, thẻ **Bài chờ bố mẹ chấm**, bấm **Đạt** hoặc **Cần sửa**. Con không tự chấm được.
+- Câu tự luận do app chấm và cho điểm ngay. Bố mẹ xem ở Góc bố mẹ, thẻ **App đã chấm … bài tự luận hôm nay**; muốn sửa thì bấm **Đạt** hoặc **Cần sửa**. Bài viết ra vở ghi **Con tự soát** thì bố mẹ nên thỉnh thoảng xem lại vở.
 - Nếu chưa thấy kết quả, kiểm tra kết nối và trạng thái đồng bộ trên cả hai thiết bị.
 
 ## 6. Khi gặp sự cố

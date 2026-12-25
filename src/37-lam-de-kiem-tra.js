@@ -38,15 +38,15 @@ function cquiz(i){
  const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.say||q.q.replace(/_+/g,' chỗ trống '),after:q.after||q.ans,lang:q.lang||'vi',show:true,pic:q.lang==='en'&&mute('en')&&!audParts(q.say)?'<div class="psg">'+esc(q.say)+'</div>':q.psg&&u.psg?'<div class="psg"><b>'+esc(u.psg.t)+'</b> <span class="psh">(kéo để đọc tiếp)</span><br>'+esc(u.psg.x).replace(/\n/g,'<br>')+'</div>':q.pic}));
  const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total,points,totalPoints,pend})=>{
   if(assessment.finished||assessment.expired)return;assessment.finished=true;clearTimeout(assessment.timer);
-  if(total>0)saveCustomQuizResult(u.id,ok,total,false,points,totalPoints);const wt=pend?pend+' câu tự luận chờ bố mẹ chấm.':'';toast(total>0?(pend?'Phần máy chấm: ':'Con hoàn thành bài kiểm tra: ')+ok+'/'+total+' câu đúng · '+(Math.round((points/(totalPoints||1))*100)/10).toString().replace('.',',')+'/10 điểm.'+(wt?' '+wt:''):'Con đã nộp bài. '+wt);
+  if(total>0)saveCustomQuizResult(u.id,ok,total,false,points,totalPoints);const wt=pend?pend+' câu tự luận chưa soát.':'';toast(total>0?(pend?'Phần máy chấm: ':'Con hoàn thành bài kiểm tra: ')+ok+'/'+total+' câu đúng · '+(Math.round((points/(totalPoints||1))*100)/10).toString().replace('.',',')+'/10 điểm.'+(wt?' '+wt:''):'Con đã nộp bài. '+wt);
  }};
  activeCustomAssessment=assessment;
- /* hết giờ: tự nộp câu tự luận đang viết; câu tự luận không vào điểm (chỉ bố mẹ chấm). 10 phút cuối hiện số phút còn lại, còn 5 phút thì nhắc */
+ /* hết giờ: tự nộp câu tự luận đang viết; câu tự luận app chấm được thì vào điểm, chưa đọc được thì con soát ở trang chủ. 10 phút cuối hiện số phút còn lại, còn 5 phút thì nhắc */
  if(+u.timeLimit>0){const han=Date.now()+Math.max(1,+u.timeLimit)*6e4,lau=+u.timeLimit>=10;let nhac=0;
   const het=()=>{if(assessment.finished||assessment.expired)return;clearInterval(nhip);assessment.expired=true;if(assessment.nop)assessment.nop();
-   const T=qs.filter(q=>q.type!=='essay'),A=ACC&&ACC.u===u.id?ACC:{ok:0},pd=assessment.pend||0,sot=qs.length-T.length-pd;
-   if(T.length)saveCustomQuizResult(u.id,A.ok,T.length,true,A.points||0,T.reduce((a,q)=>a+(+q.points||10/qs.length),0));if(pd&&ACC)ACC.pd=pd;
-   toast('Đã hết thời gian.'+(T.length?' Kết quả: '+A.ok+'/'+T.length+' câu đúng.':'')+(pd?' '+pd+' câu tự luận đã nộp, chờ bố mẹ chấm.':'')+(sot>0?' Còn '+sot+' câu tự luận con chưa làm.':''));stepDone(i)};
+   const T=qs.filter(q=>q.type!=='essay'),A=ACC&&ACC.u===u.id?ACC:{ok:0},pd=assessment.pend||0,tl=assessment.tl||{n:0,p:0},cham=qs.length-pd,sot=cham-T.length-tl.n;/* bỏ trống thì 0 điểm, chỉ bài đã nộp chờ soát là chưa tính */
+   if(cham)saveCustomQuizResult(u.id,A.ok,cham,true,A.points||0,qs.reduce((a,q)=>a+(+q.points||10/qs.length),0)-(assessment.pendP||0));if(pd&&ACC)ACC.pd=pd;
+   toast('Đã hết thời gian.'+(cham?' Kết quả: '+A.ok+'/'+cham+' câu đúng.':'')+(pd?' '+pd+' câu tự luận đã nộp, con soát ở trang chủ để có điểm.':'')+(sot>0?' Còn '+sot+' câu tự luận con chưa làm.':''));stepDone(i)};
   const nhip=setInterval(()=>{if(assessment.finished||assessment.expired)return clearInterval(nhip);if(Date.now()>=han)return het();/* máy ngủ quá giờ rồi thức */const c=Math.ceil((han-Date.now())/6e4),e=$('#conGio');if(!lau||c>10||c<1)return;
    if(e)e.textContent='⏳ Còn '+c+' phút';else{const x=$('#stage .ask');if(x)x.insertAdjacentHTML('beforeend',' <span id="conGio">⏳ Còn '+c+' phút</span>')}
    if(c<=5&&!nhac){nhac=1;toast('⏳ Còn 5 phút nữa là hết giờ làm bài.');if(!dangDoc()&&!micCur)speak('Còn 5 phút nữa là hết giờ làm bài.','vi')}},1000);

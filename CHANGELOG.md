@@ -33,13 +33,13 @@
 - Kiểm thử: `tests/e2e.js` (bot bấm `#qNext, #fxStep, #fxGot, #fxOk, #fin, ...`). Đổi id nút thì sửa bot.
 
 - **Giao bài (từ 22a):** app tự giao hằng ngày; bài bố mẹ giao thêm đứng ĐẦU "Bài hôm nay" và KHÔNG ẩn bài, trò chơi, ôn tập khác (`screen.items` + `screen.at`, `gvList`, `giveIt`). Tạo đề không tự đổi chế độ. Chế độ "chỉ hiện bài được chọn" chỉ có hiệu lực trong ngày và tự tắt khi xong hoặc khi máy con chưa nhận được bài (`scMode`): máy con không bao giờ trống màn.
-- **Tự luận (từ 22a):** chỉ bố mẹ chấm, trong Góc bố mẹ (`cb_es`, `esCard`). Máy con không có nút Đạt, không thấy đáp án mẫu; câu chờ chấm không tính đúng/sai, không vào điểm.
+- **Tự luận (từ 25d, bố mẹ chốt 25/12/2026, thay quy tắc 22a):** app chấm và cho điểm ngay khi con nộp, bố mẹ chỉ theo dõi và sửa khi cần. Mã ở `src/39`. Toán: phép tính đúng 2/4, tính đúng 1/4, đáp số đúng 1/4 điểm của câu (`chamToan`, đối chiếu `sampleAnswer`). Viết tay hoặc làm ra giấy thì con gõ lại phép tính, đáp số (`tlHoiToan`), vì app không đọc được chữ viết tay. Tiếng Việt và câu không có phép tính mẫu: con tự soát theo hướng dẫn (`tlSoat`). Bài mẫu chỉ hiện SAU khi chấm (riêng nghe viết và câu không có phép tính mẫu hiện lúc soát). Lưu `cb_es`: `g` phần điểm, `by` `m` app / `s` con tự soát, `nx` nhận xét; bố mẹ sửa (`esMark`) thì bỏ `by`, điểm của cả đề đã lưu không đổi theo.
 - **Dữ liệu dài (từ 22a):** đề riêng, đề biến thể, tự luận đi qua kho riêng của Code-v5 (`syBlobs`, khoá q/m/e). KHÔNG đưa vào payload `x`: máy chủ bỏ giá trị dài. Id đề ≤ 8 ký tự (`nid`). Mã máy chủ: `tests/v2/cong-cu/gs-v5.js`. Sửa giao bài/đồng bộ thì chạy `node tests/v2/cong-cu/giao-bai-hai-may.js` (và `--v4`).
 - **Câu đọc hiểu (từ 22a):** phương án sai dài tương đương đáp án, để con không đoán theo độ dài.
 
 - **Cùng học Toán (từ 22d):** bài giảng tự chạy (`lnAuto`), con chạm "Dừng lại" được, tắt chung công tắc `shushi_anx`; chỉ còn 1 bài mẫu, câu thứ hai con tự làm qua `tquiz`. Rời màn phải gọi `lnStop()`.
 - **Bài hôm nay (từ 22d):** chặng Cùng học Toán luôn đi kèm chặng Luyện tập của bài đó trong cùng buổi.
-- **Tổng quan bố mẹ (từ 22d):** khoảng một màn hình điện thoại (hôm nay, bài chờ chấm, MỘT gợi ý có nút Giao), phần còn lại trong "Xem thêm" (`#pvSumMore`). Máy bố mẹ mở app là vào thẳng đây, phần học của con ẩn sau nút `#tdAll`.
+- **Tổng quan bố mẹ (từ 22d):** khoảng một màn hình điện thoại (hôm nay, bài tự luận app đã chấm, MỘT gợi ý có nút Giao), phần còn lại trong "Xem thêm" (`#pvSumMore`). Máy bố mẹ mở app là vào thẳng đây, phần học của con ẩn sau nút `#tdAll`.
 - **Câu tự viết phép tính (HK2):** `q.typ` + `q.sl` (nhiều ô, `slUI`), con tự gõ số và tự chọn dấu + − × :. `q.ans` là cả phép tính, tối đa 16 ký tự. Phép nhân viết đúng thứ tự SGK (số của mỗi nhóm trước, số nhóm sau); phép cộng viết đổi chỗ vẫn đúng (`q.alt`). Sai lần 1 chỉ báo lỗi cụ thể, không lộ đáp án. Bài t26–t34 luôn giữ ít nhất một dạng chọn đáp án (kiểm tra đầu vào, trò chơi cần).
 
 - **Thiết lập (Góc bố mẹ, từ 22g):** 5 mục là `<details class="pvsec">` gập sẵn, dòng nhỏ dưới tên mục báo tình trạng. Mục đang mở nhớ trong `pvOpen` để vẽ lại trang không tự gập; nút nhảy tới mục (`data-go`) phải mở mục đó. Giờ học đổi là tự lưu, chỉ ghi ô vừa đổi.
@@ -61,7 +61,7 @@
 - **Bản ghi giọng con (từ 23a):** chỉ nằm trong IndexedDB `cubong_ghi_am` của máy con. KHÔNG đưa vào đồng bộ, tệp sao lưu hay gửi đi đâu nếu bố mẹ chưa quyết định. Giữ 60 bản gần nhất, mỗi bản tối đa 4 phút. Đang ghi thì `micCur` là hàm dừng ghi, nên tay chỉ và lời nhắc tự im; đổi màn, khoá giờ, nghỉ mắt phải gọi `micStop()`.
 - **Cú Bông hỏi, con trả lời (từ 23a):** câu hỏi ở `ASK` (src/42), lấy đúng mẫu câu của Unit. Không chấm phát âm, không `logAns`, không tính đúng sai; con không bao giờ bị kẹt vì máy nghe nhầm. Nằm trong chặng Nói câu, KHÔNG phải chặng riêng, để bài đã xong không thành chưa xong. Thêm câu thì thu tiếng: `tests/build-audio.py` (Anh), `tests/build-cau-vi.js` (Việt).
 
-- **Luyện viết theo tuần (từ 23b):** `vw19`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng KHÔNG tự vào Bài hôm nay (`buildPlan` bỏ `lt` "Luyện viết"): bài này cần bố mẹ chấm nên bố mẹ giao hoặc con tự chọn mới làm.
+- **Luyện viết theo tuần (từ 23b):** `vw19`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng KHÔNG tự vào Bài hôm nay (`buildPlan` bỏ `lt` "Luyện viết"): bài này viết ra vở, mất nhiều thời gian nên bố mẹ giao hoặc con tự chọn mới làm.
 - **Bài đọc hiểu (từ 23b):** cả 35 tuần dài trên 100 tiếng, 6 câu, có bản ghi âm cả bài tra theo toàn văn. Sửa chữ trong bài thì phải ghi lại giọng.
 
 - **Kiểm tra tháng (từ 23c):** 16 câu so sánh cố định dạng và khoảng số (`KT_G`): ĐỪNG đổi các dạng này, đổi là không so được với lần trước. Câu mới học (tối đa 4) tính riêng. Mỗi câu một lần, không gợi ý, không báo đúng sai giữa chừng, cuối bài chữa như thường. Chênh dưới 3 câu không gọi là tiến bộ hay sút. Máy con không nói "thua lần trước". Mỗi tháng một lần, cách nhau ít nhất 21 ngày, thay việc ôn trong ngày; không tự giao trong mùa ôn thi; nhường đề bố mẹ giao.
@@ -71,11 +71,11 @@
 - **Tính nhẩm từng phép (từ 23d):** `shushi_tn` theo dõi từng phép cộng, trừ qua 10 và bảng nhân, chia 2, 5. Chỉ hỏi trong việc 🧠, tối đa 6 phép mỗi ngày, chỉ phép của bài đã luyện tập; KHÔNG đẩy hộp của dạng trong `shushi_mst`, không cho con thấy giờ.
 - **Tuần học và Tết (từ 23d):** `wkNow` không tính tuần có từ 3 ngày nghỉ Tết (`tetTuan`). Đổi tuần ra ngày thì dùng `tuanNgay`.
 
-- **Câu tự luận (từ 23f):** một chỗ làm bài `tuLuan` (src/38), con chọn Viết tay / Nói / Gõ, phần đang ẩn vẫn giữ và vẫn nộp. Hết giờ thì tự nộp phần đang viết (`assessment.nop`); câu tự luận KHÔNG tính vào điểm ở cả hai đường nộp. Vừa trả lời câu cuối là thôi tính giờ (`cuoi` trong tquiz), lời giải và phần chữa bài không bị cắt. Con bắt đầu viết là bật `QZ`.
+- **Câu tự luận (từ 23f):** một chỗ làm bài `tuLuan` (src/38), con chọn Viết tay / Nói / Gõ, phần đang ẩn vẫn giữ và vẫn nộp. Hết giờ thì tự nộp phần đang viết (`assessment.nop`); câu tự luận đã chấm thì VÀO điểm ở cả hai đường nộp (từ 25d), câu chưa chấm được (`pend`) thì không, con soát nốt ở trang chủ (`esSoat`). Vừa trả lời câu cuối là thôi tính giờ (`cuoi` trong tquiz), lời giải và phần chữa bài không bị cắt. Con bắt đầu viết là bật `QZ`.
 - **Nét viết tay (từ 23f):** lưu qua `netGon` (rút điểm thừa), không cắt ngang chuỗi: bố mẹ phải nhận đủ mọi nét con thấy.
 - **Micro tự luận (từ 23f):** gán `micCur`, chỉ một chỗ dừng (`dung`), gỡ bộ nghe cũ trước khi mở mới; con bấm Dừng thì chờ nhận nốt lời nói tối đa 1,5 giây, chữ tạm cũng được giữ; **ghi liên tục (từ 25a):** máy tự ngắt thì `mo` mở nghe tiếp, chỉ dừng khi con bấm Dừng, gõ, nộp, đổi cách làm, rời màn, im lặng 3 phút hoặc micro hỏng; chỉ đổi phần vừa nói thành phép tính, KHÔNG sửa chữ con đã gõ. Sửa `raPhepTinh` thì chạy `ba-dot-sua.js` (có danh sách câu văn thường không được đổi).
 - **Mở nháp (từ 23f):** đề bài dính ở đầu màn. Con gõ thừa số thì chỉ nhắc và rung nút, không điền thay. Nháp trống có số cột vừa hai số con gõ, ít nhất 2 (`nhapCot`, từ 25a); cột trăm của kết quả chỉ mọc khi con gõ thêm chữ số, KHÔNG hiện sẵn ô trống.
-- **Cần sửa (từ 23f):** con có nút "Làm lại câu này" (`esLai`), bài làm lại là một bài chờ chấm mới; bố mẹ nhắn được một câu (`r.m`), lời đang gõ dở giữ ở `esNh`; trang bố mẹ không tự vẽ lại khi đang gõ.
+- **Cần sửa (từ 23f):** con có nút "Làm lại câu này" (`esLai`), bài làm lại là một bài mới, app chấm luôn (từ 25d); bố mẹ nhắn được một câu (`r.m`), lời đang gõ dở giữ ở `esNh`; trang bố mẹ không tự vẽ lại khi đang gõ.
 
 - **Chỉ bước tiếp theo (từ 25b):** học xong cả bài thì màn chặng có dòng nhắc và tay chỉ vào nút "← Bản đồ" (`uXong`, chỉ khi vừa học xong, không phải lúc con mở lại bài cũ). Ôn xong hoặc xong cả bài mà còn đề bố mẹ giao chưa làm (`deCho`, `laDe`) thì màn chúc mừng mời "📝 Làm đề bố mẹ giao": con tự bấm, KHÔNG tự mở đề sau 5 giây (riêng khi đang chạy lần lượt Bài hôm nay thì vẫn tự sang như trước). Không mời khi giờ học còn lại không đủ làm đề (`exFit`). Bài luyện viết không tính là đề. Bài đã đủ sao mà bố mẹ giao làm lại thì chỉ vào chặng, KHÔNG báo "xong rồi".
 
@@ -84,6 +84,15 @@
 - **Mở app không che màn hình (từ 25c, bố mẹ chốt):** không bật bảng liệt kê việc khi mở app. Đầu trang báo còn mấy việc và việc nên làm trước (`nhacDraw`, `viecCon`), nút 🔊 Nghe (`#nhacDoc`), tay chỉ đúng việc đó. Thứ tự ưu tiên bài giao (`gvUT`): bài đang làm dở, rồi thứ tự bố mẹ giao, đề dài hơn giờ học còn lại để sau.
 
 ## Các lần sửa
+
+### 2026-12-25 · Bản 2026-12-25d – App tự chấm bài tự luận (bố mẹ yêu cầu)
+- **Toán:** con nộp là có điểm ngay, app nói con sai ở đâu (nhầm dấu, tính sai, sai đáp số) rồi cho xem bài giải mẫu. Con tách thành hai phép tính, đổi chỗ khi cộng, cộng lặp thay phép nhân đều được tính đúng. 40 bài giải mẫu trong đề đều chấm trọn điểm.
+- **Viết tay, làm ra giấy:** con gõ lại phép tính và đáp số bằng bàn phím số, app chấm luôn.
+- **Tiếng Việt:** nghe viết thì con so với bài mẫu, đếm chữ sai; viết đoạn thì con soát 4 ý. App ghi rõ "Con tự soát" để bố mẹ biết.
+- **Hết giờ, bỏ dở:** bài đọc được thì chấm luôn, chưa đọc được thì trang chủ của con có nút "Soát bài để có điểm". Bài cũ đang chờ mà con đã gõ đủ phép tính thì app chấm khi mở máy con.
+- **Bố mẹ:** thẻ "App đã chấm N bài tự luận hôm nay", có điểm và nhận xét; vẫn sửa được Đạt / Cần sửa và nhắn con.
+- **Quy tắc:** bố mẹ đã chấm thì app không ghi đè (`esCham` chỉ nhích `t` thêm 1). Hết giờ: câu tự luận bỏ trống tính 0 điểm như câu khác; bài đã nộp chờ soát thì chưa tính.
+- Chưa làm: câu lời giải và chữ viết tay app chưa đọc được, cần dịch vụ AI bên ngoài. Kiểm thử: `node tests/v2/cong-cu/cham-tu-luan.js`.
 
 ### 2026-12-25 · Bản 2026-12-25c – Bỏ bảng thông báo lúc mở app (bố mẹ góp ý)
 - Bảng cũ lặp lại danh sách đã có ở trang chủ, phải cuộn, con phải đọc và chọn giữa 4 nút; ở chế độ "chỉ hiện bài được chọn" còn kể cả việc không có trên trang. Nay thay bằng lời nhắn đầu trang + nút 🔊 + tay chỉ.

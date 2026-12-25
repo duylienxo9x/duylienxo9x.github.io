@@ -80,7 +80,7 @@ function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).len
  const go=$('#kidNoticeGo'),later=$('#kidNoticeLater');
  if(go)go.onclick=()=>{LW('shushi_kid_notice',null);renderToday();if(notice.kind==='custom'){const u=Object.values(ALL).flat().find(x=>x.id===notice.unitId);if(u){sub=subOf(u);DATA=ALL[sub]||[];cur=u;play(0)}else renderMap()}else if(notice.kind==='screen'&&scMode((X().screen&&X().screen.v)||{})==='tests'){renderMap()}else runPlan()};
  if(later)later.onclick=()=>{const seen=LS('shushi_kid_notice_seen',{});seen[notice.id]=1;LW('shushi_kid_notice_seen',seen);LW('shushi_kid_notice',null);renderToday()};
- {const b=$('#esSeen');if(b)b.onclick=()=>{LW('cb_es',esAll().map(x=>x.st!=null?Object.assign(x,{seen:1}):x));renderToday()};el.querySelectorAll('[data-lai]').forEach(b=>b.onclick=()=>esLai(b.dataset.lai))}
+ {const b=$('#esSeen');if(b)b.onclick=()=>{LW('cb_es',esAll().map(x=>x.st!=null?Object.assign(x,{seen:1}):x));renderToday()};el.querySelectorAll('[data-soat]').forEach(b=>b.onclick=()=>esSoat(b.dataset.soat));el.querySelectorAll('[data-lai]').forEach(b=>b.onclick=()=>esLai(b.dataset.lai))}
  el.querySelectorAll('[data-viec]').forEach(b=>{b.onclick=()=>runPlan(b.dataset.viec);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}});
  if($('#tdGo'))$('#tdGo').onclick=()=>more?goMore(more):all?review():runPlan();if($('#tdRev'))$('#tdRev').onclick=review}
 /* Xong Bài hôm nay: chặng mới kế tiếp theo đúng cách chọn của buildPlan, KHÔNG ghi vào kế hoạch ngày (22f) */

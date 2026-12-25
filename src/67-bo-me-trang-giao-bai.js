@@ -59,7 +59,7 @@ function tdParent(){const t=X().tp&&X().tp.v,kidSaid=role()==='parent'&&t&&t.d==
 /* hai chặng liền nhau của cùng một bài (Cùng học, Luyện tập) hiện chung một dòng */
 const tdRows=L=>L.reduce((R,x)=>{const k=x.why.lastIndexOf(' · '),h=k>0?x.why.slice(0,k):'',p=R[R.length-1];if(h&&p&&p.h===h){p.why+=' + '+x.why.slice(k+3);p.half=p.ok!==!!x.ok;p.ok=p.ok&&!!x.ok}else R.push({why:x.why,ok:!!x.ok,h});return R},[]);
 const tdHtml=()=>{const T=tdParent();return (T.note?`<p class="pvmu" style="margin:0 0 4px">${T.note}</p>`:'')+`<ol class="pvtd">${tdRows(T.L).map(x=>`<li>${x.ok?'✅':x.half?'◐':'⬜'} ${esc(x.why)}</li>`).join('')||'<li>Chưa có bài</li>'}</ol>`};
-function pvLive(){if($('#modal').classList.contains('hide'))return;const a=$('#gvGiven'),b=$('#pvToday');if(a&&pvPage==='assign'){a.innerHTML=gvListHtml();gvOn();if(b){b.innerHTML=gvWarn()+tdHtml();ptabsOn()}if(esWait().length!==+(a.dataset.es||0)&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))parentAll(1)}}
+function pvLive(){if($('#modal').classList.contains('hide'))return;const a=$('#gvGiven'),b=$('#pvToday');if(a&&pvPage==='assign'){a.innerHTML=gvListHtml();gvOn();if(b){b.innerHTML=gvWarn()+tdHtml();ptabsOn()}if(String(esDau())!==a.dataset.es&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))parentAll(1)}}
 function gvOn(){const B=$('#modalBox'),re=b=>{const id=b&&b.closest('#pvToan')&&(b.dataset.give||b.dataset.ungive),y=id?b.getBoundingClientRect().top:0;parentAll(1);if(id){const n=B.querySelector(`#pvToan [data-give="${id}"],#pvToan [data-ungive="${id}"]`);if(n){B.scrollTop+=n.getBoundingClientRect().top-y;n.focus({preventScroll:true})}}};mtOn(re);exCardOn();
  B.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>{if(giveIt(b.dataset.give)){toast(gvSaid('Đã giao. Bài đứng đầu danh sách của con.'));re(b)}});
  B.querySelectorAll('[data-regive]').forEach(b=>b.onclick=()=>{if(giveIt(b.dataset.regive,!!b.dataset.v)){toast(gvSaid('Đã giao lại.'));re()}});
@@ -80,7 +80,7 @@ function assignPage(w){const C=customLive().slice().reverse(),V=mathVariantData(
  ${exCard()}
  <div class="pcard" id="pvGive"><h4>➕ Giao thêm một bài</h4><p class="pvmu" style="margin:0 0 6px">Bấm ＋ Giao là xong. Bài đứng đầu “Bài hôm nay” của con, các bài khác vẫn còn.</p>
  <input id="gvQ" type="search" value="${esc(pvQ)}" placeholder="Tìm bài: tuần 16, đồng hồ, đề kiểm tra…" aria-label="Tìm bài để giao"><div id="gvRes">${gvResHtml()}</div>
- <h4 style="margin:12px 0 6px">📋 Đã giao</h4><div id="gvGiven" data-es="${esWait().length}">${gvListHtml()}</div></div>
+ <h4 style="margin:12px 0 6px">📋 Đã giao</h4><div id="gvGiven" data-es="${esDau()}">${gvListHtml()}</div></div>
  <div class="pcard" id="pvDe">${C.length||!PACK.length?`<h4>📝 Đề của bố mẹ (${C.length+PACK.length})</h4>`:''}${PACK.length?pvS('pvPk',(C.length?'📚 ':'📝 ')+PACK.length+' đề Toán HK1 '+(C.length?'có sẵn':'của bố mẹ'),'')+'<p class="pvmu" style="margin:0 0 6px">Vài câu trong đề thuộc sách học kì 2: khả năng xảy ra (câu 9) và đổi đề-xi-mét. Con sai những câu này là bình thường. “Câu 15 khó” là toán nâng cao, cần suy luận hoặc hai bước.</p>'+PACK.map(deRow).join('')+'</div></details>':''}${C.slice(0,4).map(deRow).join('')}${C.length>4?pvS('pvOld','Xem '+(C.length-4)+' đề nhập trước đó','Bấm để mở hết')+C.slice(4).map(deRow).join('')+'</div></details>':''}${C.length||PACK.length?'':'<p class="pvmu" style="margin:0 0 6px">Nhập từ file Word, dán chữ, hoặc tự soạn.</p>'}
  <button type="button" class="big" id="pvMake">Tạo đề riêng</button></div>
  <div class="pcard" id="pvToan">${mtHtml()}</div>`}

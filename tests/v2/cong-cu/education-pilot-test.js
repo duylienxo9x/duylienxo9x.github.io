@@ -401,11 +401,11 @@ testCase('EDU-43: Góc bố mẹ có lối vào Giao bài riêng và cuộn đú
   assert.ok(index.includes('id="pvAssign"'),'thiếu điểm đến Giao bài');
   assert.ok(index.includes('App tự giao bài mỗi ngày')&&index.includes('Giao thêm một bài')&&index.includes('data-give=')&&index.includes('Tạo đề riêng'),'thiếu hướng dẫn thao tác trong khu vực giao bài');
 });
-testCase('EDU-47: giao thêm bài không ẩn bài khác, chỉ bố mẹ chấm tự luận, đề đi qua kho riêng',()=>{
+testCase('EDU-47: giao thêm bài không ẩn bài khác, app chấm tự luận sau khi con nộp, đề đi qua kho riêng',()=>{
   assert.ok(!index.includes("cfg.mode='selected'"),'tạo đề không được tự chuyển sang chế độ chỉ bài được chọn');
   assert.ok(index.includes('function scMode(sc)')&&index.includes('viewMode=scMode(screenCfg)'),'thiếu chốt chống trống màn hình của con');
   const a=index.indexOf('function tuLuan('),block=index.slice(a,index.indexOf('function tquiz(',a));
-  assert.ok(a>0&&!block.includes('essayReview')&&!block.includes('sampleAnswer'),'máy con không được tự chấm hoặc xem đáp án mẫu khi nộp');
+  assert.ok(a>0&&!block.includes('essayReview')&&!block.includes('sampleAnswer'),'không được lộ đáp án mẫu trước khi con nộp');
   assert.ok(index.includes('const X_BIG={custom:1,qbank:1,mathVariants:1}')&&index.includes('function syBlobs(j)'),'đề phải đi qua kho riêng, không nằm trong gói cài đặt');
 });
 testCase('EDU-44: bài tự luận hỗ trợ viết tay cảm ứng và lưu nét viết',()=>{
