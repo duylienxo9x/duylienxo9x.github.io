@@ -119,7 +119,7 @@ function askLeave(go){if(!QZ){stopCustomAssessment();return go()}if($('#essayMic
 let nxT=null,uXong='';/* bài vừa học xong cả các chặng: tay chỉ mời về Bản đồ (25b) */
 function stepDone(i){QZ=0;micStop();lnStop();clearInterval(nxT);stopCustomAssessment();
  if(cur&&i>=0){prog[cur.id]=prog[cur.id]||[];if(!prog[cur.id][i])starToday();prog[cur.id][i]=true;save();truotXoa(cur.id,i);if(done(cur))asdMark(cur.id)}
- /* điểm của lần làm này: đề dùng điểm có trọng số (diem), chặng khác tính theo số câu; lời khen theo điểm (26a) */const AC=cur&&i>=0&&ACC&&ACC.u===cur.id&&ACC.i===i?ACC:{},DM=AC.ten!=null?AC.ten:AC.diem!=null?AC.diem:AC.n>=3?Math.round(AC.ok/AC.n*20)/2:null,thap=DM!=null&&DM<5,GH=AC.ghi||'';
+ /* điểm của lần làm này: đề dùng điểm có trọng số (diem), chặng khác tính theo số câu; lời khen theo điểm (26a) */const AC=cur&&i>=0&&ACC&&ACC.u===cur.id&&ACC.i===i?ACC:{},DM=AC.ten!=null?AC.ten:AC.diem!=null?AC.diem:AC.n>=3?Math.round(AC.ok/AC.n*20)/2:null,MY=AC.may!=null&&AC.may>=0?AC.may:DM,/* đề có bài con tự soát: nhận xét theo phần app chấm (26b) */thap=MY!=null&&MY<5,GH=AC.ghi||'';
  const PD=ACC&&ACC.pd||0,BR=cur&&i>=0&&ACC&&ACC.u===cur.id&&ACC.i===i&&(ACC.ten!=null||ACC.n>=3||ACC.q>=3)?bRecord(cur.id+':'+i,DM):null;ACC=null;
  const all=cur&&unitStars(cur)>=nSteps(cur);if(cur&&i>=0&&firstUndone(cur)<0)uXong=cur.id;const lg=cur?subOf(cur):sub,inPlan=PLAN&&planMark(i);
  const DK=!inPlan&&(i<0||firstUndone(cur)<0)?deCho():null,/* ôn xong hoặc xong cả bài mà còn đề bố mẹ giao: mời làm đề (25b) */nk=cur&&!inPlan&&!DK?firstUndone(cur):-1,P=inPlan?getPlan():null,pn0=P?P.items.findIndex(x=>!x.ok&&!PSKIP[planKey(x)]):-1,pn=pn0>=0?pn0:P?P.items.findIndex(x=>!x.ok&&!deMai(x)):-1;/* cùng cách chọn với runPlan */

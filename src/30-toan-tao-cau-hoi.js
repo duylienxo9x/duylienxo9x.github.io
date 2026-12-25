@@ -48,11 +48,11 @@ const G={
   ])
  }
 };
+function genQ(u){const g=pk(u.gen),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}
 /* bài học trước khi con biết cộng, trừ có nhớ (tuần 10, 12) thì số trong bài không cần nhớ (26b) */
 const CO_NHO=['thanh-phan','hon-kem','kg-lit','loi-van-nhieu','loi-van-it','loi-van-them','loi-van-bot'];
-function coNho(q){const m=String(q.q).match(/\d+/g),r=parseInt(q.ans,10);if(!m||m.length<2)return'';const a=Math.max(m[0],m[1]),b=Math.min(m[0],m[1]);return a+b===r&&r>20&&a%10+b%10>=10?'+':a-b===r&&a>20&&a%10<b%10?'-':''}
-CO_NHO.forEach(g=>{const f=G[g];if(f)G[g]=()=>{const w=Math.max(0,...((cur&&subOf(cur)==='toan'&&cur.weeks)||[]))||99;let q=f();for(let t=0;t<200&&(coNho(q)==='+'&&w<10||coNho(q)==='-'&&w<12);t++)q=f();return q}});
-function genQ(u){const g=pk(u.gen),q=G[g]();q.g=g;q.say=q.say||sayM(q.q);q.lang='vi';return q}
+function coNho(q){const m=String(q.q).match(/\d+/g),e=String(q.q).match(/=\s*(\d+)/),r=e?+e[1]:parseInt(q.ans,10);if(!m||m.length<2)return'';const a=Math.max(m[0],m[1]),b=Math.min(m[0],m[1]);return a+b===r&&r>20&&a%10+b%10>=10?'+':a-b===r&&a>20&&a%10<b%10?'-':''}
+CO_NHO.forEach(g=>{const f=G[g];if(f)G[g]=()=>{const w=Math.max(0,...((cur&&subOf(cur)==='toan'&&cur.weeks)||[]))||wkNow();let q=f();for(let t=0;t<200&&(coNho(q)==='+'&&w<10||coNho(q)==='-'&&w<12);t++)q=f();return q}});
 function genUniqueQs(u,n,accept){
  const out=[],seen=new Set();
  for(let i=0;i<n;i++){

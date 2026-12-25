@@ -64,12 +64,11 @@ function tlSoat(q,box,tra){const s=String(q.sampleAnswer||q.ans||''),nv=s.match(
  box.querySelectorAll('[data-muc]').forEach(b=>b.onclick=()=>{const c=chon[+b.dataset.muc];tra({g:c[1],by:'s',nx:(nv?'Nghe viết: ':'')+c[0]+'.'})});
  box.querySelectorAll('[data-yeu]').forEach(b=>b.onclick=()=>{const k=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',k);b.classList.toggle('on',k);b.textContent=(k?'✅ ':'⬜ ')+YEU[+b.dataset.yeu]});
  if(vd)$('#tlOk').onclick=()=>{const C=[...box.querySelectorAll('[data-yeu]')].map(b=>b.getAttribute('aria-pressed')==='true');/* chưa bấm ý nào: thường là con quên bấm, hỏi lại một lần (26b) */if(!C.some(Boolean)&&!box.dataset.hoi){box.dataset.hoi=1;const t='Con chưa bấm ý nào. Ý nào con làm được rồi thì con bấm vào nhé.';$('#tlNhac').textContent=t;return speak(t,'vi')}const th=TL_THIEU.map(socau).filter((_,k)=>!C[k]);tra({g:C.filter(Boolean).length/4,by:'s',nx:th.length?'Cần làm thêm: '+th.join('; ')+'.':'Đủ cả 4 ý.'})}}
-/* phần điểm con tự soát trong một lần làm đề h (26b): {p, t} điểm được và điểm tối đa; null nếu không có. Lấy từ bài tự luận đã lưu nên máy bố mẹ cũng tính được */
-function tuSoat(h){const M={};esAll().forEach(r=>{if(r.u===h.i&&r.by==='s'&&+r.p>0&&+r.c<=h.t+6e4&&+r.c>h.t-7*864e5)M[r.q]=r});const L=Object.values(M);return L.length?{p:L.reduce((a,r)=>a+r.g*r.p,0),t:L.reduce((a,r)=>a+ +r.p,0)}:null}
-/* điểm riêng phần app chấm, thang 10: dùng khi app chọn đề và nhận xét. Đề chỉ có bài viết con tự soát thì null */
-function diemMay(h){const S=tuSoat(h);if(!S)return h.s;const u=uById(h.i),T=((u&&u.questions)||[]).reduce((a,q)=>a+(+q.points||0),0),co=T-S.t;return co>0?Math.max(0,Math.min(10,(h.s/10*T-S.p)/co*10)):null}
-/* dòng nói rõ điểm gồm phần nào */
-function diemGhi(h){const S=tuSoat(h);if(!S)return'';const m=diemMay(h);return(m==null?'Bài viết':'App chấm '+vn(Math.round(m*10)/10)+'/10, bài viết')+' con tự soát '+tlDiem(S.p)+'/'+tlDiem(S.t)+' điểm.'}
+/* điểm riêng phần app chấm, thang 10 (26b): m ghi lúc nộp đề (m -1: đề chỉ có bài con tự soát). Dùng khi app chọn đề và nhận xét; không có m thì cả đề do app chấm */
+const diemMay=h=>h.m==null?h.s:h.m<0?null:h.m;
+/* sp, st: điểm được và điểm tối đa của các câu con tự soát trong lần làm này */
+const mayCham=(points,total,tl)=>!tl||!tl.st?null:total-tl.st>0?Math.round(Math.max(0,points-tl.sp)/(total-tl.st)*100)/10:-1;
+const diemGhi=(m,tl)=>m==null?'':(m<0?'Bài viết':'App chấm '+vn(m)+'/10, bài viết')+' con tự soát '+tlDiem(tl.sp)+'/'+tlDiem(tl.st)+' điểm.';
 const tlDiem=x=>String(Math.round(x*100)/100).replace('.',',');
 /* thẻ kết quả cho con: điểm, nhận xét, bài giải mẫu */
 function tlKetQua(q,k,p){const s=String(q.sampleAnswer||q.ans||''),toan=k.by==='m';return `<div class="hintbox tlkq"><b>${k.g===1?'🎉':k.g>=.5?'👍':'💪'} Con được ${tlDiem(k.g*p)}/${tlDiem(p)} điểm</b><p>${esc(k.nx)}</p>${toan&&k.g<1?`<p>Bài giải mẫu:<br>${esc(s.replace(/^Bài giải:\s*/,'')).replace(/(Đáp số:)/,'<br>$1')}</p>`:!toan&&/Ví dụ:/.test(s)?`<p>Bài tham khảo:<br>${esc(s.replace(/^[\s\S]*?Ví dụ:\s*/,''))}</p>`:''}${toan?'<small>Làm trên lớp, con nhớ viết cả câu lời giải nhé.</small>':''}</div>`}

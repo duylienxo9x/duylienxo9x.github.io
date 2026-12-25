@@ -53,7 +53,7 @@ function applyRemote(d){if(!d)return 0;let n=0;const al={};((X().custom&&X().cus
  if(d.p)for(const k in al)if(d.p[k]){d.p[al[k]]=(d.p[al[k]]||0)|d.p[k];delete d.p[k]}if(d.h){const sn={};d.h=d.h.filter(e=>{e.i=al[e.i]||e.i;const k=e.i+'|'+e.t;return sn[k]?0:(sn[k]=1)})}
  for(const k in d.p||{}){const a=prog[k]||[];for(let j=0;j<8;j++)if(d.p[k]>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}
  const S=scoresOf();for(const k in d.s||{})S[k]=Math.max(S[k]||0,+d.s[k]||0);
- const H=histOf(),seen=new Set(H.map(x=>x.i+'|'+x.t));(d.h||[]).forEach(o=>{const x={i:String(o&&o.i).slice(0,12),t:+o.t||0,s:+o.s||0,c:+o.c||0,q:+o.q||0,h:+o.h||0};if(!seen.has(x.i+'|'+x.t)){H.push(x);seen.add(x.i+'|'+x.t)}});H.sort((a,b)=>a.t-b.t);
+ const H=histOf(),seen=new Set(H.map(x=>x.i+'|'+x.t));(d.h||[]).forEach(o=>{const x={i:String(o&&o.i).slice(0,12),t:+o.t||0,s:+o.s||0,c:+o.c||0,q:+o.q||0,h:+o.h||0};if(o.m!=null&&Number.isFinite(+o.m))x.m=+o.m;if(!seen.has(x.i+'|'+x.t)){H.push(x);seen.add(x.i+'|'+x.t)}});H.sort((a,b)=>a.t-b.t);
  try{CB.set(KEY,JSON.stringify(prog));CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(H.slice(-200)))}catch(e){}
  if(d.n&&d.n.v&&(d.n.t||0)>nameT()){kid=d.n.v;try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(d.n.t))}catch(e){}hiLai()}
  return n}

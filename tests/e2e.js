@@ -74,7 +74,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (document.documentElement.scrollWidth > innerWidth + 2) return 'BUG:tràn ngang ' + document.documentElement.scrollWidth + 'px';
     for (const id of ['#qNext', '#fxStep', '#fxGot', '#fxOk', '#fin', '#next', '#go', '#sh', '#skip']) { const b = $(id); if (vis(b)) { b.click(); return 'click ' + id } }
     { const b = $('#tlBo') || $('[data-muc]') || ($('#tlSoat') && $('#tlOk')); if (vis(b)) { b.click(); return 'chấm tự luận' } }
-    { const b = $('#essayPaper'); if (vis(b)) { b.click(); return 'làm trên giấy' } }
+    { const v = $('#essayVo'), b = vis(v) ? v : $('#essayPaper'); if (vis(b)) { b.click(); return 'làm trên giấy' } }
     const said = $$('#stage button.ghost').find(b => vis(b) && /Con nói rồi/.test(b.textContent)); if (said) { said.click(); return 'nói rồi' }
     const mic = $$('#stage button.mic').find(vis); if (mic && !mic.dataset.t) { mic.dataset.t = 1; mic.click(); return 'mic' }
     const q = (window.__cb || {}).q || {};
