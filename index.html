@@ -434,7 +434,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-23f';
+const APPV='2026-12-25a';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -758,7 +758,7 @@ function openUnit(id){
 function setProg(n,of){stopSpeech();$('#progBar').style.width=Math.round(n/of*100)+'%';LIVE={t:Date.now(),u:cur?cur.id:'on',k:($('#playTitle').textContent||'').slice(0,24),n,of};qT0=Date.now()}
 /* bấm "← Quay lại" giữa bài (đã trả lời ít nhất 1 câu, chưa nhận sao) thì hỏi trước để không mất bài (từ 19b) */
 let QZ=0;
-function askLeave(go){if(!QZ){stopCustomAssessment();return go()}modal('<div class="confetti">🤔</div><h3>Con dừng bài đang làm?</h3><p>Bài đang làm dở sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');speak('Con muốn dừng bài đang làm à?','vi');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();QZ=0;PLAN=null;stopCustomAssessment();go()}}
+function askLeave(go){if(!QZ){stopCustomAssessment();return go()}if($('#essayMic'))micStop();modal('<div class="confetti">🤔</div><h3>Con dừng bài đang làm?</h3><p>Bài đang làm dở sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');speak('Con muốn dừng bài đang làm à?','vi');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();QZ=0;PLAN=null;stopCustomAssessment();go()}}
 let nxT=null;
 function stepDone(i){QZ=0;micStop();lnStop();clearInterval(nxT);stopCustomAssessment();
  if(cur&&i>=0){prog[cur.id]=prog[cur.id]||[];if(!prog[cur.id][i])starToday();prog[cur.id][i]=true;save();if(done(cur))asdMark(cur.id)}
@@ -1136,7 +1136,10 @@ function lvBuoc(q){let E=[];try{solve(q).sol.forEach(t=>{const m=!/^Thử lại/
 function lvHop(q,a,b){let S=[];try{S=solve(q).sol}catch(e){}if(S.length<2&&/^Đáp án:/.test(S[0]||''))return true;
  return S.some(t=>[...t.matchAll(/(\d+) [+-] (\d+) =/g)].some(m=>m[1]===a&&m[2]===b||m[1]===b&&m[2]===a))}
 /* nháp TRỐNG (đề kiểm tra riêng, tự luận): con tự gõ cả hai số, dấu, kết quả; app không lấy số trong đề, không báo đúng sai */
-const nhapMoi=()=>({tr:1,n:['',''],op:'?',r:-1,res:['','',''],cy:['','',''],cc:2,f:0});
+const nhapMoi=()=>({tr:1,n:['',''],op:'?',r:-1,res:['',''],cy:['',''],cc:1,f:0});
+/* số cột của nháp trống: vừa hai số con gõ (ít nhất 2 cột). Cột trăm chỉ mọc khi con gõ thêm một chữ số nữa vào kết quả, nên ô thừa không làm con rối và không lộ đáp án */
+function nhapCot(p){const k=p.res.findIndex(Boolean),W=Math.max(2,p.n[0].length,p.n[1].length,k<0?0:p.res.length-k);
+ while(p.res.length<W){p.res.unshift('');p.cy.unshift('');p.cc++}while(p.res.length>W){p.res.shift();p.cy.shift();p.cc--}return W}
 function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
  let st=null,m;
@@ -1162,11 +1165,11 @@ function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
   p.L=String(Math.abs(r)).length;if(!p.res||p.res.length!==RW){p.res=Array(RW).fill('');p.cy=Array(RW).fill('');p.cc=RW-1}};
  /* ô đang gõ: f = 0 số thứ nhất, 1 số thứ hai, 2 kết quả */
  let nhac='';/* con gõ thừa số vì quên bấm dấu hoặc ＝: nhắc và rung nút, không điền thay con */
- function trongPad(){const p=st[si],W=3,TOI=wkNow()>=19?999:100,DAU=wkNow()>=19?['+','-','×',':']:['+','-'],ky=o=>({'+':'＋','-':'−'})[o]||o,ten={'+':'cộng','-':'trừ','×':'nhân',':':'chia'};
-  const hang=(k,o)=>`<div class="crow">${o}${p.n[k].padStart(W,' ').split('').map((d,j)=>`<span class="cell${p.f===k&&j===W-1?' act':''}" data-h="${k}">${d.trim()}</span>`).join('')}</div>`;
+ function trongPad(){const p=st[si],W=nhapCot(p),SO=Math.max(2,p.n[0].length,p.n[1].length),TOI=wkNow()>=19?999:100,RMAX=TOI>100?4:3,DAU=wkNow()>=19?['+','-','×',':']:['+','-'],ky=o=>({'+':'＋','-':'−'})[o]||o,ten={'+':'cộng','-':'trừ','×':'nhân',':':'chia'};
+  const hang=(k,o)=>`<div class="crow">${o}${p.n[k].padStart(W,' ').split('').map((d,j)=>d===' '&&(j<W-SO||p.n[k]&&p.f!==k)?'<span></span>':`<span class="cell${p.f===k&&j===W-1?' act':''}" data-h="${k}">${d.trim()}</span>`).join('')}</div>`;
   const viec=p.f===0?'Con gõ số thứ nhất, rồi chọn dấu.':p.f===1?(p.op==='?'?'Con chọn dấu của phép tính.':'Con gõ số thứ hai, rồi bấm ＝.'):'Con viết kết quả, từ hàng đơn vị sang trái.';
   B.innerHTML=`<div class="colw">${st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}">Phép ${k+1}${x.n[0]?': '+x.n[0]+(x.op==='?'?'':' '+ky(x.op)+' '+x.n[1]):''}</button>`).join('')}</div>`:''}<p class="viec" style="margin:0;font-weight:700">${nhac||viec}</p>
-   <div class="col"><div class="crow cy"><span></span>${p.cy.map((v,k)=>k<W-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${hang(0,'<span class="op"></span>')}${hang(1,`<span class="op">${p.op==='?'?'':ky(p.op)}</span>`)}<div class="cline"></div><div class="crow"><span class="op"></span>${p.res.map((d,k)=>`<span class="cell${p.f===2&&k===p.cc?' act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
+   <div class="col"><div class="crow cy"><span></span>${p.cy.map((v,k)=>k<W-1&&k>=W-SO?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${hang(0,'<span class="op"></span>')}${hang(1,`<span class="op">${p.op==='?'?'':ky(p.op)}</span>`)}<div class="cline"></div><div class="crow"><span class="op"></span>${p.res.map((d,k)=>`<span class="cell${p.f===2&&k===p.cc?' act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
    <div class="row dau" style="gap:8px">${DAU.map(o=>`<button class="ghost${p.op===o?' on':''}" data-dau="${o}" aria-label="Dấu ${ten[o]}">${ky(o)}</button>`).join('')}<button class="ghost" data-bang="1" aria-label="Dấu bằng">＝</button></div>
    <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div>
    ${st.length<4?'<div class="row"><button class="ghost" id="themP">📄 Thêm một phép tính nữa</button></div>':''}</div>`;
@@ -1175,9 +1178,10 @@ function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
   on('[data-st]',d=>{si=+d.st});on('[data-h]',d=>{p.f=+d.h});on('[data-c]',d=>{p.f=2;p.cc=+d.c});on('[data-cy]',d=>{p.cy[+d.cy]=p.cy[+d.cy]?'':'1'});
   on('[data-dau]',d=>{p.op=d.dau;if(p.f===0&&p.n[0])p.f=1});on('[data-bang]',()=>{p.f=2;p.cc=W-1});on('#themP',()=>{st.push(nhapMoi());si=st.length-1});
   on('[data-k]',({k:d})=>{if(d==='c')return Object.assign(p,nhapMoi());
-   if(p.f<2){if(d==='x')p.n[p.f]=p.n[p.f].slice(0,-1);else{const m=(p.n[p.f]==='0'?'':p.n[p.f])+d;if(m.length>W||+m>TOI)nhac=p.f?'Con xong số thứ hai chưa? Bấm ＝ rồi viết kết quả.':'Con xong số thứ nhất chưa? Chọn dấu rồi gõ số thứ hai.';else p.n[p.f]=m}return}
+   if(p.f<2){if(d==='x')p.n[p.f]=p.n[p.f].slice(0,-1);else{const m=(p.n[p.f]==='0'?'':p.n[p.f])+d;if(+m>TOI)nhac=p.f?'Con xong số thứ hai chưa? Bấm ＝ rồi viết kết quả.':'Con xong số thứ nhất chưa? Chọn dấu rồi gõ số thứ hai.';else p.n[p.f]=m}return}
    if(d==='x'){if(!p.res[p.cc]&&p.cc<W-1)p.cc++;p.res[p.cc]='';return}
-   p.res[p.cc]=d;if(p.cc>0)p.cc--})}
+   if(p.cc<0){if(W>=RMAX)return;p.res.unshift(d);p.cy.unshift('');return}/* gõ tiếp sau ô ngoài cùng: mọc thêm một cột bên trái */
+   p.res[p.cc]=d;if(p.cc>0||/[+×?]/.test(p.op))p.cc--})}
  function colPad(){if(trong)return trongPad();clearTimeout(tmr);noi();prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
   const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
   const ob=p.op!=='×'?`<button class="opb" id="opb" aria-label="Đổi dấu">${p.op==='-'?'−':p.op==='?'?'?':'+'}</button>`:`<span class="op">${p.op}</span>`;
@@ -1725,8 +1729,19 @@ const PT_D='(?:một|hai|ba|bốn|tư|năm|sáu|bảy|bẩy|tám|chín)',PT_DV='
  PT_SO='(?:\\d+(?:[.,]\\d+)*|'+PT_CHU+')(?![\\p{L}\\d])',PT_DON='(?:\\s*(?:cm|dm|mm|km|kg|m|g|lít|l|giờ|phút|ngày|đồng|quả|cái|quyển|cuốn|viên|bông|con|bạn|chiếc|que|tờ|hộp|bút|kẹo|bánh)(?![\\p{L}\\d]))?',
  PT_DAU='(?:(?:dấu\\s+)?(?:cộng(?:\\s+(?:với|thêm))?|trừ(?:\\s+(?:đi|cho|bớt))?|nhân(?:\\s+với)?|chia(?:\\s+cho)?)|thêm|bớt(?:\\s+đi)?|[-+−–×x:])',
  PT_BANG='(?:bằng(?![\\p{L}])|=|(?:là|còn)(?=\\s+(?:\\d|'+PT_CHU+')))',
- PT_RE=new RegExp('(?<![\\p{L}\\d]|[\\d][.,]|(?:lớp|câu|bài|ý|phần)\\s+)'+PT_SO+PT_DON+'(?:[.,]?\\s*'+PT_DAU+'\\s*'+PT_SO+PT_DON+')+(?:[.,]?\\s*'+PT_BANG+'[.,]?(?:\\s*'+PT_SO+'(?!\\s*'+PT_DAU+'(?![\\p{L}])))?)?','giu');
-function raPhepTinh(t){return String(t||'').normalize('NFC').replace(PT_RE,(m,o,ca)=>{const bang=/bằng|=|(?:^|\s)(?:là|còn)\s/i.test(m);
+ PT_RE=new RegExp('(?<![\\p{L}\\d]|[\\d][.,]|(?:lớp|câu|bài|ý|phần)\\s+)'+PT_SO+PT_DON+'(?:[.,]?\\s*'+PT_DAU+'[.,]?\\s*'+PT_SO+PT_DON+')+(?:[.,]?\\s*'+PT_BANG+'[.,]?(?:\\s*'+PT_SO+'(?!\\s*'+PT_DAU+'(?![\\p{L}])))?)?','giu');
+/* máy hay nghe nhầm "cộng" thành "có", "trừ" thành "từ"... Chỉ đổi lại khi chữ đó đứng giữa hai số, cả đoạn có "bằng" ở cuối và không dính vào lời văn đằng trước ("hộp 1 có 5 quả" giữ nguyên) */
+const PT_NHAM={'có':'cộng','công':'cộng','cọng':'cộng','cổng':'cộng','cũng':'cộng','từ':'trừ','chừ':'trừ','trư':'trừ','chữ':'trừ'},PT_NH='(?:'+Object.keys(PT_NHAM).join('|')+')',
+ PT_NRE=new RegExp('(?<![\\p{L}\\d]|\\d[.,])'+PT_SO+PT_DON+'(?:[.,]?\\s*(?:'+PT_NH+'|'+PT_DAU+')[.,]?\\s*'+PT_SO+PT_DON+')+(?=[.,]?\\s*(?:=|bằng(?![\\p{L}])(?!\\s+nhau)))','giu'),
+ PT_TRUOC=new RegExp('(?:^|[.,:;=?!\\n]|(?<![\\p{L}])(?:là|bằng|tính|lấy|có|cm|dm|m|km|kg|lít|(?:bằng|=)[.,]?\\s+'+PT_SO+PT_DON+'))\\s*$','iu'),
+ PT_LAP=new RegExp('(?<![\\p{L}])(?:bằng|=)[.,]?\\s+(?:('+PT_SO+')[.,]?\\s+)?(?=(?:bằng|=)[.,]?\\s+('+PT_SO+')(?!\\s*'+PT_DAU+'))','giu'),ptSo=x=>/\d/.test(x)?x:String(chuRaSo(x));
+/* từ 3 số trở lên nối toàn chữ nghe nhầm thì chắc chắn là phép tính; 2 số thì phải cùng đơn vị ("1 giờ có 60 phút" giữ nguyên) và không dính lời văn đằng trước */
+function ptSua(t){const nh=()=>new RegExp('(?<![\\p{L}])'+PT_NH+'(?![\\p{L}])','giu');
+ return t.replace(PT_LAP,(m,a,b)=>{if(!a)return'';const x=ptSo(a),y=ptSo(b);return x===y||x.length===1&&y.length>1&&y[0]===x?'':m})/* con ngập ngừng: "bằng. Bằng ba. Bằng 34" → "bằng 34" */
+ .replace(PT_NRE,(m,o,ca)=>{const N=(m.match(nh())||[]).length;if(!N)return m;const D=[...m.matchAll(new RegExp('(?<![\\p{L}\\d])'+PT_SO+'('+PT_DON+')','giu'))].map(x=>x[1].trim().toLowerCase()),deu=D.every(d=>d===D[0]),cuoi=D.slice(0,-1).every(d=>!d);
+  if(D.length>2?!(N>1&&(deu||cuoi)||PT_TRUOC.test(ca.slice(0,o))):!(deu&&PT_TRUOC.test(ca.slice(0,o))))return m;return m.replace(nh(),w=>PT_NHAM[w.toLowerCase()])})
+ .replace(/(?<![\p{L}])(?:góp|gặp|gắp)(?= khúc(?![\p{L}]))/gu,'gấp')}
+function raPhepTinh(t){return ptSua(String(t||'').normalize('NFC')).replace(PT_RE,(m,o,ca)=>{const bang=/bằng|=|(?:^|\s)(?:là|còn)\s/i.test(m);
   if(!bang&&(!/cộng|trừ|nhân|chia/i.test(m)||/thêm|bớt/i.test(m)||/nhân|chia/i.test(m)&&/^\s+\p{L}/u.test(ca.slice(o+m.length))))return m;/* "chia hai nhóm" là lời văn, không phải phép tính */
   return m.replace(new RegExp('(?<![\\p{L}\\d])'+PT_CHU+'(?![\\p{L}\\d])','giu'),chuRaSo).replace(/dấu\s+(?=cộng|trừ|nhân|chia)/gi,'').replace(/cộng(\s+(với|thêm))?/gi,'+').replace(/trừ(\s+(đi|cho|bớt))?/gi,'-').replace(/nhân(\s+với)?/gi,'×').replace(/chia(\s+cho)?/gi,':').replace(/thêm/gi,'+').replace(/bớt(\s+đi)?/gi,'-').replace(/bằng|(?<=\s)(là|còn)(?=\s)/gi,'=')
    .replace(/[−–]/g,'-').replace(/x/gi,'×').replace(/[.,](?!\d)|(?<!\d)[.,]/g,' ').replace(/\s*([-+×:=])\s*/g,' $1 ').replace(/\s+/g,' ').trim()})
@@ -1751,10 +1766,12 @@ const tuLuanHTML=()=>`<div id="ansArea"><div class="tlc" role="group" aria-label
  <div class="pcard" id="tlNoi" style="padding:10px;text-align:center"><button class="ghost" id="essayMic">🎙️ Nói câu trả lời</button><div id="essayVoiceStatus" class="note" role="status" aria-live="polite">Con bấm nút rồi nói. Chữ hiện ở ô dưới, con sửa lại được.</div></div>
  <textarea id="essayAnswer" rows="3" placeholder="Bài làm của con" style="width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:12px;margin-top:8px"></textarea>
  <div class="row" style="margin-top:8px"><button class="big" id="submitEssay">Nộp bài để bố mẹ chấm</button><button class="ghost" id="essayPaper">Con làm trên giấy</button></div></div>`;
+/* ẩn app hay tắt màn hình thì tắt micro ngay */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('#essayMic'))micStop()});
 /* A: {q, xong(chữ), khoa()}. Trả về {nop}: tự nộp phần đang viết khi hết giờ */
 function tuLuan({q,toan,khoa,xong}){const area=$('#essayAnswer'),mic=$('#essayMic'),st=$('#essayVoiceStatus'),R=q._scr||(q._scr={S:[]}),dang=()=>{QZ=1};
  const B=bangVe($('#essayCanvas'),R.S,dang);$('#essayClear').onclick=()=>B.xoa();
- let rec=null,cho=0,goc='',tho='',hien=null;const NOI='🎙️ Nói câu trả lời';
+ let rec=null,cho=0,goc='',tho='',hien=null,nghe=0,hong=0;const NOI='🎙️ Nói câu trả lời';
  /* một chỗ dừng duy nhất: gỡ bộ nghe cũ để kết quả đến muộn không ghi đè chữ con vừa sửa */
  const dung=(loi)=>{const r=rec;rec=null;clearTimeout(cho);cho=0;if(micCur===dung)micCur=null;if(r){r.onstart=r.onresult=r.onerror=r.onend=null;try{r.stop()}catch(e){}}if(mic.isConnected){mic.textContent=NOI;mic.classList.remove('nghe');if(typeof loi==='string')st.textContent=loi}};
  const chon=k=>{tlCach=k;if(k!=='noi')dung();$('#ansArea').querySelectorAll('[data-tl]').forEach(b=>{b.classList.toggle('on',b.dataset.tl===k);b.setAttribute('aria-pressed',b.dataset.tl===k)});$('#tlVe').classList.toggle('hide',k!=='ve');$('#tlNoi').classList.toggle('hide',k!=='noi');area.classList.toggle('hide',k==='ve'&&!area.value.trim());if(k==='ve')B.dat()};
@@ -1765,14 +1782,18 @@ function tuLuan({q,toan,khoa,xong}){const area=$('#essayAnswer'),mic=$('#essayMi
  mic.onclick=()=>{if(rec&&!cho){cho=setTimeout(het,1500);mic.textContent=NOI;mic.classList.remove('nghe');st.textContent='Đang ghi nốt lời con nói…';try{rec.stop()}catch(e){het()}return}if(rec)dung();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){st.textContent='Máy này chưa nghe được giọng nói. Con chọn Viết tay hoặc Gõ nhé.';return}
   micStop();stopSpeech();/* nói tiếp thì nối vào lời thô lần trước, để "44 trừ" rồi "14 bằng 30" vẫn thành phép tính; con đã sửa tay thì giữ nguyên chữ con sửa */
   if(hien===null||area.value!==hien){goc=area.value.trim();tho=''}
-  let r;try{r=rec=new SR();r.lang='vi-VN';r.continuous=false;r.interimResults=true;const truoc=tho;
-   r.onstart=()=>{mic.textContent='⏹ Dừng nói';mic.classList.add('nghe');st.textContent='Cú Bông đang nghe. Con nói rõ ràng rồi bấm dừng nhé.'};
-   r.onresult=e=>{let chac='',tam='';for(let k=0;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)chac+=t;else tam+=t}
-    const noi=x=>[truoc,x.trim()].filter(Boolean).join(' '),d=x=>toan?raPhepTinh(x):x;tho=noi(chac+' '+tam);dang();area.value=hien=[goc,d(tho)].filter(Boolean).join(' ');st.textContent=chac?'Con đọc lại và sửa nếu cần trước khi nộp.':'Đang nghe…'};
-   r.onerror=e=>dung(/not-allowed|service/.test(e.error)?'Chưa được cấp quyền micro. Hãy cho phép micro hoặc dùng cách viết khác.':'Chưa nghe rõ. Con nói lại hoặc dùng cách viết khác.');r.onend=()=>{if(rec===r)het()};micCur=dung;r.start()}catch(e){dung('Không mở được micro. Con chọn Viết tay hoặc Gõ nhé.')}};
+  nghe=Date.now();hong=0;micCur=dung;mic.textContent='⏹ Dừng nói';mic.classList.add('nghe');st.textContent='Cú Bông đang nghe. Con cứ nói hết bài, xong thì bấm Dừng nói nhé.';mo(SR)};
+ /* ghi liên tục: máy tự ngắt khi con ngừng nói một lúc thì mở nghe tiếp ngay, chỉ dừng khi con bấm Dừng, gõ, nộp, đổi cách làm, rời màn, hoặc im lặng 3 phút.
+    Android để continuous=false vì bật lên thì Chrome trả lặp lại các chữ đã nghe */
+ const mo=SR=>{const truoc=tho,luc=Date.now();let co=false,r;try{r=rec=new SR();r.lang='vi-VN';r.continuous=!/Android/i.test(navigator.userAgent);r.interimResults=true;
+   r.onresult=e=>{const L=[];for(let k=0;k<e.results.length;k++)L.push(e.results[k][0].transcript.trim());co=true;hong=0;nghe=Date.now();lastAct=nghe;
+    tho=[truoc,...L].filter(Boolean).join(' ');dang();area.value=hien=[goc,toan?raPhepTinh(tho):tho].filter(Boolean).join(' ');area.scrollTop=area.scrollHeight;st.textContent=cho?'Đang ghi nốt lời con nói…':'Đang nghe… Con đọc lại và sửa nếu cần trước khi nộp.'};
+   r.onerror=e=>{if(rec===r&&/not-allowed|service|audio-capture|language/.test(e.error))dung('Chưa được cấp quyền micro. Hãy cho phép micro hoặc dùng cách viết khác.')};/* im lặng, mất mạng thoáng qua: onend mở lại */
+   r.onend=()=>{if(rec!==r)return;if(cho||document.hidden||Date.now()-nghe>18e4)return het();hong=co||Date.now()-luc>2000?0:hong+1;if(hong>4)return dung('Micro đang không nghe được. Con bấm nút nói lại, hoặc chọn Viết tay, Gõ nhé.');
+    setTimeout(()=>{if(rec===r&&!cho)mo(SR)},hong*300)};r.start()}catch(e){dung('Không mở được micro. Con chọn Viết tay hoặc Gõ nhé.')}};
  const co=()=>area.value.trim()||R.S.some(x=>x.length)||(scrPack(q)||{}).c;
  const nop=chu=>{if(khoa()||!chu&&!co())return false;dung();const ve=R.S.some(x=>x.length);xong(chu||area.value.trim()||(ve?'':'Con chỉ làm ở phần nháp.'),ve);return true};
- $('#submitEssay').onclick=()=>{if(!nop()&&!khoa()){const t='Con viết, nói hoặc gõ bài làm rồi hãy nộp nhé.';$('#fb').textContent=t;speak(t,'vi')}};
+ $('#submitEssay').onclick=()=>{if(!nop()&&!khoa()){dung();const t='Con viết, nói hoặc gõ bài làm rồi hãy nộp nhé.';$('#fb').textContent=t;speak(t,'vi')}};
  $('#essayPaper').onclick=()=>nop('Con trình bày lời giải trên giấy.'+(area.value.trim()?' '+area.value.trim():''));
  return{nop:()=>nop()}}
 function tquiz(i,qs,pass,meta){const assessment=pass&&typeof pass==='object'?pass:null;let n=0,ok=0,points=0,fixed=0,hU=0;const totalPoints=qs.reduce((a,q)=>a+(+q.points||0),0)||10,HL=hintMax(qs.length);if(cur&&i>=0)ACC={u:cur.id,i,ok:0,n:0};const mt=meta&&meta.variant?LIM.practice:(pass||i<0)?LIM.test:LIM.practice,miss=[],isT=q=>!q.show&&subOf(cur||{id:'t'})==='toan',deT=!!assessment&&subOf(cur||{id:'t'})==='toan';/* đề kiểm tra riêng môn Toán: có nháp trống, không có gợi ý */
@@ -1788,8 +1809,8 @@ function tquiz(i,qs,pass,meta){const assessment=pass&&typeof pass==='object'?pas
   if(n>=qs.length){const pd=assessment&&assessment.pend||0,result={ok,total:qs.length-pd,points,totalPoints:Math.max(0,totalPoints-(assessment&&assessment.pendP||0)),pend:pd};if(pd&&ACC)ACC.pd=pd;if(assessment&&typeof assessment.onComplete==='function')assessment.onComplete(result);if(meta&&typeof meta.onComplete==='function')meta.onComplete(result);if(meta&&meta.variant)cur=null;if(pass&&typeof pass!=='object'&&ok<pass){modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu. Cần ${pass} câu để nhận sao. Thử lại nhé!</p><button class="big" id="mOk">Làm lại</button>`);$('#mOk').onclick=()=>{closeModal();tchallenge(i)};return}if(meta&&meta.need&&ok<meta.need)return starMiss(i,ok,qs.length,meta.need);return stepDone(i)}
   setProg(n,qs.length);const q=qs[n];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,sl:q.sl,num:!!q.num};if(n>0)setTimeout(()=>{if(!micCur)speak(q.say,q.lang)},250);
   $('#stage').innerHTML=`<div class="ask">${esc(q.section||"Câu hỏi")} · Câu ${n+1}/${qs.length}${q.points?" · "+String(q.points).replace(".",",")+" điểm":""}</div>${examImageHtml(q)}${q.pic?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc ${q.lang==='vi'&&q.show?'':'đề'}</button>${!q.col&&!q.show&&subOf(cur||{id:'t'})==='toan'?'<button class="ghost" id="scrBtn">✏️ Nháp</button><button class="ghost" id="hintBtn">💡 Gợi ý (còn '+Math.max(0,HL-hU)+')</button>':deT&&!q.col?'<button class="ghost" id="scrBtn">✏️ Nháp</button>':''}</div><div id="hintBox"></div><div id="scrBox"></div>${q.col||q.typ?'<div id="ansArea"></div>':q.type==='short_answer'?dienHTML(q):q.type==='essay'?tuLuanHTML():q.num?numPad():`<div class="topts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${/^\p{Extended_Pictographic}\uFE0F?$/u.test(o)?'<span class="e">'+o+'</span>':esc(o)}</button>`).join('')}</div>`}<div class="heard" id="fb"></div>`;
-  if(q.col||q.typ){if(q.col)$('#stage').querySelector('.mpic')?.remove();let tr=false,cw=0;$('#ansArea').hintGate=()=>useHint();colUI(q,$('#ansArea'),(okk,got)=>{if(!got||q._done)return;if(!tr&&!q._lg){q._lg=1;logAns(q,got,okk,0)}else if(q._lg===1){q._lg=2;logAgain(q,got,okk)}if(okk){if(tquiz.lk===q)return;tquiz.lk=q;yes();if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.col?'Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans:'Đúng rồi! Đáp án là '+q.ans+(q.unit?' '+q.unit:''),'vi');cuoi();n++;doiDoc(1800,next)}else{tr=true;beep(false);if(++cw>=mt){q._done=1;reveal(q,got)}else {const e=q.typ?errWhy(q,got):null;$('#fb').textContent=(e?'Gần được rồi! '+e.t:(q.typ&&!q.sl?'Chưa đúng, con sửa lại số nhé':'Chưa đúng, ô đỏ cần sửa')+'.')+(mt-cw===1?' (còn 1 lần)':'')+' Bấm 💡 Gợi ý nếu cần nhé!';if(e)speak(e.t,'vi')}}});$('#again').onclick=()=>speak(q.say,q.lang);if(!q.typ)return;$('#ansArea').querySelector('#hint')?.remove()}
-  $('#again').onclick=()=>speak(q.say,q.lang);if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q,deT&&!!q.show);fitScr()};
+  if(q.col||q.typ){if(q.col)$('#stage').querySelector('.mpic')?.remove();let tr=false,cw=0;$('#ansArea').hintGate=()=>useHint();colUI(q,$('#ansArea'),(okk,got)=>{if(!got||q._done)return;if(!tr&&!q._lg){q._lg=1;logAns(q,got,okk,0)}else if(q._lg===1){q._lg=2;logAgain(q,got,okk)}if(okk){if(tquiz.lk===q)return;tquiz.lk=q;yes();if(!tr)ok++;$('#fb').textContent='Đúng rồi! 🎉';speak(q.col?'Đúng rồi! '+q.col.a+(q.col.op==='+'?' cộng ':' trừ ')+q.col.b+' bằng '+q.ans:'Đúng rồi! Đáp án là '+q.ans+(q.unit?' '+q.unit:''),'vi');cuoi();n++;doiDoc(1800,next)}else{tr=true;beep(false);if(++cw>=mt){q._done=1;reveal(q,got)}else {const e=q.typ?errWhy(q,got):null;$('#fb').textContent=(e?'Gần được rồi! '+e.t:(q.typ&&!q.sl?'Chưa đúng, con sửa lại số nhé':'Chưa đúng, ô đỏ cần sửa')+'.')+(mt-cw===1?' (còn 1 lần)':'')+' Bấm 💡 Gợi ý nếu cần nhé!';if(e)speak(e.t,'vi')}}});$('#again').onclick=()=>{if(q.type==='essay')micStop();speak(q.say,q.lang)};if(!q.typ)return;$('#ansArea').querySelector('#hint')?.remove()}
+  $('#again').onclick=()=>{if(q.type==='essay')micStop();speak(q.say,q.lang)};if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q,deT&&!!q.show);fitScr()};
   if($('#hintBtn'))$('#hintBtn').onclick=()=>{if(!q._h&&!useHint())return;const s=solve(q);$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(s.hint)}</b></div>`;speak(s.hint,'vi')};let tried=false,wrongN=0,lk=false;
   const pickA=(o,b)=>{
    if(assessment&&assessment.expired)return;if(lk)return;if(!tried)logAns(q,o,o===q.ans,0);else logAgain(q,o,o===q.ans);if(o===q.ans){lk=true;b.classList.add('ok');yes();if(!tried)ok++;if(assessment){points+=(+q.points||10/qs.length);if(ACC){ACC.ok=ok;ACC.points=points;}}$('#fb').textContent='Đúng rồi! 🎉';speak(q.after||'Đúng rồi!',q.after?q.lang:'vi');cuoi();n++;doiDoc(1300,next)}

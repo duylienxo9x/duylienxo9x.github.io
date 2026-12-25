@@ -8,7 +8,10 @@ function lvBuoc(q){let E=[];try{solve(q).sol.forEach(t=>{const m=!/^Thử lại/
 function lvHop(q,a,b){let S=[];try{S=solve(q).sol}catch(e){}if(S.length<2&&/^Đáp án:/.test(S[0]||''))return true;
  return S.some(t=>[...t.matchAll(/(\d+) [+-] (\d+) =/g)].some(m=>m[1]===a&&m[2]===b||m[1]===b&&m[2]===a))}
 /* nháp TRỐNG (đề kiểm tra riêng, tự luận): con tự gõ cả hai số, dấu, kết quả; app không lấy số trong đề, không báo đúng sai */
-const nhapMoi=()=>({tr:1,n:['',''],op:'?',r:-1,res:['','',''],cy:['','',''],cc:2,f:0});
+const nhapMoi=()=>({tr:1,n:['',''],op:'?',r:-1,res:['',''],cy:['',''],cc:1,f:0});
+/* số cột của nháp trống: vừa hai số con gõ (ít nhất 2 cột). Cột trăm chỉ mọc khi con gõ thêm một chữ số nữa vào kết quả, nên ô thừa không làm con rối và không lộ đáp án */
+function nhapCot(p){const k=p.res.findIndex(Boolean),W=Math.max(2,p.n[0].length,p.n[1].length,k<0?0:p.res.length-k);
+ while(p.res.length<W){p.res.unshift('');p.cy.unshift('');p.cc++}while(p.res.length>W){p.res.shift();p.cy.shift();p.cc--}return W}
 function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
  /* các phép đặt tính của đề: chuỗi "a ± b ± c" tính lần lượt; đề tìm số ⬜ đổi sang phép tìm; gấp khúc cộng 3 số; còn lại 2 số đầu, bé tự đổi dấu */
  let st=null,m;
@@ -34,11 +37,11 @@ function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
   p.L=String(Math.abs(r)).length;if(!p.res||p.res.length!==RW){p.res=Array(RW).fill('');p.cy=Array(RW).fill('');p.cc=RW-1}};
  /* ô đang gõ: f = 0 số thứ nhất, 1 số thứ hai, 2 kết quả */
  let nhac='';/* con gõ thừa số vì quên bấm dấu hoặc ＝: nhắc và rung nút, không điền thay con */
- function trongPad(){const p=st[si],W=3,TOI=wkNow()>=19?999:100,DAU=wkNow()>=19?['+','-','×',':']:['+','-'],ky=o=>({'+':'＋','-':'−'})[o]||o,ten={'+':'cộng','-':'trừ','×':'nhân',':':'chia'};
-  const hang=(k,o)=>`<div class="crow">${o}${p.n[k].padStart(W,' ').split('').map((d,j)=>`<span class="cell${p.f===k&&j===W-1?' act':''}" data-h="${k}">${d.trim()}</span>`).join('')}</div>`;
+ function trongPad(){const p=st[si],W=nhapCot(p),SO=Math.max(2,p.n[0].length,p.n[1].length),TOI=wkNow()>=19?999:100,RMAX=TOI>100?4:3,DAU=wkNow()>=19?['+','-','×',':']:['+','-'],ky=o=>({'+':'＋','-':'−'})[o]||o,ten={'+':'cộng','-':'trừ','×':'nhân',':':'chia'};
+  const hang=(k,o)=>`<div class="crow">${o}${p.n[k].padStart(W,' ').split('').map((d,j)=>d===' '&&(j<W-SO||p.n[k]&&p.f!==k)?'<span></span>':`<span class="cell${p.f===k&&j===W-1?' act':''}" data-h="${k}">${d.trim()}</span>`).join('')}</div>`;
   const viec=p.f===0?'Con gõ số thứ nhất, rồi chọn dấu.':p.f===1?(p.op==='?'?'Con chọn dấu của phép tính.':'Con gõ số thứ hai, rồi bấm ＝.'):'Con viết kết quả, từ hàng đơn vị sang trái.';
   B.innerHTML=`<div class="colw">${st.length>1?`<div class="row stp" style="gap:6px;flex-wrap:wrap">${st.map((x,k)=>`<button class="ghost${k===si?' on':''}" data-st="${k}">Phép ${k+1}${x.n[0]?': '+x.n[0]+(x.op==='?'?'':' '+ky(x.op)+' '+x.n[1]):''}</button>`).join('')}</div>`:''}<p class="viec" style="margin:0;font-weight:700">${nhac||viec}</p>
-   <div class="col"><div class="crow cy"><span></span>${p.cy.map((v,k)=>k<W-1?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${hang(0,'<span class="op"></span>')}${hang(1,`<span class="op">${p.op==='?'?'':ky(p.op)}</span>`)}<div class="cline"></div><div class="crow"><span class="op"></span>${p.res.map((d,k)=>`<span class="cell${p.f===2&&k===p.cc?' act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
+   <div class="col"><div class="crow cy"><span></span>${p.cy.map((v,k)=>k<W-1&&k>=W-SO?`<button data-cy="${k}" aria-label="Ghi nhớ">${v}</button>`:'<span></span>').join('')}</div>${hang(0,'<span class="op"></span>')}${hang(1,`<span class="op">${p.op==='?'?'':ky(p.op)}</span>`)}<div class="cline"></div><div class="crow"><span class="op"></span>${p.res.map((d,k)=>`<span class="cell${p.f===2&&k===p.cc?' act':''}" data-c="${k}">${d}</span>`).join('')}</div></div>
    <div class="row dau" style="gap:8px">${DAU.map(o=>`<button class="ghost${p.op===o?' on':''}" data-dau="${o}" aria-label="Dấu ${ten[o]}">${ky(o)}</button>`).join('')}<button class="ghost" data-bang="1" aria-label="Dấu bằng">＝</button></div>
    <div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="x" aria-label="Xoá">⌫</button><button data-k="c" aria-label="Xoá hết">🧽</button></div>
    ${st.length<4?'<div class="row"><button class="ghost" id="themP">📄 Thêm một phép tính nữa</button></div>':''}</div>`;
@@ -47,9 +50,10 @@ function scratch(box,q,trong){const s=q.q||'',gk=/gấp khúc/.test(s);
   on('[data-st]',d=>{si=+d.st});on('[data-h]',d=>{p.f=+d.h});on('[data-c]',d=>{p.f=2;p.cc=+d.c});on('[data-cy]',d=>{p.cy[+d.cy]=p.cy[+d.cy]?'':'1'});
   on('[data-dau]',d=>{p.op=d.dau;if(p.f===0&&p.n[0])p.f=1});on('[data-bang]',()=>{p.f=2;p.cc=W-1});on('#themP',()=>{st.push(nhapMoi());si=st.length-1});
   on('[data-k]',({k:d})=>{if(d==='c')return Object.assign(p,nhapMoi());
-   if(p.f<2){if(d==='x')p.n[p.f]=p.n[p.f].slice(0,-1);else{const m=(p.n[p.f]==='0'?'':p.n[p.f])+d;if(m.length>W||+m>TOI)nhac=p.f?'Con xong số thứ hai chưa? Bấm ＝ rồi viết kết quả.':'Con xong số thứ nhất chưa? Chọn dấu rồi gõ số thứ hai.';else p.n[p.f]=m}return}
+   if(p.f<2){if(d==='x')p.n[p.f]=p.n[p.f].slice(0,-1);else{const m=(p.n[p.f]==='0'?'':p.n[p.f])+d;if(+m>TOI)nhac=p.f?'Con xong số thứ hai chưa? Bấm ＝ rồi viết kết quả.':'Con xong số thứ nhất chưa? Chọn dấu rồi gõ số thứ hai.';else p.n[p.f]=m}return}
    if(d==='x'){if(!p.res[p.cc]&&p.cc<W-1)p.cc++;p.res[p.cc]='';return}
-   p.res[p.cc]=d;if(p.cc>0)p.cc--})}
+   if(p.cc<0){if(W>=RMAX)return;p.res.unshift(d);p.cy.unshift('');return}/* gõ tiếp sau ô ngoài cùng: mọc thêm một cột bên trái */
+   p.res[p.cc]=d;if(p.cc>0||/[+×?]/.test(p.op))p.cc--})}
  function colPad(){if(trong)return trongPad();clearTimeout(tmr);noi();prep(si);const p=st[si],nums=p.n,RW=p.res.length,res=p.res,cy=p.cy;
   const row=(n,o)=>`<div class="crow">${o||'<span class="op"></span>'}${n.padStart(RW,' ').split('').map(d=>`<span>${d.trim()}</span>`).join('')}</div>`;
   const ob=p.op!=='×'?`<button class="opb" id="opb" aria-label="Đổi dấu">${p.op==='-'?'−':p.op==='?'?'?':'+'}</button>`:`<span class="op">${p.op}</span>`;

@@ -73,11 +73,17 @@
 
 - **Câu tự luận (từ 23f):** một chỗ làm bài `tuLuan` (src/38), con chọn Viết tay / Nói / Gõ, phần đang ẩn vẫn giữ và vẫn nộp. Hết giờ thì tự nộp phần đang viết (`assessment.nop`); câu tự luận KHÔNG tính vào điểm ở cả hai đường nộp. Vừa trả lời câu cuối là thôi tính giờ (`cuoi` trong tquiz), lời giải và phần chữa bài không bị cắt. Con bắt đầu viết là bật `QZ`.
 - **Nét viết tay (từ 23f):** lưu qua `netGon` (rút điểm thừa), không cắt ngang chuỗi: bố mẹ phải nhận đủ mọi nét con thấy.
-- **Micro tự luận (từ 23f):** gán `micCur`, chỉ một chỗ dừng (`dung`), gỡ bộ nghe cũ trước khi mở mới; con bấm Dừng thì chờ nhận nốt lời nói tối đa 1,5 giây, chữ tạm cũng được giữ; chỉ đổi phần vừa nói thành phép tính, KHÔNG sửa chữ con đã gõ. Sửa `raPhepTinh` thì chạy `ba-dot-sua.js` (có danh sách câu văn thường không được đổi).
-- **Mở nháp (từ 23f):** đề bài dính ở đầu màn. Con gõ thừa số thì chỉ nhắc và rung nút, không điền thay.
+- **Micro tự luận (từ 23f):** gán `micCur`, chỉ một chỗ dừng (`dung`), gỡ bộ nghe cũ trước khi mở mới; con bấm Dừng thì chờ nhận nốt lời nói tối đa 1,5 giây, chữ tạm cũng được giữ; **ghi liên tục (từ 25a):** máy tự ngắt thì `mo` mở nghe tiếp, chỉ dừng khi con bấm Dừng, gõ, nộp, đổi cách làm, rời màn, im lặng 3 phút hoặc micro hỏng; chỉ đổi phần vừa nói thành phép tính, KHÔNG sửa chữ con đã gõ. Sửa `raPhepTinh` thì chạy `ba-dot-sua.js` (có danh sách câu văn thường không được đổi).
+- **Mở nháp (từ 23f):** đề bài dính ở đầu màn. Con gõ thừa số thì chỉ nhắc và rung nút, không điền thay. Nháp trống có số cột vừa hai số con gõ, ít nhất 2 (`nhapCot`, từ 25a); cột trăm của kết quả chỉ mọc khi con gõ thêm chữ số, KHÔNG hiện sẵn ô trống.
 - **Cần sửa (từ 23f):** con có nút "Làm lại câu này" (`esLai`), bài làm lại là một bài chờ chấm mới; bố mẹ nhắn được một câu (`r.m`), lời đang gõ dở giữ ở `esNh`; trang bố mẹ không tự vẽ lại khi đang gõ.
 
 ## Các lần sửa
+
+### 2026-12-25 · Bản 2026-12-25a – Micro ghi liên tục, nháp vừa số ô (bố mẹ báo)
+- **Micro tự luận:** nghe liên tục tới khi con bấm Dừng nói. Trước đây con ngừng một nhịp là micro tự tắt.
+- **Nghe nhầm:** "10 có 7 có 17 bằng" ghi thành "10 + 7 + 17 =" (cả "từ" thành trừ), chỉ khi chữ đứng giữa hai số, cuối có "bằng" và không dính lời văn đằng trước (`ptSua`). "bằng. Bằng ba. Bằng 34" ghi thành "= 34". "góp khúc" thành "gấp khúc".
+- **Nháp trống:** 17 + 17 chỉ còn 2 cột ô. Kết quả có 3 chữ số thì con gõ tiếp, ô thứ ba tự mọc bên trái.
+- Kiểm thử: `ba-dot-sua.js`, `nhap-trong.js`.
 
 ### 2026-12-23 · Bản 2026-12-23f – Sửa lỗi sau đánh giá độc lập (bố mẹ chọn "Sửa cả ba đợt")
 - **Mất bài:** hết giờ làm đề, bấm Quay lại ở câu tự luận đầu tiên, viết tay dài bị cắt khi lưu, bài đọc hiểu bị cắt mấy dòng cuối trên điện thoại. Có dòng "⏳ Còn … phút" trong 10 phút cuối và lời nhắc khi còn 5 phút.
