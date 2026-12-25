@@ -7,7 +7,7 @@ const exCfg=()=>(X().ex&&X().ex.v)||{},exOk=v=>/^20\d\d-\d\d-\d\d$/.test(v||''),
 const dNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)},exLeft=(s,t)=>dNo(exDate(s))-dNo(t||Date.now());
 const exOn=t=>{if(exCfg().off)return false;const L=PV_SUB.map(s=>exLeft(s,t));return Math.max(...L)>=0&&Math.min(...L)<=28};
 const exKey=()=>PV_SUB.map(s=>dNo(exDate(s))).join('.');
-const exMin=u=>+u.timeLimit||({w:20,k:30}[u.id[0]==='v'?u.id[1]:'']||(u.id[0]==='k'?15:25));
+const exMin=u=>{const S=doGet(u);return S&&S.con?Math.ceil(S.con/6e4):exMin0(u)},exMin0=u=>+u.timeLimit||({w:20,k:30}[u.id[0]==='v'?u.id[1]:'']||(u.id[0]==='k'?15:25));
 /* còn đủ giờ làm trọn đề trước khi khoá (đang làm thì được thêm 5 phút); lockAt 0 = không khoá */
 const exFit=u=>role()==='parent'||!lockAt()||minsToday()+exMin(u)<=lockAt()+5;
 /* các đề đã làm: {id: ngày gần nhất}, lần gần nhất và điểm gần nhất từng môn (tính cả đề bố mẹ giao) */
@@ -33,9 +33,9 @@ const exWhy=(u,i)=>{const n={toan:'Toán',tv:'Tiếng Việt',en:'Tiếng Anh'}[
 /* việc của hôm nay trong mùa ôn thi; noEx: hôm nay không ra đề */
 function examPlan(noEx){const H=exHist(),mk=(u,i,o)=>Object.assign({s:subOf(u),u:u.id,i,why:exWhy(u,i)},(prog[u.id]||[])[i]?{re:1}:{},o),B=buildPlan(1),cap=(role()==='parent'?+TL().l:lockAt()?lockAt()-minsToday():0)||45;let left=cap-5;
  const out=[],add=L=>{L=L.filter(Boolean);if(L.length&&left>=5*L.length){out.push(...L);left-=5*L.length}},kt=ktPlan(2)/* chỉ khi bố mẹ giao */,e=noEx||kt?null:exPick(H,Date.now()),cl=B.filter(x=>x.cl),of=s=>B.filter(x=>x.s===s&&!x.rev&&!x.cl),rev=B.filter(x=>x.rev);
- if(e&&exFit(e)){out.push(mk(e,0,{ex:1}));left=cap-5-exMin(e)-5*cl.length;out.push(...cl);/* bài ở lớp bố mẹ chọn luôn có mặt, đứng sau đề */PV_SUB.filter(s=>s!==subOf(e)).forEach(s=>add(of(s)));add([nhPick()]);/* nhớ lại từ: đứng cuối, chỉ khi còn giờ */return out}
+ if(e&&exFit(e)){out.push(mk(e,0,{ex:1}));left=cap-5-exMin(e)-5*cl.length;out.push(...cl);/* bài ở lớp bố mẹ chọn luôn có mặt, đứng sau đề */PV_SUB.filter(s=>s!==subOf(e)).forEach(s=>s==='toan'?add(of(s)):of(s).forEach(x=>add([x])));add([nhPick()]);/* nhớ lại từ: đứng cuối, chỉ khi còn giờ */return out}
  const near=PV_SUB.filter(s=>exLeft(s)>=0).sort((a,b)=>exLeft(a)-exLeft(b)),light=near.length&&exLeft(near[0])<=1,W=exWeak().filter(r=>(light?exLeft(subOf(r.u))===exLeft(near[0]):exLeft(subOf(r.u))>=0)&&!B.some(x=>x.u===r.u.id)),a=W[0],b=a&&(W.find(r=>subOf(r.u)!==subOf(a.u))||W[1]),it=r=>[r&&mk(r.u,r.i)];
- if(kt){out.push(kt);left-=KT_M}out.push(...cl);left-=5*cl.length;const lk=kt?null:loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add([nhPick()]);add(of('toan'));add(of('tv'));add(of('en'))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
+ if(kt){out.push(kt);left-=KT_M}out.push(...cl);left-=5*cl.length;const lk=kt?null:loiPick(s=>light?exLeft(s)===exLeft(near[0]):exLeft(s)>=0);add(it(a));if(lk)add([lk]);/* luyện đúng lỗi đứng sau bài yếu nhất, thay cho bài yếu thứ hai và việc ôn Toán */if(!light){add([nhPick()]);add(of('toan'));add(of('tv').slice(0,1));add(of('en'));add(of('tv').slice(1))}if(!lk)add(it(b));if(!lk&&![a,b].some(r=>r&&subOf(r.u)==='toan'))add(rev);return out.length?out:rev}
 /* lịch dự kiến cho bố mẹ xem */
 const exToday=()=>{const t=X().tp&&X().tp.v;if(role()==='parent'&&t&&t.d===dayStr()&&t.s){const x=t.s.split(',').map(z=>z.split(':')).find(z=>z[0]==='x'&&(uById(z[1])||{}).test);return x?uById(x[1]):null}const x=getPlan().items.find(x=>x.ex);return x?uById(x.u):null};
 const exGiven=()=>gvList().filter(x=>!x.ok&&(x.v||x.u&&(x.u.test||x.u.custom)));

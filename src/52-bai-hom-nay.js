@@ -37,6 +37,16 @@ function clItems(s,more){const u=clPick(s);if(!u)return[];const S=stepsOf(u),mk=
 const lrn=o=>{const u=uById(o.u);return !!u&&(stepsOf(u)[o.i]||{}).k==='tlearn'};
 function planKeep(old,L){return old.concat(L.filter(x=>!old.some(o=>planKey(o)===planKey(x)||x.cl&&o.u===x.u&&(x.re||o.cl&&!lrn(o)))))}
 /* nt=1 (mùa ôn thi): bỏ các đề, chỉ lấy bài học kì 1; đề do examPlan chia. more=1 (Học tiếp): bài ở lớp đã đủ sao thì tự chọn bài khác */
+/* Tiếng Việt (26a): mỗi ngày một chặng nên xếp chặng quan trọng lên trước; chặng lạ thì theo thứ tự cũ */
+const TV_UT=['vlv','vtc','vgap','vstory','vlisten','vorder'];
+function tvNext(u){const p=progOf(u.id),r=s=>{const k=TV_UT.indexOf(s.k);return k<0?9:k};let b=-1;stepsOf(u).forEach((s,k)=>{if(!p[k]&&(b<0||r(s)<r(stepsOf(u)[b])))b=k});return b}
+/* Đọc hiểu, Từ và câu của các tuần trước còn thiếu: mỗi ngày bù một chặng, tuần gần nhất trước */
+function tvBu(w,tru){for(const u of (ALL.tv||[]).filter(u=>u.weeks&&u.baseSteps&&u.id!==tru&&u.weeks[0]<w&&u.weeks[0]>=(w>18?19:1)).sort((a,b)=>b.weeks[0]-a.weeks[0])){const k=tvNext(u);if(k>=0&&/^(vlv|vtc)$/.test(stepsOf(u)[k].k))return{s:'tv',u:u.id,i:k,why:whyOf(u,k)}}return null}
+/* Tiếng Anh theo tuần học (26a): mùa thi chỉ ôn Unit 1–8; ngày thường vượt trường nhiều nhất 1 Unit, trừ khi con bấm Học tiếp. Hết bài mới thì làm lại chặng điểm thấp nhất */
+const enMax=(w,more)=>exOn()&&exLeft('en')>=0?8:more?99:Math.min(16,(w<=18?Math.ceil(w/18*8):8+Math.ceil((w-18)/17*8))+1);
+function enItem(w,nt,more){const M=enMax(w,more),no=u=>u.from?Math.max(...u.from.map(x=>+x.slice(1)||0)):+u.no||0,E=(ALL.en||[]).filter(u=>(u.grp||'lop')==='lop'&&(u.test||no(u)<=M)),f=E.filter(u=>firstUndone(u)>=0),e=!nt&&f.find(u=>u.test&&(u.weeks||[]).includes(w))||f.find(u=>!u.test);
+ if(e)return{s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))};if(more)return null;const B=LS('shushi_bdg',{}),L=E.filter(u=>!u.test).flatMap(u=>stepsOf(u).map((s,i)=>({u,i,k:s.k}))).filter(x=>/^(pick|letter|rpick|rans|rsto|rspell)$/.test(x.k)).map(x=>Object.assign(x,{d:+B[x.u.id+':'+x.i]||0})).sort((a,b)=>a.d-b.d);if(!L.length)return null;
+ const m=L.filter(x=>x.d===L[0].d),x=m[dNo(Date.now())%m.length];return{s:'en',u:x.u.id,i:x.i,re:1,why:whyOf(x.u,x.i)}}
 function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test||u.weeks),w=nt?Math.min(wkNow(),18):wkNow(),it=[],C={};PV_SUB.forEach(s=>C[s]=clItems(s,more));
  let tu=null;
  if(C.toan.length)it.push(...C.toan);else{const W=T.filter(u=>(u.weeks||[]).includes(w));tu=W.find(u=>!u.test&&firstUndone(u)>=0)||W.find(u=>firstUndone(u)>=0)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&firstUndone(u)>=0)||null}
@@ -46,8 +56,8 @@ function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test|
   const S2=stepsOf(tu);if(S2[k].k==='tlearn'&&S2[k+1]&&S2[k+1].k==='tpractice'&&!(prog[tu.id]||[])[k+1])it.push({s:'toan',u:tu.id,i:k+1,why:whyOf(tu,k+1)})}
  const kt=nt||more?null:ktPlan(1);/* kiểm tra tháng đứng đầu, thay các việc ôn trong ngày (23c) */if(kt)it.unshift(kt);const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);const lk=nt||more||kt||ktToday()?null:loiPick();if(kt);else if(lk)it.push(lk);else if(old.length&&!loiDone())it.push({s:'toan',rev:1,why:WHY_REV});
  const nh=nt||more||kt||ktToday()?null:nhPick();if(nh)it.push(nh);
- if(C.tv.length)it.push(...C.tv);else{const V=(ALL.tv||[]).filter(u=>u.weeks&&u.lt!=='Luyện viết'&&!(nt&&u.test)),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:firstUndone(v),why:whyOf(v,firstUndone(v))})}
- if(C.en.length)it.push(...C.en);else{const E=(ALL.en||[]).filter(u=>(u.grp||'lop')==='lop'&&firstUndone(u)>=0),e=!nt&&E.find(u=>u.test&&(u.weeks||[]).includes(w))||E.find(u=>!u.test);if(e)it.push({s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))})}
+ if(C.tv.length)it.push(...C.tv);else{const V=(ALL.tv||[]).filter(u=>u.weeks&&u.lt!=='Luyện viết'&&!(nt&&u.test)),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:tvNext(v),why:whyOf(v,tvNext(v))});const bu=kt?null:tvBu(w,v&&v.id);if(bu)it.push(bu)}
+ if(C.en.length)it.push(...C.en);else{const e=enItem(w,nt,more);if(e)it.push(e)}
  return it}
 function getPlan(){const d=dayStr(),cl=PV_SUB.map(s=>(clPick(s)||{id:''}).id),src=wkNow()+'|'+cl[0]+'|tv'+(cl[1]||cl[2]?'|c'+cl[1]+','+cl[2]:'')+(exOn()?'|x'+exKey():'')+(ktCfg().d===ktD()?'|k':'');let P=LS('shushi_plan',null);
  if(!P||P.d!==d||P.src!==src||!P.items.length){/* đổi giữa ngày: giữ mọi việc đã xong; đã học rồi thì hôm nay không ra đề mới, đề đang chờ thì vẫn giữ */const same=P&&P.d===d,old=same?P.items.filter(x=>x.ok):[],ex0=same&&P.items.some(x=>x.ex&&!x.ok);if(exOn()){P={d,src,items:planKeep(old,examPlan(old.length>0&&!ex0))};if(exReady)LW('shushi_plan',P)}else{/* môn đã học xong phần hôm nay thì không giao thêm, trừ bài bố mẹ vừa chọn */const hs=x=>!x.cl&&!x.nh&&!x.kt&&old.some(o=>!o.nh&&o.s===x.s&&!o.rev===!x.rev&&(o.u!==x.u||!lrn(o)));P={d,src,items:planKeep(old,buildPlan().filter(x=>!hs(x)))};LW('shushi_plan',P)}}if(P.items.some(x=>x.kt&&!x.ok)&&!ktToday()&&!ktDue())ktBo(P);/* bố mẹ bỏ giao hoặc tắt */P.items.forEach(x=>{if(x.u&&!x.as&&!x.re&&(prog[x.u]||[])[x.i]||x.kt&&ktToday())x.ok=1});

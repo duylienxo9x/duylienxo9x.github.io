@@ -16,9 +16,9 @@ function vtc(i){const T=cur.tvc,K=Object.keys(TVC_N),P={};K.forEach(k=>P[k]=shuf
 /* Ôn tập Tiếng Anh sau mỗi 4 Unit */
 function rpick(i){const w=DATA.filter(u=>cur.from.includes(u.id)).flatMap(u=>u.words||[]);quiz(i,shuf(w.slice()).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a&&x.pic!==a.pic)).slice(0,3)))})))}
 function rspell(i){const AZ='abcdefghijklmnopqrstuvwxyz'.split(''),W=shuf(DATA.filter(u=>cur.from.includes(u.id)).flatMap(u=>u.words||[]).filter(w=>/^[a-z]+$/.test(w.en))).slice(0,8);
- tquiz(i,W.map(w=>{const k=RN(0,Math.min(w.en.length,4)-1),c=w.en[k];return{q:w.en.slice(0,k)+'_'+w.en.slice(k+1),say:w.en,lang:'en',show:1,ans:c,after:w.en,opts:opts(c,shuf(AZ.filter(x=>x!==c)).slice(0,2)),why:'Từ đúng là '+w.en+', nghĩa là '+w.vi+'.',pic:'<div style="font-size:90px">'+w.pic+'</div>'}}))}
-function rans(i){tquiz(i,shuf(cur.qa.slice()).map(q=>({q:q.q,say:q.q,lang:'en',show:1,ans:q.a,after:q.a,opts:shuf(q.o.slice()),h1:q.h1,pic:'<div style="font-size:90px">'+q.pic+'</div>'})))}
-function rsto(i){tquiz(i,cur.stories.flatMap(t=>t.qs.map(q=>({section:'🎧 '+t.t,q:q.q,say:t.x,lang:'en',show:1,ans:q.a,opts:shuf(q.o.slice()),why:q.why,pic:mute('en')&&!audParts(t.x)?'<div class="psg">'+esc(t.x)+'</div>':''}))))}
+ tquiz(i,W.map(w=>{const k=RN(0,Math.min(w.en.length,4)-1),c=w.en[k];return{q:w.en.slice(0,k)+'_'+w.en.slice(k+1),say:w.en,lang:'en',show:1,ans:c,after:w.en,opts:opts(c,shuf(AZ.filter(x=>x!==c)).slice(0,2)),why:'Từ đúng là '+w.en+', nghĩa là '+w.vi+'.',pic:'<div style="font-size:90px">'+w.pic+'</div>'}}),null,need23(W.length))}
+function rans(i){tquiz(i,shuf(cur.qa.slice()).map(q=>({q:q.q,say:q.q,lang:'en',show:1,ans:q.a,after:q.a,opts:shuf(q.o.slice()),h1:q.h1,pic:'<div style="font-size:90px">'+q.pic+'</div>'})),null,need23(cur.qa.length))}
+function rsto(i){tquiz(i,cur.stories.flatMap(t=>t.qs.map(q=>({section:'🎧 '+t.t,q:q.q,say:t.x,lang:'en',show:1,ans:q.a,opts:shuf(q.o.slice()),why:q.why,pic:mute('en')&&!audParts(t.x)?'<div class="psg">'+esc(t.x)+'</div>':''}))),null,need23(cur.stories.reduce((a,t)=>a+t.qs.length,0)))}
 function vorder(i){orderGame(i,cur.sentences,'vi')}
 function orderGame(i,S,lang,title){let n=0;
  const draw=()=>{setProg(n,S.length);const s=S[n],words=s.s.split(' ');let built=[];const pool=shuf(words.map((w,k)=>({w,k})));

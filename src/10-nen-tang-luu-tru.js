@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-25d';
+const APPV='2026-12-26a';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -26,7 +26,7 @@ const STEPS_EN=[
  {k:'say',ic:'🗣️',t:'Nói câu',d:'Nghe, nói theo và ghép câu'},
  {k:'game',ic:'🎮',t:'Trò chơi lật thẻ',d:'Tìm cặp hình và chữ'}
 ];
-const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, rồi con thử 1 câu'},{k:'tpractice',ic:'✏️',t:'Luyện tập',d:'8 câu, đề được đọc to'},{k:'tchallenge',ic:'🏆',t:'Thử thách',d:'Đúng 4/6 câu để nhận sao'}];
+const STEPS_T=[{k:'tlearn',ic:'📘',t:'Cùng học',d:'Nghe Cú Bông giảng, rồi con thử 1 câu'},{k:'tpractice',ic:'✏️',t:'Luyện tập',d:'Đúng 5/8 câu để nhận sao'},{k:'tchallenge',ic:'🏆',t:'Thử thách',d:'Đúng 4/6 câu để nhận sao'}];
 const STEP_STORY={k:'vstory',ic:'🖼️',t:'Xếp tranh kể chuyện',d:'Xếp tranh đúng thứ tự rồi kể lại'};const STEPS_V=[{k:'vlisten',ic:'👂',t:'Nghe chọn từ',d:'Nghe đọc rồi chọn đúng từ'},{k:'vgap',ic:'🔤',t:'Điền vần',d:'Chọn vần hoặc chữ còn thiếu'},{k:'vorder',ic:'🧩',t:'Ghép câu',d:'Nghe câu rồi xếp lại cho đúng'}];
 /* 22c: chặng Từ và câu (u.tvc) luôn đứng CUỐI để không lệch sao đã lưu; bài ôn Tiếng Anh kind 'enr' */
 const STEP_TVC={k:'vtc',ic:'🏷️',t:'Từ và câu',d:'Từ chỉ sự vật, hoạt động, đặc điểm; mẫu câu và dấu câu',x:1};

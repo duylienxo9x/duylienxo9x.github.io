@@ -14,7 +14,7 @@ function tickTime(){const now=Date.now(),dt=Math.min(15,(now-lastTick)/1e3);last
  if(T.r>0&&m>=T.r&&M.w!==1&&(!L||m<L)&&free&&!lockOn){M.w=1;remind(L?Math.max(1,Math.ceil(L-m)):0)}
  LW('shushi_mins',M);const x=X();if(!x.mins||now-(+x.mins.t||0)>6e4||x.mins.v.d!==M.d){x.mins={v:{d:M.d,s:Math.round(M.s)},t:now};LW('shushi_x',x)}
  $('#timer').textContent='⏱ '+Math.floor(m)+(L?'/'+L:'')+' phút';
- if(L&&m>=L){if($('#playView').classList.contains('hide')||m>=L+5){if(!lockOn||($('#lock')&&$('#lock').style.display==='none'&&free))showLock()}}
+ if(L&&m>=L){if($('#playView').classList.contains('hide')||m>=L+(dangDe()?75:5)&&(free||now-lastAct>6e4)){if(!lockOn||($('#lock')&&$('#lock').style.display==='none'&&free))showLock()}}
  else if(lockOn)hideLock()}
 function remind(left){micStop();const t=(kid?kid+' ơi, con':'Con')+' học được '+TL().r+' phút rồi, giỏi quá! Mình nghỉ mắt một chút nhé: nhìn ra xa, chớp mắt, đứng dậy vươn vai.'+(left?' Hôm nay con còn khoảng '+left+' phút học nữa.':'');
  modal(`<div class="confetti">🦉</div><h3>Nghỉ mắt một chút nhé!</h3><p style="font-size:20px">${esc(t)}</p><div class="row"><button class="ghost" id="mSay">🔊 Nghe lại</button><button class="big" id="mOk">Vâng ạ</button></div>`);

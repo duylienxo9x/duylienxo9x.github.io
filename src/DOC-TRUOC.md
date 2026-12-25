@@ -21,6 +21,7 @@ Dòng đầu mỗi file là mốc cắt cho `--tach`: giữ nguyên. Các file `
 | Chữa bài, nhận xét | `36-chua-bai-nhan-xet.js` |
 | Màn làm đề, làm từng câu | `37`, `38` |
 | App chấm câu tự luận | `39-cham-tu-luan.js` (cách chấm), `65` (`es*`: lưu, thẻ bố mẹ xem) |
+| Đề đang làm dở, hỏi "để mai làm" | `74-lam-tiep-de.js` |
 | Tiếng Việt, Tiếng Anh | `40`, `13` và `41` |
 | Con đọc to (ghi âm), Cú Bông hỏi con trả lời (`ASK`) | `42-doc-to-tra-loi.js` |
 | Bài hôm nay, lịch ôn thi | `52`, `66` |

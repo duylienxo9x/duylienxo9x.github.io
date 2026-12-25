@@ -3,7 +3,7 @@
 function tripDraw(i){const T=document.getElementById('trip');if(!T)return;const L=stepsOf(cur).map(x=>[x.ic,x.t.replace(/^(Làm bài kiểm tra)$/,'Kiểm tra').split(' ').slice(0,/^\S+ và /.test(x.t)?3:2).join(' ')]).concat([['⭐','Xong']]);if(L.length<3){T.innerHTML='';return}
  T.innerHTML=L.map((x,k)=>(k?'<span class="ts'+(k<=i?' dn':'')+'"></span>':'')+'<div class="tp'+(k<i?' dn':k===i?' nw':'')+'"><i>'+(k<i?'✓':x[0])+'</i>'+esc(x[1])+'</div>').join('');T.classList.toggle('many',L.length>4);T.classList.toggle('lots',L.length>6);T.setAttribute('aria-label','Chặng '+(i+1)+' trên '+(L.length-1));requestAnimationFrame(()=>{try{fitPlay()}catch(e){}})}
 function play(i){
- if(overLimit()){show('home');return showLock()}ACC={u:cur.id,i,ok:0,n:0};
+ if(overLimit()){show('home');return showLock()}if(!deDuGio(i))return;ACC={u:cur.id,i,ok:0,n:0};
  const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');tripDraw(i);
  QZ=0;$('#btnBack').onclick=()=>askLeave(veBai);
  ({learn,pick,letter,say,game,ttest,cquiz,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder,vstory,tlv,vlv,vtc,rpick,rans,rsto,rspell})[s.k](i);
@@ -22,7 +22,7 @@ function learn(i){
 /* done: gọi khi hết câu, thay cho stepDone (dùng khi nối tiếp phần khác) */
 function quiz(i,rounds,done){
  let n=0,score=0;const mt=i<0?LIM.test:LIM.practice;
- const next=()=>{if(n>=rounds.length)return done?done():stepDone(i);setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
+ const next=()=>{if(n>=rounds.length){const can=need23(rounds.length).need;return done?done():i>=0&&score<can?starMiss(i,score,rounds.length,can):stepDone(i)}setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
   $('#stage').innerHTML=`<div class="ask">${r.ask}</div>${mute('en')?'<div class="word">'+esc(r.say)+'</div>':''}<div class="row"><button class="big" id="again">🔊 Nghe lại</button></div><div class="opts">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="e">${o.pic}</span>${r.showWord?'<span>'+esc(o.en)+'</span>':''}</button>`).join('')}</div><div class="heard" id="fb"></div>`;
   $('#again').onclick=()=>speak(r.say);setTimeout(()=>speak(r.say),n?250:300);
   let tried=false,lk=false,wn=0;

@@ -61,6 +61,8 @@
 - **Bản ghi giọng con (từ 23a):** chỉ nằm trong IndexedDB `cubong_ghi_am` của máy con. KHÔNG đưa vào đồng bộ, tệp sao lưu hay gửi đi đâu nếu bố mẹ chưa quyết định. Giữ 60 bản gần nhất, mỗi bản tối đa 4 phút. Đang ghi thì `micCur` là hàm dừng ghi, nên tay chỉ và lời nhắc tự im; đổi màn, khoá giờ, nghỉ mắt phải gọi `micStop()`.
 - **Cú Bông hỏi, con trả lời (từ 23a):** câu hỏi ở `ASK` (src/42), lấy đúng mẫu câu của Unit. Không chấm phát âm, không `logAns`, không tính đúng sai; con không bao giờ bị kẹt vì máy nghe nhầm. Nằm trong chặng Nói câu, KHÔNG phải chặng riêng, để bài đã xong không thành chưa xong. Thêm câu thì thu tiếng: `tests/build-audio.py` (Anh), `tests/build-cau-vi.js` (Việt).
 
+- **Chọn bài mỗi ngày (từ 26a):** Tiếng Việt giao theo `TV_UT`, không theo thứ tự chặng; mùa thi không giao Tiếng Anh quá Unit 8. Chặng có câu hỏi phải có ngưỡng `need23` mới cho sao.
+- **Đề làm dở (từ 26a):** không để mất bài khi thoát, tải lại hay hết giờ học (`doGet`, `doSet`, `dangDe`). Bố mẹ giao lại thì làm từ đầu.
 - **Luyện viết theo tuần (từ 23b):** `vw19`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng KHÔNG tự vào Bài hôm nay (`buildPlan` bỏ `lt` "Luyện viết"): bài này viết ra vở, mất nhiều thời gian nên bố mẹ giao hoặc con tự chọn mới làm.
 - **Bài đọc hiểu (từ 23b):** cả 35 tuần dài trên 100 tiếng, 6 câu, có bản ghi âm cả bài tra theo toàn văn. Sửa chữ trong bài thì phải ghi lại giọng.
 
@@ -84,6 +86,14 @@
 - **Mở app không che màn hình (từ 25c, bố mẹ chốt):** không bật bảng liệt kê việc khi mở app. Đầu trang báo còn mấy việc và việc nên làm trước (`nhacDraw`, `viecCon`), nút 🔊 Nghe (`#nhacDoc`), tay chỉ đúng việc đó. Thứ tự ưu tiên bài giao (`gvUT`): bài đang làm dở, rồi thứ tự bố mẹ giao, đề dài hơn giờ học còn lại để sau.
 
 ## Các lần sửa
+
+### 2026-12-26 · Bản 2026-12-26a – Đợt 1 theo báo cáo đánh giá 25/12 (bố mẹ duyệt làm)
+- **Bài hôm nay, Tiếng Việt:** trước đây "Từ và câu" đứng cuối nên gần như không tới lượt. Nay thứ tự giao là Đọc hiểu, Từ và câu, Điền vần, Kể chuyện, Nghe chọn, Ghép câu (`tvNext`), thêm mỗi ngày một chặng Đọc hiểu hoặc Từ và câu còn thiếu của tuần cũ (`tvBu`). Vị trí chặng và sao đã lưu không đổi.
+- **Tiếng Anh:** mùa thi chỉ ôn Unit 1–8, ngày thường học trước nhiều nhất 1 Unit (`enMax`), hết bài mới thì làm lại chặng điểm thấp nhất (`enItem`).
+- **Sao theo kết quả:** Luyện tập Toán và các chặng trắc nghiệm Tiếng Anh cần đúng khoảng 2/3 (như Tiếng Việt từ 22d). Sai quá nửa thì mời "Học lại cách làm". Trượt Thử thách Toán có "Để lần sau".
+- **Lời khen, điểm:** dưới 5 điểm thì "Con làm xong rồi! Mai mình luyện lại nhé", không hiện "Giỏi lắm". Đề riêng chỉ hiện một điểm có trọng số, ngay trong hộp xong bài.
+- **Đề làm dở:** giữ sau mỗi câu, mở lại vào đúng câu, đúng giờ còn lại (`cb_do`, src/74). Đồng hồ chỉ chạy khi con mở đề. Không đủ giờ học thì hỏi "Để mai làm"; đang làm đề thì màn khoá chờ con xong.
+- Kiểm thử: `node tests/v2/cong-cu/lam-tiep-de.js`.
 
 ### 2026-12-25 · Bản 2026-12-25d – App tự chấm bài tự luận (bố mẹ yêu cầu)
 - **Toán:** con nộp là có điểm ngay, app nói con sai ở đâu (nhầm dấu, tính sai, sai đáp số) rồi cho xem bài giải mẫu. Con tách thành hai phép tính, đổi chỗ khi cộng, cộng lặp thay phép nhân đều được tính đúng. 40 bài giải mẫu trong đề đều chấm trọn điểm.
