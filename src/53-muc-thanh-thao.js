@@ -1,6 +1,6 @@
 /* ---------- mức thành thạo: mỗi kiến thức (dạng Toán, từ Anh, từ Việt) → đã thạo / đang luyện / cần hỗ trợ ---------- */
 const mKey=q=>q.g?'t:'+q.g:(sub==='en'?'e:':'v:')+String(q.after||q.ans||'').slice(0,30);
-function mAdd(k,ok,h){if(!k||/:$/.test(k))return;const M=LS('shushi_mst',{}),m=M[k]||(M[k]={r:'',t:0});const b0=mBox(m),again=k[0]!=='t'&&/1$/.test(m.r)&&dNo(m.t)===dNo(Date.now());/* từ vựng, chính tả: đúng nhiều lần trong một ngày chỉ lên 1 hộp (22v) */m.b=ok?(h||again?b0:Math.min(b0+1,M_IV.length-1)):0;m.r=(m.r+(ok?(h?'h':'1'):'0')).slice(-8);m.t=Date.now();m.d=m.t+M_IV[m.b];LW('shushi_mst',M)}
+function mAdd(k,ok,h){if(!k||/:$/.test(k))return;const M=LS('shushi_mst',{}),m=M[k]||(M[k]={r:'',t:0});const b0=mBox(m),again=/1$/.test(m.r)&&dNo(m.t)===dNo(Date.now());/* đúng nhiều lần trong một ngày chỉ lên 1 hộp: từ vựng, chính tả từ 22v, Toán từ 26b */m.b=ok?(h||again?b0:Math.min(b0+1,M_IV.length-1)):0;m.r=(m.r+(ok?(h?'h':'1'):'0')).slice(-8);m.t=Date.now();m.d=m.t+M_IV[m.b];LW('shushi_mst',M)}
 function mLevel(m){if(!m||!m.r)return 0;const r=m.r,L=r.slice(-5),good=[...L].filter(c=>c==='1').length,n=L.length;
  if(n>=3&&/1{3}$/.test(r)&&good/n>=.8)return 3;if((n>=2&&/00$/.test(r))||(n>=3&&good/n<.5))return 1;return 2}
 const M_DUE=[0,0,864e5,3*864e5]; /* (cũ, dùng khi chưa có ngày hẹn) */

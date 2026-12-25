@@ -43,7 +43,7 @@ function fgWait(t){if(!fgPlay())return 1200;const S=$('#stage'),w=e=>e?e.textCon
  return S.querySelector('.mic')?12000:6000}
 function fgHide(){if(FG.classList.contains('on'))FG.classList.remove('on');fgEl=null;cancelAnimationFrame(fgRaf)}
 function fgPlace(){if(!fgVis(fgEl))return fgHide();const r=fgEl.getBoundingClientRect();
- if(r.bottom<0||r.top>innerHeight-30)FG.style.visibility='hidden';else{FG.style.visibility='';FG.style.left=Math.round(r.left+r.width/2-20)+'px';FG.style.top=Math.round(Math.min(innerHeight-60,r.bottom-22))+'px'}
+ if(r.bottom<0||r.top>innerHeight-30)FG.style.visibility='hidden';else{FG.style.visibility='';FG.style.left=Math.round(r.width>150?r.right-46:r.left+r.width/2-20)+'px'/* nút rộng: chỉ vào góc phải để không che chữ (26b) */;FG.style.top=Math.round(Math.min(innerHeight-60,r.bottom-22))+'px'}
  fgRaf=requestAnimationFrame(fgPlace)}
 function fgTick(){if(document.hidden||LS('shushi_fg',1)===0)return fgHide();const t=fgTarget(),now=Date.now(),play=fgPlay(),busy=fgBusy();if(busy)fgQ=now;
  if(!$('#playView').classList.contains('hide'))fgHome=0;

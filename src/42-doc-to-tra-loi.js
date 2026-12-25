@@ -108,7 +108,7 @@ function askNghe(b,h,giay){return new Promise(res=>{let t='',xong=false;micStop(
 function askGo(xong){const Q=ASK[cur.id]||[];let n=0;
  const cau=()=>{if(n>=Q.length)return xong();const q=Q[n],m=n;setProg(n,Q.length);let luot=0,ban=0,daMau=0;
   $('#stage').innerHTML=`<div class="ask">🙋 Cú Bông hỏi, con trả lời (${n+1}/${Q.length})</div><div class="pic" style="font-size:110px">${q.p}</div>${q.c?`<div class="vi">${esc(q.c)}</div>`:''}<div class="word askq" id="akQ">${q.v?esc(q.v):mute('en')&&!audParts(q.s)?esc(q.s):'👂 …'}</div>
-  <div class="row"><button class="big" id="again">🔊 Nghe câu hỏi</button><button class="mic" id="akM">🎤 Con trả lời</button></div><div class="heard" id="fb"></div><div class="word askq hide" id="akF"></div><div class="row"><button class="ghost hide" id="akS">🔊 Nghe câu mẫu</button><button class="ghost hide" id="akK">✅ Con nói rồi</button></div>`;
+  <div class="row"><button class="big" id="again">🔊 Nghe câu hỏi</button><button class="mic" id="akM">🎤 Con trả lời</button></div><div class="heard" id="fb" role="status"></div><div class="word askq hide" id="akF"></div><div class="row"><button class="ghost hide" id="akS">🔊 Nghe câu mẫu</button><button class="ghost hide" id="akK">✅ Con nói rồi</button></div>`;
   const b=$('#akM'),h=$('#fb'),F=$('#akF'),K=$('#akK'),con=()=>b.isConnected&&n===m,hoi=()=>speak(q.s||q.v,q.s?'en':'vi'),hienQ=()=>{if(q.s)$('#akQ').textContent=q.s},
    tuDong=()=>!!dict&&!micErr&&(!TST||__cb.amic)&&LS('shushi_amic',1)!==0,duoc=()=>con()&&!lockOn&&!document.hidden&&$('#modal').classList.contains('hide');
   const mau=x=>{F.textContent=x;F.classList.remove('hide');$('#akS').classList.remove('hide');$('#akS').onclick=()=>{micStop();speak(x)}};

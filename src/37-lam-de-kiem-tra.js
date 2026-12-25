@@ -35,8 +35,13 @@ function ttest(i){const EX=cur.exam,DO=doGet(cur);let qs=[];/* đề làm dở: 
  next();
 }
 function saveCustomQuizResult(id,ok,total,expired,points,totalPoints){
- const H=histOf(),score=Number.isFinite(+points)&&+totalPoints>0?Math.round((+points/+totalPoints)*100)/10:Math.round(ok/Math.max(1,total)*10);if(ACC&&ACC.u===id)Object.assign(ACC,{diem:score,q:total,ghi:'Con đúng '+ok+'/'+total+' câu.'});H.push({i:id,t:Date.now(),s:score,c:ok,q:total,points:+points||0,totalPoints:+totalPoints||0,expired:expired?1:0});H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
+ const H=histOf(),score=Number.isFinite(+points)&&+totalPoints>0?Math.round((+points/+totalPoints)*100)/10:Math.round(ok/Math.max(1,total)*10);if(ACC&&ACC.u===id)Object.assign(ACC,{diem:score,q:total,ghi:'Con đúng '+ok+'/'+total+' câu.'});H.push({i:id,t:Date.now(),s:score,c:ok,q:total,points:+points||0,totalPoints:+totalPoints||0,expired:expired?1:0});if(ACC&&ACC.u===id&&role()!=='parent'){const g=diemGhi(H[H.length-1]);if(g)ACC.ghi+=' '+g}H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
 }
+/* màn chuẩn bị trước khi vào đề (26b): tên đề, số câu, giờ, đồ cần lấy. Đồng hồ chỉ chạy khi con bấm bắt đầu. Đề đang làm dở thì vào thẳng */
+function chuanBi(i,vao){const u=cur,k=(stepsOf(u)[i]||{}).k;if(k!=='cquiz'&&k!=='ttest'||doGet(u)||TST&&!__cb.cb)return vao();const Q=u.questions||[],n=k==='cquiz'?Q.length:doNq(u)||u.n||10,s=subOf(u),viet=s!=='toan'&&Q.some(q=>q.type==='essay'),chi=viet&&Q.every(q=>q.type==='essay'),ph=+u.timeLimit||0,
+  lay=viet?'Con lấy vở và bút nhé.':s==='toan'?'Con lấy giấy nháp và bút nhé.':'';
+ setProg(0,1);$('#stage').innerHTML=`<div class="cbi"><div class="cbs"><span><b>${n}</b> ${chi?'bài viết':'câu'}</span><span>${ph?'<b>'+ph+'</b> phút':'Không tính giờ'}</span></div>${lay?`<p>${viet?'📒':'✏️'} ${lay}</p>`:''}<p>Con làm từ từ, đọc kĩ từng câu.</p><div class="row"><button class="big" id="go">Bắt đầu ▶</button></div></div>`;
+ speak((lay?lay+' ':'')+'Con làm từ từ, đọc kĩ từng câu.','vi');$('#go').onclick=()=>{stopSpeech();vao()}}
 function cquiz(i){
  const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.say||q.q.replace(/_+/g,' chỗ trống '),after:q.after||q.ans,lang:q.lang||'vi',show:true,pic:q.lang==='en'&&mute('en')&&!audParts(q.say)?'<div class="psg">'+esc(q.say)+'</div>':q.psg&&u.psg?'<div class="psg"><b>'+esc(u.psg.t)+'</b> <span class="psh">(kéo để đọc tiếp)</span><br>'+esc(u.psg.x).replace(/\n/g,'<br>')+'</div>':q.pic}));
  const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total,points,totalPoints,pend})=>{

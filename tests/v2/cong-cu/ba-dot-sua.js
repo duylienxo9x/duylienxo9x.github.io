@@ -37,7 +37,7 @@ const DE='Dũng có 71 cái bánh. Khoa có ít hơn Dũng là 26 cái bánh. H�
  async()=>{const p=await mo(390,844,true);/* chữa bài không bị cắt */
   await p.lam('tx01',[Object.assign({},TN,{type:undefined})],40);await p.click('.opt:has-text("15")');await p.clock.runFor(500);await p.click('#qNext');await p.clock.fastForward(41*6e4);const r=await p.evaluate(()=>({fx:!!document.querySelector('#fixFlow'),m:!document.querySelector('#modal').classList.contains('hide')}));ok('Trả lời hết rồi thì hết giờ không cắt phần chữa bài',r.fx&&!r.m,r);await p.context().close()},
  async()=>{const p=await mo(390,844);let r;/* quay lại, nộp trống, micro */
-  await p.lam('vw19',[TL]);await p.click('#submitEssay');ok('Nộp trống thì có lời nhắc',/rồi hãy nộp/.test(await p.innerText('#fb')),1);
+  await p.lam('tx05',[TL]);await p.click('#submitEssay');ok('Nộp trống thì có lời nhắc',/rồi hãy nộp/.test(await p.innerText('#fb')),1);
   await p.click('[data-tl=go]');await p.fill('#essayAnswer','abc');await p.click('#btnBack');ok('Quay lại khi đang viết: app hỏi trước',await p.isVisible('#mStop'),1);await p.click('#mOk');ok('Làm tiếp: chữ còn nguyên',await p.inputValue('#essayAnswer')==='abc',1);
   await p.lam('tx01',[TL]);await p.anh('tu-luan');await p.click('[data-tl=noi]');await p.click('#essayMic');await p.anh('dang-nghe');
   ok('Đang nghe thì app biết micro đang bật',await p.evaluate(()=>__cb.mic()&&!__cb.doc()),1);

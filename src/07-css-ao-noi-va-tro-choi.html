@@ -109,7 +109,7 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 .fit3 .stage .tq{font-size:18px}.fit3 .stage .ask{font-size:16px}#playView.fit3 .bar h2{font-size:18px}.fit3 .scr canvas{height:180px}
 /* Giao diện gọn (19j): dải hành trình chặng, học bài mới từng bước ngắn có que tính, sai màu cam dịu. */
 .trip{display:flex;align-items:flex-start;justify-content:safe center;gap:2px;margin:0 0 8px;overflow-x:auto}.trip:empty{display:none}
-.trip .tp{display:flex;flex-direction:column;align-items:center;min-width:52px;font-size:13px;font-weight:700;color:#8a90a2;white-space:nowrap}
+.trip .tp{display:flex;flex-direction:column;align-items:center;min-width:52px;font-size:13px;font-weight:700;color:light-dark(#565d73,#b4bacd);white-space:nowrap}
 .trip .tp i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #efe3c8;display:grid;place-items:center;font-size:17px;opacity:.55;filter:grayscale(1)}
 .trip .tp.dn i{opacity:1;filter:none;border-color:var(--green);background:#e6f7ec}.trip .tp.nw{color:inherit}.trip .tp.nw i{opacity:1;filter:none;background:var(--sun);border-color:#d99a00;box-shadow:0 0 0 4px #ffc93c55}
 .trip.many .tp{min-width:44px;font-size:12px}.trip.lots .tp:not(.nw){font-size:0;min-width:36px}.trip.many .ts{width:6px!important}.trip .ts{width:14px;height:3px;margin-top:18px;border-radius:2px;background:#efe3c8;flex:none}.trip .ts.dn{background:var(--green)}
@@ -154,6 +154,9 @@ details.chap{box-shadow:0 6px 0 var(--soft),var(--lift)}
 .gcard:active{transform:translateY(5px);box-shadow:0 2px 0 #f0d58a}.gcard .gi{font-size:52px;line-height:1.1;animation:bob 3s ease-in-out infinite}.gcard:nth-child(2n) .gi{animation-delay:-1.5s}
 .gcard strong{font-size:19px;line-height:1.15}.gcard small{font-size:14px;color:#5b6687;line-height:1.2}.gcard .gs{font-size:20px;letter-spacing:2px}.gcard .gu{font-size:12px}
 /* Ngón tay chỉ nút bé cần bấm tiếp */
+/* màn chuẩn bị đề, bài viết ra vở (26b) */
+.cbi{text-align:center}.cbs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.cbs span{background:var(--soft);border-radius:14px;padding:10px 18px;font-size:18px}.cbs b{font-size:26px}.cbi p{font-size:18px;margin:8px 0}
+.tlv{font-size:20px;font-weight:700;text-align:center;margin:8px 0}.tlvo>.tlc,.tlvo>.pcard,.tlvo>textarea,.tlvo>textarea~.row{display:none!important}
 #finger{position:fixed;z-index:60;pointer-events:none;width:40px;font-size:44px;line-height:1;text-align:center;display:none;filter:drop-shadow(0 3px 3px #0006)}
 #finger.on{display:block}#finger i{display:block;font-style:normal;animation:fgTap 1s ease-in-out infinite}
 #finger b{position:absolute;left:50%;top:-6px;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:4px solid #ffb703;opacity:0;animation:fgRing 1s ease-out infinite}

@@ -20,7 +20,7 @@ const lam=async(p,sai)=>{for(let i=0;i<90;i++){const d=await p.evaluate(sai=>{co
   const K=[...document.querySelectorAll('#ansArea button')],nut=x=>K.find(k=>k.textContent.trim()===x);if(nut('✓')){[...q.ans].reverse().forEach(c=>nut(c).click());nut('✓').click();return 'cột'}return 'chờ'},sai);if(d==='xong')return true;await p.clock.runFor(2600)}return false};
 // 1. Lịch hẹn
 m=await may(NG);L=await m.p.evaluate(()=>{const g=k=>{const x=JSON.parse(localStorage.shushi_mst)[k];return[x.b,Math.round((x.d-x.t)/864e5)]},R=[];const A=(k,o,h)=>{__cb.mAdd(k,o,h);R.push(g(k).join('/'))};A('e:kite',1);A('e:kite',1);A('e:kite',0);A('e:kite',1);A('v:cái kéo',1);A('v:cái kéo',1);A('t:cong-nho',1);A('t:cong-nho',1);return R});
-ok('Từ đúng nhiều lần trong ngày chỉ lên 1 hộp, sai về 0, Toán giữ như cũ',L.join()==='1/1,1/1,0/0,1/1,1/1,1/1,1/1,2/2',L);
+ok('Từ đúng nhiều lần trong ngày chỉ lên 1 hộp, sai về 0, Toán cũng vậy (26b)',L.join()==='1/1,1/1,0/0,1/1,1/1,1/1,1/1,1/1',L);
 await m.p.clock.setFixedTime(new Date('2026-11-11T07:00:00+07:00'));L=await m.p.evaluate(()=>{__cb.mAdd('e:kite',1);return JSON.parse(localStorage.shushi_mst)['e:kite'].b});ok('Hôm sau đúng tiếp thì lên hộp 2',L===2,L);await m.c.close();
 // 2. Chọn từ
 m=await may(NG);ok('Chưa học gì: không có việc 🧠',!(await plan(m.p)).includes('nh'),0);await m.c.close();

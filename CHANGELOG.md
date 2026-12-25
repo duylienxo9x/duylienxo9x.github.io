@@ -62,6 +62,8 @@
 - **Cú Bông hỏi, con trả lời (từ 23a):** câu hỏi ở `ASK` (src/42), lấy đúng mẫu câu của Unit. Không chấm phát âm, không `logAns`, không tính đúng sai; con không bao giờ bị kẹt vì máy nghe nhầm. Nằm trong chặng Nói câu, KHÔNG phải chặng riêng, để bài đã xong không thành chưa xong. Thêm câu thì thu tiếng: `tests/build-audio.py` (Anh), `tests/build-cau-vi.js` (Việt).
 
 - **Chọn bài mỗi ngày (từ 26a):** Tiếng Việt giao theo `TV_UT`, không theo thứ tự chặng; mùa thi không giao Tiếng Anh quá Unit 8. Chặng có câu hỏi phải có ngưỡng `need23` mới cho sao.
+- **Điểm con tự soát (từ 26b):** không dùng để app chọn đề hay nhận xét sức học.
+- **Bài viết Tiếng Việt (từ 26b):** viết ra vở là chính, không hiện bảng vẽ và micro.
 - **Đề làm dở (từ 26a):** không để mất bài khi thoát, tải lại hay hết giờ học (`doGet`, `doSet`, `dangDe`). Bố mẹ giao lại thì làm từ đầu.
 - **Luyện viết theo tuần (từ 23b):** `vw19`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng KHÔNG tự vào Bài hôm nay (`buildPlan` bỏ `lt` "Luyện viết"): bài này viết ra vở, mất nhiều thời gian nên bố mẹ giao hoặc con tự chọn mới làm.
 - **Bài đọc hiểu (từ 23b):** cả 35 tuần dài trên 100 tiếng, 6 câu, có bản ghi âm cả bài tra theo toàn văn. Sửa chữ trong bài thì phải ghi lại giọng.
@@ -86,6 +88,15 @@
 - **Mở app không che màn hình (từ 25c, bố mẹ chốt):** không bật bảng liệt kê việc khi mở app. Đầu trang báo còn mấy việc và việc nên làm trước (`nhacDraw`, `viecCon`), nút 🔊 Nghe (`#nhacDoc`), tay chỉ đúng việc đó. Thứ tự ưu tiên bài giao (`gvUT`): bài đang làm dở, rồi thứ tự bố mẹ giao, đề dài hơn giờ học còn lại để sau.
 
 ## Các lần sửa
+
+### 2026-12-26 · Bản 2026-12-26b – Đợt 2 theo báo cáo đánh giá
+- **Điểm:** đề Tiếng Việt có bài viết con tự soát thì hộp xong bài ghi riêng "App chấm …/10, bài viết con tự soát …". App chọn đề ôn thi chỉ dựa vào phần app chấm (`tuSoat`, `diemMay`, `diemGhi`). Điểm tổng đã lưu không đổi.
+- **Toán:** đúng nhiều lần trong một ngày chỉ lên 1 bậc thạo (`mAdd`). Bài của tuần 2–9 không ra phép cộng, trừ có nhớ con chưa học (`coNho`).
+- **Vào đề:** màn chuẩn bị ghi số câu, số phút, đồ cần lấy; bấm Bắt đầu mới tính giờ; đề làm dở vào thẳng (`chuanBi`). Mỗi đề một tên ở mọi màn.
+- **Bài viết Tiếng Việt:** nút chính "Con viết xong rồi", ẩn bảng vẽ và micro, có "Con muốn gõ". Chưa bấm ý tự soát nào thì hỏi lại một lần.
+- **Máy bố mẹ chưa nối máy con:** ghi "Chưa gửi", có nút "Nối máy của con". Trang Giao bài gập sẵn phần Toán theo chủ đề; tên mục Thiết lập dễ hiểu hơn.
+- **Tay chỉ** nằm góc phải nút rộng, không che chữ; chữ thanh chặng đậm hơn; máy đọc màn hình đọc được dòng nhận xét (`#fb`).
+- Kiểm thử: `node tests/v2/cong-cu/chuan-bi-de.js`.
 
 ### 2026-12-26 · Bản 2026-12-26a – Đợt 1 theo báo cáo đánh giá 25/12 (bố mẹ duyệt làm)
 - **Bài hôm nay, Tiếng Việt:** trước đây "Từ và câu" đứng cuối nên gần như không tới lượt. Nay thứ tự giao là Đọc hiểu, Từ và câu, Điền vần, Kể chuyện, Nghe chọn, Ghép câu (`tvNext`), thêm mỗi ngày một chặng Đọc hiểu hoặc Từ và câu còn thiếu của tuần cũ (`tvBu`). Vị trí chặng và sao đã lưu không đổi.

@@ -13,7 +13,7 @@ const cao=()=>p.evaluate(()=>{const m=document.querySelector('#modalBox');return
 // Bấm các nút của Góc bố mẹ rồi Đóng: trang chủ phải còn (lỗi màn trống trước 22k)
 for(const s of ['[data-pt="assign"]','[data-go="pvKn"]']){await p.evaluate(()=>__cb.parentSum());await p.click(s);await p.waitForTimeout(120);const con=await vis('#home');await p.click('#mOk');ok('Bấm '+s+' rồi Đóng: vẫn thấy trang chủ',con&&await vis('#home')&&await vis('#top'),con)}
 await p.evaluate(()=>__cb.parentSum());await p.click('[data-go="pvKn"]');await p.waitForTimeout(150);
-ok('Nút Kết nối thiết bị mở đúng mục',(await mo()).join()==='pvKn'&&await vis('#syncCard'),await mo());
+ok('Nút Nối máy của con mở đúng mục',(await mo()).join()==='pvKn'&&await vis('#syncCard'),await mo());
 await p.check('#roleP');await p.waitForTimeout(100);ok('Đổi vai trò máy: mục không tự gập',(await mo()).join()==='pvKn'&&/máy bố mẹ|Chưa nối/.test(await p.innerText('#pvKn>summary')),await mo());await p.uncheck('#roleP');
 await p.click('[data-pt="all"]');let k=await cao();ok('Thiết lập gập hết, vừa một màn hình, không tràn',!(await mo()).length&&k.cao<=844&&!k.ngang,k);
 await p.click('#pvHt>summary');await p.selectOption('#tlL','60');let x=await X();

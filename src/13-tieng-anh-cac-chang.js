@@ -4,9 +4,9 @@ function tripDraw(i){const T=document.getElementById('trip');if(!T)return;const 
  T.innerHTML=L.map((x,k)=>(k?'<span class="ts'+(k<=i?' dn':'')+'"></span>':'')+'<div class="tp'+(k<i?' dn':k===i?' nw':'')+'"><i>'+(k<i?'✓':x[0])+'</i>'+esc(x[1])+'</div>').join('');T.classList.toggle('many',L.length>4);T.classList.toggle('lots',L.length>6);T.setAttribute('aria-label','Chặng '+(i+1)+' trên '+(L.length-1));requestAnimationFrame(()=>{try{fitPlay()}catch(e){}})}
 function play(i){
  if(overLimit()){show('home');return showLock()}if(!deDuGio(i))return;ACC={u:cur.id,i,ok:0,n:0};
- const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');tripDraw(i);
+ const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+(s.k==='cquiz'||s.k==='ttest'?cur.title:s.t);/* một tên cho mỗi đề, giống tên ở Bài hôm nay (26b) */show('playView');tripDraw(i);
  QZ=0;$('#btnBack').onclick=()=>askLeave(veBai);
- ({learn,pick,letter,say,game,ttest,cquiz,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder,vstory,tlv,vlv,vtc,rpick,rans,rsto,rspell})[s.k](i);
+ chuanBi(i,()=>({learn,pick,letter,say,game,ttest,cquiz,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder,vstory,tlv,vlv,vtc,rpick,rans,rsto,rspell})[s.k](i));
 }
 function learn(i){
  const list=cur.words.concat(cur.extra||[]);let n=0;
@@ -23,7 +23,7 @@ function learn(i){
 function quiz(i,rounds,done){
  let n=0,score=0;const mt=i<0?LIM.test:LIM.practice;
  const next=()=>{if(n>=rounds.length){const can=need23(rounds.length).need;return done?done():i>=0&&score<can?starMiss(i,score,rounds.length,can):stepDone(i)}setProg(n,rounds.length);const r=rounds[n];if(TST)__cb.q={opts:r.opts.map(o=>o.en),ans:r.ans.en};
-  $('#stage').innerHTML=`<div class="ask">${r.ask}</div>${mute('en')?'<div class="word">'+esc(r.say)+'</div>':''}<div class="row"><button class="big" id="again">🔊 Nghe lại</button></div><div class="opts">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="e">${o.pic}</span>${r.showWord?'<span>'+esc(o.en)+'</span>':''}</button>`).join('')}</div><div class="heard" id="fb"></div>`;
+  $('#stage').innerHTML=`<div class="ask">${r.ask}</div>${mute('en')?'<div class="word">'+esc(r.say)+'</div>':''}<div class="row"><button class="big" id="again">🔊 Nghe lại</button></div><div class="opts">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="e">${o.pic}</span>${r.showWord?'<span>'+esc(o.en)+'</span>':''}</button>`).join('')}</div><div class="heard" id="fb" role="status"></div>`;
   $('#again').onclick=()=>speak(r.say);setTimeout(()=>speak(r.say),n?250:300);
   let tried=false,lk=false,wn=0;
   $('#stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=r.opts[+b.dataset.k];
@@ -55,7 +55,7 @@ function say(i){
  };
  const order=()=>{setProg(n*2+1,S.length*2);const s=S[n],words=s.en.split(' ');let built=[];
   const pool=shuf(words.map((w,k)=>({w,k})));
-  const drawO=()=>{if(TST)__cb.q={order:s.en};$('#stage').innerHTML=`<div class="ask">Ghép các thẻ thành câu đúng</div><div class="pic" style="font-size:90px">${s.pic}</div><div class="tiles slot" id="slot">${built.map(b=>`<button class="tile" data-b="${b.k}">${esc(b.w)}</button>`).join('')}</div><div class="tiles" id="pool">${pool.filter(p=>!built.includes(p)).map(p=>`<button class="tile" data-p="${p.k}">${esc(p.w)}</button>`).join('')}</div><div class="row"><button class="ghost" id="hear">🔊 Nghe câu</button></div><div class="heard" id="fb"></div>`;
+  const drawO=()=>{if(TST)__cb.q={order:s.en};$('#stage').innerHTML=`<div class="ask">Ghép các thẻ thành câu đúng</div><div class="pic" style="font-size:90px">${s.pic}</div><div class="tiles slot" id="slot">${built.map(b=>`<button class="tile" data-b="${b.k}">${esc(b.w)}</button>`).join('')}</div><div class="tiles" id="pool">${pool.filter(p=>!built.includes(p)).map(p=>`<button class="tile" data-p="${p.k}">${esc(p.w)}</button>`).join('')}</div><div class="row"><button class="ghost" id="hear">🔊 Nghe câu</button></div><div class="heard" id="fb" role="status"></div>`;
    $('#hear').onclick=()=>speak(s.en);
    $('#pool').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built.push(pool.find(p=>p.k==t.dataset.p));check()});
    $('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built=built.filter(b=>b.k!=t.dataset.b);drawO()});

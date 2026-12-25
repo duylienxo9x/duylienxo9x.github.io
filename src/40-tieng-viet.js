@@ -22,7 +22,7 @@ function rsto(i){tquiz(i,cur.stories.flatMap(t=>t.qs.map(q=>({section:'🎧 '+t.
 function vorder(i){orderGame(i,cur.sentences,'vi')}
 function orderGame(i,S,lang,title){let n=0;
  const draw=()=>{setProg(n,S.length);const s=S[n],words=s.s.split(' ');let built=[];const pool=shuf(words.map((w,k)=>({w,k})));
-  const d=()=>{if(TST)__cb.q={order:s.s};$('#stage').innerHTML=`<div class="ask">${title||'Nghe rồi xếp các thẻ thành câu đúng'} (${n+1}/${S.length})</div><div style="font-size:80px">${s.pic||'📖'}</div><div class="tiles slot" id="slot">${built.map(b=>`<button class="tile" data-b="${b.k}">${esc(b.w)}</button>`).join('')}</div><div class="tiles" id="pool">${pool.filter(p=>!built.includes(p)).map(p=>`<button class="tile" data-p="${p.k}">${esc(p.w)}</button>`).join('')}</div><div class="row"><button class="ghost" id="hear">🔊 Nghe câu</button></div><div class="heard" id="fb"></div>`;
+  const d=()=>{if(TST)__cb.q={order:s.s};$('#stage').innerHTML=`<div class="ask">${title||'Nghe rồi xếp các thẻ thành câu đúng'} (${n+1}/${S.length})</div><div style="font-size:80px">${s.pic||'📖'}</div><div class="tiles slot" id="slot">${built.map(b=>`<button class="tile" data-b="${b.k}">${esc(b.w)}</button>`).join('')}</div><div class="tiles" id="pool">${pool.filter(p=>!built.includes(p)).map(p=>`<button class="tile" data-p="${p.k}">${esc(p.w)}</button>`).join('')}</div><div class="row"><button class="ghost" id="hear">🔊 Nghe câu</button></div><div class="heard" id="fb" role="status"></div>`;
    $('#hear').onclick=()=>speak(s.s,lang);
    $('#pool').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built.push(pool.find(p=>p.k==t.dataset.p));d();if(built.length===words.length){if(built.map(b=>b.w).join(' ')===s.s){yes();$('#fb').textContent='Đúng rồi! 🎉';$('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=null);speak(s.s,lang);doiDoc(1800,()=>{n++;n<S.length?draw():stepDone(i)})}else{beep(false);$('#fb').textContent='Chưa đúng thứ tự, bấm thẻ ở trên để gỡ ra nhé.'}}});
    $('#slot').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{built=built.filter(b=>b.k!=t.dataset.b);d()})};
@@ -37,7 +37,7 @@ function vstory(i){const S=cur.story,F=S.f,N=F.length,deck=shuf(F.map((f,k)=>k))
  const draw=msg=>{if(TST)__cb.q={story:F.map((f,k)=>k)};
   $('#stage').innerHTML=`<div class="ask">Xếp tranh theo thứ tự để kể chuyện “${esc(S.t)}”</div>
   <div class="sslots">${F.map((f,k)=>`<div class="sslot${got[k]!=null?' on':''}"><b>${k+1}</b>${got[k]!=null?`<span class="e">${F[got[k]].pic}</span><small>${esc(F[got[k]].s)}</small>`:''}</div>`).join('')}</div>
-  <div class="heard" id="fb">${msg||(got.length?'':'Tranh nào kể chuyện xảy ra đầu tiên? Bấm vào tranh để nghe rồi chọn.')}</div>
+  <div class="heard" id="fb" role="status">${msg||(got.length?'':'Tranh nào kể chuyện xảy ra đầu tiên? Bấm vào tranh để nghe rồi chọn.')}</div>
   <div class="spool">${deck.filter(k=>!got.includes(k)).map(k=>`<button class="scard" data-k="${k}"><span class="e">${F[k].pic}</span><small>${esc(F[k].s)}</small></button>`).join('')}</div>`;
   $('#stage').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
    if(k===got.length){got.push(k);yes();setProg(got.length,N);speak(F[k].s,'vi');if(got.length<N)return draw('Đúng rồi! Tiếp theo là tranh nào?');return fin()}

@@ -58,7 +58,7 @@ function assignedWorkSummary(S){
 /* 🏠 Tổng quan (thay tab 🌟 Tóm tắt + 📊 Hôm nay): hôm nay, theo môn, 4 nhóm kỹ năng, 1–2 gợi ý có căn cứ, bài hôm nay; tự cập nhật 20 giây khi có mã gia đình */
 let sumMore=false;
 /* nút Giao đặt ngay cạnh kỹ năng/gợi ý (22d): chỉ gọi giveIt, không đổi chế độ, không ẩn bài khác */
-const gxBtn=u=>{const g=gvList().find(x=>x.id===u.id),on=g&&!g.ok;return `<button type="button" class="${on?'ghost':'big'}" data-gx="${esc(u.id)}" ${on?'disabled':''}>${on?'✓ Đã giao':'＋ Giao bài này cho con'}</button>${on&&gvSent()?'<small class="pvmu">'+gvSent()+'</small>':''}`};
+const gxBtn=u=>{const g=gvList().find(x=>x.id===u.id),on=g&&!g.ok;return `<button type="button" class="${on?'ghost':'big'}" data-gx="${esc(u.id)}" ${on?'disabled':''}>${on?gvNut():'＋ Giao bài này cho con'}</button>${on&&gvSent()?'<small class="pvmu">'+gvSent()+'</small>':''}`};
 function gxOn(redraw){$('#modalBox').querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{if(giveIt(b.dataset.gx)){toast(gvSaid('Đã giao. Bài đứng đầu danh sách của con.'));redraw(b.dataset.gx)}})}
 function parentSum(again){const keepY=again&&$('#psSum')?$('#modalBox').scrollTop:0;if(!again)clearInterval(watchT);const DAY=864e5,now=Date.now(),{A,S,nd}=psAll(),d0=dayStr();
  const T=A.filter(e=>dayStr(e.t)===d0),W=T.filter(e=>!e.ok),T7=A.filter(e=>e.t>now-7*DAY),m7=Math.round(T7.reduce((a,e)=>a+Math.min(e.ms||0,18e4),0)/6e4),
@@ -70,7 +70,7 @@ function parentSum(again){const keepY=again&&$('#psSum')?$('#modalBox').scrollTo
  const tip=(x,big)=>`<div class="pvtip"><b>💡 ${esc(psTip(x))}</b><br><small class="pvmu">Cho bài: ${esc(uName(x.u.id))}. 👁 Căn cứ: con ${psWhyShort(x.d)}. 🤖 Máy nhận định: ${PS_ST[x.d.st][1]}.</small><div class="pvact">${gxBtn(x.u)}<button class="pvlink" data-pt="learn" data-ls="${x.s}" data-lf="all" data-lo="${x.u.id}">Xem bằng chứng →</button></div></div>`,
   TP=G.giup.concat(G.ht).slice(0,2),td=tdParent().L,ms=minsShown();
  modal(`<div class="pv2" data-v="sum"><h3>Góc bố mẹ</h3>${ptabs('sum')}${CB.canhBao()}${skLine()}
- <p class="pvmu" style="margin:0">${fam?(role()==='parent'?'📱 Máy bố mẹ · ':'')+'Cập nhật lúc '+hm(now)+(pull.v2===false?'. Để xem từng câu từ máy khác, cần cập nhật Apps Script đồng bộ (bản v2).':''):'Chưa kết nối máy khác: chỉ thấy bài làm trên máy này. <button class="pvlink" data-pt="all" data-go="pvKn">Kết nối thiết bị →</button>'}</p>
+ <p class="pvmu" style="margin:0">${fam?(role()==='parent'?'📱 Máy bố mẹ · ':'')+'Cập nhật lúc '+hm(now)+(pull.v2===false?'. Để xem từng câu từ máy khác, cần cập nhật Apps Script đồng bộ (bản v2).':''):'Chưa kết nối máy khác: chỉ thấy bài làm trên máy này. <button class="pvlink" data-pt="all" data-go="pvKn">Nối máy của con →</button>'}</p>
  ${lv?`<div class="pvlive">🟢 Con đang học: <b>${esc(uName(lv.u))}</b> · ${esc(lv.k)} ${lv.n}/${lv.of}</div>`:''}
  <div class="pvc" id="psSum"><h4 style="margin:0 0 8px">📅 Hôm nay của ${kid?esc(kid):'con'}</h4><div class="ps3"><div><b>${td.filter(x=>x.ok).length}/${td.length}</b><small class="pvmu">việc xong</small></div><div><b>${ms}${la?'/'+la:''}</b><small class="pvmu">phút học</small></div><div><b>${T.length?T.length-W.length+'/'+T.length:'–'}</b><small class="pvmu">${T.length?'câu đúng ngay':'chưa làm câu nào'}</small></div></div>
  ${W.length||la&&ms>=la-10?`<div class="pvact">${W.length?`<button class="ghost" id="psWr">❌ Xem ${W.length} câu sai</button>`:''}${la&&ms>=la-10?'<button class="ghost" id="ps15">⏰ Cho học thêm 15 phút</button>':''}</div>`:''}</div>

@@ -30,7 +30,9 @@ function giveIt(id,isV){const sc=scNow(),L=gvList(sc),open=L.filter(x=>!x.ok&&x.
  setX('screen',sc);return true}
 /* khuyến cáo khi con bị giao nhiều: từ 3 bài, hoặc từ 2 bài mà lâu hơn giờ học một ngày. Phút là ước tính: đề theo thời gian của đề, bài học 5 phút một chặng */
 function gvLoad(){const O=gvList().filter(x=>!x.ok),l=+TL().l,m=O.reduce((a,x)=>a+(!x.u?25:x.u.test||x.u.custom?exMin(x.u):5*Math.max(1,nSteps(x.u)-unitStars(x.u))),0);return{n:O.length,m,l,many:O.length>=3||O.length>1&&l>0&&m>l}}
-const gvSaid=t=>{const g=gvLoad();return g.many?`${t} ⚠️ Con đang có ${g.n} bài chưa làm, khoảng ${g.m} phút.`:t};
+/* máy bố mẹ chưa nối mã gia đình: bài giao chỉ nằm trên máy này, không báo "Đã giao" (26b) */
+const gvChua=()=>role()==='parent'&&!fam,gvNut=()=>gvChua()?'⏳ Chưa gửi':'✓ Đã giao';
+const gvSaid=t=>{if(gvChua())return'⚠️ Chưa gửi được sang máy con, vì máy này chưa nối với máy của con.';const g=gvLoad();return g.many?`${t} ⚠️ Con đang có ${g.n} bài chưa làm, khoảng ${g.m} phút.`:t};
 const gvWarn=()=>{const g=gvLoad();return g.many?`<p class="pvnote" id="gvWarn">⚠️ <b>Con đang bị giao nhiều: ${g.n} bài chưa làm</b>, khoảng ${g.m} phút${g.l&&g.m>g.l?` (giờ học mỗi ngày ${g.l} phút)`:''}. Con làm hết mới tới bài ở lớp. <button type="button" class="pvlink" data-pt="assign" data-go="gvGiven">Bỏ bớt →</button></p>`:''};
 function ungive(id){const sc=scNow();sc.items=(sc.items||[]).filter(x=>x!==id);sc.mathVariantIds=(sc.mathVariantIds||[]).filter(x=>x!==id);if(sc.at){sc.at=Object.assign({},sc.at);delete sc.at[id]}setX('screen',sc)}
 function asdMark(id){if(role()==='parent')return;const L=gvList();if(!L.some(x=>x.id===id))return;const o={},v=asdAll();L.forEach(x=>{if(v[x.id])o[x.id]=v[x.id]});o[id]=secNow()+1;const C=[{}];Object.keys(o).forEach(k=>{let c=C[C.length-1];if(JSON.stringify(c).length>270)C.push(c={});c[k]=o[k]});ASD.forEach((k,i)=>{const n=C[i]||{},c=(X()[k]&&X()[k].v)||{};if(JSON.stringify(n)!==JSON.stringify(c))setX(k,n)})}
