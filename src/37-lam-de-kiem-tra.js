@@ -4,7 +4,7 @@ function ttest(i){const EX=cur.exam,DO=doGet(cur);let qs=[];/* đề làm dở: 
  else if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.g=g;q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
  else{const n=cur.n||10;qs=genUniqueQs(cur,n);if(!qs.length){toast('Chưa thể tạo đủ câu hỏi mới cho đề này. Con thử lại sau nhé.');return}}
  qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
- let k=0,tm=null,hU=0;const res=[],U=cur,giu=()=>{if(qs.some(q=>Object.values(q).some(v=>typeof v==='function')))return;doSet(U,{nq:qs.length,qs:JSON.parse(JSON.stringify(qs,(a,v)=>a[0]==='_'?undefined:v)),r:res.map(x=>[qs.indexOf(x.q),x.ok,x.got]),hU})};
+ let k=0,tm=null,hU=0;const res=[],U=cur;let kq=DO&&DO.s.kq||0;/* đã ghi điểm rồi, chỉ còn chữa bài và nhận sao */const giu=()=>{if(qs.some(q=>Object.values(q).some(v=>typeof v==='function')))return;doSet(U,{nq:qs.length,qs:JSON.parse(JSON.stringify(qs,(a,v)=>a[0]==='_'?undefined:v)),r:res.map(x=>[qs.indexOf(x.q),x.ok,x.got]),hU,kq})};
  if(DO){DO.s.r.forEach(x=>res.push({q:qs[x[0]],ok:x[1],got:x[2]}));k=res.length;hU=DO.s.hU;if(k<qs.length)toast('Con làm tiếp từ câu '+(k+1)+' nhé.')}
  const HL=hintMax(qs.length);$('#btnBack').onclick=()=>{if(k>0&&k<qs.length){modal('<div class="confetti">🤔</div><h3>Con dừng bài kiểm tra?</h3><p>Cú Bông giữ bài cho con. Lần sau mở lại, con làm tiếp từ câu này.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();clearInterval(tm);PLAN=null;veBai()};return}askLeave(()=>{clearInterval(tm);veBai()})};
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,sl:q.sl};
@@ -19,11 +19,11 @@ function ttest(i){const EX=cur.exam,DO=doGet(cur);let qs=[];/* đề làm dở: 
   if(q.col||q.typ){colUI(q,$('#ansArea'),(ok,got)=>{if(!got)return;go(ok,got)},1);$('#ansArea').querySelector('#hint').remove()}
   else{$('#ansArea').innerHTML=`<div class="topts">${q.opts.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
    $('#ansArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];if(b.disabled)return;b.classList.add('sel');$('#ansArea').querySelectorAll('.opt').forEach(x=>x.disabled=true);go(o===q.ans,o)})}};
- const result=()=>{doDel(U.id);const wr=res.filter(x=>!x.ok),cr=x=>x.ok?1:0,sc=res.filter(x=>x.ok).length,nh=res.filter(x=>x.q.hinted).length;let ten=Math.round(res.reduce((t,x)=>t+cr(x),0)/qs.length*40)/4;
+ const result=()=>{const wr=res.filter(x=>!x.ok),cr=x=>x.ok?1:0,sc=res.filter(x=>x.ok).length,nh=res.filter(x=>x.q.hinted).length;let ten=Math.round(res.reduce((t,x)=>t+cr(x),0)/qs.length*40)/4;
   if(EX)ten=Math.round(res.reduce((t,x)=>t+cr(x)*x.q.w,0)*4)/4;const pass=EX?ten>=5:sc/qs.length>=.7;
   const rank=EX?(ten>=9?'Hoàn thành tốt':ten>=5?'Hoàn thành':'Chưa hoàn thành'):'';
   const tbl=EX?`<table style="width:100%;border-collapse:collapse;text-align:left;font-size:17px"><tr><th>Bài</th><th>Nội dung</th><th>Điểm</th></tr>${EX.map((s,si)=>{const got=res.filter(x=>x.q.sec===si).reduce((t,x)=>t+cr(x)*x.q.w,0);return `<tr><td>${si+1}</td><td>${esc(s.title)}</td><td><b>${Math.round(got*100)/100}</b>/${s.pts}</td></tr>`}).join('')}</table>`:'';
-  let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs);sync();
+  let S={};try{S=JSON.parse(CB.get('shushi_scores')||'{}')}catch(e){}S[cur.id]=Math.max(S[cur.id]||0,ten);ACC={u:cur.id,i,ten};const HH=histOf();if(!kq)HH.push({i:cur.id,t:Date.now(),s:ten,c:sc,q:qs.length,h:nh});try{CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(HH.slice(-200)))}catch(e){}if(!kq&&EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs);kq=1;giu();sync();
   setProg(1,1);
   $('#stage').innerHTML=`<div style="font-size:70px">${ten>=9?'🏆':pass?'🎉':'💪'}</div><div class="tq">Con được ${String(ten).replace('.',',')} điểm</div><p>${EX?'Xếp loại: <b>'+rank+'</b> · đúng '+sc+'/'+qs.length+' ý':'Đúng '+sc+'/'+qs.length+' câu'+(pass?' — Đạt!':'. Cần 7/10 để đạt, mình làm lại nhé.')}${nh?' · dùng gợi ý '+nh+' lần':''}</p><div class="hintbox" id="rmk">${esc(remark(sc,qs.length,res))}</div>${tbl}
   <div id="fixFlow"></div><div class="fix${wr.length?' hide':''}" id="fixAll"><h3 style="text-align:left;margin:14px 0 4px">📝 Cả bài</h3>${res.map((x,j)=>{const s=solve(x.q),st=x.ok?(x.q.hinted?'💡':'✅'):'❌';return `<details ${x.ok?'':'open'}><summary>${st} ${EX?'Bài '+(x.q.sec+1)+x.q.lab+')':'Câu '+(j+1)+'.'} ${esc(x.q.q)}</summary>${x.q.pic&&!x.q.col?'<div class="mpic">'+x.q.pic+'</div>':''}<p style="margin:6px 0">Con trả lời: <b style="color:${x.ok?'var(--green)':'var(--pink)'}">${esc(x.got||'—')}</b> · Đáp án đúng: <b style="color:var(--green)">${esc(x.q.ans)}</b></p><div class="hintbox">Cách làm: ${esc(s.hint)}</div><ol class="steps">${s.sol.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><button class="ghost" data-fx="${j}">🔊 Nghe cách làm</button></details>`}).join('')}</div>
@@ -31,7 +31,7 @@ function ttest(i){const EX=cur.exam,DO=doGet(cur);let qs=[];/* đề làm dở: 
   const p0=speak(`Con được ${String(ten).replace('.',',')} điểm. `+remark(sc,qs.length,res)+(wr.length?' Mình cùng chữa các câu sai nhé.':''),'vi');
   if(wr.length)fixFlow($('#fixFlow'),wr,()=>{$('#fixFlow').innerHTML='<div class="hintbox">✅ Con đã chữa xong '+wr.length+' câu sai. Lần sau con nhớ cẩn thận nhé!</div>';$('#fixAll').classList.remove('hide');$('#finRow').classList.remove('hide')},p0);
   $('#stage').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const s=solve(res[+b.dataset.fx].q);const x=res[+b.dataset.fx];speak((x.ok?'':'Con chọn: '+(x.got||'chưa trả lời')+'. Đáp án đúng là: '+x.q.ans+'. ')+s.hint+'. '+s.sol.join('. '),'vi')});
-  $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):veBai()};
+  $('#redo').onclick=()=>{doDel(U.id);ttest(i)};$('#fin').onclick=()=>{doDel(U.id);pass?stepDone(i):veBai()}};
  next();
 }
 function saveCustomQuizResult(id,ok,total,expired,points,totalPoints){
@@ -62,7 +62,7 @@ function cquiz(i){
 }
 /* Tiếng Việt: đúng ngay lần đầu khoảng 2/3 số câu mới nhận sao (cùng mức 4/6 của Thử thách Toán). Dùng meta.need, không dùng pass vì pass hạ còn 1 lần chọn. */
 const need23=n=>({need:Math.round(n*2/3)}),PSKIP={};
-function starMiss(i,ok,n,need){QZ=0;ACC=null;micStop();const had=progOf(cur.id)[i],t=had?'Con vẫn giữ ngôi sao cũ. Làm lại để nhớ kỹ hơn nhé!':'Cần đúng '+need+' câu để nhận ngôi sao. Mình làm lại nhé!';
+function starMiss(i,ok,n,need){QZ=0;ACC=null;truotGhi(cur.id,i);micStop();const had=progOf(cur.id)[i],t=had?'Con vẫn giữ ngôi sao cũ. Làm lại để nhớ kỹ hơn nhé!':'Cần đúng '+need+' câu để nhận ngôi sao. Mình làm lại nhé!';
  /* sai quá nửa ở bài luyện: mời học lại phần giảng trước (26a) */const S=stepsOf(cur),hoc=ok<n/2&&i>0&&/^(tpractice|pick|abcPick)$/.test(S[i].k)&&/^(tlearn|learn|abcLearn)$/.test(S[i-1].k);
  modal(`<div class="confetti">💪</div><h3>${ok<n/2?'Bài này còn khó với con':'Gần được rồi!'}</h3><p>Con đúng ${ok}/${n} câu ngay lần đầu. ${t}</p><div class="row"><button class="big" id="mOk">${hoc?'📘 Học lại cách làm':'Làm lại'}</button><button class="ghost" id="mLater">Để lần sau</button></div>`);speak((ok<n/2?'':'Gần được rồi! ')+(hoc?'Mình học lại cách làm rồi luyện tiếp nhé!':t),'vi');
  $('#mOk').onclick=()=>{closeModal();const bk=$('#btnBack').onclick;play(hoc?i-1:i);$('#btnBack').onclick=bk};

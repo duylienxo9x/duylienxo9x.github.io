@@ -93,6 +93,8 @@
 - **Sao theo kết quả:** Luyện tập Toán và các chặng trắc nghiệm Tiếng Anh cần đúng khoảng 2/3 (như Tiếng Việt từ 22d). Sai quá nửa thì mời "Học lại cách làm". Trượt Thử thách Toán có "Để lần sau".
 - **Lời khen, điểm:** dưới 5 điểm thì "Con làm xong rồi! Mai mình luyện lại nhé", không hiện "Giỏi lắm". Đề riêng chỉ hiện một điểm có trọng số, ngay trong hộp xong bài.
 - **Đề làm dở:** giữ sau mỗi câu, mở lại vào đúng câu, đúng giờ còn lại (`cb_do`, src/74). Đồng hồ chỉ chạy khi con mở đề. Không đủ giờ học thì hỏi "Để mai làm"; đang làm đề thì màn khoá chờ con xong.
+- **Trượt một chặng (`cb_tr`):** hôm sau ưu tiên việc khác, trượt từ 2 ngày thì cho học bài mới, một tuần sau thử lại. Đề "Để mai làm" không tự mời lại trong ngày. Đề đang dở được giao trước đề mới.
+- Chưa làm: đề luyện biến thể bố mẹ giao chưa giữ được bài dở, hộp hỏi vẫn báo rõ là không lưu.
 - Kiểm thử: `node tests/v2/cong-cu/lam-tiep-de.js`.
 
 ### 2026-12-25 · Bản 2026-12-25d – App tự chấm bài tự luận (bố mẹ yêu cầu)

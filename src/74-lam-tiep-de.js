@@ -7,9 +7,9 @@ const doH=u=>u.kind==='cquiz'?(u.questions||[]).reduce((a,q)=>[...String(q.q||''
 const doAt=id=>+((gvList().find(x=>x.id===id)||{}).at)||0;
 function doGet(u){if(role()==='parent'||!u)return null;const S=LS('cb_do',{})[u.id];return S&&S.s&&(!doNq(u)||S.nq===doNq(u))&&S.h===doH(u)&&Date.now()-S.t<7*864e5&&!(doAt(u.id)>S.at)?S:null}
 function doSet(u,s,con){if(role()==='parent')return;const A=LS('cb_do',{}),cu=A[u.id];A[u.id]={t:Date.now(),nq:doNq(u)||s.nq||0,h:doH(u),at:cu?Math.max(cu.at,doAt(u.id)):doAt(u.id),con:con==null?null:Math.max(6e4,Math.round(con)),s};const K=Object.keys(A).sort((a,b)=>A[b].t-A[a].t);K.slice(4).forEach(k=>delete A[k]);LW('cb_do',A)}
-function doDel(id){const A=LS('cb_do',{});if(A[id]){delete A[id];LW('cb_do',A)}}
+function doDel(id){if(role()==='parent')return;const A=LS('cb_do',{});if(A[id]){delete A[id];LW('cb_do',A)}}
 /* con đang trong đề (cả lúc xem điểm, chữa bài): giờ khoá không cắt ngang */
-const dangDe=()=>!$('#playView').classList.contains('hide')&&(!!activeCustomAssessment||!!$('#stage [data-kt]')||!!$('#stage #finRow.hide'));
+const dangDe=()=>!$('#playView').classList.contains('hide')&&(!!activeCustomAssessment||!!$('#stage [data-kt]')||!!$('#stage #fin'));
 /* hôm nay không đủ giờ làm trọn đề thì hỏi trước, để con khỏi bị khoá giữa chừng */
 let deOk='';
 function deDuGio(i){const u=cur,k=(stepsOf(u)[i]||{}).k;if(k!=='cquiz'&&k!=='ttest'||deOk===u.id+dayStr()||exFit(u))return true;
