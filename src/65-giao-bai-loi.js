@@ -15,6 +15,8 @@ const customLive=()=>((X().custom&&X().custom.v)||[]).filter(u=>!u.del);
 const ASD=['asd','asd1','asd2','asd3'],asdAll=()=>{const x=X(),o={};ASD.forEach(k=>{const v=(x[k]&&x[k].v)||{};for(const i in v)o[i]=Math.max(o[i]||0,+v[i]||0)});return o};
 function gvList(sc){sc=sc||(X().screen&&X().screen.v)||{};const at=sc.at||{},dn=asdAll(),V=mathVariantData();
  return (sc.items||[]).map(id=>{const u=uById(id),a=+at[id]||0;return{id,u,at:a,ok:u?(a?(+dn[id]||0)>=a:done(u)):false}}).concat((sc.mathVariantIds||[]).map(id=>{const v=V.find(x=>x.id===id),a=+at[id]||0;return{id,v,at:a,ok:v?(a?(+dn[id]||0)>=a:!!(v.attempts||[]).length):false}}))}
+/* thứ tự nên làm (25c): bài đang làm dở, rồi theo thứ tự bố mẹ giao; đề dài hơn giờ học còn lại thì để sau */
+const gvUT=L=>{const r=x=>x.u&&firstUndone(x.u)>0?0:x.u&&!exFit(x.u)&&(x.u.test||x.u.custom)?2:1;return L.filter(x=>!x.ok&&(x.u||x.v)).sort((a,b)=>r(a)-r(b))};
 const gvName=x=>x.v?'Đề luyện '+(x.v.number||1)+' · '+x.v.title:x.u?x.u.title:'Bài đang tải';
 /* chế độ thật trên máy con: "chỉ bài được chọn" tự về bình thường khi hết ngày, khi đã làm xong hoặc khi máy chưa nhận được bài → con không bao giờ gặp màn trống */
 function scMode(sc){const m=sc.mode||'all';if(m==='all'||role()==='parent')return m;if(sc.md&&sc.md!==dayStr())return 'all';if(m==='selected'){const L=gvList(sc).filter(x=>x.u||x.v);if(!L.length||L.every(x=>x.ok))return 'all'}return m}

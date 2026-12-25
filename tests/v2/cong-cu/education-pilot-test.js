@@ -207,11 +207,11 @@ testCase('EDU-17: Tiếng Việt phủ đủ tuần 1–9 và 18, không ghi đ�
     for(const g of u.gaps)assert.ok(g.opts.includes(g.gap)&&g.w.normalize('NFC').toLocaleLowerCase('vi').includes(g.gap.normalize('NFC').toLocaleLowerCase('vi')),u.id+': đáp án điền vần không hợp lệ');
   }
 });
-testCase('EDU-19: bài hôm nay là mặc định, bài kiểm tra bố mẹ giao tách riêng và không hỏi lại khi đã xong',()=>{
-  const start=index.indexOf('function askSubject(){'),end=index.indexOf('\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
-  assert.ok(block.includes('if(!left.length)return;'),'đã hoàn thành bài hôm nay nhưng vẫn hiện hộp thoại hỏi');
-  assert.ok(block.includes('📅 Bài hôm nay')&&block.includes('📝 Bài kiểm tra bố mẹ giao'),'bài hôm nay và bài kiểm tra bố mẹ giao chưa tách riêng');
-  assert.ok(block.includes('id="askTodayGo"')&&block.includes('id="askTestGo"'),'thiếu hành động riêng cho bài hôm nay hoặc bài kiểm tra');
+testCase('EDU-19: mở app không có bảng che màn hình, lời nhắn ở đầu trang và không nhắc khi đã xong',()=>{
+  const start=index.indexOf('function viecCon(){'),end=index.indexOf('\n/* ---------- góc bố mẹ',start),block=start>=0&&end>start?index.slice(start,end):'';
+  assert.ok(block.includes('if(!nhacN)return;'),'đã hoàn thành bài hôm nay nhưng vẫn nhắc');
+  assert.ok(!/modal\(/.test(block),'mở app vẫn bật bảng che màn hình');
+  assert.ok(block.includes("$('#nhacDoc').onclick")&&index.includes('id="nhacT"'),'thiếu nút nghe lại hoặc lời nhắn đầu trang');
 });
 testCase('EDU-18: tổng quan bố mẹ hiển thị tiến độ giao bài chỉ đọc',()=>{
   const start=index.indexOf('function assignmentProgress(total,bits){'),end=index.indexOf('\n}',start),block=start>=0&&end>start?index.slice(start,end+2):'';

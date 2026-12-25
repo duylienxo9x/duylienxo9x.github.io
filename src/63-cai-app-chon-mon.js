@@ -16,23 +16,24 @@ function doInstall(){if(isApp())return modal('<h3>Đã cài rồi 🎉</h3><p>C�
  modal(`<h3>📲 Cài Cú Bông lên máy</h3><p>${inApp?'Bố mẹ đang mở trong Zalo/Facebook nên chưa cài được. Làm 3 bước:':'Làm 3 bước:'}</p><ol style="text-align:left;font-size:18px">${step.map(s=>'<li>'+s+'</li>').join('')}</ol><p class="note">Cài xong, máy có biểu tượng 🦉 Cú Bông. Con bấm vào là học ngay, chạy được cả khi mất mạng.</p><button class="big" id="mOk">Đã hiểu</button>`);$('#mOk').onclick=closeModal}
 document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))doInstall()});
 
-/* ---------- mở app: hỏi bé làm môn nào trước ---------- */
+/* ---------- mở app: con còn mấy việc, việc nào nên làm trước (25c) ----------
+   Không còn bảng che màn hình: lời nhắn nằm ở đầu trang (#hello, #nhacT), nút 🔊 đọc lại, tay chỉ (src/90) chỉ vào việc nên làm. */
+function viecCon(){const sc=(X().screen&&X().screen.v)||{},m=scMode(sc);
+ if(m==='selected'){const L=gvUT(gvList(sc));return{n:L.length,ten:L[0]?gvName(L[0]):''}}
+ if(m==='tests'){const L=(ALL[sc.subject||sub]||[]).filter(u=>u.test&&!done(u));return{n:L.length,ten:L[0]?L[0].title:''}}
+ if(sc.today===false&&!gvList(sc).some(x=>!x.ok&&(x.u||x.v)))return{n:0,ten:''};
+ const L=getPlan().items.filter(x=>!x.ok),t=L.find(x=>!PSKIP[planKey(x)]&&!(x.ex&&uById(x.u)&&!exFit(uById(x.u)))&&!(x.kt&&!ktFit()))||L[0];return{n:L.length,ten:t?t.why.replace(/^🎯 Bố mẹ giao: |^\S+ /u,''):''}}
+const viecNoi=n=>(n>15?'Con còn nhiều việc hôm nay.':'Con còn '+n+' việc hôm nay.')+' Con bấm vào chỗ có ngón tay chỉ để làm trước nhé!';/* có ghi âm sẵn, đổi chữ thì phải tạo lại file */
+let nhacN=0,nhacRun=0;const hiLai=()=>DATA.length?nhacDraw():hi();/* đổi tên con: vẽ lại cả lời nhắn */
+function nhacDraw(){const h=$('#hello'),t=$('#nhacT'),b=$('#nhacDoc');if(role()==='parent'){nhacN=0;t.classList.add('hide');b.classList.add('hide');return hi()}
+ const v=viecCon();nhacN=v.n;t.classList.toggle('hide',!v.n);b.classList.toggle('hide',!v.n);if(!v.n)return hi();
+ h.textContent=(kid?kid+' ơi, con':'Con')+' còn '+v.n+' việc!';t.textContent='👉 Làm trước: '+v.ten}
+$('#nhacDoc').onclick=()=>speak(viecNoi(nhacN),'vi');
 let askedSubj=false;
 function askSubject(){
- if(askedSubj||TST||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;
+ if(askedSubj||TST&&!__cb.mo||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;
  if(exOn()&&!exReady){setTimeout(askSubject,400);return}
- const P=getPlan(),left=P.items.filter(x=>!x.ok);
- // Bài hôm nay là luồng mặc định; khi đã hoàn thành thì không bật hộp thoại hỏi lại.
- if(!left.length)return;
- askedSubj=true;
- const sc=(X().screen&&X().screen.v)||{},sm=scMode(sc),ids=sm==='tests'?(ALL[sc.subject||sub]||[]).filter(u=>u.test).map(u=>u.id):sm==='selected'?(sc.items||[]):[];
- const assigned=ids.map(id=>Object.values(ALL).flat().find(u=>u.id===id)).filter(u=>u&&u.test&&!done(u));
- const names=[...new Set(left.map(x=>SUBJ[x.s||subOf({id:x.u||'t'})].name))];
- const todayTxt=left.map(x=>'<li>'+esc(x.why)+'</li>').join('');
- const testHtml=assigned.length?'<section class="pcard" style="text-align:left;margin-top:12px"><h4>📝 Bài kiểm tra bố mẹ giao</h4><ul>'+assigned.map(u=>'<li><b>'+esc(u.title)+'</b> · '+esc(SUBJ[u.subject||subOf(u)].name)+'</li>').join('')+'</ul><button class="ghost" id="askTestGo">▶ Làm bài kiểm tra</button></section>':'';
- const txt=(kid?kid+' ơi, ':'Con ơi, ')+'hôm nay con còn '+left.length+' việc cần hoàn thành. Bài hôm nay là nhiệm vụ chính của con.';
- modal(`<div class="confetti">🦉</div><h3>${esc(kid?kid+' ơi!':'Con ơi!')}</h3><div style="text-align:left"><h4>📅 Bài hôm nay ${names.length?'· '+names.map(esc).join(' và '):''}</h4><p>Con còn ${left.length} việc chưa hoàn thành:</p><ol>${todayTxt}</ol><button class="big" id="askTodayGo">▶ Bắt đầu bài hôm nay</button></div>${testHtml}<div class="row"><button class="ghost" id="askHear">🔊 Nghe Cú Bông nói</button><button class="ghost" id="askLater">Để sau</button></div>`);
- $('#askHear').onclick=()=>speak(txt,'vi');$('#askLater').onclick=closeModal;speak(txt,'vi');
- $('#askTodayGo').onclick=()=>{closeModal();runPlan()};
- const tg=$('#askTestGo');if(tg)tg.onclick=()=>{const u=assigned[0];closeModal();if(u){sub=u.subject||subOf(u);DATA=ALL[sub]||[];cur=u;play(0)}};
+ if(!nhacN)return;askedSubj=true;
+ /* trình duyệt chưa cho phát tiếng khi con chưa chạm: tay chỉ sẽ nói sau lần chạm đầu; đọc được rồi thì tay chỉ không nói lặp */
+ nhacRun=1;speak(viecNoi(nhacN),'vi').then(r=>{nhacRun=0;if(r)fgHome=1});
 }

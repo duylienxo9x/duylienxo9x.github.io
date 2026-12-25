@@ -64,7 +64,7 @@ button:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
       <path d="M44 114 l4 -8 l4 8 M68 114 l4 -8 l4 8" stroke="#ffc93c" stroke-width="5" fill="none" stroke-linecap="round"/>
     </svg>
     <div>
-      <h1 id="hello">Chào bạn nhỏ!</h1>
+      <h1 id="hello">Chào bạn nhỏ!</h1><div class="nhac"><span id="nhacT" class="hide"></span><button class="hide" id="nhacDoc" aria-label="Nghe Cú Bông nói">🔊 Nghe</button></div>
     </div>
     <div class="pills"><div class="pill" id="starTotal">⭐ 0</div><div class="pill" id="timer" style="margin-top:8px">⏱ 0 phút</div><button class="pill pbtn" id="btnParent" aria-label="Góc bố mẹ" title="Góc bố mẹ">👨‍👩‍👧</button></div>
   </div>
@@ -110,6 +110,7 @@ main{max-width:1100px;margin:auto;padding:20px 16px 60px}
 .today li.ok{opacity:.75;text-decoration:line-through}.today li b{font-size:18px}
 .today .big{min-height:64px;font-size:22px;width:100%}.today .meter{background:#ffffff40}.today small{opacity:.9;font-size:15px}
 .isle.next{border-color:var(--sun)!important;box-shadow:0 6px 0 #d99a00}
+.nhac{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px}.nhac span{font-size:18px;font-weight:700;color:#fff;line-height:1.25}.nhac button{min-height:48px;border-radius:99px;padding:6px 16px;font-size:17px;font-weight:800;background:#fff;color:#1d2a4d}
 .nv{grid-column:1/-1;text-align:center}.nv h2,.nv p{margin:0 0 6px}.nv .meter{max-width:420px;margin:0 auto}
 .nvc strong{font-size:22px}.nvc .go{margin-top:8px;padding:8px 18px;font-size:18px}.nvc.next{grid-column:1/-1;grid-template-columns:96px minmax(0,1fr);padding:20px}.nvc.next strong{font-size:27px}.nvc.next .ball{width:92px;height:92px;font-size:48px}.nvc.next .go{font-size:22px;padding:10px 26px}
 .nvd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;opacity:.85}.nvd h3{margin:0;width:100%;font-size:17px}
@@ -439,7 +440,7 @@ const $=s=>document.querySelector(s);
 /* ---------- S1 lưu trữ an toàn (V2): mọi đọc/ghi bộ nhớ đi qua CB ----------
    CB.get: khoá JSON mà hỏng thì giữ nguyên bản gốc ở cb_hong_<khoá> trước khi app ghi đè.
    CB.set: bộ nhớ đầy thì không ném lỗi, bật cờ CB.st.day để Góc bố mẹ báo. Không đổi cấu trúc khoá shushi_*. */
-const APPV='2026-12-25b';
+const APPV='2026-12-25c';
 const CB=(()=>{const L=window.localStorage,CHUOI=/^shushi_(fam|name|name_t|sub|engrp|synct|v_.*)$/,st={day:0,loi:[],hong:[]},tot={};
  const laJSON=k=>/^shushi_/.test(k)&&!CHUOI.test(k);
  function giu(k,v){const hk='cb_hong_'+k;try{if(L.getItem(hk)==null)L.setItem(hk,JSON.stringify({t:Date.now(),v}))}catch(e){st.day=1}if(!st.hong.includes(k))st.hong.push(k)}
@@ -490,7 +491,7 @@ function applyRemote(d){if(!d)return 0;let n=0;const al={};((X().custom&&X().cus
  const S=scoresOf();for(const k in d.s||{})S[k]=Math.max(S[k]||0,+d.s[k]||0);
  const H=histOf(),seen=new Set(H.map(x=>x.i+'|'+x.t));(d.h||[]).forEach(o=>{const x={i:String(o&&o.i).slice(0,12),t:+o.t||0,s:+o.s||0,c:+o.c||0,q:+o.q||0,h:+o.h||0};if(!seen.has(x.i+'|'+x.t)){H.push(x);seen.add(x.i+'|'+x.t)}});H.sort((a,b)=>a.t-b.t);
  try{CB.set(KEY,JSON.stringify(prog));CB.set('shushi_scores',JSON.stringify(S));CB.set('shushi_hist',JSON.stringify(H.slice(-200)))}catch(e){}
- if(d.n&&d.n.v&&(d.n.t||0)>nameT()){kid=d.n.v;try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(d.n.t))}catch(e){}hi()}
+ if(d.n&&d.n.v&&(d.n.t||0)>nameT()){kid=d.n.v;try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(d.n.t))}catch(e){}hiLai()}
  return n}
 let syncT=null;function sync(now){if(!SYNC_URL||!fam)return Promise.resolve(-1);clearTimeout(syncT);
  const go=(k=0,acc=0)=>{lastSend=Date.now();const B=role()==='parent'?[]:LS('shushi_log',[]).slice(0,120),mt=B.reduce((m,x)=>Math.max(m,+x.t||0),0);
@@ -660,7 +661,7 @@ function autoMic(p){if(!dict||(TST&&!__cb.amic)||micErr||LS('shushi_amic',1)===0
   setTimeout(()=>{if(b.isConnected&&!lockOn&&$('#modal').classList.contains('hide')&&b._auto&&!b.classList.contains('on'))b._auto()},350)})}
 
 /* ---------- điều hướng ---------- */
-function show(v){micStop();gaDung();lnStop();clearInterval(nxT);{const t=document.getElementById('trip');if(t)t.innerHTML=''}if(v!=='playView')QZ=0;['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){uXong='';if(window._upd&&!window._rl&&!gaBusy){/* đang cất bản ghi âm thì chưa tải lại */window._rl=1;return location.reload()}renderMap()}}
+function show(v){if(nhacRun&&v!=='home'){nhacRun=0;stopSpeech()}/* con bấm vào bài khi lời chào chưa đọc xong */micStop();gaDung();lnStop();clearInterval(nxT);{const t=document.getElementById('trip');if(t)t.innerHTML=''}if(v!=='playView')QZ=0;['home','unitView','playView'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#top').classList.toggle('hide',v!=='home');window.scrollTo(0,0);if(v==='home'){uXong='';if(window._upd&&!window._rl&&!gaBusy){/* đang cất bản ghi âm thì chưa tải lại */window._rl=1;return location.reload()}renderMap()}}
 let mapG={},ISL=[],bankViewMode='topic',bankViewWeek=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-isl]');if(!b)return;mapG[sub]=ISL[+b.dataset.isl];renderMap();const y=document.getElementById('islands');if(y){const h=y.nextElementSibling;if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bank-view]');if(!b)return;bankViewMode=b.dataset.bankView==='week'?'week':'topic';renderMap()});
@@ -687,7 +688,7 @@ function assignedSubjectForMode(current,mode,chosen,assignedSubject,variantIds){
 let mapOpen=false;
 function mapShut(){const v=(X().screen&&X().screen.v)||{};return !mapOpen&&role()!=='parent'&&scMode(v)==='all'&&v.today!==false&&v.subjects!==false&&getPlan().items.length>0}
 /* "Chỉ hiện bài được chọn": mọi bài nằm một tầng, cả ba môn chung một trang; bài chưa làm ở trên, bài tiếp theo to nhất, bài xong thu nhỏ ở dưới (25b) */
-function nvHtml(L){const C=L.filter(x=>!x.ok),D=L.filter(x=>x.ok),at=x=>x.v?`data-math-variant="${esc(x.id)}"`:`data-u="${x.id}"`,mon=x=>SUBJ[x.v?'toan':subOf(x.u)],n=x=>x.u&&nSteps(x.u)>1?` · xong ${Math.min(unitStars(x.u),nSteps(x.u))}/${nSteps(x.u)} chặng`:'';
+function nvHtml(L){const C=gvUT(L),D=L.filter(x=>x.ok),at=x=>x.v?`data-math-variant="${esc(x.id)}"`:`data-u="${x.id}"`,mon=x=>SUBJ[x.v?'toan':subOf(x.u)],n=x=>x.u&&nSteps(x.u)>1?` · xong ${Math.min(unitStars(x.u),nSteps(x.u))}/${nSteps(x.u)} chặng`:'';
  return `<section class="nv"><h2>${C.length?'🎯 Nhiệm vụ của con':'🎉 Con làm xong hết bài được giao rồi!'}</h2><p>Xong ${D.length}/${L.length} bài</p><div class="meter"><i style="width:${Math.round(D.length/L.length*100)}%"></i></div></section>`
  +C.map((x,k)=>`<button class="isle nvc${k?'':' next'}" ${at(x)}><span class="ball" style="background:${x.u?x.u.color:'#FFE9A8'}">${x.u?x.u.sticker:'🔁'}</span><span><b>${mon(x).ic} ${mon(x).name}</b><strong>${esc(gvName(x))}</strong><small>${esc(x.u&&x.u.vi||'')}${n(x)}</small><span class="go">▶ Làm bài</span></span></button>`).join('')
  +(D.length?`<div class="nvd"><h3>✅ Đã xong</h3>${D.map(x=>`<button class="ghost" ${at(x)}>⭐ ${esc(gvName(x))}</button>`).join('')}</div>`:'')}
@@ -2300,6 +2301,7 @@ function getPlan(){const d=dayStr(),cl=PV_SUB.map(s=>(clPick(s)||{id:''}).id),sr
  if(P.items.some(x=>x.ex&&!x.ok)){const H=histOf();P.items.forEach(x=>{if(x.ex&&H.some(e=>e.i===x.u&&dayStr(e.t)===d))x.ok=1})}
  /* bài bố mẹ giao thêm đứng đầu kế hoạch, không thay bài app tự giao; làm lần lượt các chặng tới khi xong */
  const G=gvList().filter(x=>x.u||x.v).map(x=>{const n=x.u?nSteps(x.u):1,i=x.u?(firstUndone(x.u)>=0?firstUndone(x.u):n-1):-1;return x.v?{s:'toan',as:x.id,mv:1,i:-1,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+gvName(x)}:{s:subOf(x.u),as:x.id,u:x.id,i,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+x.u.title+(n>1&&!x.ok?' · '+stepsOf(x.u)[i].t:'')}}).filter(x=>!x.ok||(gvList().find(y=>y.id===x.as)||{}).at>=secNow()-86400);
+ {const T=gvUT(gvList()).map(x=>x.id),r=g=>g.ok?-1:T.indexOf(g.as);G.sort((a,b)=>r(a)-r(b))}/* cùng thứ tự ưu tiên với trang nhiệm vụ (25c) */
  const gT=G.some(g=>!g.ok&&(g.mv||(uById(g.u)||{}).test||(uById(g.u)||{}).custom)),base=P.items.filter(x=>!x.as&&(x.ok||!((x.ex||x.lk||x.kt&&ktDue()<2)&&gT)&&!G.some(g=>g.u&&g.u===x.u)));/* bố mẹ đang giao đề thì đề tự động nhường */
  P=Object.assign({},P,{items:G.concat(base)});
  if(role()!=='parent'&&fam&&P.items.length){/* máy chủ nhận tối đa 300 ký tự: dài quá thì gộp bớt bài bố mẹ giao thành n:<số bài>, giữ đủ bài app giao */const z=x=>[x.mv?'v':x.as?'a':x.lk?'l':x.kt?'k':x.nh?'h':x.rev?'r':/^(📝|💪)/u.test(x.why)?'x':'u',x.as||x.lk||x.u||'',x.i==null?'':x.i,x.ok?1:0].join(':'),a=P.items.filter(x=>x.as).map(z),b=P.items.filter(x=>!x.as).map(z);let k=a.length,sg;do sg=a.slice(0,k).concat(k<a.length?['n:'+(a.length-k)]:[],b).join(',');while(sg.length>250&&k-->0);const o=X().tp&&X().tp.v;if(!o||o.d!==d||o.s!==sg)setX('tp',{d,s:sg})}
@@ -2313,7 +2315,7 @@ function tdKid(L){const li=x=>`<li class="${x.ok?'ok':x.as?'viec':''}"${x.as&&!x
  return h('🎯 Bố mẹ giao',G)+`<ol>${show.map(li).join('')}</ol>${G.length>5?`<small class="tdmore">… và ${G.length-5} bài nữa</small>`:''}`+(B.length?h('📅 Bài hôm nay',B)+`<ol>${B.map(li).join('')}</ol>`:'')}
 let pdevAll=false;/* máy bố mẹ: ẩn phần học của con, bấm nút mới hiện */
 function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
- $('#home').classList.toggle('pdev',role()==='parent'&&!pdevAll);wkUpd();
+ $('#home').classList.toggle('pdev',role()==='parent'&&!pdevAll);wkUpd();nhacDraw();
  if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button><button class="ghost" id="tdAll">'+(pdevAll?'Ẩn các bài học của con':'📚 Xem các bài học của con')+'</button>';$('#tdWatch').onclick=()=>parentSum();$('#tdAll').onclick=()=>{pdevAll=!pdevAll;renderToday()};return}
  const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,more=all?nextMore():null,de=laDe(P.items.find(x=>!x.ok&&!PSKIP[planKey(x)])||P.items.find(x=>!x.ok)),notice=LS('shushi_kid_notice',null);
  const assigned=notice&&notice.kind==='plan'?(notice.us||[]).map(uById).filter(Boolean).map(clName).join('; '):'',customAssigned=notice&&notice.kind==='custom'&&notice.unitId?Object.values(ALL).flat().find(u=>u.id===notice.unitId):null,sc=(X().screen&&X().screen.v)||{},assignedCount=(sc.items||[]).length;
@@ -2334,7 +2336,7 @@ function goMore(t){const u=uById(t.u);if(!u)return show('home');PLAN=null;closeM
 /* đề bố mẹ giao (đề kiểm tra, đề riêng, đề luyện) chưa làm; con đã bấm "Để sau" thì không mời lại (25b) */
 const laDe=x=>{if(!x||!x.as)return false;const u=x.u&&uById(x.u);return !!(x.mv||u&&(u.test||u.custom)&&u.lt!=='Luyện viết')};
 const deCho=()=>{if(role()==='parent'||overLimit())return null;const moi=scMode((X().screen&&X().screen.v)||{})==='selected';
- return gvList().find(x=>{if(x.ok||!x.u&&!x.v||PSKIP['a'+x.id]||PSKIP[x.id+':0'])return false;const d=laDe({as:x.id,mv:x.v,u:x.u&&x.u.id});return d?!!x.v||exFit(x.u):moi})||null};/* chỉ ĐỀ mới xét giờ học còn lại; bài học thường làm từng chặng nên luôn mời được */
+ return gvUT(gvList()).find(x=>{if(PSKIP['a'+x.id]||PSKIP[x.id+':0'])return false;const d=laDe({as:x.id,mv:x.v,u:x.u&&x.u.id});return d?!!x.v||exFit(x.u):moi})||null};/* chỉ ĐỀ mới xét giờ học còn lại; bài học thường làm từng chặng nên luôn mời được */
 function runPlan(key){if(exOn()&&!exReady){toast('Đang tải đề, con chờ một chút nhé.');return show('home')}const P=getPlan(),kk=key?P.items.findIndex(x=>!x.ok&&planKey(x)===key):-1,k0=kk>=0?kk:P.items.findIndex(x=>!x.ok&&!PSKIP[planKey(x)]),k=k0>=0?k0:P.items.findIndex(x=>!x.ok);if(k<0){PLAN=null;return show('home')}const t=P.items[k];
  if(t.ex&&uById(t.u)&&!exFit(uById(t.u))){/* không đủ giờ làm trọn đề: để hôm khác, hôm nay ôn bài */toast('Hôm nay không đủ giờ làm trọn đề. Con ôn bài trước, đề để hôm khác nhé.');const Q=LS('shushi_plan',P),ok=Q.items.filter(x=>x.ok);Q.items=planKeep(ok,examPlan(1));LW('shushi_plan',Q);return runPlan()}
  PLAN={k,key:planKey(t)};
@@ -2665,25 +2667,26 @@ function doInstall(){if(isApp())return modal('<h3>Đã cài rồi 🎉</h3><p>C�
  modal(`<h3>📲 Cài Cú Bông lên máy</h3><p>${inApp?'Bố mẹ đang mở trong Zalo/Facebook nên chưa cài được. Làm 3 bước:':'Làm 3 bước:'}</p><ol style="text-align:left;font-size:18px">${step.map(s=>'<li>'+s+'</li>').join('')}</ol><p class="note">Cài xong, máy có biểu tượng 🦉 Cú Bông. Con bấm vào là học ngay, chạy được cả khi mất mạng.</p><button class="big" id="mOk">Đã hiểu</button>`);$('#mOk').onclick=closeModal}
 document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))doInstall()});
 
-/* ---------- mở app: hỏi bé làm môn nào trước ---------- */
+/* ---------- mở app: con còn mấy việc, việc nào nên làm trước (25c) ----------
+   Không còn bảng che màn hình: lời nhắn nằm ở đầu trang (#hello, #nhacT), nút 🔊 đọc lại, tay chỉ (src/90) chỉ vào việc nên làm. */
+function viecCon(){const sc=(X().screen&&X().screen.v)||{},m=scMode(sc);
+ if(m==='selected'){const L=gvUT(gvList(sc));return{n:L.length,ten:L[0]?gvName(L[0]):''}}
+ if(m==='tests'){const L=(ALL[sc.subject||sub]||[]).filter(u=>u.test&&!done(u));return{n:L.length,ten:L[0]?L[0].title:''}}
+ if(sc.today===false&&!gvList(sc).some(x=>!x.ok&&(x.u||x.v)))return{n:0,ten:''};
+ const L=getPlan().items.filter(x=>!x.ok),t=L.find(x=>!PSKIP[planKey(x)]&&!(x.ex&&uById(x.u)&&!exFit(uById(x.u)))&&!(x.kt&&!ktFit()))||L[0];return{n:L.length,ten:t?t.why.replace(/^🎯 Bố mẹ giao: |^\S+ /u,''):''}}
+const viecNoi=n=>(n>15?'Con còn nhiều việc hôm nay.':'Con còn '+n+' việc hôm nay.')+' Con bấm vào chỗ có ngón tay chỉ để làm trước nhé!';/* có ghi âm sẵn, đổi chữ thì phải tạo lại file */
+let nhacN=0,nhacRun=0;const hiLai=()=>DATA.length?nhacDraw():hi();/* đổi tên con: vẽ lại cả lời nhắn */
+function nhacDraw(){const h=$('#hello'),t=$('#nhacT'),b=$('#nhacDoc');if(role()==='parent'){nhacN=0;t.classList.add('hide');b.classList.add('hide');return hi()}
+ const v=viecCon();nhacN=v.n;t.classList.toggle('hide',!v.n);b.classList.toggle('hide',!v.n);if(!v.n)return hi();
+ h.textContent=(kid?kid+' ơi, con':'Con')+' còn '+v.n+' việc!';t.textContent='👉 Làm trước: '+v.ten}
+$('#nhacDoc').onclick=()=>speak(viecNoi(nhacN),'vi');
 let askedSubj=false;
 function askSubject(){
- if(askedSubj||TST||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;
+ if(askedSubj||TST&&!__cb.mo||lockOn||overLimit()||role()==='parent'||$('#home').classList.contains('hide')||!$('#modal').classList.contains('hide'))return;
  if(exOn()&&!exReady){setTimeout(askSubject,400);return}
- const P=getPlan(),left=P.items.filter(x=>!x.ok);
- // Bài hôm nay là luồng mặc định; khi đã hoàn thành thì không bật hộp thoại hỏi lại.
- if(!left.length)return;
- askedSubj=true;
- const sc=(X().screen&&X().screen.v)||{},sm=scMode(sc),ids=sm==='tests'?(ALL[sc.subject||sub]||[]).filter(u=>u.test).map(u=>u.id):sm==='selected'?(sc.items||[]):[];
- const assigned=ids.map(id=>Object.values(ALL).flat().find(u=>u.id===id)).filter(u=>u&&u.test&&!done(u));
- const names=[...new Set(left.map(x=>SUBJ[x.s||subOf({id:x.u||'t'})].name))];
- const todayTxt=left.map(x=>'<li>'+esc(x.why)+'</li>').join('');
- const testHtml=assigned.length?'<section class="pcard" style="text-align:left;margin-top:12px"><h4>📝 Bài kiểm tra bố mẹ giao</h4><ul>'+assigned.map(u=>'<li><b>'+esc(u.title)+'</b> · '+esc(SUBJ[u.subject||subOf(u)].name)+'</li>').join('')+'</ul><button class="ghost" id="askTestGo">▶ Làm bài kiểm tra</button></section>':'';
- const txt=(kid?kid+' ơi, ':'Con ơi, ')+'hôm nay con còn '+left.length+' việc cần hoàn thành. Bài hôm nay là nhiệm vụ chính của con.';
- modal(`<div class="confetti">🦉</div><h3>${esc(kid?kid+' ơi!':'Con ơi!')}</h3><div style="text-align:left"><h4>📅 Bài hôm nay ${names.length?'· '+names.map(esc).join(' và '):''}</h4><p>Con còn ${left.length} việc chưa hoàn thành:</p><ol>${todayTxt}</ol><button class="big" id="askTodayGo">▶ Bắt đầu bài hôm nay</button></div>${testHtml}<div class="row"><button class="ghost" id="askHear">🔊 Nghe Cú Bông nói</button><button class="ghost" id="askLater">Để sau</button></div>`);
- $('#askHear').onclick=()=>speak(txt,'vi');$('#askLater').onclick=closeModal;speak(txt,'vi');
- $('#askTodayGo').onclick=()=>{closeModal();runPlan()};
- const tg=$('#askTestGo');if(tg)tg.onclick=()=>{const u=assigned[0];closeModal();if(u){sub=u.subject||subOf(u);DATA=ALL[sub]||[];cur=u;play(0)}};
+ if(!nhacN)return;askedSubj=true;
+ /* trình duyệt chưa cho phát tiếng khi con chưa chạm: tay chỉ sẽ nói sau lần chạm đầu; đọc được rồi thì tay chỉ không nói lặp */
+ nhacRun=1;speak(viecNoi(nhacN),'vi').then(r=>{nhacRun=0;if(r)fgHome=1});
 }
 /* ---------- góc bố mẹ & sticker ---------- */
 /* đồng bộ: nút Đồng bộ ngay, gửi lại cả bài đã làm trước khi có mã */
@@ -2766,6 +2769,8 @@ const customLive=()=>((X().custom&&X().custom.v)||[]).filter(u=>!u.del);
 const ASD=['asd','asd1','asd2','asd3'],asdAll=()=>{const x=X(),o={};ASD.forEach(k=>{const v=(x[k]&&x[k].v)||{};for(const i in v)o[i]=Math.max(o[i]||0,+v[i]||0)});return o};
 function gvList(sc){sc=sc||(X().screen&&X().screen.v)||{};const at=sc.at||{},dn=asdAll(),V=mathVariantData();
  return (sc.items||[]).map(id=>{const u=uById(id),a=+at[id]||0;return{id,u,at:a,ok:u?(a?(+dn[id]||0)>=a:done(u)):false}}).concat((sc.mathVariantIds||[]).map(id=>{const v=V.find(x=>x.id===id),a=+at[id]||0;return{id,v,at:a,ok:v?(a?(+dn[id]||0)>=a:!!(v.attempts||[]).length):false}}))}
+/* thứ tự nên làm (25c): bài đang làm dở, rồi theo thứ tự bố mẹ giao; đề dài hơn giờ học còn lại thì để sau */
+const gvUT=L=>{const r=x=>x.u&&firstUndone(x.u)>0?0:x.u&&!exFit(x.u)&&(x.u.test||x.u.custom)?2:1;return L.filter(x=>!x.ok&&(x.u||x.v)).sort((a,b)=>r(a)-r(b))};
 const gvName=x=>x.v?'Đề luyện '+(x.v.number||1)+' · '+x.v.title:x.u?x.u.title:'Bài đang tải';
 /* chế độ thật trên máy con: "chỉ bài được chọn" tự về bình thường khi hết ngày, khi đã làm xong hoặc khi máy chưa nhận được bài → con không bao giờ gặp màn trống */
 function scMode(sc){const m=sc.mode||'all';if(m==='all'||role()==='parent')return m;if(sc.md&&sc.md!==dayStr())return 'all';if(m==='selected'){const L=gvList(sc).filter(x=>x.u||x.v);if(!L.length||L.every(x=>x.ok))return 'all'}return m}
@@ -3235,12 +3240,12 @@ function thietLapOn(keep){
  $('#imp').onclick=()=>{try{const v=$('#code').value.trim(),t=v.replace(/^CB1\./,''),o=JSON.parse(/^[\d\s.-]+$/.test(v)?numDec(v):decodeURIComponent(escape(atob(t))));let n=0;
   for(const k in o.p){const m=o.p[k],a=prog[k]||[];for(let j=0;j<8;j++)if(m>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}save();
   const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{CB.set('shushi_scores',JSON.stringify(S))}catch(e){}
-  if(o.n&&!kid){kid=o.n;try{CB.set('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
+  if(o.n&&!kid){kid=o.n;try{CB.set('shushi_name',kid)}catch(e){}hiLai()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
  loadVoices();[['en','vEn','tEn','Hello! I am Bong the owl. Let us learn English together.'],['vi','vVi','tVi','Xin chào, mình là Cú Bông.']].forEach(([k,s,t,txt])=>{const L=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(k)),cv=pickVoice(k==='en'?'en-US':'vi-VN');
   $('#'+s).innerHTML=L.length?L.map(v=>`<option ${cv&&v.name===cv.name?'selected':''}>${esc(v.name)}</option>`).join(''):'<option>Máy chưa có giọng này</option>';
   $('#'+s).onchange=e=>{try{CB.set('shushi_v_'+k,e.target.value)}catch(x){}speak(txt,k)};$('#'+t).onclick=()=>speak(txt,k)});
  CONG_TAC.forEach(c=>{$('#'+c.id).onchange=e=>{LW(c.k,e.target.checked?1:0);if(c.khi)c.khi(e.target.checked)}});
- $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#saveName').textContent='Đã lưu ✓'};
+ $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(Date.now()))}catch(e){}sync();hiLai();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=async()=>{const q=$('#rsq');if(q.dataset.y){if(await rsDo()===1)closeModal()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
  $('#modalBox').querySelectorAll('.pvsec').forEach(x=>x.ontoggle=()=>{pvOpen[x.open?'add':'delete'](x.id)});$('#modalBox').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>saoLuu(true).then(()=>toast('Đã tạo tệp sao lưu Đầy đủ.'),e=>toast('Không tạo được tệp sao lưu: '+(e.message||'lỗi không xác định'))));
  $('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');renderToday();parentAll(1)};
@@ -3523,7 +3528,7 @@ function fgTarget(){try{if(lockOn)return null}catch(e){}
  if(!$('#home').classList.contains('hide')&&role()!=='parent'){const t=$('#tdGo');if(t&&!t.dataset.xong&&fgVis(t))return t;const g=fgGiao();if(g)return g;const m=$('#map').querySelector('.isle.next');return m&&m.offsetParent?m:null}
  return null}
 /* chế độ chỉ hiện bài được giao (nút Bài hôm nay bị ẩn): chỉ vào bài chưa làm đầu tiên; bài nằm trong nhóm đang gập thì chỉ nhóm, ở môn khác thì chỉ môn (25b) */
-function fgGiao(){const sc=(X().screen&&X().screen.v)||{},m=scMode(sc);if(m==='all')return null;const M=$('#map'),L=m==='tests'?DATA.filter(u=>u.test&&!done(u)).map(u=>({id:u.id,u})):gvList(sc).filter(x=>!x.ok&&(x.u||x.v));
+function fgGiao(){const sc=(X().screen&&X().screen.v)||{},m=scMode(sc);if(m==='all')return null;const M=$('#map'),L=m==='tests'?DATA.filter(u=>u.test&&!done(u)).map(u=>({id:u.id,u})):gvUT(gvList(sc));
  for(const x of L){let e=M.querySelector(x.v?`[data-math-variant="${x.id}"]`:`.isle[data-u="${x.id}"]`);if(!e)continue;const d=[...M.querySelectorAll('details:not([open])')].find(d=>d.contains(e));if(d)e=d.querySelector('summary');else e=e.querySelector('.go')||e;e.dataset.giao=laDe({as:x.id,mv:x.v,u:x.u&&x.u.id})?'de':'bai';return e}
  const x=L[0],b=x&&$('#subj').querySelector(`[data-sub="${x.v?'toan':subOf(x.u)}"]:not(.on)`);if(b)b.dataset.giao='nut';return b||null}
 const fgBD=t=>t.dataset.go==='home';

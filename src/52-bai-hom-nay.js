@@ -54,6 +54,7 @@ function getPlan(){const d=dayStr(),cl=PV_SUB.map(s=>(clPick(s)||{id:''}).id),sr
  if(P.items.some(x=>x.ex&&!x.ok)){const H=histOf();P.items.forEach(x=>{if(x.ex&&H.some(e=>e.i===x.u&&dayStr(e.t)===d))x.ok=1})}
  /* bài bố mẹ giao thêm đứng đầu kế hoạch, không thay bài app tự giao; làm lần lượt các chặng tới khi xong */
  const G=gvList().filter(x=>x.u||x.v).map(x=>{const n=x.u?nSteps(x.u):1,i=x.u?(firstUndone(x.u)>=0?firstUndone(x.u):n-1):-1;return x.v?{s:'toan',as:x.id,mv:1,i:-1,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+gvName(x)}:{s:subOf(x.u),as:x.id,u:x.id,i,ok:x.ok?1:0,why:'🎯 Bố mẹ giao: '+x.u.title+(n>1&&!x.ok?' · '+stepsOf(x.u)[i].t:'')}}).filter(x=>!x.ok||(gvList().find(y=>y.id===x.as)||{}).at>=secNow()-86400);
+ {const T=gvUT(gvList()).map(x=>x.id),r=g=>g.ok?-1:T.indexOf(g.as);G.sort((a,b)=>r(a)-r(b))}/* cùng thứ tự ưu tiên với trang nhiệm vụ (25c) */
  const gT=G.some(g=>!g.ok&&(g.mv||(uById(g.u)||{}).test||(uById(g.u)||{}).custom)),base=P.items.filter(x=>!x.as&&(x.ok||!((x.ex||x.lk||x.kt&&ktDue()<2)&&gT)&&!G.some(g=>g.u&&g.u===x.u)));/* bố mẹ đang giao đề thì đề tự động nhường */
  P=Object.assign({},P,{items:G.concat(base)});
  if(role()!=='parent'&&fam&&P.items.length){/* máy chủ nhận tối đa 300 ký tự: dài quá thì gộp bớt bài bố mẹ giao thành n:<số bài>, giữ đủ bài app giao */const z=x=>[x.mv?'v':x.as?'a':x.lk?'l':x.kt?'k':x.nh?'h':x.rev?'r':/^(📝|💪)/u.test(x.why)?'x':'u',x.as||x.lk||x.u||'',x.i==null?'':x.i,x.ok?1:0].join(':'),a=P.items.filter(x=>x.as).map(z),b=P.items.filter(x=>!x.as).map(z);let k=a.length,sg;do sg=a.slice(0,k).concat(k<a.length?['n:'+(a.length-k)]:[],b).join(',');while(sg.length>250&&k-->0);const o=X().tp&&X().tp.v;if(!o||o.d!==d||o.s!==sg)setX('tp',{d,s:sg})}
@@ -67,7 +68,7 @@ function tdKid(L){const li=x=>`<li class="${x.ok?'ok':x.as?'viec':''}"${x.as&&!x
  return h('🎯 Bố mẹ giao',G)+`<ol>${show.map(li).join('')}</ol>${G.length>5?`<small class="tdmore">… và ${G.length-5} bài nữa</small>`:''}`+(B.length?h('📅 Bài hôm nay',B)+`<ol>${B.map(li).join('')}</ol>`:'')}
 let pdevAll=false;/* máy bố mẹ: ẩn phần học của con, bấm nút mới hiện */
 function renderToday(){const el=$('#today');if(!el)return;if(!(ALL.toan||[]).length&&!(ALL.en||[]).length){el.innerHTML='';return}
- $('#home').classList.toggle('pdev',role()==='parent'&&!pdevAll);wkUpd();
+ $('#home').classList.toggle('pdev',role()==='parent'&&!pdevAll);wkUpd();nhacDraw();
  if(role()==='parent'){el.innerHTML='<h2>👨‍👩‍👧 Máy của bố mẹ</h2><small>Máy này chỉ để theo dõi, không tính sao cho bé.</small><button class="big" id="tdWatch">📊 Xem bài con làm</button><button class="ghost" id="tdAll">'+(pdevAll?'Ẩn các bài học của con':'📚 Xem các bài học của con')+'</button>';$('#tdWatch').onclick=()=>parentSum();$('#tdAll').onclick=()=>{pdevAll=!pdevAll;renderToday()};return}
  const P=getPlan(),n=P.items.filter(x=>x.ok).length,N=P.items.length,all=N&&n>=N,more=all?nextMore():null,de=laDe(P.items.find(x=>!x.ok&&!PSKIP[planKey(x)])||P.items.find(x=>!x.ok)),notice=LS('shushi_kid_notice',null);
  const assigned=notice&&notice.kind==='plan'?(notice.us||[]).map(uById).filter(Boolean).map(clName).join('; '):'',customAssigned=notice&&notice.kind==='custom'&&notice.unitId?Object.values(ALL).flat().find(u=>u.id===notice.unitId):null,sc=(X().screen&&X().screen.v)||{},assignedCount=(sc.items||[]).length;
@@ -88,7 +89,7 @@ function goMore(t){const u=uById(t.u);if(!u)return show('home');PLAN=null;closeM
 /* đề bố mẹ giao (đề kiểm tra, đề riêng, đề luyện) chưa làm; con đã bấm "Để sau" thì không mời lại (25b) */
 const laDe=x=>{if(!x||!x.as)return false;const u=x.u&&uById(x.u);return !!(x.mv||u&&(u.test||u.custom)&&u.lt!=='Luyện viết')};
 const deCho=()=>{if(role()==='parent'||overLimit())return null;const moi=scMode((X().screen&&X().screen.v)||{})==='selected';
- return gvList().find(x=>{if(x.ok||!x.u&&!x.v||PSKIP['a'+x.id]||PSKIP[x.id+':0'])return false;const d=laDe({as:x.id,mv:x.v,u:x.u&&x.u.id});return d?!!x.v||exFit(x.u):moi})||null};/* chỉ ĐỀ mới xét giờ học còn lại; bài học thường làm từng chặng nên luôn mời được */
+ return gvUT(gvList()).find(x=>{if(PSKIP['a'+x.id]||PSKIP[x.id+':0'])return false;const d=laDe({as:x.id,mv:x.v,u:x.u&&x.u.id});return d?!!x.v||exFit(x.u):moi})||null};/* chỉ ĐỀ mới xét giờ học còn lại; bài học thường làm từng chặng nên luôn mời được */
 function runPlan(key){if(exOn()&&!exReady){toast('Đang tải đề, con chờ một chút nhé.');return show('home')}const P=getPlan(),kk=key?P.items.findIndex(x=>!x.ok&&planKey(x)===key):-1,k0=kk>=0?kk:P.items.findIndex(x=>!x.ok&&!PSKIP[planKey(x)]),k=k0>=0?k0:P.items.findIndex(x=>!x.ok);if(k<0){PLAN=null;return show('home')}const t=P.items[k];
  if(t.ex&&uById(t.u)&&!exFit(uById(t.u))){/* không đủ giờ làm trọn đề: để hôm khác, hôm nay ôn bài */toast('Hôm nay không đủ giờ làm trọn đề. Con ôn bài trước, đề để hôm khác nhé.');const Q=LS('shushi_plan',P),ok=Q.items.filter(x=>x.ok);Q.items=planKeep(ok,examPlan(1));LW('shushi_plan',Q);return runPlan()}
  PLAN={k,key:planKey(t)};

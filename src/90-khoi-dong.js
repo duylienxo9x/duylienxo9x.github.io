@@ -29,7 +29,7 @@ function fgTarget(){try{if(lockOn)return null}catch(e){}
  if(!$('#home').classList.contains('hide')&&role()!=='parent'){const t=$('#tdGo');if(t&&!t.dataset.xong&&fgVis(t))return t;const g=fgGiao();if(g)return g;const m=$('#map').querySelector('.isle.next');return m&&m.offsetParent?m:null}
  return null}
 /* chế độ chỉ hiện bài được giao (nút Bài hôm nay bị ẩn): chỉ vào bài chưa làm đầu tiên; bài nằm trong nhóm đang gập thì chỉ nhóm, ở môn khác thì chỉ môn (25b) */
-function fgGiao(){const sc=(X().screen&&X().screen.v)||{},m=scMode(sc);if(m==='all')return null;const M=$('#map'),L=m==='tests'?DATA.filter(u=>u.test&&!done(u)).map(u=>({id:u.id,u})):gvList(sc).filter(x=>!x.ok&&(x.u||x.v));
+function fgGiao(){const sc=(X().screen&&X().screen.v)||{},m=scMode(sc);if(m==='all')return null;const M=$('#map'),L=m==='tests'?DATA.filter(u=>u.test&&!done(u)).map(u=>({id:u.id,u})):gvUT(gvList(sc));
  for(const x of L){let e=M.querySelector(x.v?`[data-math-variant="${x.id}"]`:`.isle[data-u="${x.id}"]`);if(!e)continue;const d=[...M.querySelectorAll('details:not([open])')].find(d=>d.contains(e));if(d)e=d.querySelector('summary');else e=e.querySelector('.go')||e;e.dataset.giao=laDe({as:x.id,mv:x.v,u:x.u&&x.u.id})?'de':'bai';return e}
  const x=L[0],b=x&&$('#subj').querySelector(`[data-sub="${x.v?'toan':subOf(x.u)}"]:not(.on)`);if(b)b.dataset.giao='nut';return b||null}
 const fgBD=t=>t.dataset.go==='home';

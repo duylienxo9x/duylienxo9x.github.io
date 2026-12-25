@@ -63,12 +63,12 @@ function thietLapOn(keep){
  $('#imp').onclick=()=>{try{const v=$('#code').value.trim(),t=v.replace(/^CB1\./,''),o=JSON.parse(/^[\d\s.-]+$/.test(v)?numDec(v):decodeURIComponent(escape(atob(t))));let n=0;
   for(const k in o.p){const m=o.p[k],a=prog[k]||[];for(let j=0;j<8;j++)if(m>>j&1&&!a[j]){a[j]=true;n++}prog[k]=a}save();
   const S=getS();for(const k in o.s||{})S[k]=Math.max(S[k]||0,o.s[k]);try{CB.set('shushi_scores',JSON.stringify(S))}catch(e){}
-  if(o.n&&!kid){kid=o.n;try{CB.set('shushi_name',kid)}catch(e){}hi()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
+  if(o.n&&!kid){kid=o.n;try{CB.set('shushi_name',kid)}catch(e){}hiLai()}renderMap();$('#codeMsg').textContent='Đã nhập xong! Thêm '+n+' ngôi sao.'}catch(e){$('#codeMsg').textContent='Mã không đúng, bố mẹ kiểm tra lại nhé.'}};
  loadVoices();[['en','vEn','tEn','Hello! I am Bong the owl. Let us learn English together.'],['vi','vVi','tVi','Xin chào, mình là Cú Bông.']].forEach(([k,s,t,txt])=>{const L=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(k)),cv=pickVoice(k==='en'?'en-US':'vi-VN');
   $('#'+s).innerHTML=L.length?L.map(v=>`<option ${cv&&v.name===cv.name?'selected':''}>${esc(v.name)}</option>`).join(''):'<option>Máy chưa có giọng này</option>';
   $('#'+s).onchange=e=>{try{CB.set('shushi_v_'+k,e.target.value)}catch(x){}speak(txt,k)};$('#'+t).onclick=()=>speak(txt,k)});
  CONG_TAC.forEach(c=>{$('#'+c.id).onchange=e=>{LW(c.k,e.target.checked?1:0);if(c.khi)c.khi(e.target.checked)}});
- $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(Date.now()))}catch(e){}sync();hi();$('#saveName').textContent='Đã lưu ✓'};
+ $('#kidName').value=kid;$('#saveName').onclick=()=>{kid=$('#kidName').value.trim();try{CB.set('shushi_name',kid);CB.set('shushi_name_t',String(Date.now()))}catch(e){}sync();hiLai();$('#saveName').textContent='Đã lưu ✓'};
  $('#rs').onclick=async()=>{const q=$('#rsq');if(q.dataset.y){if(await rsDo()===1)closeModal()}else{q.dataset.y=1;q.textContent='Bấm “Xoá tiến độ” lần nữa để xác nhận.'}};
  $('#modalBox').querySelectorAll('.pvsec').forEach(x=>x.ontoggle=()=>{pvOpen[x.open?'add':'delete'](x.id)});$('#modalBox').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>saoLuu(true).then(()=>toast('Đã tạo tệp sao lưu Đầy đủ.'),e=>toast('Không tạo được tệp sao lưu: '+(e.message||'lỗi không xác định'))));
  $('#roleP').onchange=e=>{LW('shushi_role',e.target.checked?'parent':'kid');renderToday();parentAll(1)};

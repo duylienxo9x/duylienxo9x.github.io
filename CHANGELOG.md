@@ -81,7 +81,14 @@
 
 - **Ít bước mở bài (từ 25b, bố mẹ chốt):** không để nhóm lồng trong nhóm trên máy con. Chế độ "chỉ hiện bài được chọn" là MỘT trang một tầng (`nvHtml`): bài chưa làm ở trên, bài kế tiếp to nhất, bài xong thu nhỏ ở dưới, cả ba môn chung trang. Đề và bài chỉ có 1 chặng: bấm thẻ là vào làm (`vaoBai`), xong thì về trang chủ (`veBai`), không qua màn chặng.
 
+- **Mở app không che màn hình (từ 25c, bố mẹ chốt):** không bật bảng liệt kê việc khi mở app. Đầu trang báo còn mấy việc và việc nên làm trước (`nhacDraw`, `viecCon`), nút 🔊 Nghe (`#nhacDoc`), tay chỉ đúng việc đó. Thứ tự ưu tiên bài giao (`gvUT`): bài đang làm dở, rồi thứ tự bố mẹ giao, đề dài hơn giờ học còn lại để sau.
+
 ## Các lần sửa
+
+### 2026-12-25 · Bản 2026-12-25c – Bỏ bảng thông báo lúc mở app (bố mẹ góp ý)
+- Bảng cũ lặp lại danh sách đã có ở trang chủ, phải cuộn, con phải đọc và chọn giữa 4 nút; ở chế độ "chỉ hiện bài được chọn" còn kể cả việc không có trên trang. Nay thay bằng lời nhắn đầu trang + nút 🔊 + tay chỉ.
+- Lời nói ghi âm sẵn (`nhac-viec-*.mp3`, `nhac-lam-truoc.mp3`), máy không có giọng Việt vẫn nghe được; tên con chỉ hiện chữ.
+- Kiểm thử: `chi-dan-tiep.js`, `education-pilot-test.js` (EDU-19).
 
 ### 2026-12-25 · Bản 2026-12-25b – Chỉ con bấm Bản đồ và mở đề bố mẹ giao (bố mẹ yêu cầu)
 - **Xong cả bài:** trước đây con về màn chặng, mọi chặng đã xong nên tay chỉ biến mất, con không biết bấm đâu. Nay có dòng nhắc, tay chỉ và lời nói mời bấm "← Bản đồ".
