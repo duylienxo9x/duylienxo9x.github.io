@@ -3,7 +3,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
  if(EX)EX.forEach((s,si)=>s.gen.forEach((g,j)=>{const q=G[g]();q.g=g;q.sec=si;q.lab='abcdef'[j];q.w=s.pts/s.gen.length;qs.push(q)}));
  else{const n=cur.n||10;qs=genUniqueQs(cur,n);if(!qs.length){toast('Chưa thể tạo đủ câu hỏi mới cho đề này. Con thử lại sau nhé.');return}}
  qs.forEach(q=>{q.say=q.say||sayM(q.q);q.lang='vi'});
- let k=0,tm=null,hU=0;const res=[],HL=hintMax(qs.length);$('#btnBack').onclick=()=>{if(k>0&&k<qs.length){modal('<div class="confetti">🤔</div><h3>Con dừng bài kiểm tra?</h3><p>Bài đang làm sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();clearInterval(tm);PLAN=null;openUnit(cur.id)};return}askLeave(()=>{clearInterval(tm);openUnit(cur.id)})};
+ let k=0,tm=null,hU=0;const res=[],HL=hintMax(qs.length);$('#btnBack').onclick=()=>{if(k>0&&k<qs.length){modal('<div class="confetti">🤔</div><h3>Con dừng bài kiểm tra?</h3><p>Bài đang làm sẽ không được lưu.</p><div class="row"><button class="big" id="mOk">Làm tiếp</button><button class="ghost" id="mStop">Dừng</button></div>');$('#mOk').onclick=closeModal;$('#mStop').onclick=()=>{closeModal();clearInterval(tm);PLAN=null;veBai()};return}askLeave(()=>{clearInterval(tm);veBai()})};
  const next=()=>{if(k>=qs.length)return result();setProg(k,qs.length);const q=qs[k];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,sl:q.sl};
   const sec=EX&&EX[q.sec];const dau=EX&&q.lab==='a'?`Bài ${q.sec+1}. ${sec.title}. `:'';/* đọc liền với đề, nếu đọc riêng thì bị câu đề ngắt mất */
   $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}<button class="ghost" id="hintBtn" ${hU>=HL?'disabled':''}>💡 ${hU>=HL?'Hết lượt gợi ý':'Gợi ý (còn '+(HL-hU)+' lần)'}</button></div><div id="hintBox"></div><div id="scrBox"></div><div id="ansArea" data-kt="1"></div>`;
@@ -28,7 +28,7 @@ function ttest(i){const EX=cur.exam;let qs=[];
   const p0=speak(`Con được ${String(ten).replace('.',',')} điểm. `+remark(sc,qs.length,res)+(wr.length?' Mình cùng chữa các câu sai nhé.':''),'vi');
   if(wr.length)fixFlow($('#fixFlow'),wr,()=>{$('#fixFlow').innerHTML='<div class="hintbox">✅ Con đã chữa xong '+wr.length+' câu sai. Lần sau con nhớ cẩn thận nhé!</div>';$('#fixAll').classList.remove('hide');$('#finRow').classList.remove('hide')},p0);
   $('#stage').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const s=solve(res[+b.dataset.fx].q);const x=res[+b.dataset.fx];speak((x.ok?'':'Con chọn: '+(x.got||'chưa trả lời')+'. Đáp án đúng là: '+x.q.ans+'. ')+s.hint+'. '+s.sol.join('. '),'vi')});
-  $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):openUnit(cur.id)};
+  $('#redo').onclick=()=>ttest(i);$('#fin').onclick=()=>pass?stepDone(i):veBai()};
  next();
 }
 function saveCustomQuizResult(id,ok,total,expired,points,totalPoints){
@@ -62,4 +62,4 @@ function starMiss(i,ok,n,need){QZ=0;ACC=null;micStop();const had=progOf(cur.id)[
  modal(`<div class="confetti">💪</div><h3>Gần được rồi!</h3><p>Con đúng ${ok}/${n} câu ngay lần đầu. ${t}</p><div class="row"><button class="big" id="mOk">Làm lại</button><button class="ghost" id="mLater">Để lần sau</button></div>`);speak('Gần được rồi! '+t,'vi');
  $('#mOk').onclick=()=>{closeModal();const bk=$('#btnBack').onclick;play(i);$('#btnBack').onclick=bk};
  /* để lần sau: trong Bài hôm nay thì "Học tiếp" chuyển sang việc khác trước, không kẹt ở chặng này */
- $('#mLater').onclick=()=>{closeModal();if(PLAN){PSKIP[PLAN.key]=1;PLAN=null;show('home')}else{PSKIP[cur.id+':'+i]=1;openUnit(cur.id)}}}
+ $('#mLater').onclick=()=>{closeModal();if(PLAN){PSKIP[PLAN.key]=1;PLAN=null;show('home')}else{PSKIP[cur.id+':'+i]=1;veBai()}}}

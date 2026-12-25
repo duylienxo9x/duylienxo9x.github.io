@@ -5,7 +5,7 @@ function tripDraw(i){const T=document.getElementById('trip');if(!T)return;const 
 function play(i){
  if(overLimit()){show('home');return showLock()}ACC={u:cur.id,i,ok:0,n:0};
  const s=stepsOf(cur)[i];$('#playTitle').textContent=s.ic+' '+s.t;show('playView');tripDraw(i);
- QZ=0;$('#btnBack').onclick=()=>askLeave(()=>openUnit(cur.id));
+ QZ=0;$('#btnBack').onclick=()=>askLeave(veBai);
  ({learn,pick,letter,say,game,ttest,cquiz,abcLearn,abcPick,abcWord,abcOrder,miss,tlearn,tpractice,tchallenge,vlisten,vgap,vorder,vstory,tlv,vlv,vtc,rpick,rans,rsto,rspell})[s.k](i);
 }
 function learn(i){

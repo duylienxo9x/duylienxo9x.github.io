@@ -77,7 +77,18 @@
 - **Mở nháp (từ 23f):** đề bài dính ở đầu màn. Con gõ thừa số thì chỉ nhắc và rung nút, không điền thay. Nháp trống có số cột vừa hai số con gõ, ít nhất 2 (`nhapCot`, từ 25a); cột trăm của kết quả chỉ mọc khi con gõ thêm chữ số, KHÔNG hiện sẵn ô trống.
 - **Cần sửa (từ 23f):** con có nút "Làm lại câu này" (`esLai`), bài làm lại là một bài chờ chấm mới; bố mẹ nhắn được một câu (`r.m`), lời đang gõ dở giữ ở `esNh`; trang bố mẹ không tự vẽ lại khi đang gõ.
 
+- **Chỉ bước tiếp theo (từ 25b):** học xong cả bài thì màn chặng có dòng nhắc và tay chỉ vào nút "← Bản đồ" (`uXong`, chỉ khi vừa học xong, không phải lúc con mở lại bài cũ). Ôn xong hoặc xong cả bài mà còn đề bố mẹ giao chưa làm (`deCho`, `laDe`) thì màn chúc mừng mời "📝 Làm đề bố mẹ giao": con tự bấm, KHÔNG tự mở đề sau 5 giây (riêng khi đang chạy lần lượt Bài hôm nay thì vẫn tự sang như trước). Không mời khi giờ học còn lại không đủ làm đề (`exFit`). Bài luyện viết không tính là đề. Bài đã đủ sao mà bố mẹ giao làm lại thì chỉ vào chặng, KHÔNG báo "xong rồi".
+
+- **Ít bước mở bài (từ 25b, bố mẹ chốt):** không để nhóm lồng trong nhóm trên máy con. Chế độ "chỉ hiện bài được chọn" là MỘT trang một tầng (`nvHtml`): bài chưa làm ở trên, bài kế tiếp to nhất, bài xong thu nhỏ ở dưới, cả ba môn chung trang. Đề và bài chỉ có 1 chặng: bấm thẻ là vào làm (`vaoBai`), xong thì về trang chủ (`veBai`), không qua màn chặng.
+
 ## Các lần sửa
+
+### 2026-12-25 · Bản 2026-12-25b – Chỉ con bấm Bản đồ và mở đề bố mẹ giao (bố mẹ yêu cầu)
+- **Xong cả bài:** trước đây con về màn chặng, mọi chặng đã xong nên tay chỉ biến mất, con không biết bấm đâu. Nay có dòng nhắc, tay chỉ và lời nói mời bấm "← Bản đồ".
+- **Ôn tập xong:** còn đề bố mẹ giao thì nút lớn là "📝 Làm đề bố mẹ giao", bấm là mở đúng đề đó. Trang chủ cũng đổi nút Bắt đầu thành "📝 Làm đề bố mẹ giao" khi việc kế tiếp là đề.
+- **Chế độ chỉ hiện bài được chọn:** trước đây tay chỉ không hiện vì nút Bài hôm nay bị ẩn, đề lại nằm trong nhóm đang gập. Nay tay chỉ vào đúng bài chưa làm (`fgGiao`).
+- **Bớt thao tác (bố mẹ góp ý):** trang nhiệm vụ một tầng, bấm 1 lần là vào đề (trước: mở nhóm, mở nhóm con, bấm thẻ, bấm chặng). Trên bản đồ, các cấp đề nằm thẳng trên trang. Trong Bài hôm nay, con chạm thẳng vào dòng bài bố mẹ giao là làm. Bỏ khung xanh trống ở đầu trang.
+- Thêm 2 câu ghi âm: `nhac-ban-do.mp3`, `nhac-de-bo-me.mp3`. Kiểm thử: `node tests/v2/cong-cu/chi-dan-tiep.js`, `tay-chi.js`.
 
 ### 2026-12-25 · Bản 2026-12-25a – Micro ghi liên tục, nháp vừa số ô (bố mẹ báo)
 - **Micro tự luận:** nghe liên tục tới khi con bấm Dừng nói. Trước đây con ngừng một nhịp là micro tự tắt.
