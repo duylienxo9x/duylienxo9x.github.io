@@ -19,6 +19,11 @@ function learn(i){
   $('#next').onclick=()=>{micStop();if(n<list.length-1){n++;draw();autoMic(speak(list[n].en))}else stepDone(i)};
  };draw();autoMic(speak(list[0].en));
 }
+/* ba từ không có biểu tượng đúng nghĩa trên bàn phím: vẽ riêng (26c) */
+const PIC_VE={blanket:'<path d="M14 26q36-14 72 0v52q-36 12-72 0z" fill="#7db7ff" stroke="#1d2a4d" stroke-width="4"/><path d="M14 40q36-14 72 0M14 58q36-14 72 0M38 21v62M62 21v62" fill="none" stroke="#fff" stroke-width="5"/><path d="M16 80v9M28 83v9M40 85v9M52 85v9M64 85v9M76 82v9" stroke="#1d2a4d" stroke-width="3"/>',
+ table:'<path d="M8 36l14-14h56l14 14z" fill="#e0a86a" stroke="#1d2a4d" stroke-width="4" stroke-linejoin="round"/><path d="M8 36h84v9H8z" fill="#c98a45" stroke="#1d2a4d" stroke-width="4"/><path d="M16 45v43M84 45v43M30 45v28M70 45v28" stroke="#1d2a4d" stroke-width="6" stroke-linecap="round"/>',
+ yogurt:'<path d="M24 34h52l-7 54H31z" fill="#fff" stroke="#1d2a4d" stroke-width="4" stroke-linejoin="round"/><path d="M27 52h46l-3 20H30z" fill="#ff8fb1"/><ellipse cx="50" cy="34" rx="28" ry="8" fill="#fff6e6" stroke="#1d2a4d" stroke-width="4"/><path d="M58 32L74 8" stroke="#8a94ad" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="62" r="6" fill="#e0315a"/>'};
+const picVe=w=>{if(PIC_VE[w.en])w.pic='<svg viewBox="0 0 100 100" style="width:1.1em;height:1.1em;vertical-align:middle" aria-hidden="true">'+PIC_VE[w.en]+'</svg>'};
 /* done: gọi khi hết câu, thay cho stepDone (dùng khi nối tiếp phần khác) */
 function quiz(i,rounds,done){
  let n=0,score=0;const mt=i<0?LIM.test:LIM.practice;
@@ -33,7 +38,8 @@ function quiz(i,rounds,done){
 
 }
 function pick(i){
- const w=cur.words,rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2)))}));
+ /* thêm một hình của Unit khác (đã học trước; Unit 1 thì lấy Unit 2, 3) để con không đoán được bằng loại trừ (26c) */
+ const w=cur.words,U=DATA.filter(u=>/^u\d+$/.test(u.id)&&u.id!==cur.id&&u.words),tr=U.filter(u=>u.no<cur.no),cu=(cur.kind?[]:tr.length?tr:U.slice(0,2)).flatMap(u=>u.words).filter(x=>!w.some(y=>y.pic===x.pic||y.en===x.en)),rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2),shuf(cu).slice(0,1)))}));
  quiz(i,rounds);
 }
 function letter(i){

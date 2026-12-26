@@ -177,10 +177,10 @@
    "vi": "Toán có lời văn",
    "color": "#bb6bd9",
    "sticker": "⭐",
-   "intro": "Bài toán nhiều hơn thì ta làm phép cộng. Bài toán ít hơn thì ta làm phép trừ. Đọc kỹ đề, gạch chân từ nhiều hơn hoặc ít hơn nhé.",
+   "intro": "Trước hết con tìm xem bên nào có nhiều hơn. Bên cần tìm nhiều hơn thì ta làm phép cộng. Bên cần tìm ít hơn thì ta làm phép trừ.",
    "gen": [
     "loi-van-nhieu",
-    "loi-van-it"
+    "loi-van-it", "loi-van-nhieu", "loi-van-it", "loi-van-nguoc"
    ],
    "weeks": [
     6,

@@ -14,7 +14,7 @@
 - Toán theo *Kết nối tri thức*, Tiếng Việt theo tuần SGK KNTT; Tiếng Anh *Global Success*. Không ghi tên bé trong code.
 - Luyện tập chọn tối đa 2 lần; Thử thách, Ôn tập, đề kiểm tra 1 lần (`LIM={practice:2,test:1}`). Sai thì hiện đáp án + cách làm.
 - **Gợi ý (từ 18y):** không trừ điểm, không tự hiện sau 60 giây; mỗi bài tối đa 10% số câu/phép tính, làm tròn lên (`hintMax`, ví dụ 15 ý → 2 lần, 6 câu → 1 lần). Câu có xem gợi ý vẫn ghi `h` cho mức thành thạo và Xem lại bài.
-- **Chữa bài (từ 18y):** hết bài, mỗi câu sai được chữa từng bước (`fixFlow`: chỗ sai, cách làm, từng bước, "Con hiểu rồi"); chữa xong mới hiện nút Làm lại / Nhận sao / Tiếp tục.
+- **Chữa bài (từ 18y, đổi ở 26c):** hết bài, tối đa 3 câu sai tiêu biểu được chữa từng bước, các câu khác xem đáp án (`fixFlow`: chỗ sai, cách làm, từng bước, "Con hiểu rồi"); chữa xong mới hiện nút Làm lại / Nhận sao / Tiếp tục.
 - **Lời nhận xét (từ 18y):** không khen quá. Đúng hết: nhắc giữ cẩn thận; khá: chỉ số câu sai; trung bình: khích lệ; sai nhiều: nhắc nhẹ và khích lệ. Chỉ ra lỗi cụ thể (`errWhy`: quên nhớ, nhớ thừa, quên mượn, quên trả 1, nhầm cộng/trừ, nhầm nhân/cộng, tìm số làm ngược, lệch 1).
 - **Giấy nháp** (`scratch(box,q)`): đề có ⬜ vẫn có Đặt tính; đề nhiều phép tính (vd 9 + 9 + 9, gấp khúc 3 đoạn) tách Phép tính 1, Phép tính 2, kết quả phép trước tự điền vào phép sau; hàng kết quả đúng số ô; phép tính có sẵn trong đề có nút đổi cộng ↔ trừ, mặc định cộng; **bài toán có lời văn** (nhiều hơn/ít hơn...) KHÔNG điền sẵn dấu: hiện 2 số với dấu ?, bé tự chọn bằng 2 nút "＋ Cộng" / "− Trừ" rồi mới gõ được kết quả (từ 18z). Nháp lưu trong nhật ký (`e.c`), nét vẽ tay chỉ lưu máy bé.
 - Giờ học: nhắc 30 phút, khoá 45 phút/ngày (bố mẹ chỉnh). Khi đang khoá chỉ đọc lời màn khoá, không đọc lời chào mở đầu.
@@ -65,7 +65,7 @@
 - **Điểm con tự soát (từ 26b):** không dùng để app chọn đề hay nhận xét sức học.
 - **Bài viết Tiếng Việt (từ 26b):** viết ra vở là chính, không hiện bảng vẽ và micro.
 - **Đề làm dở (từ 26a):** không để mất bài khi thoát, tải lại hay hết giờ học (`doGet`, `doSet`, `dangDe`). Bố mẹ giao lại thì làm từ đầu.
-- **Luyện viết theo tuần (từ 23b):** `vw19`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng KHÔNG tự vào Bài hôm nay (`buildPlan` bỏ `lt` "Luyện viết"): bài này viết ra vở, mất nhiều thời gian nên bố mẹ giao hoặc con tự chọn mới làm.
+- **Luyện viết theo tuần (từ 23b, đổi ở 26c):** `vw01`–`vw35` có `weeks` để bố mẹ tìm theo tuần, nhưng từ 26c mỗi tuần tự vào Bài hôm nay đúng một bài, từ thứ sáu tới chủ nhật (`vietTuan`), không giao trong mùa ôn thi; ngày khác bố mẹ giao hoặc con tự chọn.
 - **Bài đọc hiểu (từ 23b):** cả 35 tuần dài trên 100 tiếng, 6 câu, có bản ghi âm cả bài tra theo toàn văn. Sửa chữ trong bài thì phải ghi lại giọng.
 
 - **Kiểm tra tháng (từ 23c):** 16 câu so sánh cố định dạng và khoảng số (`KT_G`): ĐỪNG đổi các dạng này, đổi là không so được với lần trước. Câu mới học (tối đa 4) tính riêng. Mỗi câu một lần, không gợi ý, không báo đúng sai giữa chừng, cuối bài chữa như thường. Chênh dưới 3 câu không gọi là tiến bộ hay sút. Máy con không nói "thua lần trước". Mỗi tháng một lần, cách nhau ít nhất 21 ngày, thay việc ôn trong ngày; không tự giao trong mùa ôn thi; nhường đề bố mẹ giao.
@@ -88,6 +88,15 @@
 - **Mở app không che màn hình (từ 25c, bố mẹ chốt):** không bật bảng liệt kê việc khi mở app. Đầu trang báo còn mấy việc và việc nên làm trước (`nhacDraw`, `viecCon`), nút 🔊 Nghe (`#nhacDoc`), tay chỉ đúng việc đó. Thứ tự ưu tiên bài giao (`gvUT`): bài đang làm dở, rồi thứ tự bố mẹ giao, đề dài hơn giờ học còn lại để sau.
 
 ## Các lần sửa
+
+### 2026-12-26 · Bản 2026-12-26c – Đợt 3 theo báo cáo đánh giá
+- **Ba quy tắc bố mẹ đồng ý đổi 26/12/2026:** mỗi tuần tự giao một bài viết ra vở; cuối buổi chỉ chữa 3 câu sai tiêu biểu; câu lớp chưa học trong 20 đề không trừ điểm.
+- **Bài viết:** thêm `vw01`–`vw17` (trừ tuần 9 ôn tập) theo đề tài từng tuần của trường; `vietTuan` giao từ thứ sáu tới chủ nhật, thay việc bù Tiếng Việt hôm đó. Mùa ôn thi và kiểm tra tháng thì không giao.
+- **Chữa bài:** `tieuBieu` chọn mỗi dạng một câu, tối đa 3; các câu còn lại hiện đáp án một lượt.
+- **20 đề HK1:** câu trong `pkChua` ghi "Câu thử sức, sai không trừ điểm" (`mienDiem`): sai thì bỏ khỏi điểm tối đa, đúng thì vẫn được điểm.
+- **Toán lời văn:** nhiều khuôn đề (`lvHon`), thêm câu ngược `loi-van-nguoc`, gợi ý hỏi bên nào nhiều hơn, sơ đồ đoạn thẳng (`soDo`).
+- **Tiếng Anh:** Nghe chọn có 4 hình, 1 hình của Unit khác; hình vẽ riêng cho table, blanket, yogurt. **Điền vần:** 9 câu đổi sang vần dễ lẫn hơn.
+- Kiểm thử: `node tests/v2/cong-cu/bai-viet-chua-bai.js`.
 
 ### 2026-12-26 · Bản 2026-12-26b – Đợt 2 theo báo cáo đánh giá
 - **Điểm:** đề Tiếng Việt có bài viết con tự soát thì hộp xong bài ghi riêng "App chấm …/10, bài viết con tự soát …". App chọn đề ôn thi chỉ dựa vào phần app chấm (`mayCham` lúc nộp, `diemMay` khi đọc). Điểm tổng đã lưu không đổi.

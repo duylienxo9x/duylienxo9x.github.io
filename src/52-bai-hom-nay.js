@@ -2,7 +2,7 @@
 let PACK=[];
 /* Câu trong bộ đề mà SGK Kết nối tri thức học kì 1 chưa dạy: đề-xi-mét (Bài 55, tập 2) và chắc chắn, có thể, không thể (Bài 66, tập 2; câu 9 của cả 20 đề). PK_KHO: đề có câu 15 nâng cao. Chỉ báo cho bố mẹ, không đổi đề. */
 const PK_DM={tx02:[7],tx03:[7],tx04:[7],tx06:[7],tx07:[7],tx08:[7,10],tx09:[7],tx12:[7],tx13:[10],tx19:[10],tx20:[7]},PK_KHO=['tx02','tx04','tx06','tx10','tx12','tx14','tx16','tx20'];
-const pkChua=u=>u.pk?[...(PK_DM[u.id]||[]),9].sort((a,b)=>a-b):[],pkNote=u=>'chưa học: câu '+pkChua(u).join(', ')+(PK_KHO.includes(u.id)?' · câu 15 khó':'');
+const pkChua=u=>u.pk?[...(PK_DM[u.id]||[]),9].sort((a,b)=>a-b):[],pkNote=u=>'chưa học: câu '+pkChua(u).join(', ')+' (sai không trừ điểm)'+(PK_KHO.includes(u.id)?' · câu 15 khó':'');
 const pkFp=u=>JSON.stringify((u.questions||[]).map(q=>[q.q,q.type,q.opts||[],q.ans||'',q.sampleAnswer||'',(q.images||[]).length]));
 function pkMap(){if(!PACK.length)return 0;const x=X(),C=(x.custom&&x.custom.v)||[],F={},mp={};let ch=0;PACK.forEach(u=>F[pkFp(u)]=u.id);
  const v=C.map(u=>{if(u.del){if(u.to)mp[u.id]=u.to;return u}const to=F[pkFp(u)];if(!to)return u;mp[u.id]=to;ch=1;return{id:u.id,subject:u.subject,createdAt:u.createdAt,del:1,to,t:Date.now()}});
@@ -53,6 +53,8 @@ const enMax=(w,more)=>exOn()&&exLeft('en')>=0?8:more?99:Math.min(16,(w<=18?Math.
 function enItem(w,nt,more){const M=enMax(w,more),no=u=>u.from?Math.max(...u.from.map(x=>+x.slice(1)||0)):+u.no||0,E=(ALL.en||[]).filter(u=>(u.grp||'lop')==='lop'&&(u.test||no(u)<=M)),f=(L=>L.filter(u=>!uNghi(u)).concat(L.filter(uNghi)))(E.filter(u=>firstUndone(u)>=0)),e=!nt&&f.find(u=>u.test&&(u.weeks||[]).includes(w))||f.find(u=>!u.test);
  if(e)return{s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))};if(more)return null;const B=LS('shushi_bdg',{}),L=E.filter(u=>!u.test).flatMap(u=>stepsOf(u).map((s,i)=>({u,i,k:s.k}))).filter(x=>/^(pick|letter|rpick|rans|rsto|rspell)$/.test(x.k)).map(x=>Object.assign(x,{d:+B[x.u.id+':'+x.i]||0})).sort((a,b)=>a.d-b.d);if(!L.length)return null;
  const m=L.filter(x=>x.d===L[0].d),x=m[dNo(Date.now())%m.length];return{s:'en',u:x.u.id,i:x.i,re:1,why:whyOf(x.u,x.i)}}
+/* mỗi tuần một bài viết ra vở (26c, bố mẹ đồng ý 26/12): từ thứ sáu tới chủ nhật, thay việc bù Tiếng Việt hôm đó. Mùa ôn thi đã có bài viết trong lịch đề; kiểm tra tháng, nghỉ Tết thì thôi */
+function vietTuan(w){if(![5,6,0].includes(new Date().getDay()))return null;const u=(ALL.tv||[]).find(u=>u.lt==='Luyện viết'&&(u.weeks||[]).includes(w)&&firstUndone(u)>=0);return u&&exFit(u)?{s:'tv',u:u.id,i:0,why:'✍️ Bài viết tuần này: '+u.title}:null}
 function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test||u.weeks),w=nt?Math.min(wkNow(),18):wkNow(),it=[],C={};PV_SUB.forEach(s=>C[s]=clItems(s,more));
  let tu=null;
  if(C.toan.length)it.push(...C.toan);else{const W=T.filter(u=>(u.weeks||[]).includes(w));const ma=u=>firstUndone(u)>=0&&!uNghi(u);tu=W.find(u=>!u.test&&ma(u))||W.find(ma)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&ma(u))||W.find(u=>!u.test&&firstUndone(u)>=0)||W.find(u=>firstUndone(u)>=0)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&firstUndone(u)>=0)||null}
@@ -62,7 +64,7 @@ function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test|
   const S2=stepsOf(tu);if(S2[k].k==='tlearn'&&S2[k+1]&&S2[k+1].k==='tpractice'&&!(prog[tu.id]||[])[k+1])it.push({s:'toan',u:tu.id,i:k+1,why:whyOf(tu,k+1)})}
  const kt=nt||more?null:ktPlan(1);/* kiểm tra tháng đứng đầu, thay các việc ôn trong ngày (23c) */if(kt)it.unshift(kt);const old=T.filter(u=>!u.test&&(u.weeks||[]).some(x=>x<w&&x>=w-4)&&u.gen);const lk=nt||more||kt||ktToday()?null:loiPick();if(kt);else if(lk)it.push(lk);else if(old.length&&!loiDone())it.push({s:'toan',rev:1,why:WHY_REV});
  const nh=nt||more||kt||ktToday()?null:nhPick();if(nh)it.push(nh);
- if(C.tv.length)it.push(...C.tv);else{const V=(ALL.tv||[]).filter(u=>u.weeks&&u.lt!=='Luyện viết'&&!(nt&&u.test)),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:tvNext(v),why:whyOf(v,tvNext(v))});const bu=kt?null:tvBu(w,v&&v.id);if(bu)it.push(bu)}
+ if(C.tv.length)it.push(...C.tv);else{const V=(ALL.tv||[]).filter(u=>u.weeks&&u.lt!=='Luyện viết'&&!(nt&&u.test)),v=V.find(u=>u.weeks.includes(w)&&firstUndone(u)>=0)||V.slice().reverse().find(u=>u.weeks[0]<w&&u.weeks[0]>=w-3&&firstUndone(u)>=0);if(v)it.push({s:'tv',u:v.id,i:tvNext(v),why:whyOf(v,tvNext(v))});const bu=kt?null:!nt&&!more&&vietTuan(w)||tvBu(w,v&&v.id);if(bu)it.push(bu)}
  if(C.en.length)it.push(...C.en);else{const e=enItem(w,nt,more);if(e)it.push(e)}
  return it}
 /* kế hoạch dựng lại giữa ngày: Tiếng Việt đã làm một việc thì giữ đúng việc còn lại của sáng nay, không mất, không thêm (26a) */

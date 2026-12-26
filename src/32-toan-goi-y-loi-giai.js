@@ -17,8 +17,8 @@ function solve(q){const N=NUMS(q.q),a=N[0],b=N[1],c=N[2];let H='',S=[];
  case 'tru-qua10':{const t=a-10;H='Trừ về 10 trước, rồi trừ tiếp phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} - ${t} = 10`,`10 - ${b-t} = ${a-b}`];break}
  case 'loi-van-them':H='Đề hỏi “có tất cả bao nhiêu” sau khi được cho thêm → làm phép cộng.';S=[`Số có lúc đầu: ${a}, được thêm: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
  case 'loi-van-bot':H='Đề hỏi “còn lại bao nhiêu” sau khi cho đi → làm phép trừ.';S=[`Có ${a}, cho đi ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
- case 'loi-van-nhieu':H='“Nhiều hơn” → lấy số đã biết cộng với phần nhiều hơn.';S=[`Số đã biết: ${a}, nhiều hơn: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
- case 'loi-van-it':H='“Ít hơn” → lấy số đã biết trừ đi phần ít hơn.';S=[`Số đã biết: ${a}, ít hơn: ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
+ case 'loi-van-nhieu':case 'loi-van-it':case 'loi-van-nguoc':{const cong=+q.ans===a+b,L=q.lv;H='Con tìm xem bên nào có nhiều hơn. Bên cần tìm nhiều hơn thì cộng, ít hơn thì trừ.';
+  S=[L&&L[5]?`${L[0]} ${L[5]>0?'nhiều hơn':'ít hơn'}, vậy ${lvThuong(L[1])} ${cong?'nhiều hơn':'ít hơn'}`:`Bên cần tìm ${cong?'nhiều hơn':'ít hơn'} ${b}`,`Phép tính: ${a} ${cong?'+':'-'} ${b} = ${q.ans}`,`Đáp số: ${q.ans}`];break}
  case 'kg-lit':{const add=/Cả hai/.test(q.q);H=add?'“Cả hai” → cộng hai số đo. Nhớ ghi đơn vị.':'“Nhiều hơn bao nhiêu” → lấy số lớn trừ số bé. Nhớ ghi đơn vị.';S=[add?`${a} + ${b} = ${a+b}`:`${a} - ${b} = ${a-b}`,`Đáp số: ${q.ans}`];break}
  case 'hinh':H='Đếm số cạnh: 3 cạnh là tam giác, 4 cạnh là tứ giác. Đường gấp khúc gồm nhiều đoạn thẳng nối nhau, không khép kín.';S=[`Đây là ${q.ans}`];break;
  case 'gap-khuc':H='Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng.';S=[`Phép tính 1: ${a} + ${b} = ${a+b}`,`Phép tính 2: ${a+b} + ${c} = ${a+b+c} (cm)`,`Đáp số: ${q.ans}`];break;
@@ -26,3 +26,6 @@ function solve(q){const N=NUMS(q.q),a=N[0],b=N[1],c=N[2];let H='',S=[];
  case 'ngay-thang':H='Nhớ: 1 ngày có 24 giờ, 1 giờ có 60 phút, 1 tuần có 7 ngày (Thứ Hai → Chủ nhật).';S=[`Đáp án: ${q.ans}`];break;
  default:H='Đọc kỹ đề, gạch chân điều đã biết và điều cần tìm.';S=[`Đáp án: ${q.ans}`]}
  return{hint:H,sol:S}}
+/* sơ đồ đoạn thẳng cho bài nhiều hơn, ít hơn (26c). xong: đã có đáp án thì ghi số, chưa thì để dấu hỏi */
+function soDo(q,xong){const L=q&&q.lv;if(!L)return'';const[A,B,a,b,h]=L,x0=92,n=120,p=44,dB=h>0?n+p:n-p,t=(x,y,s,m,c)=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" text-anchor="${m||'middle'}" fill="${c||'#1d2a4d'}">${esc(String(s))}</text>`,d=(x,w,y,c,g)=>`<path d="M${x} ${y}h${w}" stroke="${c}" stroke-width="4" ${g?'stroke-dasharray="5 4"':''}/><path d="M${x} ${y-6}v12M${x+w} ${y-6}v12" stroke="${c}" stroke-width="2"/>`;
+ return`<svg class="sodo" viewBox="0 0 280 100" role="img" aria-label="Sơ đồ đoạn thẳng" style="display:block;width:100%;max-width:340px;margin:8px auto;background:#fff;border-radius:12px">${t(84,34,A,'end')}${d(x0,n,30,'#0b6fb8')}${t(x0+n/2,20,a)}${t(84,74,B,'end')}${d(x0,dB,70,'#1f9d57')}${t(x0+dB/2,92,xong?q.ans:'?')}${h>0?d(x0+n,p,50,'#d9480f')+t(x0+n+p/2,44,b,'middle','#d9480f'):d(x0+dB,p,70,'#d9480f',1)+t(x0+dB+p/2,60,b,'middle','#d9480f')}</svg>`}

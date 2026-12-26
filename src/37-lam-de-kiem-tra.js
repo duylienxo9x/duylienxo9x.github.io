@@ -11,7 +11,7 @@ function ttest(i){const EX=cur.exam,DO=doGet(cur);let qs=[];/* đề làm dở: 
   const sec=EX&&EX[q.sec];const dau=EX&&q.lab==='a'?`Bài ${q.sec+1}. ${sec.title}. `:'';/* đọc liền với đề, nếu đọc riêng thì bị câu đề ngắt mất */
   $('#stage').innerHTML=`${EX?`<div style="text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px"><b>Bài ${q.sec+1}.</b> ${esc(sec.title)} <span style="color:var(--pink);font-weight:800">(${sec.pts} điểm)</span></div><div class="ask">Ý ${q.lab}) · ${k+1}/${qs.length}</div>`:`<div class="ask">Bài kiểm tra · Câu ${k+1}/${qs.length}</div>`}${q.pic&&!q.col?'<div class="mpic">'+q.pic+'</div>':''}<div class="tq">${esc(q.q)}</div><div class="row"><button class="ghost" id="again">🔊 Đọc đề</button>${q.col?'':'<button class="ghost" id="scrBtn">✏️ Nháp</button>'}<button class="ghost" id="hintBtn" ${hU>=HL?'disabled':''}>💡 ${hU>=HL?'Hết lượt gợi ý':'Gợi ý (còn '+(HL-hU)+' lần)'}</button></div><div id="hintBox"></div><div id="scrBox"></div><div id="ansArea" data-kt="1"></div>`;
   /* gợi ý: không trừ điểm, tối đa 10% số câu/ý (làm tròn lên), không tự hiện */
-  const showHint=()=>{if(q.hinted||hU>=HL||!hb.isConnected)return;q.hinted=true;hU++;const H=solve(q).hint;hb.remove();$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(H)}</b><br><small>Bài này con còn ${HL-hU} lần gợi ý.</small></div>`;speak(H,'vi')};
+  const showHint=()=>{if(q.hinted||hU>=HL||!hb.isConnected)return;q.hinted=true;hU++;const H=solve(q).hint;hb.remove();$('#hintBox').innerHTML=`<div class="hintbox">💡 <b>${esc(H)}</b>${soDo(q)}<br><small>Bài này con còn ${HL-hU} lần gợi ý.</small></div>`;speak(H,'vi')};
   const hb=$('#hintBtn');hb.onclick=showHint;
   if($('#scrBtn'))$('#scrBtn').onclick=()=>{scratch($('#scrBox'),q);fitScr()};
   $('#again').onclick=()=>speak(q.say,'vi');speak(dau+q.say,'vi');
@@ -34,19 +34,21 @@ function ttest(i){const EX=cur.exam,DO=doGet(cur);let qs=[];/* đề làm dở: 
   $('#redo').onclick=()=>{doDel(U.id);ttest(i)};$('#fin').onclick=()=>{doDel(U.id);pass?stepDone(i):veBai()}};
  next();
 }
-function saveCustomQuizResult(id,ok,total,expired,points,totalPoints,tl){const m=mayCham(+points||0,+totalPoints||0,tl);
- const H=histOf(),score=Number.isFinite(+points)&&+totalPoints>0?Math.round((+points/+totalPoints)*100)/10:Math.round(ok/Math.max(1,total)*10);if(ACC&&ACC.u===id)Object.assign(ACC,{diem:score,q:total,ghi:'Con đúng '+ok+'/'+total+' câu.'});H.push({i:id,t:Date.now(),s:score,...(m==null?{}:{m}),c:ok,q:total,points:+points||0,totalPoints:+totalPoints||0,expired:expired?1:0});if(ACC&&ACC.u===id&&m!=null){ACC.may=m;ACC.ghi+=' '+diemGhi(m,tl)}H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
+function saveCustomQuizResult(id,ok,total,expired,points,totalPoints,tl,mien){const m=mayCham(+points||0,+totalPoints||0,tl);
+ const H=histOf(),score=Number.isFinite(+points)&&+totalPoints>0?Math.round((+points/+totalPoints)*100)/10:Math.round(ok/Math.max(1,total)*10);if(ACC&&ACC.u===id)Object.assign(ACC,{diem:score,q:total,ghi:'Con đúng '+ok+'/'+total+' câu.'+mienGhi(mien||0)});H.push({i:id,t:Date.now(),s:score,...(m==null?{}:{m}),c:ok,q:total,points:+points||0,totalPoints:+totalPoints||0,expired:expired?1:0});if(ACC&&ACC.u===id&&m!=null){ACC.may=m;ACC.ghi+=' '+diemGhi(m,tl)}H.sort((a,b)=>a.t-b.t);LW('shushi_hist',H.slice(-200));sync();
 }
 /* màn chuẩn bị trước khi vào đề (26b): tên đề, số câu, giờ, đồ cần lấy. Đồng hồ chỉ chạy khi con bấm bắt đầu. Đề đang làm dở thì vào thẳng */
 function chuanBi(i,vao){const u=cur,k=(stepsOf(u)[i]||{}).k;if(k!=='cquiz'&&k!=='ttest'||doGet(u)||TST&&!__cb.cb)return vao();const Q=u.questions||[],n=k==='cquiz'?Q.length:doNq(u)||u.n||10,s=subOf(u),viet=s!=='toan'&&Q.some(q=>q.type==='essay'),chi=viet&&Q.every(q=>q.type==='essay'),ph=+u.timeLimit||0,
   lay=viet?'Con lấy vở và bút nhé.':s==='toan'?'Con lấy giấy nháp và bút nhé.':'';
  setProg(0,1);$('#stage').innerHTML=`<div class="cbi"><div class="cbs"><span><b>${n}</b> ${chi?'bài viết':'câu'}</span><span>${ph?'<b>'+ph+'</b> phút':'Không tính giờ'}</span></div>${lay?`<p>${viet?'📒':'✏️'} ${lay}</p>`:''}<p>Con làm từ từ, đọc kĩ từng câu.</p><div class="row"><button class="big" id="go">Bắt đầu ▶</button></div></div>`;
  speak((lay?lay+' ':'')+'Con làm từ từ, đọc kĩ từng câu.','vi');$('#go').onclick=()=>{stopSpeech();vao()}}
+/* câu lớp chưa học trong 20 đề HK1 (pkChua): làm đúng thì tính điểm, sai hoặc bỏ trống thì không trừ, tức là bỏ khỏi điểm tối đa (26c, bố mẹ đồng ý 26/12) */
+const mienCau=qs=>qs.filter(q=>q.chua&&!q._dung),mienDiem=qs=>mienCau(qs).reduce((a,q)=>a+(+q.points||10/qs.length),0),mienGhi=n=>n?' '+n+' câu lớp chưa học không trừ điểm.':'';
 function cquiz(i){
- const u=cur,qs=(u.questions||[]).map(q=>Object.assign({},q,{say:q.say||q.q.replace(/_+/g,' chỗ trống '),after:q.after||q.ans,lang:q.lang||'vi',show:true,pic:q.lang==='en'&&mute('en')&&!audParts(q.say)?'<div class="psg">'+esc(q.say)+'</div>':q.psg&&u.psg?'<div class="psg"><b>'+esc(u.psg.t)+'</b> <span class="psh">(kéo để đọc tiếp)</span><br>'+esc(u.psg.x).replace(/\n/g,'<br>')+'</div>':q.pic}));
+ const u=cur,CH=pkChua(u),qs=(u.questions||[]).map((q,k)=>Object.assign({},q,CH.includes(k+1)?{chua:1}:{},{say:q.say||q.q.replace(/_+/g,' chỗ trống '),after:q.after||q.ans,lang:q.lang||'vi',show:true,pic:q.lang==='en'&&mute('en')&&!audParts(q.say)?'<div class="psg">'+esc(q.say)+'</div>':q.psg&&u.psg?'<div class="psg"><b>'+esc(u.psg.t)+'</b> <span class="psh">(kéo để đọc tiếp)</span><br>'+esc(u.psg.x).replace(/\n/g,'<br>')+'</div>':q.pic}));
  const assessment={expired:false,finished:false,timer:null,onComplete:({ok,total,points,totalPoints,pend})=>{
   if(assessment.finished||assessment.expired)return;assessment.finished=true;clearTimeout(assessment.timer);doDel(u.id);
-  if(total>0)saveCustomQuizResult(u.id,ok,total,false,points,totalPoints,assessment.tl);/* điểm hiện ngay trong hộp xong bài (stepDone), không hiện thêm dòng dưới */
+  if(total>0)saveCustomQuizResult(u.id,ok,total,false,points,totalPoints,assessment.tl,mienCau(qs).length);/* điểm hiện ngay trong hộp xong bài (stepDone), không hiện thêm dòng dưới */
  }};
  activeCustomAssessment=assessment;const DO=doGet(u);let han=0;if(DO){assessment.tiep=DO.s;toast(DO.s.n<qs.length?'Con làm tiếp từ câu '+(DO.s.n+1)+' nhé.':'Con chữa nốt các câu sai nhé.')}
  assessment.luu=s=>doSet(u,s,han?han-Date.now():null);
@@ -54,7 +56,7 @@ function cquiz(i){
  if(+u.timeLimit>0&&!(DO&&DO.s.n>=qs.length)){han=Date.now()+(DO&&DO.con||Math.max(1,+u.timeLimit)*6e4);const lau=+u.timeLimit>=10;let nhac=0,dem=0;
   const het=()=>{if(assessment.finished||assessment.expired)return;clearInterval(nhip);doDel(u.id);assessment.expired=true;if(assessment.nop)assessment.nop();
    const T=qs.filter(q=>q.type!=='essay'),A=ACC&&ACC.u===u.id?ACC:{ok:0},pd=assessment.pend||0,tl=assessment.tl||{n:0,p:0},cham=qs.length-pd,sot=cham-T.length-tl.n;/* bỏ trống thì 0 điểm, chỉ bài đã nộp chờ soát là chưa tính */
-   if(cham)saveCustomQuizResult(u.id,A.ok,cham,true,A.points||0,qs.reduce((a,q)=>a+(+q.points||10/qs.length),0)-(assessment.pendP||0),assessment.tl);if(pd&&ACC)ACC.pd=pd;
+   if(cham)saveCustomQuizResult(u.id,A.ok,cham,true,A.points||0,qs.reduce((a,q)=>a+(+q.points||10/qs.length),0)-(assessment.pendP||0)-mienDiem(qs),assessment.tl,mienCau(qs).length);if(pd&&ACC)ACC.pd=pd;
    toast('Đã hết thời gian.'+(sot>0?' Còn '+sot+' câu tự luận con chưa làm.':''));stepDone(i)};
   const nhip=setInterval(()=>{if(assessment.finished||assessment.expired)return clearInterval(nhip);if(Date.now()>=han)return het();/* máy ngủ quá giờ rồi thức */if(++dem%15===0){const S=doGet(u);if(S)doSet(u,S.s,han-Date.now())}const c=Math.ceil((han-Date.now())/6e4),e=$('#conGio');if(!lau||c>10||c<1)return;
    if(e)e.textContent='⏳ Còn '+c+' phút';else{const x=$('#stage .ask');if(x)x.insertAdjacentHTML('beforeend',' <span id="conGio">⏳ Còn '+c+' phút</span>')}

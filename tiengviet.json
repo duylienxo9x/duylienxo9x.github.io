@@ -1131,31 +1131,31 @@
     },
     {
      "w": "cầu thủ",
-     "gap": "c",
+     "gap": "ủ",
      "opts": [
-      "c",
-      "k",
-      "q"
+      "ủ",
+      "ũ",
+      "ụ"
      ],
      "pic": "⚽"
     },
     {
      "w": "đội bóng",
-     "gap": "đ",
+     "gap": "óng",
      "opts": [
-      "đ",
-      "d",
-      "gi"
+      "óng",
+      "ón",
+      "ống"
      ],
      "pic": "🥅"
     },
     {
      "w": "cổ vũ",
-     "gap": "c",
+     "gap": "ũ",
      "opts": [
-      "c",
-      "k",
-      "q"
+      "ũ",
+      "ủ",
+      "ụ"
      ],
      "pic": "👏"
     }
@@ -2573,11 +2573,11 @@
    "gaps": [
     {
      "w": "học sinh",
-     "gap": "h",
+     "gap": "inh",
      "opts": [
-      "h",
-      "kh",
-      "gh"
+      "inh",
+      "in",
+      "ênh"
      ],
      "pic": "🧒"
     },
@@ -5098,11 +5098,11 @@
    "gaps": [
     {
      "w": "tình bạn",
-     "gap": "b",
+     "gap": "ình",
      "opts": [
-      "b",
-      "d",
-      "đ"
+      "ình",
+      "ìn",
+      "ỳnh"
      ],
      "pic": "🤝"
     },
@@ -5979,6 +5979,614 @@
    "src": "Dạng đoạn văn theo tuần 2 (hoatieu 208642); độ dài nghe viết 50–55 chữ, đoạn 4–5 câu theo Chương trình Ngữ văn 2018, lớp 2. Nội dung tự biên soạn.",
    "st": "tu-bien-soan",
    "dc": "2026-12-22"
+  },
+  {
+   "id": "vw01",
+   "no": 1,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Giới thiệu bản thân",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🙋",
+   "weeks": [
+    1
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Sáng nay, em dậy sớm và thay quần áo mới. Mẹ chải tóc cho em thật gọn. Bố đưa em đến trường. Cổng trường treo cờ đỏ rực rỡ. Các bạn chào nhau rất vui. Em đã là học sinh lớp Hai rồi.",
+     "sampleAnswer": "Đoạn cần viết: Sáng nay, em dậy sớm và thay quần áo mới. Mẹ chải tóc cho em thật gọn. Bố đưa em đến trường. Cổng trường treo cờ đỏ rực rỡ. Các bạn chào nhau rất vui. Em đã là học sinh lớp Hai rồi. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: giới thiệu về con. Gợi ý: Con tên là gì, học lớp nào? Con thích học môn gì? Con thích làm gì lúc rảnh?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em tên là Minh Anh, học lớp 2. Em thích học môn Toán. Lúc rảnh, em thường vẽ tranh tặng mẹ."
+    }
+   ],
+   "src": "Đề tài viết tuần 1: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw02",
+   "no": 2,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể một việc con làm ở nhà",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🧹",
+   "weeks": [
+    2
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Chiều thứ bảy, Mai giúp mẹ nhặt rau. Em ngắt từng cọng thật đều. Mẹ rửa rau rồi nấu canh. Mùi canh thơm khắp gian bếp. Cả nhà ngồi ăn cơm vui vẻ. Bố khen canh ngon quá. Mai mỉm cười rất tươi.",
+     "sampleAnswer": "Đoạn cần viết: Chiều thứ bảy, Mai giúp mẹ nhặt rau. Em ngắt từng cọng thật đều. Mẹ rửa rau rồi nấu canh. Mùi canh thơm khắp gian bếp. Cả nhà ngồi ăn cơm vui vẻ. Bố khen canh ngon quá. Mai mỉm cười rất tươi. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: kể một việc con đã làm ở nhà. Gợi ý: Đó là việc gì? Con làm việc đó thế nào? Làm xong, con thấy thế nào?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Hôm qua, em quét nhà giúp mẹ. Em quét từ trong góc ra ngoài cửa. Nhà sạch, mẹ khen làm em rất vui."
+    }
+   ],
+   "src": "Đề tài viết tuần 2: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw03",
+   "no": 3,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể việc con thường làm",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "⏰",
+   "weeks": [
+    3
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Mỗi sáng, tiếng gà gáy vang cả xóm. Ông em ra sân tập thể dục. Bà tưới mấy chậu hoa trước nhà. Em đánh răng, rửa mặt rồi ăn sáng. Sau đó, em khoác cặp đi học. Một ngày mới thật vui.",
+     "sampleAnswer": "Đoạn cần viết: Mỗi sáng, tiếng gà gáy vang cả xóm. Ông em ra sân tập thể dục. Bà tưới mấy chậu hoa trước nhà. Em đánh răng, rửa mặt rồi ăn sáng. Sau đó, em khoác cặp đi học. Một ngày mới thật vui. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: kể những việc con thường làm trước khi đi học. Gợi ý: Con dậy lúc mấy giờ? Con làm việc gì trước, việc gì sau? Ai đưa con đi học?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em thường dậy lúc 6 giờ sáng. Em đánh răng, rửa mặt rồi ăn sáng. Sau đó, bố đưa em đến trường."
+    }
+   ],
+   "src": "Đề tài viết tuần 3: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw04",
+   "no": 4,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể về một trò chơi hoặc môn thể thao",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "⚽",
+   "weeks": [
+    4
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Giờ thể dục, cả lớp ra sân chơi kéo co. Hai đội đứng thành hai hàng. Thầy thổi còi, ai cũng cố kéo thật mạnh. Các bạn đứng ngoài hò reo cổ vũ. Đội em thắng một lần. Ai cũng mệt nhưng rất vui.",
+     "sampleAnswer": "Đoạn cần viết: Giờ thể dục, cả lớp ra sân chơi kéo co. Hai đội đứng thành hai hàng. Thầy thổi còi, ai cũng cố kéo thật mạnh. Các bạn đứng ngoài hò reo cổ vũ. Đội em thắng một lần. Ai cũng mệt nhưng rất vui. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: kể về một trò chơi hoặc hoạt động thể thao con đã tham gia. Gợi ý: Đó là trò gì? Con chơi cùng ai? Con chơi thế nào? Con cảm thấy ra sao?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Hôm qua, em chơi đá cầu cùng Nam ở sân trường. Chúng em đá qua đá lại rất đều. Em thấy khỏe và vui."
+    }
+   ],
+   "src": "Đề tài viết tuần 4: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw05",
+   "no": 5,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Viết thời gian biểu",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "📅",
+   "weeks": [
+    5
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Buổi tối, Lan học bài lúc bảy giờ. Học xong, em soạn sách vở cho ngày mai. Sau đó, em đọc truyện cùng mẹ. Chín giờ, em đánh răng rồi đi ngủ. Nhờ có thời gian biểu, Lan không quên việc nào cả.",
+     "sampleAnswer": "Đoạn cần viết: Buổi tối, Lan học bài lúc bảy giờ. Học xong, em soạn sách vở cho ngày mai. Sau đó, em đọc truyện cùng mẹ. Chín giờ, em đánh răng rồi đi ngủ. Nhờ có thời gian biểu, Lan không quên việc nào cả. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết thời gian biểu",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết thời gian biểu buổi tối của con ra vở, ít nhất 4 dòng. Mỗi dòng ghi giờ và việc con làm.",
+     "sampleAnswer": "Mỗi dòng có giờ và một việc, xếp theo thứ tự từ sớm đến muộn. Mẫu: 18 giờ 30: ăn cơm cùng cả nhà. 19 giờ 30: học bài. 20 giờ 30: đọc truyện, soạn sách vở. 21 giờ: đánh răng, đi ngủ."
+    }
+   ],
+   "src": "Đề tài viết tuần 5: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw06",
+   "no": 6,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Lập danh sách tổ của con",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "📋",
+   "weeks": [
+    6
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Tổ của em có tám bạn. Bạn Hà là tổ trưởng. Bạn Nam hay giúp mọi người học Toán. Giờ ra chơi, cả tổ cùng nhảy dây. Khi trực nhật, chúng em chia việc rất nhanh. Em rất quý các bạn trong tổ.",
+     "sampleAnswer": "Đoạn cần viết: Tổ của em có tám bạn. Bạn Hà là tổ trưởng. Bạn Nam hay giúp mọi người học Toán. Giờ ra chơi, cả tổ cùng nhảy dây. Khi trực nhật, chúng em chia việc rất nhanh. Em rất quý các bạn trong tổ. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Lập danh sách",
+     "type": "essay",
+     "points": 6,
+     "q": "Con lập danh sách 4 bạn trong tổ của con ra vở. Mỗi dòng ghi số thứ tự và họ tên một bạn, xếp theo thứ tự bảng chữ cái của tên.",
+     "sampleAnswer": "Mỗi dòng có số thứ tự và họ tên một bạn, tên riêng viết hoa, tên xếp theo thứ tự bảng chữ cái. Mẫu: 1. Nguyễn Hoài An. 2. Trần Gia Bình. 3. Lê Thu Hà. 4. Phạm Đức Minh."
+    }
+   ],
+   "src": "Đề tài viết tuần 6: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw07",
+   "no": 7,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Giới thiệu một đồ vật",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🎒",
+   "weeks": [
+    7
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Trước năm học mới, mẹ mua cho em một chiếc cặp. Cặp màu xanh, có hai quai đeo rất êm. Bên trong có ba ngăn. Em để sách ở ngăn to, để bút ở ngăn nhỏ. Tối nào em cũng xếp cặp thật gọn.",
+     "sampleAnswer": "Đoạn cần viết: Trước năm học mới, mẹ mua cho em một chiếc cặp. Cặp màu xanh, có hai quai đeo rất êm. Bên trong có ba ngăn. Em để sách ở ngăn to, để bút ở ngăn nhỏ. Tối nào em cũng xếp cặp thật gọn. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: giới thiệu một đồ vật con dùng để vẽ hoặc để học. Gợi ý: Đó là đồ vật gì? Nó có màu gì? Con dùng nó làm gì?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em có một hộp bút màu mười hai chiếc. Các bút có đủ màu xanh, đỏ, vàng. Em dùng hộp bút để vẽ tranh."
+    }
+   ],
+   "src": "Đề tài viết tuần 7: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw08",
+   "no": 8,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Tả đồ dùng học tập",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "✏️",
+   "weeks": [
+    8
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Thư viện trường em có rất nhiều sách. Sách xếp ngay ngắn trên giá gỗ. Giờ ra chơi, chúng em vào đọc truyện. Ai cũng giữ trật tự và lật sách thật nhẹ. Đọc xong, em cất sách về đúng chỗ cũ.",
+     "sampleAnswer": "Đoạn cần viết: Thư viện trường em có rất nhiều sách. Sách xếp ngay ngắn trên giá gỗ. Giờ ra chơi, chúng em vào đọc truyện. Ai cũng giữ trật tự và lật sách thật nhẹ. Đọc xong, em cất sách về đúng chỗ cũ. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: tả một đồ dùng học tập của con. Gợi ý: Đó là đồ dùng gì? Nó có hình dáng, màu sắc thế nào? Nó giúp con việc gì? Con giữ nó ra sao?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Chiếc thước kẻ của em làm bằng nhựa trong. Thước dài, có các vạch số rất rõ. Thước giúp em kẻ thẳng. Em luôn cất thước vào hộp."
+    }
+   ],
+   "src": "Đề tài viết tuần 8: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw10",
+   "no": 10,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể một hoạt động cùng bạn",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🤝",
+   "weeks": [
+    10
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Hôm nay, lớp em trồng cây trong vườn trường. Em và Hoa cùng đào một hố nhỏ. Hoa đặt cây xuống, em lấp đất rồi tưới nước. Cây đứng thẳng giữa nắng. Hai bạn nhìn nhau cười. Chúng em hẹn mỗi ngày sẽ ra tưới cây.",
+     "sampleAnswer": "Đoạn cần viết: Hôm nay, lớp em trồng cây trong vườn trường. Em và Hoa cùng đào một hố nhỏ. Hoa đặt cây xuống, em lấp đất rồi tưới nước. Cây đứng thẳng giữa nắng. Hai bạn nhìn nhau cười. Chúng em hẹn mỗi ngày sẽ ra tưới cây. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: kể về một hoạt động con tham gia cùng bạn. Gợi ý: Con làm gì, cùng bạn nào? Các con làm ở đâu? Mỗi người làm việc gì? Con cảm thấy thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Giờ ra chơi, em và Lan cùng đọc truyện ở thư viện. Lan đọc phần đầu, em đọc phần sau. Truyện rất hay nên hai đứa cứ cười mãi. Em rất vui khi có bạn đọc cùng."
+    }
+   ],
+   "src": "Đề tài viết tuần 10: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw11",
+   "no": 11,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể về giờ ra chơi của con",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🏃",
+   "weeks": [
+    11
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Tiếng trống vừa dứt, các lớp ùa ra sân. Góc sân bên trái, mấy bạn nam chơi bi. Dưới tán phượng, các bạn nữ chơi ô ăn quan. Vài bạn ngồi ghế đá kể chuyện. Tiếng cười vang khắp nơi. Hết giờ, ai cũng nhanh chân vào lớp.",
+     "sampleAnswer": "Đoạn cần viết: Tiếng trống vừa dứt, các lớp ùa ra sân. Góc sân bên trái, mấy bạn nam chơi bi. Dưới tán phượng, các bạn nữ chơi ô ăn quan. Vài bạn ngồi ghế đá kể chuyện. Tiếng cười vang khắp nơi. Hết giờ, ai cũng nhanh chân vào lớp. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: kể về giờ ra chơi hôm nay của con. Gợi ý: Con chơi ở đâu, cùng ai? Các con chơi trò gì? Trò chơi diễn ra thế nào? Con thích nhất điều gì?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Giờ ra chơi hôm nay, em chơi trốn tìm cùng Nam và Hà. Nam đi tìm, em nấp sau gốc bàng. Mãi Nam mới tìm thấy em. Em thích nhất lúc cả ba cùng cười to."
+    }
+   ],
+   "src": "Đề tài viết tuần 11: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw12",
+   "no": 12,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Giới thiệu một đồ chơi",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🧸",
+   "weeks": [
+    12
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Sinh nhật Hùng, chú tặng em một chiếc ô tô đồ chơi. Xe màu đỏ, bốn bánh tròn đen bóng. Hùng lên dây cót, xe chạy vòng quanh nhà. Em Bi chạy theo reo lên. Chơi xong, Hùng lau xe rồi cất lên giá.",
+     "sampleAnswer": "Đoạn cần viết: Sinh nhật Hùng, chú tặng em một chiếc ô tô đồ chơi. Xe màu đỏ, bốn bánh tròn đen bóng. Hùng lên dây cót, xe chạy vòng quanh nhà. Em Bi chạy theo reo lên. Chơi xong, Hùng lau xe rồi cất lên giá. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: giới thiệu một đồ chơi con thích. Gợi ý: Đó là đồ chơi gì? Ai tặng con? Nó có hình dáng, màu sắc thế nào? Con chơi nó ra sao?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Em có một con gấu bông do bà tặng. Gấu màu nâu, bụng tròn và mềm. Tối nào em cũng ôm gấu đi ngủ. Em coi gấu như người bạn nhỏ."
+    }
+   ],
+   "src": "Đề tài viết tuần 12: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw13",
+   "no": 13,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Tả đồ chơi của con",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "🪁",
+   "weeks": [
+    13
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Chiều hè, gió thổi lồng lộng trên đê. Anh Tú mang chiếc diều giấy ra thả. Diều có cái đuôi dài nhiều màu. Gió nâng diều bay cao mãi. Từ dưới đất, chúng em ngửa cổ nhìn theo. Tiếng sáo diều nghe thật vui tai.",
+     "sampleAnswer": "Đoạn cần viết: Chiều hè, gió thổi lồng lộng trên đê. Anh Tú mang chiếc diều giấy ra thả. Diều có cái đuôi dài nhiều màu. Gió nâng diều bay cao mãi. Từ dưới đất, chúng em ngửa cổ nhìn theo. Tiếng sáo diều nghe thật vui tai. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: tả một đồ chơi của con. Gợi ý: Đồ chơi đó là gì? Nó có những phần nào, màu gì? Nó có gì đặc biệt? Con giữ gìn nó thế nào?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Con lật đật của em cao bằng gang tay. Mặt nó tròn, má đỏ hồng, lúc nào cũng cười. Em đẩy ngã, nó lại đứng dậy ngay. Chơi xong, em lau sạch rồi cất vào tủ."
+    }
+   ],
+   "src": "Đề tài viết tuần 13: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw14",
+   "no": 14,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể một việc người thân làm cho con",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "👵",
+   "weeks": [
+    14
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Trời trở lạnh, bà ngồi đan khăn cho bé Na. Đôi tay bà đưa kim thoăn thoắt. Cuộn len đỏ nhỏ dần. Mấy hôm sau, chiếc khăn đã xong. Bà quàng khăn vào cổ bé. Bé Na ôm bà và nói: Cháu cảm ơn bà ạ!",
+     "sampleAnswer": "Đoạn cần viết: Trời trở lạnh, bà ngồi đan khăn cho bé Na. Đôi tay bà đưa kim thoăn thoắt. Cuộn len đỏ nhỏ dần. Mấy hôm sau, chiếc khăn đã xong. Bà quàng khăn vào cổ bé. Bé Na ôm bà và nói: Cháu cảm ơn bà ạ! · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: kể một việc người thân đã làm cho con. Gợi ý: Người đó là ai? Người đó đã làm việc gì cho con? Con nghĩ gì về việc đó?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Tối qua em bị ốm, mẹ thức chăm em. Mẹ chườm khăn mát và cho em uống thuốc. Sáng ra, em khỏe hơn nhiều. Em thương mẹ và muốn giúp mẹ nhiều việc."
+    }
+   ],
+   "src": "Đề tài viết tuần 14: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw15",
+   "no": 15,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Viết về tình cảm với người thân",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "❤️",
+   "weeks": [
+    15
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Bố của Tâm làm thợ xây. Hôm nào bố cũng về muộn, áo dính đầy vôi. Tâm rót nước mời bố uống. Bố xoa đầu Tâm, hỏi chuyện ở lớp. Bữa cơm tối có món cá kho bố thích. Cả nhà quây quần thật ấm.",
+     "sampleAnswer": "Đoạn cần viết: Bố của Tâm làm thợ xây. Hôm nào bố cũng về muộn, áo dính đầy vôi. Tâm rót nước mời bố uống. Bố xoa đầu Tâm, hỏi chuyện ở lớp. Bữa cơm tối có món cá kho bố thích. Cả nhà quây quần thật ấm. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: nói về tình cảm của con với một người thân. Gợi ý: Người đó là ai? Người đó quan tâm con thế nào? Con yêu quý người đó ra sao? Con làm gì để người đó vui?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Người em yêu quý nhất là ông ngoại. Ông hay kể chuyện cổ tích cho em nghe. Em thích ngồi cạnh ông mỗi tối. Em đấm lưng cho ông để ông đỡ mỏi."
+    }
+   ],
+   "src": "Đề tài viết tuần 15: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw16",
+   "no": 16,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Kể việc làm cùng người thân",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "👨‍👩‍👧",
+   "weeks": [
+    16
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Cuối tuần, hai bố con Hải rửa xe trước sân. Bố xịt nước, Hải cầm khăn lau. Bọt xà phòng bay trắng xóa. Chú chó nhỏ chạy quanh vẫy đuôi. Lau xong, chiếc xe sáng bóng. Bố khen Hải khéo tay làm em rất vui.",
+     "sampleAnswer": "Đoạn cần viết: Cuối tuần, hai bố con Hải rửa xe trước sân. Bố xịt nước, Hải cầm khăn lau. Bọt xà phòng bay trắng xóa. Chú chó nhỏ chạy quanh vẫy đuôi. Lau xong, chiếc xe sáng bóng. Bố khen Hải khéo tay làm em rất vui. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 4–5 câu ra vở: kể một việc con đã làm cùng người thân. Gợi ý: Con làm việc gì, cùng ai? Việc đó diễn ra thế nào? Con cảm thấy ra sao khi làm cùng người đó?",
+     "sampleAnswer": "Chấm: đủ 4–5 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Chủ nhật, em cùng mẹ làm bánh. Mẹ nhào bột, em nặn bánh thành hình tròn. Bánh chín thơm khắp nhà. Em rất vui vì được làm bánh cùng mẹ."
+    }
+   ],
+   "src": "Đề tài viết tuần 16: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
+  },
+  {
+   "id": "vw17",
+   "no": 17,
+   "lb": "Viết tuần",
+   "kind": "cquiz",
+   "test": true,
+   "lt": "Luyện viết",
+   "chap": "Luyện viết học kì 1",
+   "lv": "Luyện viết theo tuần",
+   "title": "Viết tin nhắn",
+   "vi": "Nghe viết và viết đoạn, con tự soát",
+   "color": "#ffb400",
+   "sticker": "💬",
+   "weeks": [
+    17
+   ],
+   "words": [],
+   "questions": [
+    {
+     "section": "Nghe viết",
+     "type": "essay",
+     "points": 4,
+     "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
+     "say": "Chiều nay, bà sang nhà chơi nhưng mẹ đi vắng. Nga rót nước mời bà. Hai bà cháu ngồi trò chuyện rất lâu. Trước khi về, bà dặn Nga nhớ nhắn lại cho mẹ. Nga lấy giấy bút, viết mấy dòng thật nắn nót rồi để trên bàn.",
+     "sampleAnswer": "Đoạn cần viết: Chiều nay, bà sang nhà chơi nhưng mẹ đi vắng. Nga rót nước mời bà. Hai bà cháu ngồi trò chuyện rất lâu. Trước khi về, bà dặn Nga nhớ nhắn lại cho mẹ. Nga lấy giấy bút, viết mấy dòng thật nắn nót rồi để trên bàn. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+    },
+    {
+     "section": "Viết đoạn văn",
+     "type": "essay",
+     "points": 6,
+     "q": "Con viết 3–4 câu ra vở: viết tin nhắn cho bố hoặc mẹ, báo rằng con sang nhà bà chơi. Gợi ý: Con nhắn cho ai? Con đi đâu, với ai? Mấy giờ con về?",
+     "sampleAnswer": "Chấm: đủ 3–4 câu, đúng chủ đề, câu có dấu chấm và chữ đầu viết hoa, ít lỗi chính tả. Ví dụ: Mẹ ơi, bà đón con sang nhà bà chơi. Con ăn cơm ở nhà bà. Bảy giờ tối con về, mẹ đừng lo nhé. Con của mẹ."
+    }
+   ],
+   "src": "Đề tài viết tuần 17: hoatieu.vn/phan-phoi-chuong-trinh-tieng-viet-lop-2-sach-ket-noi-tri-thuc-voi-cuoc-song-208642. Nội dung tự biên soạn.",
+   "st": "tu-bien-soan",
+   "dc": "2026-12-26"
   },
   {
    "id": "vw19",
@@ -10329,21 +10937,21 @@
    "gaps": [
     {
      "w": "đảo xa",
-     "gap": "đ",
+     "gap": "ảo",
      "opts": [
-      "đ",
-      "d",
-      "gi"
+      "ảo",
+      "ảu",
+      "ão"
      ],
      "pic": "🏝️"
     },
     {
      "w": "bộ đội",
-     "gap": "đ",
+     "gap": "ội",
      "opts": [
-      "đ",
-      "d",
-      "r"
+      "ội",
+      "ọi",
+      "ụi"
      ],
      "pic": "🪖"
     },
@@ -11798,21 +12406,21 @@
     },
     {
      "w": "biển đảo",
-     "gap": "đ",
+     "gap": "iển",
      "opts": [
-      "đ",
-      "d",
-      "gi"
+      "iển",
+      "iểng",
+      "ển"
      ],
      "pic": "🏝️"
     },
     {
      "w": "cánh đồng",
-     "gap": "đ",
+     "gap": "ồng",
      "opts": [
-      "đ",
-      "d",
-      "r"
+      "ồng",
+      "ồn",
+      "ông"
      ],
      "pic": "🌾"
     },
