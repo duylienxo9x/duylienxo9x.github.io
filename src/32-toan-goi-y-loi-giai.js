@@ -15,8 +15,8 @@ function solve(q){const N=NUMS(q.q),a=N[0],b=N[1],c=N[2];let H='',S=[];
  case 'tru-kn':case 'tru-nho':H='Trừ hàng đơn vị trước, rồi trừ hàng chục. Đơn vị không trừ được thì mượn 1 chục.';S=colSteps(a,b,'-').concat(`Vậy ${a} - ${b} = ${q.ans}`);break;
  case 'cong-qua10':{const t=10-a;H='Tách số thứ hai, lấy một phần cộng với số thứ nhất cho đủ 10, rồi cộng phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} + ${t} = 10`,`10 + ${b-t} = ${a+b}`];break}
  case 'tru-qua10':{const t=a-10;H='Trừ về 10 trước, rồi trừ tiếp phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} - ${t} = 10`,`10 - ${b-t} = ${a-b}`];break}
- case 'loi-van-them':H='Đề hỏi “có tất cả bao nhiêu” sau khi được cho thêm → làm phép cộng.';S=[`Số có lúc đầu: ${a}, được thêm: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
- case 'loi-van-bot':H='Đề hỏi “còn lại bao nhiêu” sau khi cho đi → làm phép trừ.';S=[`Có ${a}, cho đi ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
+ case 'loi-van-them':H='Đề hỏi “có tất cả bao nhiêu” sau khi có thêm → làm phép cộng.';S=[`Số có lúc đầu: ${a}, thêm: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
+ case 'loi-van-bot':H='Đề hỏi “còn lại bao nhiêu” sau khi bớt đi → làm phép trừ.';S=[`Có ${a}, bớt đi ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
  case 'loi-van-nhieu':case 'loi-van-it':case 'loi-van-nguoc':{const cong=+q.ans===a+b,L=q.lv;H='Con tìm xem bên nào có nhiều hơn. Bên cần tìm nhiều hơn thì cộng, ít hơn thì trừ.';
   S=[L&&L[5]?`${L[0]} ${L[5]>0?'nhiều hơn':'ít hơn'}, vậy ${lvThuong(L[1])} ${cong?'nhiều hơn':'ít hơn'}`:`Bên cần tìm ${cong?'nhiều hơn':'ít hơn'} ${b}`,`Phép tính: ${a} ${cong?'+':'-'} ${b} = ${q.ans}`,`Đáp số: ${q.ans}`];break}
  case 'kg-lit':{const add=/Cả hai/.test(q.q);H=add?'“Cả hai” → cộng hai số đo. Nhớ ghi đơn vị.':'“Nhiều hơn bao nhiêu” → lấy số lớn trừ số bé. Nhớ ghi đơn vị.';S=[add?`${a} + ${b} = ${a+b}`:`${a} - ${b} = ${a-b}`,`Đáp số: ${q.ans}`];break}

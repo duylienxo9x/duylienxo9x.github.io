@@ -6459,8 +6459,8 @@
      "type": "essay",
      "points": 4,
      "q": "Con lấy giấy, nghe Cú Bông đọc và viết lại. Bấm Đọc để nghe lại. Viết xong, bấm “Con viết xong rồi”.",
-     "say": "Trời trở lạnh, bà ngồi đan khăn cho bé Na. Đôi tay bà đưa kim thoăn thoắt. Cuộn len đỏ nhỏ dần. Mấy hôm sau, chiếc khăn đã xong. Bà quàng khăn vào cổ bé. Bé Na ôm bà và nói: Cháu cảm ơn bà ạ!",
-     "sampleAnswer": "Đoạn cần viết: Trời trở lạnh, bà ngồi đan khăn cho bé Na. Đôi tay bà đưa kim thoăn thoắt. Cuộn len đỏ nhỏ dần. Mấy hôm sau, chiếc khăn đã xong. Bà quàng khăn vào cổ bé. Bé Na ôm bà và nói: Cháu cảm ơn bà ạ! · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
+     "say": "Trời trở lạnh, bà ngồi đan khăn cho bé Na. Đôi tay bà đưa kim thoăn thoắt. Cuộn len đỏ nhỏ dần. Mấy hôm sau, chiếc khăn đã xong. Bà quàng khăn vào cổ bé. Bé Na ôm bà và cảm ơn bà.",
+     "sampleAnswer": "Đoạn cần viết: Trời trở lạnh, bà ngồi đan khăn cho bé Na. Đôi tay bà đưa kim thoăn thoắt. Cuộn len đỏ nhỏ dần. Mấy hôm sau, chiếc khăn đã xong. Bà quàng khăn vào cổ bé. Bé Na ôm bà và cảm ơn bà. · Chấm: đủ chữ, sai không quá 3 lỗi, chữ rõ ràng. Nếu máy không đọc được, bố mẹ đọc cho con viết."
     },
     {
      "section": "Viết đoạn văn",

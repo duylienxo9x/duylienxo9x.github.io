@@ -37,9 +37,11 @@ function quiz(i,rounds,done){
  };next();
 
 }
+/* hình của hai từ dễ bị nhìn thành một, không xếp chung một câu */
+const PIC_GAN=['zebu ox','driving van','driving road','river sea'],picGan=(a,b)=>PIC_GAN.includes(a+' '+b)||PIC_GAN.includes(b+' '+a);
 function pick(i){
  /* thêm một hình của Unit khác (đã học trước; Unit 1 thì lấy Unit 2, 3) để con không đoán được bằng loại trừ (26c) */
- const w=cur.words,U=DATA.filter(u=>/^u\d+$/.test(u.id)&&u.id!==cur.id&&u.words),tr=U.filter(u=>u.no<cur.no),cu=(cur.kind?[]:tr.length?tr:U.slice(0,2)).flatMap(u=>u.words).filter(x=>!w.some(y=>y.pic===x.pic||y.en===x.en)),rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2),shuf(cu).slice(0,1)))}));
+ const w=cur.words,U=DATA.filter(u=>/^u\d+$/.test(u.id)&&u.id!==cur.id&&u.words),tr=U.filter(u=>u.no<cur.no),cu=(cur.kind?[]:tr.length?tr:U.slice(0,2)).flatMap(u=>u.words).filter(x=>!w.some(y=>y.pic===x.pic||y.en===x.en||picGan(x.en,y.en))),rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2),shuf(cu).slice(0,1)))}));
  quiz(i,rounds);
 }
 function letter(i){

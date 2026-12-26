@@ -96,6 +96,7 @@
 - **20 đề HK1:** câu trong `pkChua` ghi "Câu thử sức, sai không trừ điểm" (`mienDiem`): sai thì bỏ khỏi điểm tối đa, đúng thì vẫn được điểm.
 - **Toán lời văn:** nhiều khuôn đề (`lvHon`), thêm câu ngược `loi-van-nguoc`, gợi ý hỏi bên nào nhiều hơn, sơ đồ đoạn thẳng (`soDo`).
 - **Tiếng Anh:** Nghe chọn có 4 hình, 1 hình của Unit khác; hình vẽ riêng cho table, blanket, yogurt. **Điền vần:** 9 câu đổi sang vần dễ lẫn hơn.
+- **Sau rà soát:** Kiểm tra tháng giữ hai khuôn đề cũ (`KT_LV`), đề đang làm dở từ bản 26b không bị quá 10 điểm, tuần nghỉ Tết không giao bài viết, từ có hình dễ lẫn (zebu, ox) không chung một câu.
 - Kiểm thử: `node tests/v2/cong-cu/bai-viet-chua-bai.js`.
 
 ### 2026-12-26 · Bản 2026-12-26b – Đợt 2 theo báo cáo đánh giá

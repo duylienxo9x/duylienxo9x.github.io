@@ -34,7 +34,7 @@ function nhGo(){const D=nhDue(),ke=Object.keys(D.E),kv=Object.keys(D.V),ne=Math.
 function mInit(){if(CB.get('shushi_mst'))return;const M={};LS('shushi_alog',[]).forEach(e=>{if(!e.g)return;const k='t:'+e.g,m=M[k]||(M[k]={r:'',t:0});m.r=(m.r+(e.ok?(e.h?'h':'1'):'0')).slice(-8);m.t=e.t});LW('shushi_mst',M)}
 try{mInit()}catch(e){}
 function mName(k){const x=k.slice(2);if(k[0]==='t'){const u=(ALL.toan||[]).find(u=>!u.test&&(u.gen||[]).includes(x));let ex='';try{ex=G[x]().q}catch(e){}return (u?u.title:x)+(ex?' (vd: '+ex.slice(0,28)+')':'')}
- if(k[0]==='e'){const w=(ALL.en||[]).flatMap(u=>u.words||[]).find(w=>w.en===x);return (w&&w.pic?w.pic+' ':'')+x+(w&&w.vi?' ('+w.vi+')':'')}return x}
+ if(k[0]==='e'){const w=(ALL.en||[]).flatMap(u=>u.words||[]).find(w=>w.en===x);return (w&&w.pic&&w.pic[0]!=='<'?w.pic+' ':'')+x+(w&&w.vi?' ('+w.vi+')':'')}return x}
 function mCard(){const M=LS('shushi_mst',{}),K=Object.keys(M);if(!K.length)return '';const g=[[],[],[],[]];K.forEach(k=>g[mLevel(M[k])].push(k));
  const SB={t:'🔢 Toán',e:'🔤 Tiếng Anh',v:'📖 Tiếng Việt'},cnt=a=>Object.entries(SB).map(([p,n])=>{const c=a.filter(k=>k[0]===p).length;return c?n+' '+c:''}).filter(Boolean).join(' · ');
  const lst=(a,max)=>a.sort((x,y)=>M[y].t-M[x].t).slice(0,max).map(k=>`<li>${esc(mName(k))} <small style="color:#5b6687">${[...M[k].r.slice(-5)].map(c=>c==='1'?'✓':c==='h'?'½':'✗').join('')}</small></li>`).join('');

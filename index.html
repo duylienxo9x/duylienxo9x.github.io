@@ -843,9 +843,11 @@ function quiz(i,rounds,done){
  };next();
 
 }
+/* hình của hai từ dễ bị nhìn thành một, không xếp chung một câu */
+const PIC_GAN=['zebu ox','driving van','driving road','river sea'],picGan=(a,b)=>PIC_GAN.includes(a+' '+b)||PIC_GAN.includes(b+' '+a);
 function pick(i){
  /* thêm một hình của Unit khác (đã học trước; Unit 1 thì lấy Unit 2, 3) để con không đoán được bằng loại trừ (26c) */
- const w=cur.words,U=DATA.filter(u=>/^u\d+$/.test(u.id)&&u.id!==cur.id&&u.words),tr=U.filter(u=>u.no<cur.no),cu=(cur.kind?[]:tr.length?tr:U.slice(0,2)).flatMap(u=>u.words).filter(x=>!w.some(y=>y.pic===x.pic||y.en===x.en)),rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2),shuf(cu).slice(0,1)))}));
+ const w=cur.words,U=DATA.filter(u=>/^u\d+$/.test(u.id)&&u.id!==cur.id&&u.words),tr=U.filter(u=>u.no<cur.no),cu=(cur.kind?[]:tr.length?tr:U.slice(0,2)).flatMap(u=>u.words).filter(x=>!w.some(y=>y.pic===x.pic||y.en===x.en||picGan(x.en,y.en))),rounds=shuf(w.concat(w)).slice(0,8).map(a=>({ask:'Nghe và chọn đúng hình',say:a.en,ans:a,opts:shuf([a].concat(shuf(w.filter(x=>x!==a)).slice(0,2),shuf(cu).slice(0,1)))}));
  quiz(i,rounds);
 }
 function letter(i){
@@ -1064,7 +1066,7 @@ function door(){
  const open1=()=>{const c=[...$('#drG').children].filter(x=>!x.classList.contains('op'));if(c.length)pk(c).classList.add('op');op++};
  const next=()=>{t=mine[n%mine.length];frAdd('door',t.en);const o=shuf([t].concat(shuf(all.filter(x=>x.pic!==t.pic&&x.en!==t.en)).filter((x,k,A)=>A.findIndex(y=>y.en===x.en)===k).slice(0,2)));op=0;
   if(TST)__cb.q={opts:o.map(x=>x.en),ans:t.en};
-  $('#drP').textContent=t.pic;$('#drG').innerHTML=Array.from({length:9},(_,k)=>`<i>${k+1}</i>`).join('');open1();
+  $('#drP').innerHTML=t.pic;$('#drG').innerHTML=Array.from({length:9},(_,k)=>`<i>${k+1}</i>`).join('');open1();
   $('#drO').innerHTML=o.map((x,k)=>`<div class="drOp"><button class="opt" data-k="${k}">${esc(x.en)}</button><button class="drS" data-s="${k}" aria-label="Nghe từ ${esc(x.en)}">🔊</button></div>`).join('');
   funSay=async()=>{if(!n)await speak('Ô cửa đang mở dần. Con đoán xem phía sau là gì, rồi chạm vào từ đúng. Ba từ là:','vi');for(const x of o){if(!$('#drO'))break;await speak(x.en)}};funSay();
   clearInterval(tm);tm=setInterval(()=>{if(!$('#drG'))return clearInterval(tm);if(op<6)open1()},2500)};
@@ -1289,8 +1291,8 @@ function solve(q){const N=NUMS(q.q),a=N[0],b=N[1],c=N[2];let H='',S=[];
  case 'tru-kn':case 'tru-nho':H='Trừ hàng đơn vị trước, rồi trừ hàng chục. Đơn vị không trừ được thì mượn 1 chục.';S=colSteps(a,b,'-').concat(`Vậy ${a} - ${b} = ${q.ans}`);break;
  case 'cong-qua10':{const t=10-a;H='Tách số thứ hai, lấy một phần cộng với số thứ nhất cho đủ 10, rồi cộng phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} + ${t} = 10`,`10 + ${b-t} = ${a+b}`];break}
  case 'tru-qua10':{const t=a-10;H='Trừ về 10 trước, rồi trừ tiếp phần còn lại.';S=[`Tách ${b} thành ${t} và ${b-t}`,`${a} - ${t} = 10`,`10 - ${b-t} = ${a-b}`];break}
- case 'loi-van-them':H='Đề hỏi “có tất cả bao nhiêu” sau khi được cho thêm → làm phép cộng.';S=[`Số có lúc đầu: ${a}, được thêm: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
- case 'loi-van-bot':H='Đề hỏi “còn lại bao nhiêu” sau khi cho đi → làm phép trừ.';S=[`Có ${a}, cho đi ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
+ case 'loi-van-them':H='Đề hỏi “có tất cả bao nhiêu” sau khi có thêm → làm phép cộng.';S=[`Số có lúc đầu: ${a}, thêm: ${b}`,`Phép tính: ${a} + ${b} = ${a+b}`,`Đáp số: ${a+b}`];break;
+ case 'loi-van-bot':H='Đề hỏi “còn lại bao nhiêu” sau khi bớt đi → làm phép trừ.';S=[`Có ${a}, bớt đi ${b}`,`Phép tính: ${a} - ${b} = ${a-b}`,`Đáp số: ${a-b}`];break;
  case 'loi-van-nhieu':case 'loi-van-it':case 'loi-van-nguoc':{const cong=+q.ans===a+b,L=q.lv;H='Con tìm xem bên nào có nhiều hơn. Bên cần tìm nhiều hơn thì cộng, ít hơn thì trừ.';
   S=[L&&L[5]?`${L[0]} ${L[5]>0?'nhiều hơn':'ít hơn'}, vậy ${lvThuong(L[1])} ${cong?'nhiều hơn':'ít hơn'}`:`Bên cần tìm ${cong?'nhiều hơn':'ít hơn'} ${b}`,`Phép tính: ${a} ${cong?'+':'-'} ${b} = ${q.ans}`,`Đáp số: ${q.ans}`];break}
  case 'kg-lit':{const add=/Cả hai/.test(q.q);H=add?'“Cả hai” → cộng hai số đo. Nhớ ghi đơn vị.':'“Nhiều hơn bao nhiêu” → lấy số lớn trừ số bé. Nhớ ghi đơn vị.';S=[add?`${a} + ${b} = ${a+b}`:`${a} - ${b} = ${a-b}`,`Đáp số: ${q.ans}`];break}
@@ -1863,7 +1865,7 @@ function tquiz(i,qs,pass,meta){const assessment=pass&&typeof pass==='object'?pas
   $('#scrBox').insertAdjacentHTML('afterend','<div class="row"><button class="ghost" id="qWhy">🔊 Nghe giải thích</button><button class="big" id="qNext">'+(solo?'✅ Con hiểu rồi':'Câu tiếp →')+'</button></div>');$('#qNext').onclick=()=>{n++;next()};$('#qWhy').onclick=say;say()};
  /* đề đang làm dở (26a): giữ sau mỗi câu, mở lại thì vào đúng câu đó */
  const giu=(m,pd,pp)=>{const a=assessment;if(a&&a.luu&&!a.expired&&!a.finished&&m>0)a.luu({n:m,ok,points,hU,fixed:0,an:ACC?ACC.n:0,miss:miss.map(x=>[qs.indexOf(x.q),x.got]),dg:qs.map((q,k)=>q._dung?k:-1).filter(k=>k>=0),tl:a.tl,pend:(a.pend||0)+(pd||0),pendP:(a.pendP||0)+(pp||0)})};
- if(assessment&&assessment.tiep){const S=assessment.tiep;n=S.n;(S.dg||[]).forEach(k=>qs[k]._dung=1);ok=S.ok;points=S.points;hU=S.hU;S.miss.forEach(x=>miss.push({q:qs[x[0]],got:x[1]}));Object.assign(assessment,{tl:S.tl,pend:S.pend,pendP:S.pendP});if(ACC)Object.assign(ACC,{n:S.an,ok,points})}
+ if(assessment&&assessment.tiep){const S=assessment.tiep;n=S.n;/* bài giữ từ bản trước 26c không có dg: câu đã qua mà không nằm trong danh sách sai là câu đúng */(S.dg||qs.map((q,k)=>k).filter(k=>k<S.n&&!S.miss.some(x=>x[0]===k))).forEach(k=>qs[k]._dung=1);ok=S.ok;points=S.points;hU=S.hU;S.miss.forEach(x=>miss.push({q:qs[x[0]],got:x[1]}));Object.assign(assessment,{tl:S.tl,pend:S.pend,pendP:S.pendP});if(ACC)Object.assign(ACC,{n:S.an,ok,points})}
  const next=()=>{if(assessment&&assessment.expired)return;if(assessment)assessment.nop=null;giu(n);if(n>=qs.length&&miss.length&&!fixed){fixed=1;setProg(1,1);$('#stage').innerHTML=`<div class="tq">📝 Chữa bài</div><p>Con đúng ${ok}/${qs.length} câu ngay lần đầu.</p><div class="hintbox">${esc(remark(ok,qs.length,miss))}</div><div id="fixFlow"></div><div class="row hide" id="finRow"><button class="big" id="fxOk">Tiếp tục</button></div>`;$('#fxOk').onclick=next;const p0=speak(remark(ok,qs.length,miss)+' Mình cùng chữa các câu sai nhé.','vi');fixFlow($('#fixFlow'),miss.map(x=>Object.assign({t:isT(x.q)},x)),()=>{$('#fixFlow').innerHTML='<div class="hintbox">✅ Con đã chữa xong. Lần sau con nhớ cẩn thận nhé!</div>';$('#finRow').classList.remove('hide')},p0);return}
   if(n>=qs.length){const pd=assessment&&assessment.pend||0,result={ok,total:qs.length-pd,points,totalPoints:Math.max(0,totalPoints-(assessment&&assessment.pendP||0)-(assessment?mienDiem(qs):0)),pend:pd};if(pd&&ACC)ACC.pd=pd;if(assessment&&typeof assessment.onComplete==='function')assessment.onComplete(result);if(meta&&typeof meta.onComplete==='function')meta.onComplete(result);if(meta&&meta.variant)cur=null;if(pass&&typeof pass!=='object'&&ok<pass)return starMiss(i,ok,qs.length,pass);if(meta&&meta.need&&ok<meta.need)return starMiss(i,ok,qs.length,meta.need);return stepDone(i)}
   setProg(n,qs.length);const q=qs[n];if(TST)__cb.q={opts:q.opts,ans:q.ans,col:!!q.col,typ:!!q.typ,sl:q.sl,num:!!q.num};if(n>0)setTimeout(()=>{if(!micCur)speak(q.say,q.lang)},250);
@@ -2428,7 +2430,7 @@ function enItem(w,nt,more){const M=enMax(w,more),no=u=>u.from?Math.max(...u.from
  if(e)return{s:'en',u:e.id,i:firstUndone(e),why:whyOf(e,firstUndone(e))};if(more)return null;const B=LS('shushi_bdg',{}),L=E.filter(u=>!u.test).flatMap(u=>stepsOf(u).map((s,i)=>({u,i,k:s.k}))).filter(x=>/^(pick|letter|rpick|rans|rsto|rspell)$/.test(x.k)).map(x=>Object.assign(x,{d:+B[x.u.id+':'+x.i]||0})).sort((a,b)=>a.d-b.d);if(!L.length)return null;
  const m=L.filter(x=>x.d===L[0].d),x=m[dNo(Date.now())%m.length];return{s:'en',u:x.u.id,i:x.i,re:1,why:whyOf(x.u,x.i)}}
 /* mỗi tuần một bài viết ra vở (26c, bố mẹ đồng ý 26/12): từ thứ sáu tới chủ nhật, thay việc bù Tiếng Việt hôm đó. Mùa ôn thi đã có bài viết trong lịch đề; kiểm tra tháng, nghỉ Tết thì thôi */
-function vietTuan(w){if(![5,6,0].includes(new Date().getDay()))return null;const u=(ALL.tv||[]).find(u=>u.lt==='Luyện viết'&&(u.weeks||[]).includes(w)&&firstUndone(u)>=0);return u&&exFit(u)?{s:'tv',u:u.id,i:0,why:'✍️ Bài viết tuần này: '+u.title}:null}
+function vietTuan(w){if(![5,6,0].includes(new Date().getDay())||tetTuan().includes(monday(Date.now())))return null;const u=(ALL.tv||[]).find(u=>u.lt==='Luyện viết'&&(u.weeks||[]).includes(w)&&firstUndone(u)>=0);return u&&exFit(u)?{s:'tv',u:u.id,i:0,why:'✍️ Bài viết tuần này: '+u.title}:null}
 function buildPlan(nt,more){const T=(ALL.toan||[]).filter(u=>nt?!u.test:!u.test||u.weeks),w=nt?Math.min(wkNow(),18):wkNow(),it=[],C={};PV_SUB.forEach(s=>C[s]=clItems(s,more));
  let tu=null;
  if(C.toan.length)it.push(...C.toan);else{const W=T.filter(u=>(u.weeks||[]).includes(w));const ma=u=>firstUndone(u)>=0&&!uNghi(u);tu=W.find(u=>!u.test&&ma(u))||W.find(ma)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&ma(u))||W.find(u=>!u.test&&firstUndone(u)>=0)||W.find(u=>firstUndone(u)>=0)||T.find(u=>!u.test&&(u.weeks||[99])[0]<=w&&firstUndone(u)>=0)||null}
@@ -2537,7 +2539,7 @@ function nhGo(){const D=nhDue(),ke=Object.keys(D.E),kv=Object.keys(D.V),ne=Math.
 function mInit(){if(CB.get('shushi_mst'))return;const M={};LS('shushi_alog',[]).forEach(e=>{if(!e.g)return;const k='t:'+e.g,m=M[k]||(M[k]={r:'',t:0});m.r=(m.r+(e.ok?(e.h?'h':'1'):'0')).slice(-8);m.t=e.t});LW('shushi_mst',M)}
 try{mInit()}catch(e){}
 function mName(k){const x=k.slice(2);if(k[0]==='t'){const u=(ALL.toan||[]).find(u=>!u.test&&(u.gen||[]).includes(x));let ex='';try{ex=G[x]().q}catch(e){}return (u?u.title:x)+(ex?' (vd: '+ex.slice(0,28)+')':'')}
- if(k[0]==='e'){const w=(ALL.en||[]).flatMap(u=>u.words||[]).find(w=>w.en===x);return (w&&w.pic?w.pic+' ':'')+x+(w&&w.vi?' ('+w.vi+')':'')}return x}
+ if(k[0]==='e'){const w=(ALL.en||[]).flatMap(u=>u.words||[]).find(w=>w.en===x);return (w&&w.pic&&w.pic[0]!=='<'?w.pic+' ':'')+x+(w&&w.vi?' ('+w.vi+')':'')}return x}
 function mCard(){const M=LS('shushi_mst',{}),K=Object.keys(M);if(!K.length)return '';const g=[[],[],[],[]];K.forEach(k=>g[mLevel(M[k])].push(k));
  const SB={t:'🔢 Toán',e:'🔤 Tiếng Anh',v:'📖 Tiếng Việt'},cnt=a=>Object.entries(SB).map(([p,n])=>{const c=a.filter(k=>k[0]===p).length;return c?n+' '+c:''}).filter(Boolean).join(' · ');
  const lst=(a,max)=>a.sort((x,y)=>M[y].t-M[x].t).slice(0,max).map(k=>`<li>${esc(mName(k))} <small style="color:#5b6687">${[...M[k].r.slice(-5)].map(c=>c==='1'?'✓':c==='h'?'½':'✗').join('')}</small></li>`).join('');
@@ -3518,9 +3520,12 @@ const ktToday=()=>ktRes().some(x=>x.d===ktD()),ktFit=()=>!lockAt()||minsToday()+
 const ktPlan=lv=>{try{return ktDue()>=lv&&ktFit()&&!ktToday()?{s:'toan',rev:1,kt:1,why:WHY_KT}:null}catch(e){return null}};
 const ktBo=P=>{P.items=P.items.filter(x=>!x.kt||x.ok);LW('shushi_plan',P)};/* gỡ bài khỏi Bài hôm nay */
 /* thứ tự cố định theo từ: lần thứ n lấy 4 từ kế tiếp, không lặp lại tới khi hết kho */
+/* toán lời văn của Kiểm tra tháng giữ nguyên hai khuôn đề và khoảng số từ 23c, không đi theo G (26c đổi G cho phần luyện tập), nếu không thì hết so được với lần trước */
+const KT_LV={'loi-van-nhieu':()=>{const a=RN(20,60),b=RN(3,25);return{q:`Tổ Một gấp được ${a} ngôi sao. Tổ Hai gấp được nhiều hơn Tổ Một ${b} ngôi sao. Hỏi Tổ Hai gấp được bao nhiêu ngôi sao?`,ans:String(a+b),opts:opts(a+b,[a-b,a+b+10,a+b-1])}},
+ 'loi-van-it':()=>{const a=RN(30,90),b=RN(3,25);return{q:`Thùng thứ nhất có ${a} lít nước. Thùng thứ hai có ít hơn thùng thứ nhất ${b} lít. Hỏi thùng thứ hai có bao nhiêu lít nước?`,ans:String(a-b),opts:opts(a-b,[a+b,a-b+10,a-b-1])}}};
 const ktMix=(L,f)=>{const h=s=>{let x=7;for(const c of s)x=(x*31+c.codePointAt(0))%99991;return x},S={};return L.filter(x=>!S[f(x)]&&(S[f(x)]=1)).sort((a,b)=>h(f(a))-h(f(b))||(f(a)<f(b)?-1:1))},ktAt=(L,n,k)=>[...Array(Math.min(k,L.length))].map((_,j)=>L[(n*k+j)%L.length]);
 function ktQs(n){const w=wkNow(),TV=ALL.tv||[],EN=ALL.en||[],did=u=>(prog[u.id]||[]).some(Boolean),moi=u=>!u.test&&!u.custom&&(u.weeks||[]).some(x=>x>16&&x>w-5&&x<=w)&&did(u),W=EN.flatMap(u=>u.words||[]);
- const T=g=>{const q=G[g]();q.g=g;q.say=q.say||sayM(q.q);return Object.assign(q,{s:'toan',lang:'vi'})},V=g=>({s:'tv',q:gapQ(g.w,g.gap),say:g.w,lang:'vi',ans:g.gap,after:g.w,opts:shuf(g.opts.slice()),pic:g.pic?'<div style="font-size:90px">'+g.pic+'</div>':''}),
+ const T=g=>{const q=(KT_LV[g]||G[g])();q.g=g;q.say=q.say||sayM(q.q);return Object.assign(q,{s:'toan',lang:'vi'})},V=g=>({s:'tv',q:gapQ(g.w,g.gap),say:g.w,lang:'vi',ans:g.gap,after:g.w,opts:shuf(g.opts.slice()),pic:g.pic?'<div style="font-size:90px">'+g.pic+'</div>':''}),
   A=a=>{const O=shuf([a].concat(shuf(W.filter(x=>x.en!==a.en&&x.pic!==a.pic)).filter((x,k,B)=>B.findIndex(y=>y.pic===x.pic||y.en===x.en)===k).slice(0,2)));return{s:'en',q:'Nghe và chọn đúng hình: '+a.en,say:a.en,lang:'en',ans:a.en,after:a.en,opts:O.map(x=>x.en),pics:O.map(x=>x.pic),why:a.vi?'“'+a.en+'” nghĩa là '+a.vi+'.':''}};
  const Q=KT_G.filter(x=>x[0]==='toan').flatMap(x=>x[2].map(T)).concat(ktAt(ktMix(TV.filter(u=>!u.test&&(u.weeks||[99])[0]<=16).flatMap(u=>u.gaps||[]),g=>g.w),n,4).map(V),ktAt(ktMix(EN.filter(u=>/^u[1-8]$/.test(u.id)).flatMap(u=>u.words||[]),a=>a.en),n,4).map(A));
  if(Q.length!==16)return null;const cu=KT_G.flatMap(x=>x[2]),gs=shuf([...new Set((ALL.toan||[]).filter(moi).flatMap(u=>u.gen||[]))].filter(g=>G[g]&&!cu.includes(g))).slice(0,2),tv=shuf(TV.filter(moi).flatMap(u=>u.gaps||[]))[0],ue=EN.filter(u=>/^u(9|1[0-6])$/.test(u.id)&&did(u)).pop(),en=ue&&shuf(ue.words||[])[0];

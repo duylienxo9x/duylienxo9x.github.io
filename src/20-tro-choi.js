@@ -165,7 +165,7 @@ function door(){
  const open1=()=>{const c=[...$('#drG').children].filter(x=>!x.classList.contains('op'));if(c.length)pk(c).classList.add('op');op++};
  const next=()=>{t=mine[n%mine.length];frAdd('door',t.en);const o=shuf([t].concat(shuf(all.filter(x=>x.pic!==t.pic&&x.en!==t.en)).filter((x,k,A)=>A.findIndex(y=>y.en===x.en)===k).slice(0,2)));op=0;
   if(TST)__cb.q={opts:o.map(x=>x.en),ans:t.en};
-  $('#drP').textContent=t.pic;$('#drG').innerHTML=Array.from({length:9},(_,k)=>`<i>${k+1}</i>`).join('');open1();
+  $('#drP').innerHTML=t.pic;$('#drG').innerHTML=Array.from({length:9},(_,k)=>`<i>${k+1}</i>`).join('');open1();
   $('#drO').innerHTML=o.map((x,k)=>`<div class="drOp"><button class="opt" data-k="${k}">${esc(x.en)}</button><button class="drS" data-s="${k}" aria-label="Nghe từ ${esc(x.en)}">🔊</button></div>`).join('');
   funSay=async()=>{if(!n)await speak('Ô cửa đang mở dần. Con đoán xem phía sau là gì, rồi chạm vào từ đúng. Ba từ là:','vi');for(const x of o){if(!$('#drO'))break;await speak(x.en)}};funSay();
   clearInterval(tm);tm=setInterval(()=>{if(!$('#drG'))return clearInterval(tm);if(op<6)open1()},2500)};
