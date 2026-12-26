@@ -136,7 +136,7 @@ async function nhomS1() {
   ghi('TC-DL-24', 'Tự luận: viết tay bằng pointer/touch, lưu nét vẽ để bố mẹ xem', essayDraw ? DAT : KHONG, { essayDraw });
   ghi('TC-DL-25', 'Tự luận: nhận dạng giọng nói tiếng Việt, có trạng thái và giữ văn bản để sửa', essayVoice ? DAT : KHONG, { essayVoice });
   const examVariants = html.includes('function makeMathExamVariant(u,sourceQs)') && html.includes("saveMathVariant(u,generated,'exam')") && html.includes("v.sourceKind==='exam'") && html.includes('Tự động tạo đề biến thể sau mỗi đề kiểm tra Toán') && html.includes("if(EX&&subOf(cur||{id:'t'})==='toan'&&mathVariantsEnabled())makeMathExamVariant(cur,qs)");
-  const practiceVariantsRemoved = /function tpractice\(i\)\{const qs=genUniqueQs\(cur,8\);tquiz\(i,qs\)\}/.test(html);
+  const practiceVariantsRemoved = /function tpractice\(i\)\{const qs=genUniqueQs\(cur,8\);tquiz\(i,qs(,null,need23\(qs\.length\))?\)\}/.test(html);
   ghi('TC-DL-26', 'Đề biến thể chỉ phát sinh sau khi hoàn thành đề kiểm tra Toán, không còn sinh từ bài luyện tập', examVariants && practiceVariantsRemoved ? DAT : KHONG, { examVariants, practiceVariantsRemoved });
   const enPronunciationFeedback = html.includes("h.textContent='Tuyệt vời! Con nói đúng rồi 🎉'") && html.includes("praise('dung-roi')") && html.includes("const praiseDone=przP||Promise.resolve()") && html.includes("setTimeout(r,650)") && html.includes("if(b.isConnected&&onDone)onDone(true)");
   ghi('TC-DL-27', 'Tiếng Anh: khi đọc đúng có thông báo, phát lời khen và chờ lời khen kết thúc + khoảng nghỉ trước khi sang từ tiếp theo', enPronunciationFeedback ? DAT : KHONG, { enPronunciationFeedback });
